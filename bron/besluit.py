@@ -1,0 +1,89 @@
+# Besluiten van 25 december 2026. Alles wat in deze ronde is gekozen of als correctie is goedgekeurd.
+import re
+BESLUITEN=[
+('Na 1SA',['Invite met 8 goede of 9 pt. zonder 4 krt. hoog: 2♣ en daarna 2SA. 1SA - 2SA is alleen de transfer voor ♦.','1SA - 2♣ - 2♥ - 2♠ is 8-9 pt. met 4 krt. ♠. Openaar: pas of 4♠ met 4 krt. ♠, 2SA of 3SA zonder.','10+ pt. met een 4 krt. hoog: altijd 3♣. 2♣ is hooguit 9 pt.','1SA - 3SA is 10-14 pt.']),
+('Openingen en herbiedingen',['Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.','Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.','Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.','1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.','Antwoorden op Checkback na 2SA vastgelegd.','1♦ - 3♦ belooft 4+ krt. ♦.']),
+('Na 2SA, 2♣ en Multi',['2SA - 3♠ is zwak met lange ♣/♦.','2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.','2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.','2♦ - 2♠ met ♥: 3♥ met 9-10 pt., 4♥ met 11 pt.']),
+('Zij bieden tussen',['1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.','1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.','Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.','1♣ - 1♦ - (1♥): 4 krt. ♠ is 1♠. Doublet heeft geen betekenis.']),
+('Zij openen',['(1♥) - doublet - (2♥) - doublet: 8+ pt., partner kiest een kleur.','Informatiedoublet is 11-15 pt.','(1♥) - 2♥ blijft 6-10 pt. en (1♠) - 2♠ blijft 8-11 pt.','Muiderberg: precies 5 krt. hoog en minstens 4 krt. laag.','Tegen Multi: 3♥/3♠ is een 6 krt. met 12-15 pt.']),
+('Correcties in de tekst',['2♠ - 2SA - 3SA: "geen 3 krt. ♠" is "geen 3 krt. ♥" geworden.','2♥/♠ - 2SA - 4♥/♠ is vervallen: die hand opent 2♦.','Two-way checkback: de 13+ pt. hoort bij partner, niet bij openaar.','Two-way checkback: 2♣ is altijd 11-12 pt., ook met een 5-5. Eerder stond hier ten onrechte "t/m 12".','Na 1SA van openaar: met 6-10 pt. en een 5 krt. bied je gewoon 2 in je kleur, om te spelen.'])]
+rang=lambda b:(lambda m:int(m[1])*5+['♣','♦','♥','♠','SA'].index(m[2]) if m else (0 if re.match(r'pas|r?dbl',b) else 99))(re.match(r'([1-7])(♣|♦|♥|♠|SA)$',b))
+def besluit(rows):
+  sl=lambda r:(r['na']+' > ' if r['na'] else '')+r['bod']
+  def g(na,b):
+    l=[r for r in rows if r['na']==na and r['bod']==b]; assert len(l)==1,(na,b,len(l)); return l[0]
+  def z(na,b,pt=None,t=None):   # wijzigen en open vraag sluiten
+    r=g(na,b); r.pop('vraag',None)
+    if pt is not None:r['pt']=pt
+    if t is not None:r['tekst']=t
+  def weg(na,b):
+    r=g(na,b); k=sl(r); rows[:]=[x for x in rows if x is not r and not (b and (x['na']==k or x['na'].startswith(k+' > ')))]
+  def nieuw(na,b,pt,t,h=None):
+    assert not [r for r in rows if r['na']==na and r['bod']==b],(na,b)
+    h=h or next((r['hfst'] for r in rows if r['na']==na),None) or next(r['hfst'] for r in rows if sl(r)==na)
+    i=next((i for i,r in enumerate(rows) if r['na']==na and r['bod'] and r['bod'][0]!='(' and b[0]!='(' and rang(r['bod'])>rang(b)),len(rows))
+    rows.insert(i,{'na':na,'bod':b,'pt':pt,'tekst':t,'hfst':h})
+  # na 1SA
+  z('1SA','2♣','0-9','(Garbage) Stayman, hooguit 9 pt. Belooft niet altijd een 4 krt. hoog. Mogelijke handen:\n1. 8-9 pt. met een 4 krt. ♥/♠\n2. 8 goede of 9 pt. zonder 4 krt. ♥/♠, daarna 2SA\n3. 4441-verdeling met < 8 pt.\n4. 5/4 in ♥/♠')
+  z('1SA','2SA','0-7','Transfer: 6 krt. ♦.'); weg('1SA > 2SA','')
+  z('1SA','3♣','10+','Niemeijer: vraagt naar hoge kleuren. Met een 4 krt. ♥/♠ en 10+ pt. bied je altijd 3♣.')
+  z('1SA','3SA','10-14','Om te spelen, vanaf 10 goede of 11 pt. Geen 4 krt. ♥/♠. Openaar past.')
+  weg('1SA > 2♣ > 2♦','3SA')
+  for M in '♥♠': weg('1SA > 2♣ > 2'+M,'3SA'); weg('1SA > 2♣ > 2'+M,'4'+M)
+  z('1SA > 2♣ > 2♦','2SA','8-9','Inviterend met 8 goede of 9 pt., met of zonder 4 krt. ♥/♠.')
+  z('1SA > 2♣ > 2♥','2SA','8-9','Inviterend met 8 goede of 9 pt., geen fit in ♥ en geen 4 krt. ♠.')
+  z('1SA > 2♣ > 2♠','2SA','8-9','Inviterend met 8 goede of 9 pt., geen fit in ♠. Met of zonder 4 krt. ♥.')
+  nieuw('1SA > 2♣ > 2♥','2♠','8-9','Inviterend met 4 krt. ♠, geen fit in ♥. Openaar kiest ♠ of SA.')
+  for x in '♦♥♠':
+    nieuw(f'1SA > 2♣ > 2{x} > 2SA','pas','14-16','Minimum.'); nieuw(f'1SA > 2♣ > 2{x} > 2SA','3SA','16-17','16 goede of 17 pt.: de manche.')
+  p='1SA > 2♣ > 2♥ > 2♠'
+  nieuw(p,'pas','14-16','Minimum met 4 krt. ♠.');nieuw(p,'2SA','14-16','Minimum zonder 4 krt. ♠.');nieuw(p,'3SA','16-17','16 goede of 17 pt., zonder 4 krt. ♠.');nieuw(p,'4♠','16-17','16 goede of 17 pt., met 4 krt. ♠.')
+  # openingen
+  for M,o in ('♥♠','♠♥'):
+    z('','2'+M,'6-11',f'Strict 5 M+, géén 5/4 met {o}.\n• Niet kwetsbaar: 5 krt. {M} met 6-11 pt., of 6 krt. {M} met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. {M} met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. {M} en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.')
+  r=g('','2♣'); r.pop('vraag'); 
+  z('','2♦',None,'Multi: 6 krt. ♥ of ♠ (9-11 pt.), óf 9 slagen in ♣/♦, óf SF met 9 slagen in ♥/♠, óf 25/26 SA.')
+  for m in '♣♦': z('2♦ > 2♥','3'+m,None,f'9 slagen in {m}.')
+  for m in '♣♦':
+    for M in '♥♠':
+      b=f'1{m} > 1{M}'
+      weg(b,''); z(b,'1SA','12-13')
+      for n,pt in ((2,'12-14'),(3,'15-17'),(4,'18-19')): nieuw(b,f'{n}{M}',pt,f'Steun: 4 krt. {M}.')
+      z(b+' > 2SA','3♣')
+      c=b+' > 2SA > 3♣'
+      if M=='♥': nieuw(c,'3♦','18-19','Geen 3 krt. ♥.'); nieuw(c,'3♥','18-19','3 krt. ♥.')
+      else: nieuw(c,'3♦','18-19','Geen 3 krt. ♠ en geen 4 krt. ♥.'); nieuw(c,'3♥','18-19','4 krt. ♥, geen 3 krt. ♠.'); nieuw(c,'3♠','18-19','3 krt. ♠.')
+      for via in (['1SA','1♠'] if M=='♥' else ['1SA']):
+        z(f'{b} > {via} > 2♦','2'+M,'',f'3 krt. {M}. Vervolg: common sense.'); z(f'{b} > {via} > 2♦','2SA','')
+  z('1♦','3♦')
+  for M in '♥♠':
+    for m in '♣♦':
+      r=g(f'1{M} > 2{m}',''); r.pop('vraag'); r['tekst']+='\nHerbiedingen van openaar: common sense.'
+  # 2SA, 2♣, Multi
+  z('2SA','3♣',None,'Niemeijer: vraagt naar hoge kleuren. Ook de weg naar 3SA met een vlakke hand.')
+  z('2SA','3♠',None,'5+ krt. ♣/♦, om in die kleur te spelen. Geen sleminteresse.')
+  z('2SA','3SA',None,'5 krt. ♠ en 4 krt. ♥. Openaar past. Met een gewone vlakke hand ga je via 3♣.')
+  weg('2♣ > 2SA',''); z('2♣ > 2SA','3SA','9-10')
+  z('2♦ > 2♠','3♥','9-10','Zwak met 6 krt. ♥.'); nieuw('2♦ > 2♠','4♥','11','Maximum met 6 krt. ♥.')
+  g('2♦ > 2SA','')['vraag']='Later bespreken: wat antwoordt openaar met 9 slagen? Voorstel: zijn kleur op 4-niveau.'
+  z('2♠ > 2SA','3SA',None,'Geen 3 krt. ♥.')
+  for M in '♥♠': weg(f'2{M} > 2SA','4'+M)
+  # zij tussen
+  z('1♣ > (1♦)','dbl','6+','4 krt. ♥ en/of ♠.')
+  for M in '♥♠': z('1♣ > (1♦)','1'+M,None,f'5+ krt. {M}.')
+  z('1♥ > (2♠)','3♥')
+  for o,v in (('1♥','2♣'),('1♥','2♦'),('1♠','2♣'),('1♠','2♦'),('1♠','2♥')): z(f'{o} > ({v})','2SA',None,'Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod.')
+  weg('1♣ > 1♦ > (1♥)','dbl')
+  # zij openen
+  z('Doublet','teruggekaatst','8+','(1♥) - doublet - (2♥) - doublet: de tegenpartij verhoogt na het doublet van partner. Jij hebt genoeg om te bieden en laat partner de kleur kiezen.')
+  for s in '♣♦♥♠':
+    r=g(f'(1{s})','dbl'); r.pop('vraag',None); r['pt']='11-15, 16+ of 18+'; assert '11-14 pt.' in r['tekst']; r['tekst']=r['tekst'].replace('11-14 pt.','11-15 pt.')
+    h=r['hfst']; nieuw(f'(1{s}) > dbl',f'(2{s})','','Tegenpartij verhoogt.',h); nieuw(f'(1{s}) > dbl > (2{s})','dbl','8+','Teruggekaatst doublet: laat partner de kleur kiezen.',h)
+  g('(1♥)','2♥').pop('vraag')
+  for M in '♥♠': z('(1SA sterk)','2'+M,None,f'Muiderberg: precies 5 krt. {M} en 4+ krt. ♣/♦.')
+  g('(1SA sterk)','')['vraag']='Later bespreken: hoe biedt partner verder na Muiderberg en de andere Multi Landy-biedingen?'
+  for M in '♥♠':
+    z('(2♦ Multi)','2'+M,None,f'Goede 5 krt. {M}, of een 6 krt. met 10-11 pt.'); z('(2♦ Multi)','3'+M,None,f'Goede 6 krt. {M}.')
+  # doorgetrokken biedingen die nog niet door jullie zijn bevestigd
+  for r in rows:
+    if (r['na'] in('1♣ > 1♦','1♦ > 2♣') and r['bod'] and r['bod'][0]!='(') or (r['na'],r['bod'])==('1♦ > 1♥','2♠'): r['voorstel']=True

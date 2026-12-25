@@ -1,0 +1,8 @@
+#!/bin/sh
+# Bouwt de hele app opnieuw. Stopt bij de eerste fout.
+set -e
+cd "$(dirname "$0")"
+python3 gen.py      # biedafspraken, open punten en besluiten
+python3 conv.py     # uitleg en voorbeeldhanden, getoetst aan de regels in bank.py
+python3 bank.py     # oefenvragen
+python3 web.py      # zet alles in de hoofdmap en vernieuwt sw.js
