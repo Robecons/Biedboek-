@@ -1,0 +1,3409 @@
+[
+ {
+  "id": "vijfvier",
+  "soort": "Tegenstrijdig of geen voorrang",
+  "titel": "5-4 in ♥ en ♠ tegenover 1SA",
+  "na": "1SA",
+  "raakt": [
+   "1SA > 2♣",
+   "1SA > 2♦",
+   "1SA > 2♥",
+   "1SA > 3♣",
+   "1SA > 3♦",
+   "1SA > 3♥",
+   "1SA > 2♣ > 2♦ > 2♥",
+   "1SA > 2♣ > 2♦ > 2♠",
+   "1SA > 2♣ > 2♦ > 3♥",
+   "1SA > 2♣ > 2♦ > 3♠"
+  ],
+  "vast": "2♣ kan 5-4 in de hoge kleuren zijn. 2♦/2♥ toont elke 5 krt. ♥/♠. 3♦/3♥ toont 5-4 met 9/10+ pt. En met 10+ en een 4 krt. hoog bied je 3♣.",
+  "onduidelijk": "Welke van die routes gaat voor als je precies 5-4 hebt?",
+  "keuzes": [
+   {
+    "t": "T/m 9 pt. via 2♣. Vanaf 10 pt. via 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠).",
+    "sets": [
+     {
+      "k": "1SA > 2♣",
+      "ver": [
+       [
+        "• 5-4 in ♥ en ♠",
+        "• 5-4 in ♥ en ♠, t/m 9 pt."
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 2♦",
+      "bij": {
+       "uitz": "Met 5-4 in ♥ en ♠ gaat 2♣ voor t/m 9 pt., en 3♦/3♥ vanaf 10 pt."
+      }
+     },
+     {
+      "k": "1SA > 2♥",
+      "bij": {
+       "uitz": "Met 5-4 in ♥ en ♠ gaat 2♣ voor t/m 9 pt., en 3♦/3♥ vanaf 10 pt."
+      }
+     },
+     {
+      "k": "1SA > 3♦",
+      "bij": {
+       "vw": "Met 5-4 in ♥ en ♠: vanaf 10 pt."
+      }
+     },
+     {
+      "k": "1SA > 3♥",
+      "bij": {
+       "vw": "Met 5-4 in ♥ en ♠: vanaf 10 pt."
+      }
+     },
+     {
+      "k": "1SA > 3♣",
+      "set": {
+       "uitz": "Met 5-4 in ♥ en ♠ bied je 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠)."
+      }
+     },
+     {
+      "k": "1SA > 2♣",
+      "set": {
+       "uitz": "Vanaf 10 pt. met een 4 krt. ♥/♠ bied je 3♣. Met 5-4 in ♥ en ♠ bied je dan 3♦ of 3♥."
+      }
+     }
+    ]
+   },
+   {
+    "t": "Altijd Jacoby met de 5 krt.; de 4 krt. laat je dan zitten.",
+    "sets": [
+     {
+      "k": "1SA > 2♣",
+      "ver": [
+       [
+        "\n• 5-4 in ♥ en ♠",
+        ""
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 2♦",
+      "bij": {
+       "vw": "Ook met 4 krt. in de andere hoge kleur."
+      }
+     },
+     {
+      "k": "1SA > 2♥",
+      "bij": {
+       "vw": "Ook met 4 krt. in de andere hoge kleur."
+      }
+     },
+     {
+      "k": "1SA > 3♦",
+      "ver": [
+       [
+        "5 krt. ♥ met 4 krt. ♠, of ",
+        ""
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 3♥",
+      "ver": [
+       [
+        "5 krt. ♠ met 4 krt. ♥, of ",
+        ""
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 3♣",
+      "set": {
+       "uitz": "Met 5-4 in ♥ en ♠ gaat Jacoby voor."
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♦ > 2♥",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♦ > 2♠",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♦ > 3♥",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♦ > 3♠",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 3♦ > 3♥ > 3SA",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 3♥ > 3♠ > 3SA",
+      "set": {
+       "weg": true
+      }
+     }
+    ]
+   }
+  ],
+  "hand": [
+   "HB974",
+   "AV63",
+   "85",
+   "72"
+  ],
+  "advies": 0,
+  "reden": "Elke route in het biedboek krijgt dan een eigen plek en je vindt ook de fit in de 4 krt. Met de voorbeeldhand bied je 3♥."
+ },
+ {
+  "id": "4441",
+  "soort": "Onduidelijk",
+  "titel": "Garbage Stayman: welke 4-4-4-1?",
+  "na": "1SA",
+  "raakt": [
+   "1SA > 2♣",
+   "1SA > 2♣ > 2♦ > pas"
+  ],
+  "vast": "2♣ mag met 4-4-4-1 en minder dan 8 pt. Na 2♦ pas je.",
+  "onduidelijk": "Moet de singleton in ♣ zitten? Met een singleton ♦ speel je na 2♦ in je kortste kleur.",
+  "keuzes": [
+   {
+    "t": "Alleen met een singleton ♣.",
+    "sets": [
+     {
+      "k": "1SA > 2♣",
+      "ver": [
+       [
+        "• 4-4-4-1 met minder dan 8 pt.",
+        "• 4-4-4-1 met singleton ♣ en minder dan 8 pt."
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 2♣ > 2♦ > pas",
+      "set": {
+       "verd": "4-4-4-1 met singleton ♣."
+      }
+     }
+    ]
+   },
+   {
+    "t": "Met elke 4-4-4-1.",
+    "sets": [
+     {
+      "k": "1SA > 2♣",
+      "ver": [
+       [
+        "• 4-4-4-1 met minder dan 8 pt.",
+        "• elke 4-4-4-1 met minder dan 8 pt."
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 2♣ > 2♦ > pas",
+      "set": {
+       "verd": "Elke 4-4-4-1."
+      }
+     }
+    ]
+   }
+  ],
+  "hand": [
+   "V874",
+   "B963",
+   "T852",
+   "7"
+  ],
+  "advies": 0,
+  "reden": "Dan heb je na 2♦, 2♥ en 2♠ altijd 4 krt. steun en kun je veilig passen."
+ },
+ {
+  "id": "sprongantwoord",
+  "soort": "Ontbreekt",
+  "titel": "Stayman: openaar toont een 5 krt. hoog",
+  "na": "1SA > 2♣ > 3♣",
+  "raakt": [
+   "1SA > 2♣ > 3♣",
+   "1SA > 2♣ > 3♦",
+   "1SA > 2♣ > 3♥",
+   "1SA > 2♣ > 3♠"
+  ],
+  "vast": "Openaar biedt 3♣/3♦ (14-15 pt.) of 3♥/3♠ (16-17 pt.) met een 5 krt. hoog.",
+  "onduidelijk": "Wat doet bijbieder daarna? Met een zwakke Garbage-hand zit je al op 3-niveau, en 3♣ en 3♦ zijn kunstmatig, dus daar kun je niet op passen.",
+  "keuzes": [
+   {
+    "t": "Zwak: 3 in de getoonde kleur of passen. Met 8-9 pt.: 4 in die kleur met 3 krt. steun, anders 3SA.",
+    "sets": [
+     {
+      "k": "1SA > 2♣ > 3♣ > 3♥",
+      "set": {
+       "tekst": "Zwak: speelt 3♥.",
+       "pt": "0-7",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♣ > 3SA",
+      "set": {
+       "tekst": "Geen fit in ♥: om te spelen.",
+       "pt": "8-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Hooguit 2 krt. ♥.",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♣ > 4♥",
+      "set": {
+       "tekst": "Fit in ♥: naar de manche.",
+       "pt": "8-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "3+ krt. ♥.",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♦ > 3♠",
+      "set": {
+       "tekst": "Zwak: speelt 3♠.",
+       "pt": "0-7",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♦ > 3SA",
+      "set": {
+       "tekst": "Geen fit in ♠: om te spelen.",
+       "pt": "8-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Hooguit 2 krt. ♠.",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♦ > 4♠",
+      "set": {
+       "tekst": "Fit in ♠: naar de manche.",
+       "pt": "8-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "3+ krt. ♠.",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♥ > pas",
+      "set": {
+       "tekst": "Zwak: speelt 3♥.",
+       "pt": "0-7",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♥ > 3SA",
+      "set": {
+       "tekst": "Geen fit in ♥: om te spelen.",
+       "pt": "8-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Hooguit 2 krt. ♥.",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♥ > 4♥",
+      "set": {
+       "tekst": "Fit in ♥: naar de manche.",
+       "pt": "8-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "3+ krt. ♥.",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♠ > pas",
+      "set": {
+       "tekst": "Zwak: speelt 3♠.",
+       "pt": "0-7",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♠ > 3SA",
+      "set": {
+       "tekst": "Geen fit in ♠: om te spelen.",
+       "pt": "8-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Hooguit 2 krt. ♠.",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♠ > 4♠",
+      "set": {
+       "tekst": "Fit in ♠: naar de manche.",
+       "pt": "8-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "3+ krt. ♠.",
+       "doel": "Eindbod"
+      }
+     }
+    ]
+   },
+   {
+    "t": "Openaar springt niet meer: met een 5 krt. hoog biedt hij gewoon 2♥ of 2♠.",
+    "sets": [
+     {
+      "k": "1SA > 2♣ > 3♣",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♦",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♥",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 3♠",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♥",
+      "set": {
+       "tekst": "4 of 5 krt. ♥. Kan ook 4 krt. ♠ hebben.",
+       "verd": "4 of 5 krt. ♥; ♠ hooguit 4 krt."
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♠",
+      "set": {
+       "tekst": "4 of 5 krt. ♠ en geen 4 krt. ♥.",
+       "verd": "4 of 5 krt. ♠; ♥ hooguit 3 krt."
+      }
+     }
+    ]
+   }
+  ],
+  "hand": [
+   "V874",
+   "B963",
+   "T852",
+   "7"
+  ],
+  "advies": 0,
+  "reden": "Dit past bij wat er al staat. Met een zwakke hand kom je wel soms op 3-niveau terecht."
+ },
+ {
+  "id": "goede",
+  "soort": "Onduidelijk",
+  "titel": "Wat zijn \"goede\" punten?",
+  "na": "1SA",
+  "raakt": [
+   "1SA > 2♣ > 2♦ > 2SA",
+   "1SA > 2♣ > 2♥ > 2SA",
+   "1SA > 2♣ > 2♠ > 2SA",
+   "1SA > 3SA"
+  ],
+  "vast": "Het biedboek noemt 8 goede, 10 goede en 16 goede punten.",
+  "onduidelijk": "Wanneer is een hand \"goed\"? Er staat alleen een uitleg bij slem.",
+  "keuzes": [
+   {
+    "t": "Goed = een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed.",
+    "sets": [
+     {
+      "k": "1SA > 2♣ > 2♦ > 2SA",
+      "bij": {
+       "vw": "Goede punten: een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed."
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♥ > 2SA",
+      "bij": {
+       "vw": "Goede punten: een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed."
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♠ > 2SA",
+      "bij": {
+       "vw": "Goede punten: een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed."
+      }
+     },
+     {
+      "k": "1SA > 3SA",
+      "bij": {
+       "vw": "Goede punten: een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed."
+      }
+     }
+    ]
+   },
+   {
+    "t": "Eigen inzicht, zonder vaste regel.",
+    "sets": [
+     {
+      "k": "1SA > 2♣ > 2♦ > 2SA",
+      "bij": {
+       "vw": "Goede punten: eigen inzicht, zonder vaste regel."
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♥ > 2SA",
+      "bij": {
+       "vw": "Goede punten: eigen inzicht, zonder vaste regel."
+      }
+     },
+     {
+      "k": "1SA > 2♣ > 2♠ > 2SA",
+      "bij": {
+       "vw": "Goede punten: eigen inzicht, zonder vaste regel."
+      }
+     },
+     {
+      "k": "1SA > 3SA",
+      "bij": {
+       "vw": "Goede punten: eigen inzicht, zonder vaste regel."
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Jullie noemen bij slem al vergelijkbare kenmerken."
+ },
+ {
+  "id": "vijfvijf",
+  "soort": "Tegenstrijdig of geen voorrang",
+  "titel": "5-5 in ♥ en ♠ tegenover 1SA",
+  "na": "1SA",
+  "raakt": [
+   "1SA > 3♦",
+   "1SA > 3♥",
+   "1SA > 3♦ > 3♥ > 4♥",
+   "1SA > 3♥ > 3♠ > 4♥"
+  ],
+  "vast": "Zowel 3♦ als 3♥ kan 5-5 in de hoge kleuren zijn; 4♥ laat dat daarna zien.",
+  "onduidelijk": "Via welke van de twee begin je?",
+  "keuzes": [
+   {
+    "t": "Altijd via 3♥ (♠ eerst), daarna 4♥.",
+    "sets": [
+     {
+      "k": "1SA > 3♦",
+      "ver": [
+       [
+        "5 krt. ♥ met een andere 5 krt.",
+        "5 krt. ♥ met 5 krt. ♣/♦."
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 3♦ > 3♥ > 4♥",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 3♥",
+      "bij": {
+       "vw": "Met 5-5 in ♥ en ♠ begin je hier."
+      }
+     }
+    ]
+   },
+   {
+    "t": "Altijd via 3♦ (♥ eerst), daarna 4♥.",
+    "sets": [
+     {
+      "k": "1SA > 3♥",
+      "ver": [
+       [
+        "5 krt. ♠ met een andere 5 krt.",
+        "5 krt. ♠ met 5 krt. ♣/♦."
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 3♥ > 3♠ > 4♥",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1SA > 3♦",
+      "bij": {
+       "vw": "Met 5-5 in ♥ en ♠ begin je hier."
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Na 3♥ – 3♠ – 4♥ kan openaar passen of 4♠ kiezen, allebei de manche."
+ },
+ {
+  "id": "slem1sa",
+  "soort": "Ontbreekt",
+  "titel": "15 of meer punten tegenover 1SA",
+  "na": "1SA",
+  "raakt": [
+   "1SA",
+   "1SA > 3SA"
+  ],
+  "vast": "3SA is 10-14 pt. Klein slem in SA onderzoek je vanaf samen 32 pt.",
+  "onduidelijk": "Wat bied je met 15+ pt. en een vlakke hand?",
+  "keuzes": [
+   {
+    "t": "15 pt.: 3SA. 16-17 pt.: 4SA als uitnodiging. 18+ pt.: 6SA.",
+    "sets": [
+     {
+      "k": "1SA > 3SA",
+      "set": {
+       "pt": "10-15",
+       "blijf": true
+      }
+     },
+     {
+      "k": "1SA > 4SA",
+      "set": {
+       "tekst": "Nodigt uit voor 6SA. Openaar past met een minimum.",
+       "pt": "16-17",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Vlakke hand zonder 4 krt. hoog.",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "1SA > 4SA > pas",
+      "set": {
+       "tekst": "Minimum.",
+       "pt": "14-15",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 4SA > 6SA",
+      "set": {
+       "tekst": "Maximum.",
+       "pt": "16-17",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "1SA > 6SA",
+      "set": {
+       "tekst": "Samen minstens 32 pt.",
+       "pt": "18+",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Vlakke hand.",
+       "doel": "Eindbod"
+      }
+     }
+    ]
+   },
+   {
+    "t": "4SA vraagt azen, zoals nu in het slemhoofdstuk staat.",
+    "sets": [
+     {
+      "k": "1SA > 4SA",
+      "set": {
+       "tekst": "Vraagt azen. Antwoorden: 5♣ = 0 of 3, 5♦ = 1 of 4, 5♥ = 2.",
+       "pt": "15+",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     }
+    ]
+   }
+  ],
+  "hand": [
+   "AH4",
+   "HV5",
+   "HB83",
+   "V62"
+  ],
+  "advies": 0,
+  "reden": "Slem in SA vraagt samen 32 pt. Tegenover 14-17 pt. is 15 dan net te weinig en 18 altijd genoeg. De voorbeeldhand (18 pt.) biedt 6SA. Let op: 4SA direct na 1SA vraagt dan geen azen."
+ },
+ {
+  "id": "zeslaag",
+  "soort": "Ontbreekt",
+  "titel": "6 krt. ♣ of ♦ met 8 of meer punten",
+  "na": "1SA",
+  "raakt": [
+   "1SA > 2♠",
+   "1SA > 2SA",
+   "1SA > 2♣",
+   "1SA > 3SA"
+  ],
+  "vast": "De transfers naar ♣ en ♦ zijn 0-7 pt.",
+  "onduidelijk": "Wat bied je met een 6 krt. laag en 8+ pt. zonder 4 krt. hoog?",
+  "keuzes": [
+   {
+    "t": "8-9 pt.: via 2♣ inviteren. 10+ pt.: direct 3SA.",
+    "sets": [
+     {
+      "k": "1SA > 2♣",
+      "ver": [
+       [
+        "(daarna 2SA)",
+        "(daarna 2SA); ook met een 6 krt. ♣/♦"
+       ]
+      ]
+     },
+     {
+      "k": "1SA > 3SA",
+      "bij": {
+       "vw": "Mag een 6 krt. ♣/♦ bevatten."
+      }
+     }
+    ]
+   },
+   {
+    "t": "De transfer ook met 8+ pt. gebruiken en daarna 3SA bieden.",
+    "sets": [
+     {
+      "k": "1SA > 2♠",
+      "set": {
+       "pt": "0+",
+       "tekst": "Transfer: 6 krt. ♣, zwak of vanaf 8 pt."
+      }
+     },
+     {
+      "k": "1SA > 2SA",
+      "set": {
+       "pt": "0+",
+       "tekst": "Transfer: 6 krt. ♦, zwak of vanaf 8 pt."
+      }
+     },
+     {
+      "k": "1SA > 2♣",
+      "set": {
+       "oefuit": true
+      }
+     },
+     {
+      "k": "1SA > 3SA",
+      "set": {
+       "oefuit": true
+      }
+     }
+    ]
+   }
+  ],
+  "hand": [
+   "84",
+   "H6",
+   "A32",
+   "HB9764"
+  ],
+  "advies": 0,
+  "reden": "De transfers blijven dan altijd zwak. De voorbeeldhand (11 pt.) biedt 3SA."
+ },
+ {
+  "id": "zesvier",
+  "soort": "Ontbreekt",
+  "titel": "6-4 in ♥ en ♠ tegenover 1SA",
+  "na": "1SA",
+  "raakt": [
+   "1SA > 2♣",
+   "1SA > 2♦",
+   "1SA > 2♥"
+  ],
+  "vast": "Voor 5-4 en 5-5 zijn er biedingen.",
+  "onduidelijk": "Wat bied je met 6-4 in de hoge kleuren?",
+  "keuzes": [
+   {
+    "t": "Behandelen als een 6 krt.: Jacoby.",
+    "sets": [
+     {
+      "k": "1SA > 2♦",
+      "bij": {
+       "vw": "Ook met 6-4 in ♥ en ♠: transfer naar de 6 krt."
+      }
+     },
+     {
+      "k": "1SA > 2♥",
+      "bij": {
+       "vw": "Ook met 6-4 in ♥ en ♠: transfer naar de 6 krt."
+      }
+     }
+    ]
+   },
+   {
+    "t": "Behandelen als 5-4.",
+    "sets": [
+     {
+      "k": "1SA > 2♦",
+      "bij": {
+       "uitz": "Met 6-4 in ♥ en ♠: bied zoals met 5-4."
+      }
+     },
+     {
+      "k": "1SA > 2♥",
+      "bij": {
+       "uitz": "Met 6-4 in ♥ en ♠: bied zoals met 5-4."
+      }
+     }
+    ]
+   }
+  ],
+  "hand": [
+   "HB9743",
+   "V863",
+   "8",
+   "72"
+  ],
+  "advies": 0,
+  "reden": "Een 6 krt. is altijd een goede troefkleur tegenover 1SA. De voorbeeldhand biedt 2♥ en past op 2♠."
+ },
+ {
+  "id": "2sa19",
+  "soort": "Onduidelijk",
+  "titel": "2SA openen met 19 punten",
+  "na": "",
+  "raakt": [
+   "2SA"
+  ],
+  "vast": "2SA is 20-22 pt., \"of 19 pt. 2+ krt. ♣\". Na 1♣/1♦ en een bijbod toont 2SA ook 18-19 pt.",
+  "onduidelijk": "Wanneer open je met 19 pt. 2SA, en wanneer 1♣ of 1♦?",
+  "keuzes": [
+   {
+    "t": "Met 19 pt. 2SA, behalve met een 4 krt. ♦ of een 5 krt. ♥/♠.",
+    "sets": [
+     {
+      "k": "2SA",
+      "bij": {
+       "vw": "19 pt. alleen zonder 4 krt. ♦ en zonder 5 krt. ♥/♠."
+      }
+     },
+     {
+      "k": "1♣",
+      "bij": {
+       "uitz": "Evenwichtig met 19 pt. en zonder 4 krt. ♦: open 2SA."
+      }
+     }
+    ]
+   },
+   {
+    "t": "Met 19 pt. altijd eerst 1 in een kleur.",
+    "sets": [
+     {
+      "k": "2SA",
+      "set": {
+       "tekst": "Evenwichtig.",
+       "vw": "Met 19 pt. open je 1 in een kleur en bied je daarna 2SA."
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Dit volgt de tekst van het biedboek het nauwst: het gaat om handen die anders 1♣ met weinig ♣ zouden openen."
+ },
+ {
+  "id": "multi9",
+  "soort": "Ontbreekt",
+  "titel": "Multi met negen slagen",
+  "na": "2♦ > 2SA",
+  "raakt": [
+   "2♦ > 2SA"
+  ],
+  "vast": "Voor 9-11 pt. en voor 25-26 pt. zijn er antwoorden op 2SA.",
+  "onduidelijk": "Wat antwoordt openaar met negen slagen in een kleur?",
+  "keuzes": [
+   {
+    "t": "Openaar biedt zijn kleur op 4-niveau.",
+    "sets": [
+     {
+      "k": "2♦ > 2SA > 4♣",
+      "set": {
+       "tekst": "9 slagen in ♣.",
+       "pt": "Sterk, telt in slagen",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♦ > 2SA > 4♦",
+      "set": {
+       "tekst": "9 slagen in ♦.",
+       "pt": "Sterk, telt in slagen",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♦ > 2SA > 4♥",
+      "set": {
+       "tekst": "9 slagen in ♥.",
+       "pt": "Sterk, telt in slagen",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♦ > 2SA > 4♠",
+      "set": {
+       "tekst": "9 slagen in ♠.",
+       "pt": "Sterk, telt in slagen",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     }
+    ]
+   },
+   {
+    "t": "♣/♦ op 4-niveau; ♥/♠ eerst zoals een maximum (3♠/3♥) en daarna doorbieden.",
+    "sets": [
+     {
+      "k": "2♦ > 2SA > 4♣",
+      "set": {
+       "tekst": "9 slagen in ♣.",
+       "pt": "Sterk, telt in slagen",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♦ > 2SA > 4♦",
+      "set": {
+       "tekst": "9 slagen in ♦.",
+       "pt": "Sterk, telt in slagen",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♦ > 2SA > 3♥",
+      "bij": {
+       "vw": "Kan ook 9 slagen in ♠ zijn: openaar biedt daarna door."
+      }
+     },
+     {
+      "k": "2♦ > 2SA > 3♠",
+      "bij": {
+       "vw": "Kan ook 9 slagen in ♥ zijn: openaar biedt daarna door."
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Eén bod laat dan meteen kleur en kracht zien."
+ },
+ {
+  "id": "landy",
+  "soort": "Ontbreekt",
+  "titel": "Antwoorden op Multi Landy",
+  "na": "(1SA sterk)",
+  "raakt": [
+   "(1SA sterk) > 2♣",
+   "(1SA sterk) > 2♦",
+   "(1SA sterk) > 2♥",
+   "(1SA sterk) > 2♠",
+   "(1SA sterk) > 2SA"
+  ],
+  "vast": "De volgbiedingen zelf zijn vastgelegd.",
+  "onduidelijk": "Hoe biedt partner daarna verder?",
+  "keuzes": [
+   {
+    "t": "Een compleet setje antwoorden: voorkeur bieden, uitnodigen met een sprong, en 2SA als sterke vraag.",
+    "sets": [
+     {
+      "k": "(1SA sterk) > 2♣ > 2♦",
+      "set": {
+       "tekst": "Even lang in ♥ en ♠: vraagt partner naar zijn langste.",
+       "pt": "0-11",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♣ > 2♥",
+      "set": {
+       "tekst": "Voorkeur voor ♥.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Langer in ♥."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♣ > 2♠",
+      "set": {
+       "tekst": "Voorkeur voor ♠.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Langer in ♠."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♣ > 3♥",
+      "set": {
+       "tekst": "Uitnodiging met steun in ♥.",
+       "pt": "8-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "4+ krt. ♥.",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♣ > 3♠",
+      "set": {
+       "tekst": "Uitnodiging met steun in ♠.",
+       "pt": "8-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "4+ krt. ♠.",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♦ > 2♥",
+      "set": {
+       "tekst": "Partner past met ♥ of verbetert naar 2♠.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♦ > 2♠",
+      "set": {
+       "tekst": "Kansen op de manche als partner ♥ heeft. Partner past met ♠.",
+       "pt": "8-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Steun in ♥."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♦ > 2SA",
+      "set": {
+       "tekst": "Vraagt naar kleur en kracht.",
+       "pt": "12+",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♥ > pas",
+      "set": {
+       "tekst": "Speelt 2♥.",
+       "pt": "0-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♥ > 2SA",
+      "set": {
+       "tekst": "Vraagt naar de lage kleur.",
+       "pt": "10+",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♥ > 3♣",
+      "set": {
+       "tekst": "Partner past met ♣ of verbetert naar 3♦.",
+       "pt": "0-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Kort in ♥."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♥ > 3♥",
+      "set": {
+       "tekst": "Verhoogt met steun in ♥.",
+       "pt": "6-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "4 krt. ♥."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♠ > pas",
+      "set": {
+       "tekst": "Speelt 2♠.",
+       "pt": "0-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♠ > 2SA",
+      "set": {
+       "tekst": "Vraagt naar de lage kleur.",
+       "pt": "10+",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♠ > 3♣",
+      "set": {
+       "tekst": "Partner past met ♣ of verbetert naar 3♦.",
+       "pt": "0-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Kort in ♠."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♠ > 3♠",
+      "set": {
+       "tekst": "Verhoogt met steun in ♠.",
+       "pt": "6-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "4 krt. ♠."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2SA > 3♣",
+      "set": {
+       "tekst": "Voorkeur voor ♣.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2SA > 3♦",
+      "set": {
+       "tekst": "Voorkeur voor ♦.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     }
+    ]
+   },
+   {
+    "t": "Alleen voorkeur bieden, zonder uitnodigingen of vragen.",
+    "sets": [
+     {
+      "k": "(1SA sterk) > 2♣ > 2♦",
+      "set": {
+       "tekst": "Even lang in ♥ en ♠: vraagt partner naar zijn langste.",
+       "pt": "0-11",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♣ > 2♥",
+      "set": {
+       "tekst": "Voorkeur voor ♥.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Langer in ♥."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♣ > 2♠",
+      "set": {
+       "tekst": "Voorkeur voor ♠.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Langer in ♠."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♦ > 2♥",
+      "set": {
+       "tekst": "Partner past met ♥ of verbetert naar 2♠.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♥ > pas",
+      "set": {
+       "tekst": "Speelt 2♥.",
+       "pt": "0-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♥ > 3♣",
+      "set": {
+       "tekst": "Partner past met ♣ of verbetert naar 3♦.",
+       "pt": "0-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Kort in ♥."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♠ > pas",
+      "set": {
+       "tekst": "Speelt 2♠.",
+       "pt": "0-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek",
+       "doel": "Eindbod"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2♠ > 3♣",
+      "set": {
+       "tekst": "Partner past met ♣ of verbetert naar 3♦.",
+       "pt": "0-9",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Kunstmatig",
+       "vol": true,
+       "basis": "biedboek",
+       "verd": "Kort in ♠."
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2SA > 3♣",
+      "set": {
+       "tekst": "Voorkeur voor ♣.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "(1SA sterk) > 2SA > 3♦",
+      "set": {
+       "tekst": "Voorkeur voor ♦.",
+       "pt": "0-11",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Hiermee vind je bijna altijd de goede kleur en mis je minder manches. De losse antwoorden kun je daarna per bod aanpassen."
+ },
+ {
+  "id": "g2sa",
+  "soort": "Forcing",
+  "titel": "Openaar toont 18-19 punten",
+  "na": "1♣ > 1♥ > 2SA",
+  "raakt": [
+   "1♣ > 1♥ > 2♠",
+   "1♣ > 1♥ > 2SA",
+   "1♣ > 1♠ > 2SA",
+   "1♦ > 1♥ > 2♠",
+   "1♦ > 1♥ > 2SA",
+   "1♦ > 1♠ > 2SA",
+   "1♣ > 1♥ > (1♠) > 2♠",
+   "1♣ > 1♥ > (1♠) > 2SA",
+   "1♦ > 1♥ > (1♠) > 2♠",
+   "1♦ > 1♥ > (1♠) > 2SA"
+  ],
+  "vast": "2SA is 18-19 pt. en evenwichtig. 2♠ na 1♥ is 18-19 pt. met 4 krt. ♠; na hun 1♠ is het 18-19 pt. zonder dekking.",
+  "onduidelijk": "Mag partner passen met een minimale 1♥ of 1♠?",
+  "keuzes": [
+   {
+    "t": "Nee, dit is mancheforcing.",
+    "sets": [
+     {
+      "k": "1♣ > 1♥ > 2♠",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > 1♥ > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > 1♠ > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > 2♠",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♠ > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > 1♥ > (1♠) > 2♠",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > 1♥ > (1♠) > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > (1♠) > 2♠",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > (1♠) > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Ja, partner mag passen met 6 pt.",
+    "sets": [
+     {
+      "k": "1♣ > 1♥ > 2♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > 1♥ > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > 1♠ > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > 2♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♠ > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > 1♥ > (1♠) > 2♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > 1♥ > (1♠) > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > (1♠) > 2♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > (1♠) > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "18-19 plus minstens 6 pt. is samen minstens 24.",
+  "groep": true
+ },
+ {
+  "id": "g10",
+  "soort": "Forcing",
+  "titel": "Antwoord met 10+ punten op 1♥ of 1♠",
+  "na": "1♥ > 2♣",
+  "raakt": [
+   "1♥ > 2♣",
+   "1♥ > 2♦",
+   "1♥ > 2♠",
+   "1♠ > 2♣",
+   "1♠ > 2♦",
+   "1♠ > 2♥"
+  ],
+  "vast": "Deze biedingen beloven 10+ pt.",
+  "onduidelijk": "Hoe ver is dit forcing?",
+  "keuzes": [
+   {
+    "t": "Eén ronde forcing: met 10-11 pt. mag je onder de manche stoppen.",
+    "sets": [
+     {
+      "k": "1♥ > 2♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > 2♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > 2♠",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > 2♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > 2♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > 2♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Mancheforcing.",
+    "sets": [
+     {
+      "k": "1♥ > 2♣",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > 2♦",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > 2♠",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > 2♣",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > 2♦",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > 2♥",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "10-11 tegenover een minimale opening is vaak te weinig voor de manche.",
+  "groep": true
+ },
+ {
+  "id": "g1s",
+  "soort": "Forcing",
+  "titel": "1♠ na 1♥",
+  "na": "1♥ > 1♠",
+  "raakt": [
+   "1♥ > 1♠"
+  ],
+  "vast": "1♠ is 6-10 pt. met 4+ krt. ♠ en geen fit.",
+  "onduidelijk": "Moet openaar altijd bieden, ook al is 1♠ begrensd op 10 pt.?",
+  "keuzes": [
+   {
+    "t": "Ja, één ronde forcing.",
+    "sets": [
+     {
+      "k": "1♥ > 1♠",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Nee, openaar mag passen met een minimum.",
+    "sets": [
+     {
+      "k": "1♥ > 1♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Openaar kan nog 18-19 pt. hebben, en zo hoef je nooit te twijfelen.",
+  "groep": true
+ },
+ {
+  "id": "ginv",
+  "soort": "Forcing",
+  "titel": "Inverted minor: 1♣ – 2♣ en 1♦ – 2♦",
+  "na": "1♣ > 2♣",
+  "raakt": [
+   "1♣ > 2♣",
+   "1♦ > 2♦"
+  ],
+  "vast": "Het bod is 11-12 pt. met steun en zonder 4 krt. hoog.",
+  "onduidelijk": "Mag openaar passen?",
+  "keuzes": [
+   {
+    "t": "Nee, één ronde forcing.",
+    "sets": [
+     {
+      "k": "1♣ > 2♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 2♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Ja, met een minimum.",
+    "sets": [
+     {
+      "k": "1♣ > 2♣",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > 2♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Openaar kan dan eerst zijn stops tonen, zoals het biedboek beschrijft.",
+  "groep": true
+ },
+ {
+  "id": "g8",
+  "soort": "Forcing",
+  "titel": "Sterke hand met 8 of 9 slagen",
+  "na": "2♣ > 2♦ > 3♥",
+  "raakt": [
+   "2♣ > 2♦ > 3♣",
+   "2♣ > 2♦ > 3♦",
+   "2♣ > 2♦ > 3♥",
+   "2♣ > 2♦ > 3♠",
+   "2♣ > 2♥ > 3♣",
+   "2♣ > 2♥ > 3♦",
+   "2♣ > 2♥ > 3♥",
+   "2♣ > 2♥ > 3♠",
+   "2♣ > 2♠ > 3♣",
+   "2♣ > 2♠ > 3♦",
+   "2♣ > 2♠ > 3♥",
+   "2♣ > 2♠ > 3♠",
+   "2♦ > 2♥ > 3♥",
+   "2♦ > 2♥ > 3♠"
+  ],
+  "vast": "Het biedboek noemt dit \"semi-manche forcing\" of \"semiforcing\".",
+  "onduidelijk": "Wat betekent dat voor partner?",
+  "keuzes": [
+   {
+    "t": "Partner mag passen, maar alleen als hij geen slag kan bijdragen.",
+    "sets": [
+     {
+      "k": "2♣ > 2♦ > 3♣",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 3♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 3♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 3♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 3♣",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 3♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 3♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 3♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 3♣",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 3♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 3♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 3♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♦ > 2♥ > 3♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     },
+     {
+      "k": "2♦ > 2♥ > 3♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": "Inviterend"
+      }
+     }
+    ]
+   },
+   {
+    "t": "Partner moet nog één keer bieden.",
+    "sets": [
+     {
+      "k": "2♣ > 2♦ > 3♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 3♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 3♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 3♠",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 3♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 3♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 3♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 3♠",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 3♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 3♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 3♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 3♠",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♦ > 2♥ > 3♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♦ > 2♥ > 3♠",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Met 8 slagen is een partner zonder een enkele slag niet genoeg voor de manche.",
+  "groep": true
+ },
+ {
+  "id": "g23",
+  "soort": "Forcing",
+  "titel": "2SA met 23-24 punten",
+  "na": "2♣ > 2♦ > 2SA",
+  "raakt": [
+   "2♣ > 2♦ > 2SA",
+   "2♣ > 2♥ > 2SA",
+   "2♣ > 2♠ > 2SA"
+  ],
+  "vast": "Openaar toont 23-24 pt. en een evenwichtige hand.",
+  "onduidelijk": "Mag partner passen?",
+  "keuzes": [
+   {
+    "t": "Ja, met 0-1 pt.",
+    "sets": [
+     {
+      "k": "2♣ > 2♦ > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 2SA",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Nee, mancheforcing.",
+    "sets": [
+     {
+      "k": "2♣ > 2♦ > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♥ > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > 2SA",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Met 0-1 pt. zijn er samen vaak maar 24. Vanaf 2 pt. bied je gewoon door.",
+  "groep": true
+ },
+ {
+  "id": "gvrij",
+  "soort": "Forcing",
+  "titel": "Nieuwe kleur na hun volgbod, 8-11 punten",
+  "na": "1♥ > (2♣) > 2♦",
+  "raakt": [
+   "1♣ > (1♠) > 2♦",
+   "1♣ > (1♠) > 2♥",
+   "1♦ > (1♠) > 2♣",
+   "1♦ > (1♠) > 2♥",
+   "1♦ > (2♣) > 2♥",
+   "1♦ > (2♣) > 2♠",
+   "1♥ > (1♠) > 2♣",
+   "1♥ > (1♠) > 2♦",
+   "1♥ > (2♣) > 2♦",
+   "1♥ > (2♣) > 2♠",
+   "1♠ > (2♣) > 2♦",
+   "1♠ > (2♣) > 2♥",
+   "1♠ > (2♦) > 2♥",
+   "1♠ > (2♦) > 3♣",
+   "1♠ > (2♥) > 3♣",
+   "1♠ > (2♥) > 3♦"
+  ],
+  "vast": "Je toont een 5 krt. en 8-11 pt.",
+  "onduidelijk": "Mag openaar passen?",
+  "keuzes": [
+   {
+    "t": "Ja, het bod is begrensd op 11 pt.",
+    "sets": [
+     {
+      "k": "1♣ > (1♠) > 2♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > (1♠) > 2♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > (1♠) > 2♣",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > (1♠) > 2♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > (2♣) > 2♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > (2♣) > 2♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > (1♠) > 2♣",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > (1♠) > 2♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > (2♣) > 2♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > (2♣) > 2♠",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♣) > 2♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♣) > 2♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♦) > 2♥",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♦) > 3♣",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♥) > 3♣",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♥) > 3♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Nee, één ronde forcing.",
+    "sets": [
+     {
+      "k": "1♣ > (1♠) > 2♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♣ > (1♠) > 2♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > (1♠) > 2♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > (1♠) > 2♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > (2♣) > 2♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♦ > (2♣) > 2♠",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > (1♠) > 2♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > (1♠) > 2♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > (2♣) > 2♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♥ > (2♣) > 2♠",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♣) > 2♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♣) > 2♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♦) > 2♥",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♦) > 3♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♥) > 3♣",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "1♠ > (2♥) > 3♦",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "De bovengrens van 11 pt. staat al vast. Met meer punten begin je met een doublet of een sterker bod.",
+  "groep": true
+ },
+ {
+  "id": "gvolg",
+  "soort": "Forcing",
+  "titel": "Nieuwe kleur na ons volgbod, 8-11 punten",
+  "na": "(1♣) > 1♥",
+  "raakt": [
+   "(1♣) > 1♦ > nieuwe kleur",
+   "(1♣) > 1♥ > nieuwe kleur",
+   "(1♣) > 1♠ > nieuwe kleur",
+   "(1♦) > 1♥ > nieuwe kleur",
+   "(1♦) > 1♠ > nieuwe kleur",
+   "(1♥) > 1♠ > nieuwe kleur",
+   "(2♦ zwak) > 2♥ > nieuwe kleur",
+   "(2♦ zwak) > 2♠ > nieuwe kleur",
+   "(2♥) > 2♠ > nieuwe kleur"
+  ],
+  "vast": "Partner volgt, jij biedt een nieuwe kleur met een 5+ krt. en 8-11 pt.",
+  "onduidelijk": "Mag partner passen?",
+  "keuzes": [
+   {
+    "t": "Ja, het bod is begrensd op 11 pt.",
+    "sets": [
+     {
+      "k": "(1♣) > 1♦ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♣) > 1♥ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♣) > 1♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♦) > 1♥ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♦) > 1♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♥) > 1♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(2♦ zwak) > 2♥ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(2♦ zwak) > 2♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(2♥) > 2♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Nee, één ronde forcing.",
+    "sets": [
+     {
+      "k": "(1♣) > 1♦ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♣) > 1♥ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♣) > 1♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♦) > 1♥ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♦) > 1♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(1♥) > 1♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(2♦ zwak) > 2♥ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(2♦ zwak) > 2♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     },
+     {
+      "k": "(2♥) > 2♠ > nieuwe kleur",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Vanaf 12 pt. gebruik je de cuebid.",
+  "groep": true
+ },
+ {
+  "id": "gdrie",
+  "soort": "Forcing",
+  "titel": "1♦ – 2♣ – 3♦",
+  "na": "1♦ > 2♣ > 3♦",
+  "raakt": [
+   "1♦ > 2♣ > 3♦"
+  ],
+  "vast": "3♦ is 15-17 pt. met 6 krt. ♦, 2♣ is minstens 10 pt.",
+  "onduidelijk": "Mag partner passen?",
+  "keuzes": [
+   {
+    "t": "Nee, mancheforcing.",
+    "sets": [
+     {
+      "k": "1♦ > 2♣ > 3♦",
+      "set": {
+       "forcing": "Mancheforcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Ja, met precies 10 pt.",
+    "sets": [
+     {
+      "k": "1♦ > 2♣ > 3♦",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Samen hebben jullie minstens 25 pt.",
+  "groep": true
+ },
+ {
+  "id": "gmdbl",
+  "soort": "Forcing",
+  "titel": "Doublet op hun Multi 2♦",
+  "na": "(2♦ Multi) > dbl",
+  "raakt": [
+   "(2♦ Multi) > dbl"
+  ],
+  "vast": "Het doublet toont 13-15 pt. en is geen informatiedoublet.",
+  "onduidelijk": "Mag partner passen?",
+  "keuzes": [
+   {
+    "t": "Nee, partner moet bieden.",
+    "sets": [
+     {
+      "k": "(2♦ Multi) > dbl",
+      "set": {
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "doel": ""
+      }
+     }
+    ]
+   },
+   {
+    "t": "Ja, met een lange ♦.",
+    "sets": [
+     {
+      "k": "(2♦ Multi) > dbl",
+      "set": {
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "doel": ""
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Hun 2♦ zegt niets over ♦, dus 2♦ gedoubleerd is zelden een goed contract.",
+  "groep": true
+ },
+ {
+  "id": "gm2s",
+  "soort": "Kracht",
+  "titel": "Multi: 2♠ als antwoord op 2♦",
+  "na": "2♦ > 2♠",
+  "raakt": [
+   "2♦ > 2♠"
+  ],
+  "vast": "2♠ toont een kansrijke manche als openaar ♥ heeft.",
+  "onduidelijk": "Hoeveel punten hoort daarbij?",
+  "keuzes": [
+   {
+    "t": "10-13 pt. met steun in ♥.",
+    "sets": [
+     {
+      "k": "2♦ > 2♠",
+      "set": {
+       "pt": "10-13, met steun in ♥"
+      }
+     }
+    ]
+   },
+   {
+    "t": "Geen vaste grens: speelkracht en steun in ♥ bepalen het.",
+    "sets": [
+     {
+      "k": "2♦ > 2♠",
+      "set": {
+       "pt": "Geen vaste grens, met steun in ♥"
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Vanaf 14 pt. bied je 2SA.",
+  "groep": true
+ },
+ {
+  "id": "gslem",
+  "soort": "Kracht",
+  "titel": "2SA – 4 in een kleur als sleminvite",
+  "na": "2SA > 4♣",
+  "raakt": [
+   "2SA > 4♣",
+   "2SA > 4♦",
+   "2SA > 4♥",
+   "2SA > 4♠"
+  ],
+  "vast": "Je hebt een 6 krt. en nodigt uit voor slem.",
+  "onduidelijk": "Vanaf hoeveel punten doe je dat?",
+  "keuzes": [
+   {
+    "t": "Vanaf 8 pt.",
+    "sets": [
+     {
+      "k": "2SA > 4♣",
+      "set": {
+       "pt": "8+"
+      }
+     },
+     {
+      "k": "2SA > 4♦",
+      "set": {
+       "pt": "8+"
+      }
+     },
+     {
+      "k": "2SA > 4♥",
+      "set": {
+       "pt": "8+"
+      }
+     },
+     {
+      "k": "2SA > 4♠",
+      "set": {
+       "pt": "8+"
+      }
+     }
+    ]
+   },
+   {
+    "t": "Vanaf 10 pt.",
+    "sets": [
+     {
+      "k": "2SA > 4♣",
+      "set": {
+       "pt": "10+"
+      }
+     },
+     {
+      "k": "2SA > 4♦",
+      "set": {
+       "pt": "10+"
+      }
+     },
+     {
+      "k": "2SA > 4♥",
+      "set": {
+       "pt": "10+"
+      }
+     },
+     {
+      "k": "2SA > 4♠",
+      "set": {
+       "pt": "10+"
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Met een 6 krt. en 20-22 pt. tegenover je is 8 pt. al genoeg om uit te nodigen.",
+  "groep": true
+ },
+ {
+  "id": "d1",
+  "soort": "Nog bevestigen",
+  "titel": "Herbieding van openaar na 1♣ – 1♦",
+  "na": "1♣ > 1♦",
+  "raakt": [
+   "1♣ > 1♦ > 1♥",
+   "1♣ > 1♦ > 1♠",
+   "1♣ > 1♦ > 2♣",
+   "1♣ > 1♦ > 3♣",
+   "1♣ > 1♦ > 3SA"
+  ],
+  "toonbod": true,
+  "vast": "Deze biedingen stonden niet in het Word-biedboek. Ze zijn doorgetrokken uit een vergelijkbare serie.",
+  "onduidelijk": "Willen jullie ze zo spelen?",
+  "keuzes": [
+   {
+    "t": "Ja, zo vastleggen.",
+    "sets": [
+     {
+      "k": "1♣ > 1♦ > 1♥",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "1♣ > 1♦ > 1♠",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "1♣ > 1♦ > 2♣",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "1♣ > 1♦ > 3♣",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "1♣ > 1♦ > 3SA",
+      "set": {
+       "voorstel": false
+      }
+     }
+    ]
+   },
+   {
+    "t": "Nee, uit het biedboek halen.",
+    "sets": [
+     {
+      "k": "1♣ > 1♦ > 1♥",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1♣ > 1♦ > 1♠",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1♣ > 1♦ > 2♣",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1♣ > 1♦ > 3♣",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1♣ > 1♦ > 3SA",
+      "set": {
+       "weg": true
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "De biedingen sluiten aan op de afspraken na 1♥ en 1♠.",
+  "groep": true
+ },
+ {
+  "id": "d2",
+  "soort": "Nog bevestigen",
+  "titel": "Herbieding van openaar na 1♦ – 2♣",
+  "na": "1♦ > 2♣",
+  "raakt": [
+   "1♦ > 2♣ > 2♦",
+   "1♦ > 2♣ > 2♥",
+   "1♦ > 2♣ > 2♠",
+   "1♦ > 2♣ > 3♦",
+   "1♦ > 2♣ > 3SA"
+  ],
+  "toonbod": true,
+  "vast": "Deze biedingen stonden niet in het Word-biedboek. Ze zijn doorgetrokken uit een vergelijkbare serie.",
+  "onduidelijk": "Willen jullie ze zo spelen?",
+  "keuzes": [
+   {
+    "t": "Ja, zo vastleggen.",
+    "sets": [
+     {
+      "k": "1♦ > 2♣ > 2♦",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 2♥",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 2♠",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 3♦",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 3SA",
+      "set": {
+       "voorstel": false
+      }
+     }
+    ]
+   },
+   {
+    "t": "Nee, uit het biedboek halen.",
+    "sets": [
+     {
+      "k": "1♦ > 2♣ > 2♦",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 2♥",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 2♠",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 3♦",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 3SA",
+      "set": {
+       "weg": true
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "De biedingen sluiten aan op de afspraken na 1♥ en 1♠.",
+  "groep": true
+ },
+ {
+  "id": "d3",
+  "soort": "Nog bevestigen",
+  "titel": "1♦ – 1♥ – 2♠",
+  "na": "1♦ > 1♥",
+  "raakt": [
+   "1♦ > 1♥ > 2♠"
+  ],
+  "toonbod": true,
+  "vast": "Dit bod stond niet in het Word-biedboek. Het is doorgetrokken uit een vergelijkbare serie.",
+  "onduidelijk": "Willen jullie het zo spelen?",
+  "keuzes": [
+   {
+    "t": "Ja, zo vastleggen.",
+    "sets": [
+     {
+      "k": "1♦ > 1♥ > 2♠",
+      "set": {
+       "voorstel": false
+      }
+     }
+    ]
+   },
+   {
+    "t": "Nee, uit het biedboek halen.",
+    "sets": [
+     {
+      "k": "1♦ > 1♥ > 2♠",
+      "set": {
+       "weg": true
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "De biedingen sluiten aan op de afspraken na 1♥ en 1♠.",
+  "groep": true
+ },
+ {
+  "id": "c2sa4",
+  "soort": "Tegenstrijdig of geen voorrang",
+  "groep": true,
+  "titel": "2SA – 4♣/4♦/4♥/4♠: eigen kleur of transfer?",
+  "na": "2SA > 4♣",
+  "raakt": [
+   "2SA > 4♣",
+   "2SA > 4♦",
+   "2SA > 4♥",
+   "2SA > 4♠"
+  ],
+  "vast": "Je hebt een 6 krt. en sleminteresse.",
+  "onduidelijk": "Het Word-biedboek zegt twee dingen: in het overzicht zijn 3♠ t/m 4♥ transfers, in het hoofdstuk over 2SA bied je je eigen 6 krt. Wat geldt?",
+  "keuzes": [
+   {
+    "t": "Je biedt je eigen 6 krt.",
+    "sets": [
+     {
+      "k": "2SA > 4♣",
+      "set": {
+       "aard": "Natuurlijk"
+      }
+     },
+     {
+      "k": "2SA > 4♦",
+      "set": {
+       "aard": "Natuurlijk"
+      }
+     },
+     {
+      "k": "2SA > 4♥",
+      "set": {
+       "aard": "Natuurlijk"
+      }
+     },
+     {
+      "k": "2SA > 4♠",
+      "set": {
+       "aard": "Natuurlijk"
+      }
+     }
+    ]
+   },
+   {
+    "t": "Transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠.",
+    "sets": [
+     {
+      "k": "2SA > 4♣",
+      "set": {
+       "aard": "Kunstmatig",
+       "tekst": "Transfer: 6 krt. ♦, sleminvite."
+      }
+     },
+     {
+      "k": "2SA > 4♦",
+      "set": {
+       "aard": "Kunstmatig",
+       "tekst": "Transfer: 6 krt. ♥, sleminvite."
+      }
+     },
+     {
+      "k": "2SA > 4♥",
+      "set": {
+       "aard": "Kunstmatig",
+       "tekst": "Transfer: 6 krt. ♠, sleminvite."
+      }
+     },
+     {
+      "k": "2SA > 4♠",
+      "set": {
+       "weg": true
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Het hoofdstuk is uitgebreider, en 3♠ is bij jullie al het zwakke bod met ♣ of ♦."
+ },
+ {
+  "id": "c2kl",
+  "soort": "Ontbreekt",
+  "titel": "2♣ – 2♦: welke hoge kleur biedt openaar?",
+  "na": "2♣ > 2♦",
+  "raakt": [
+   "2♣ > 2♦"
+  ],
+  "vast": "2♦ zegt: geen voorkeur voor ♥ of ♠. Openaar heeft meestal 6-10 pt. met beide hoge kleuren.",
+  "onduidelijk": "Het Word-biedboek noemt niet wat openaar met de zwakke hand doet.",
+  "hand": [
+   "HV84",
+   "AB963",
+   "72",
+   "84"
+  ],
+  "keuzes": [
+   {
+    "t": "Zijn langste hoge kleur; met 4-4 biedt hij 2♥.",
+    "sets": [
+     {
+      "k": "2♣ > 2♥ > pas",
+      "set": {
+       "tekst": "Zwakke hand.",
+       "pt": "6-10",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > pas",
+      "set": {
+       "tekst": "Zwakke hand.",
+       "pt": "6-10",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 2♥",
+      "set": {
+       "tekst": "Zwak: ♥ is het langst, of 4-4.",
+       "pt": "6-10",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 2♠",
+      "set": {
+       "tekst": "Zwak: ♠ is het langst.",
+       "pt": "6-10",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     }
+    ]
+   },
+   {
+    "t": "Zijn langste hoge kleur; met 4-4 biedt hij de beste.",
+    "sets": [
+     {
+      "k": "2♣ > 2♥ > pas",
+      "set": {
+       "tekst": "Zwakke hand.",
+       "pt": "6-10",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♣ > 2♠ > pas",
+      "set": {
+       "tekst": "Zwakke hand.",
+       "pt": "6-10",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 2♥",
+      "set": {
+       "tekst": "Zwak: ♥ is het langst, of 4-4 met de beste ♥.",
+       "pt": "6-10",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     },
+     {
+      "k": "2♣ > 2♦ > 2♠",
+      "set": {
+       "tekst": "Zwak: ♠ is het langst, of 4-4 met de beste ♠.",
+       "pt": "6-10",
+       "forcing": "Niet forcing",
+       "pas": "Ja",
+       "aard": "Natuurlijk",
+       "vol": true,
+       "basis": "biedboek"
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Een vaste regel is het makkelijkst te onthouden. De voorbeeldhand biedt 2♥."
+ },
+ {
+  "id": "c4steun",
+  "soort": "Onduidelijk",
+  "titel": "Hoeveel steun voor partners hoge kleur?",
+  "na": "1♣ > 1♥",
+  "raakt": [
+   "1♣ > 1♥ > 2♥",
+   "1♣ > 1♠ > 2♠",
+   "1♦ > 1♥ > 2♥",
+   "1♦ > 1♠ > 2♠"
+  ],
+  "vast": "Steun is 12-14, 15-17 of 18-19 pt., afhankelijk van de hoogte.",
+  "onduidelijk": "Belooft 2♥ of 2♠ altijd een 4 krt.? Dat staat niet in het Word-biedboek.",
+  "keuzes": [
+   {
+    "t": "Ja, altijd 4 krt.",
+    "sets": [
+     {
+      "k": "1♣ > 1♥ > 2♥",
+      "set": {
+       "bev4": true
+      }
+     },
+     {
+      "k": "1♣ > 1♠ > 2♠",
+      "set": {
+       "bev4": true
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > 2♥",
+      "set": {
+       "bev4": true
+      }
+     },
+     {
+      "k": "1♦ > 1♠ > 2♠",
+      "set": {
+       "bev4": true
+      }
+     }
+    ]
+   },
+   {
+    "t": "Meestal 4 krt., maar 3 krt. met een singleton of renonce mag ook.",
+    "sets": [
+     {
+      "k": "1♣ > 1♥ > 2♥",
+      "set": {
+       "tekst": "Steun: 4 krt., of 3 krt. met een singleton of renonce, in ♥."
+      }
+     },
+     {
+      "k": "1♣ > 1♠ > 2♠",
+      "set": {
+       "tekst": "Steun: 4 krt., of 3 krt. met een singleton of renonce, in ♠."
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > 2♥",
+      "set": {
+       "tekst": "Steun: 4 krt., of 3 krt. met een singleton of renonce, in ♥."
+      }
+     },
+     {
+      "k": "1♦ > 1♠ > 2♠",
+      "set": {
+       "tekst": "Steun: 4 krt., of 3 krt. met een singleton of renonce, in ♠."
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Partner belooft maar 4 krt. Zo weet hij zeker dat er een 4-4 fit is."
+ },
+ {
+  "id": "cterug",
+  "soort": "Nog bevestigen",
+  "groep": true,
+  "titel": "Teruggekaatst doublet na andere openingen",
+  "na": "(1♠) > dbl > (2♠)",
+  "raakt": [
+   "(1♣) > dbl > (2♣) > dbl",
+   "(1♦) > dbl > (2♦) > dbl",
+   "(1♠) > dbl > (2♠) > dbl"
+  ],
+  "toonbod": true,
+  "vast": "Jullie hebben afgesproken: na (1♥) – dbl – (2♥) is doublet 8+ pt. en laat je partner kiezen.",
+  "onduidelijk": "Geldt dat ook als zij 1♣, 1♦ of 1♠ openen? Dat is er zonder jullie bevestiging bij gezet.",
+  "keuzes": [
+   {
+    "t": "Ja, na elke opening hetzelfde.",
+    "sets": [
+     {
+      "k": "(1♣) > dbl > (2♣) > dbl",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "(1♦) > dbl > (2♦) > dbl",
+      "set": {
+       "voorstel": false
+      }
+     },
+     {
+      "k": "(1♠) > dbl > (2♠) > dbl",
+      "set": {
+       "voorstel": false
+      }
+     }
+    ]
+   },
+   {
+    "t": "Nee, alleen na 1♥.",
+    "sets": [
+     {
+      "k": "(1♣) > dbl > (2♣) > dbl",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "(1♣) > dbl > (2♣)",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "(1♦) > dbl > (2♦) > dbl",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "(1♦) > dbl > (2♦)",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "(1♠) > dbl > (2♠) > dbl",
+      "set": {
+       "weg": true
+      }
+     },
+     {
+      "k": "(1♠) > dbl > (2♠)",
+      "set": {
+       "weg": true
+      }
+     }
+    ]
+   }
+  ],
+  "advies": 0,
+  "reden": "Eén regel voor alle openingen is het makkelijkst."
+ }
+]

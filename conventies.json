@@ -1,0 +1,1592 @@
+[
+ {
+  "id": "stayman",
+  "groep": "Na onze SA-opening",
+  "naam": "Stayman",
+  "kort": "Zoeken naar een 4-4 fit in ♥ of ♠.",
+  "uitleg": "Met een 4-4 fit in ♥ of ♠ speelt de manche vaak beter dan 3SA. Daarom vraag je eerst of openaar een hoge kleur heeft.\n\nJullie gebruiken 2♣ ook als omweg om te inviteren, omdat een directe 2SA de transfer voor ♦ is. Daardoor weet openaar na 2♣ nog niet zeker of je een vierkaart hoog hebt.\n\nGarbage Stayman is de noodrem: met een zwakke 4-4-4-1 speel je liever een kleur dan 1SA.",
+  "stap": [
+   {
+    "na": "1SA",
+    "bod": [
+     "2♣"
+    ]
+   },
+   {
+    "na": "1SA > 2♣"
+   },
+   {
+    "na": "1SA > 2♣ > 2♦"
+   },
+   {
+    "na": "1SA > 2♣ > 2♥"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1SA",
+    "h": [
+     "HV74",
+     "A6",
+     "8532",
+     "974"
+    ],
+    "bod": "2♣",
+    "waarom": "9 pt. met 4 krt. ♠: Stayman, op zoek naar een fit."
+   },
+   {
+    "na": "1SA",
+    "h": [
+     "H74",
+     "A62",
+     "V853",
+     "T97"
+    ],
+    "bod": "2♣",
+    "waarom": "9 pt. zonder vierkaart hoog: inviteren via 2♣, daarna 2SA."
+   },
+   {
+    "na": "1SA",
+    "h": [
+     "V874",
+     "B963",
+     "T852",
+     "7"
+    ],
+    "bod": "2♣",
+    "waarom": "Zwakke 4441: Garbage Stayman. Na 2♦, 2♥ of 2♠ pas je.",
+    "open": "4441"
+   },
+   {
+    "na": "1SA > 2♣ > 2♥",
+    "h": [
+     "HV74",
+     "A6",
+     "8532",
+     "974"
+    ],
+    "bod": "2♠",
+    "waarom": "Geen fit in ♥, wel 4 krt. ♠ en 8-9 pt.: 2♠ is inviterend."
+   },
+   {
+    "na": "1SA > 2♣ > 2♥",
+    "h": [
+     "V85",
+     "HB74",
+     "H63",
+     "974"
+    ],
+    "bod": "3♥",
+    "waarom": "Fit in ♥ en 8-9 pt.: inviteren."
+   },
+   {
+    "na": "1SA > 2♣ > 2♦",
+    "h": [
+     "V93",
+     "HB74",
+     "H82",
+     "974"
+    ],
+    "bod": "2SA",
+    "waarom": "Geen fit gevonden, 8-9 pt.: inviteren."
+   }
+  ]
+ },
+ {
+  "id": "jacoby",
+  "groep": "Na onze SA-opening",
+  "naam": "Jacoby-transfer",
+  "kort": "Met een 5-kaart hoog laat je openaar jouw kleur bieden.",
+  "uitleg": "Je biedt de kleur onder je eigen kleur en laat openaar jouw kleur bieden. Zo wordt de sterke hand leider en blijven zijn honneurs verborgen. Je krijgt bovendien een extra beurt om je kracht te vertellen.",
+  "stap": [
+   {
+    "na": "1SA",
+    "bod": [
+     "2♦",
+     "2♥"
+    ]
+   },
+   {
+    "na": "1SA > 2♦"
+   },
+   {
+    "na": "1SA > 2♦ > 2♥"
+   },
+   {
+    "na": "2SA",
+    "bod": [
+     "3♦",
+     "3♥"
+    ]
+   }
+  ],
+  "vb": [
+   {
+    "na": "1SA",
+    "h": [
+     "84",
+     "V9752",
+     "B63",
+     "853"
+    ],
+    "bod": "2♦",
+    "waarom": "5 krt. ♥: transfer, ook met een zwakke hand. Daarna pas je op 2♥."
+   },
+   {
+    "na": "1SA > 2♥ > 2♠",
+    "h": [
+     "AB964",
+     "85",
+     "HV3",
+     "T72"
+    ],
+    "bod": "3SA",
+    "waarom": "10 pt. en precies 5 krt. ♠."
+   },
+   {
+    "na": "1SA > 2♦ > 2♥",
+    "h": [
+     "A5",
+     "HB8642",
+     "V73",
+     "95"
+    ],
+    "bod": "4♥",
+    "waarom": "6 krt. ♥ en 10+ pt.: openaar heeft minstens 2 kaarten, dus de fit is zeker."
+   },
+   {
+    "na": "2SA",
+    "h": [
+     "HB963",
+     "85",
+     "V742",
+     "T3"
+    ],
+    "bod": "3♥",
+    "waarom": "Na 2SA toont 3♥ een 5 krt. ♠."
+   }
+  ]
+ },
+ {
+  "id": "minor",
+  "groep": "Na onze SA-opening",
+  "naam": "Transfer naar ♣ en ♦",
+  "kort": "Zwakke hand met een lange lage kleur.",
+  "uitleg": "Met een zwakke hand en een lange lage kleur maak je in die kleur vaak meer slagen dan in 1SA. Openaar vertelt meteen of hij goede steun heeft. Dan kan 3SA soms een kansrijke gok zijn, omdat jouw lange kleur meteen loopt.",
+  "stap": [
+   {
+    "na": "1SA",
+    "bod": [
+     "2♠",
+     "2SA"
+    ]
+   },
+   {
+    "na": "1SA > 2♠"
+   },
+   {
+    "na": "1SA > 2SA"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1SA",
+    "h": [
+     "85",
+     "973",
+     "62",
+     "HB9754"
+    ],
+    "bod": "2♠",
+    "waarom": "6 krt. ♣ en 0-7 pt."
+   },
+   {
+    "na": "1SA",
+    "h": [
+     "94",
+     "B63",
+     "HT9752",
+     "83"
+    ],
+    "bod": "2SA",
+    "waarom": "6 krt. ♦ en 0-7 pt."
+   },
+   {
+    "na": "1SA > 2♠",
+    "h": [
+     "AB5",
+     "HV42",
+     "A83",
+     "V76"
+    ],
+    "bod": "2SA",
+    "waarom": "Jij bent openaar: 3 krt. ♣ met de vrouw, dus je toont steun."
+   }
+  ]
+ },
+ {
+  "id": "niemeijer",
+  "groep": "Na onze SA-opening",
+  "naam": "Niemeijer",
+  "kort": "Sterk vragen naar 4- én 5-kaarten hoog.",
+  "uitleg": "Je hebt genoeg voor de manche en zoekt de beste. Anders dan bij Stayman hoor je ook meteen of openaar een vijfkaart hoog heeft.\n\nNa 3♦ bied je de hoge kleur die je níet hebt. Zo wordt openaar leider in de fit.",
+  "stap": [
+   {
+    "na": "1SA",
+    "bod": [
+     "3♣"
+    ]
+   },
+   {
+    "na": "1SA > 3♣"
+   },
+   {
+    "na": "1SA > 3♣ > 3♦"
+   },
+   {
+    "na": "2SA",
+    "bod": [
+     "3♣"
+    ]
+   }
+  ],
+  "vb": [
+   {
+    "na": "1SA",
+    "h": [
+     "HV74",
+     "A6",
+     "V853",
+     "B97"
+    ],
+    "bod": "3♣",
+    "waarom": "10+ pt. en een vierkaart hoog: Niemeijer, geen Stayman."
+   },
+   {
+    "na": "1SA > 3♣",
+    "h": [
+     "A5",
+     "HVB72",
+     "AB3",
+     "985"
+    ],
+    "bod": "3♥",
+    "waarom": "Jij bent openaar met een 5 krt. ♥."
+   },
+   {
+    "na": "1SA > 3♣",
+    "h": [
+     "HV84",
+     "A73",
+     "AB3",
+     "H85"
+    ],
+    "bod": "3♦",
+    "waarom": "Jij bent openaar: geen 5 krt., wel een 4 krt. hoog."
+   },
+   {
+    "na": "1SA > 3♣ > 3♦",
+    "h": [
+     "AB72",
+     "H5",
+     "V864",
+     "H93"
+    ],
+    "bod": "3♥",
+    "waarom": "Je hebt 4 krt. ♠, dus je biedt 3♥. Dit is de omgekeerde stap."
+   }
+  ]
+ },
+ {
+  "id": "sa2",
+  "groep": "Na onze SA-opening",
+  "naam": "Na onze 2SA-opening",
+  "kort": "Weinig ruimte, dus elk bod telt.",
+  "uitleg": "Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.",
+  "stap": [
+   {
+    "na": "2SA"
+   },
+   {
+    "na": "2SA > 3♣"
+   },
+   {
+    "na": "2SA > 3♣ > 3♦"
+   },
+   {
+    "na": "2SA > 3♠"
+   }
+  ],
+  "vb": [
+   {
+    "na": "2SA",
+    "h": [
+     "84",
+     "632",
+     "B5",
+     "VT9742"
+    ],
+    "bod": "3♠",
+    "waarom": "Zwak met lange ♣: na 4♣ van openaar pas je."
+   },
+   {
+    "na": "2SA",
+    "h": [
+     "H75",
+     "V63",
+     "B862",
+     "B97"
+    ],
+    "bod": "3♣",
+    "waarom": "Vlakke hand: via 3♣ naar 3SA."
+   },
+   {
+    "na": "2SA",
+    "h": [
+     "HB974",
+     "V863",
+     "85",
+     "T2"
+    ],
+    "bod": "3SA",
+    "waarom": "Precies 5 krt. ♠ en 4 krt. ♥."
+   }
+  ]
+ },
+ {
+  "id": "inverted",
+  "groep": "Na onze opening van 1 in een kleur",
+  "naam": "Inverted minors",
+  "kort": "Steun in ♣ of ♦: laag is sterk, hoog is zwak.",
+  "uitleg": "Na 1♣ of 1♦ is de enkele verhoging 11-12 pt. en de sprong naar 3 juist 0-5 pt. Beide ontkennen een vierkaart hoog. Na een doublet blijft dit gelden, na een ander tussenbod niet.",
+  "stap": [
+   {
+    "na": "1♣",
+    "bod": [
+     "2♣",
+     "3♣",
+     "1SA"
+    ]
+   },
+   {
+    "na": "1♣ > 2♣"
+   },
+   {
+    "na": "1♦",
+    "bod": [
+     "2♦",
+     "3♦"
+    ]
+   },
+   {
+    "na": "1♦ > 2♦"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♣",
+    "h": [
+     "85",
+     "A73",
+     "H6",
+     "HB9842"
+    ],
+    "bod": "2♣",
+    "waarom": "11 pt., 6 krt. ♣ en geen vierkaart hoog."
+   },
+   {
+    "na": "1♦",
+    "h": [
+     "94",
+     "863",
+     "HT8652",
+     "97"
+    ],
+    "bod": "3♦",
+    "waarom": "Zwak met lange steun: maak het de tegenpartij lastig."
+   },
+   {
+    "na": "1♣ > 2♣",
+    "h": [
+     "AB42",
+     "HT3",
+     "V85",
+     "H96"
+    ],
+    "bod": "2SA",
+    "waarom": "Jij bent openaar: gebalanceerd minimum met beide hoge kleuren gedekt."
+   }
+  ]
+ },
+ {
+  "id": "walsh",
+  "groep": "Na onze opening van 1 in een kleur",
+  "naam": "Walsh",
+  "kort": "Na 1♣ gaat een vierkaart hoog voor ruiten.",
+  "uitleg": "Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.",
+  "stap": [
+   {
+    "na": "1♣",
+    "bod": [
+     "1♦",
+     "1♥",
+     "1♠"
+    ]
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♣",
+    "h": [
+     "AB74",
+     "85",
+     "HV963",
+     "72"
+    ],
+    "bod": "1♠",
+    "waarom": "Je ruiten zijn langer, maar onder 12 pt. gaat de hoge kleur voor."
+   },
+   {
+    "na": "1♣",
+    "h": [
+     "B52",
+     "84",
+     "HV863",
+     "T72"
+    ],
+    "bod": "1♦",
+    "waarom": "Geen vierkaart hoog en minder dan 12 pt."
+   },
+   {
+    "na": "1♣",
+    "h": [
+     "AB74",
+     "8",
+     "AHV63",
+     "T72"
+    ],
+    "bod": "1♦",
+    "waarom": "Mancheforcing met 5 krt. ♦ en 4 krt. ♠: eerst 1♦, later ♠."
+   }
+  ]
+ },
+ {
+  "id": "major",
+  "groep": "Na onze opening van 1 in een kleur",
+  "naam": "Major-verhogingen en trial bids",
+  "kort": "Steun in ♥ of ♠ en onderzoek naar de manche.",
+  "uitleg": "De enkele verhoging is 6-10 pt. Openaar met 15-17 pt. vraagt met een trial bid of partner aan de goede kant zit. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.",
+  "stap": [
+   {
+    "na": "1♥",
+    "bod": [
+     "2♥",
+     "3♥",
+     "4♥"
+    ]
+   },
+   {
+    "na": "1♥ > 2♥"
+   },
+   {
+    "na": "1♥ > 2♥ > 3♣"
+   },
+   {
+    "na": "1♥ > 2♥ > 2SA"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♥",
+    "h": [
+     "84",
+     "H973",
+     "A852",
+     "964"
+    ],
+    "bod": "2♥",
+    "waarom": "Fit en 6-10 pt."
+   },
+   {
+    "na": "1♠",
+    "h": [
+     "V9752",
+     "8",
+     "B974",
+     "T63"
+    ],
+    "bod": "3♠",
+    "waarom": "0-5 pt. met 4+ krt. steun: preëmptief."
+   },
+   {
+    "na": "1♥ > 2♥",
+    "h": [
+     "5",
+     "AHB84",
+     "AH3",
+     "T972"
+    ],
+    "bod": "3♣",
+    "waarom": "Jij bent openaar en hebt hulp nodig in ♣: long suit trial."
+   },
+   {
+    "na": "1♥ > 2♥ > 3♣",
+    "h": [
+     "A84",
+     "V973",
+     "8652",
+     "H5"
+    ],
+    "bod": "4♥",
+    "waarom": "Hooguit één verliezer in ♣: de manche."
+   }
+  ]
+ },
+ {
+  "id": "relay",
+  "groep": "Na onze opening van 1 in een kleur",
+  "naam": "2♣/2♦-relay na 1♥/1♠",
+  "kort": "Eén bod voor verschillende sterkere handen.",
+  "uitleg": "Vanaf 10-11 pt. begin je met 2♣ of 2♦. In de basis vraagt dat naar de andere hoge kleur. Met je volgende bod maak je duidelijk welke hand je hebt.",
+  "stap": [
+   {
+    "na": "1♥",
+    "bod": [
+     "2♣",
+     "2♦"
+    ]
+   },
+   {
+    "na": "1♥ > 2♣"
+   },
+   {
+    "na": "1♠",
+    "bod": [
+     "2♣",
+     "2♦"
+    ]
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♥",
+    "h": [
+     "HV74",
+     "85",
+     "A6",
+     "HB963"
+    ],
+    "bod": "2♣",
+    "waarom": "4 krt. ♠ en lange ♣: relay, op zoek naar de ♠-fit."
+   },
+   {
+    "na": "1♠",
+    "h": [
+     "V73",
+     "A5",
+     "HB864",
+     "V92"
+    ],
+    "bod": "2♦",
+    "waarom": "3 krt. ♠ en 11-12 pt.: eerst 2♦, later 3♠."
+   }
+  ]
+ },
+ {
+  "id": "twoway",
+  "groep": "Na onze opening van 1 in een kleur",
+  "naam": "Two-way checkback",
+  "kort": "Na 1SA van openaar alsnog een 5-3 fit vinden.",
+  "uitleg": "Openaar begint met 1♣ of 1♦, bijbieder biedt 1♥ of 1♠ en openaar zegt 1SA (12-13 pt.). Bijbieder heeft een 5 krt. of langer. Hij wil weten of er toch een fit is, of hij wil een tweede lange kleur laten zien.\n\nDaarvoor heeft bijbieder twee kunstmatige biedingen. Ze zeggen niets over ♣ of ♦, alleen hoe sterk hij is:\n• 2♣ = 11-12 pt. Openaar biedt altijd 2♦. Dat is alleen een tussenstap; daarna beschrijft bijbieder zijn hand.\n• 2♦ = 13 pt. of meer. De manche wordt zeker geboden. Openaar vertelt meteen of hij 3 krt. in de kleur van bijbieder heeft.\n\nMet 6-10 pt. gebruik je geen van beide: je biedt gewoon 2 in je vijfkaart en openaar past.\n\nVoorbeeld: bijbieder heeft 11 pt. en zes hartens. Het gaat dan 1♣ - 1♥ - 1SA - 2♣ - 2♦ - 2♥. Openaar mag nu passen of 4♥ bieden.\n\nHieronder staat alles voor 1♣ - 1♥ - 1SA. Na 1♦ of met ♠ werkt het hetzelfde.",
+  "stap": [
+   {
+    "na": "1♣ > 1♥ > 1SA",
+    "bod": [
+     "2♥",
+     "2♣",
+     "2♦"
+    ],
+    "titel": "Stap 1: bijbieder vertelt hoe sterk hij is"
+   },
+   {
+    "na": "1♣ > 1♥ > 1SA > 2♣",
+    "titel": "Met 11-12 pt.: openaar biedt altijd 2♦"
+   },
+   {
+    "na": "1♣ > 1♥ > 1SA > 2♣ > 2♦",
+    "titel": "Daarna beschrijft bijbieder zijn hand"
+   },
+   {
+    "na": "1♣ > 1♥ > 1SA > 2♦",
+    "titel": "Met 13+ pt.: openaar vertelt of hij 3 krt. ♥ heeft"
+   },
+   {
+    "na": "1♣ > 1♥ > 1SA > 2♦ > 2SA",
+    "titel": "Openaar heeft geen 3 krt. ♥: bijbieder kiest"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♣ > 1♥ > 1SA",
+    "h": [
+     "84",
+     "HB974",
+     "B63",
+     "V52"
+    ],
+    "bod": "2♥",
+    "waarom": "5 krt. ♥ en 7 pt.: gewoon 2♥, om te spelen."
+   },
+   {
+    "na": "1♣ > 1♥ > 1SA",
+    "h": [
+     "A4",
+     "HV973",
+     "HB5",
+     "962"
+    ],
+    "bod": "2♦",
+    "waarom": "5 krt. ♥ en 13 pt.: mancheforcing vragen naar 3 krt. steun."
+   },
+   {
+    "na": "1♦ > 1♠ > 1SA",
+    "h": [
+     "AB9742",
+     "H5",
+     "V63",
+     "B4"
+    ],
+    "bod": "2♣",
+    "waarom": "6 krt. ♠ en 11 pt.: inviterend, via 2♣."
+   },
+   {
+    "na": "1♦ > 1♠ > 1SA > 2♣ > 2♦",
+    "h": [
+     "AB9742",
+     "H5",
+     "V63",
+     "B4"
+    ],
+    "bod": "2♠",
+    "waarom": "Nu toon je de 6-kaart en 11-12 pt."
+   },
+   {
+    "na": "1♣ > 1♥ > 1SA > 2♦",
+    "h": [
+     "V84",
+     "A62",
+     "V73",
+     "HB85"
+    ],
+    "bod": "2♥",
+    "waarom": "Jij bent openaar en hebt 3 krt. ♥."
+   }
+  ]
+ },
+ {
+  "id": "checkback2",
+  "groep": "Na onze opening van 1 in een kleur",
+  "naam": "Checkback na 2SA",
+  "kort": "Na 2SA van openaar is 3♣ een vraag.",
+  "uitleg": "Openaar toont met 2SA 18-19 pt. Je biedt 3♣ om te horen of hij een 3-kaart steun heeft in jouw hoge kleur. Openaar toont eerst een driekaart steun, daarna pas een vierkaart ♥.",
+  "stap": [
+   {
+    "na": "1♣ > 1♠ > 2SA"
+   },
+   {
+    "na": "1♣ > 1♠ > 2SA > 3♣"
+   },
+   {
+    "na": "1♣ > 1♥ > 2SA > 3♣"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♣ > 1♠ > 2SA > 3♣",
+    "h": [
+     "A74",
+     "AHB5",
+     "H63",
+     "A98"
+    ],
+    "bod": "3♠",
+    "waarom": "Jij bent openaar: 3 krt. ♠ gaat voor de 4 krt. ♥."
+   },
+   {
+    "na": "1♣ > 1♠ > 2SA",
+    "h": [
+     "HB963",
+     "A5",
+     "9742",
+     "83"
+    ],
+    "bod": "3♣",
+    "waarom": "5 krt. ♠: vraag of openaar er 3 heeft."
+   }
+  ]
+ },
+ {
+  "id": "vierde",
+  "groep": "Na onze opening van 1 in een kleur",
+  "naam": "Vierde kleur forcing",
+  "kort": "De laatste kleur bieden is een vraag, geen kleur.",
+  "uitleg": "Zijn er drie kleuren geboden, dan vraagt de vierde kleur in de eerste plaats om dekking voor SA.",
+  "stap": [
+   {
+    "na": "4e kleur"
+   }
+  ],
+  "vb": []
+ },
+ {
+  "id": "tweeklaver",
+  "groep": "Onze zwakke en sterke openingen",
+  "naam": "2♣: zwak hoog of sterk",
+  "kort": "Zwak met beide hoge kleuren, of juist een sterke hand.",
+  "uitleg": "Meestal heeft openaar 6-10 pt. met ♥ en ♠. Partner kiest een kleur, of vraagt met 2SA vanaf 15 pt. Biedt openaar daarna zelf hoger door, dan heeft hij de sterke variant.",
+  "stap": [
+   {
+    "na": "",
+    "bod": [
+     "2♣"
+    ]
+   },
+   {
+    "na": "2♣"
+   },
+   {
+    "na": "2♣ > 2SA"
+   }
+  ],
+  "vb": [
+   {
+    "na": "",
+    "h": [
+     "HB74",
+     "V9853",
+     "B6",
+     "82"
+    ],
+    "bod": "2♣",
+    "waarom": "4 krt. ♠, 5 krt. ♥ en 6-10 pt."
+   },
+   {
+    "na": "2♣",
+    "h": [
+     "A5",
+     "982",
+     "HT74",
+     "B963"
+    ],
+    "bod": "2♥",
+    "waarom": "Voorkeur voor ♥, met 3 kaarten."
+   },
+   {
+    "na": "2♣ > 2SA",
+    "h": [
+     "AB74",
+     "HB63",
+     "85",
+     "942"
+    ],
+    "bod": "3SA",
+    "waarom": "Jij bent openaar: 4/4 hoog met 9-10 pt."
+   },
+   {
+    "na": "2♣",
+    "h": [
+     "AH5",
+     "HV2",
+     "A974",
+     "V86"
+    ],
+    "bod": "2SA",
+    "waarom": "15+ pt.: vraag naar verdeling en kracht."
+   }
+  ]
+ },
+ {
+  "id": "multi",
+  "groep": "Onze zwakke en sterke openingen",
+  "naam": "2♦ Multi",
+  "kort": "Zwakke zeskaart hoog, of een sterke hand.",
+  "uitleg": "Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert.",
+  "stap": [
+   {
+    "na": "",
+    "bod": [
+     "2♦"
+    ]
+   },
+   {
+    "na": "2♦"
+   },
+   {
+    "na": "2♦ > 2♥"
+   },
+   {
+    "na": "2♦ > 2♠"
+   },
+   {
+    "na": "2♦ > 2SA"
+   }
+  ],
+  "vb": [
+   {
+    "na": "2♦ > 2♠",
+    "h": [
+     "85",
+     "HVT963",
+     "A74",
+     "92"
+    ],
+    "bod": "3♥",
+    "waarom": "Jij bent openaar met ♥ en 9-10 pt.: 3♥. Met 11 pt. bied je 4♥."
+   },
+   {
+    "na": "",
+    "h": [
+     "HVT963",
+     "85",
+     "A74",
+     "92"
+    ],
+    "bod": "2♦",
+    "waarom": "6 krt. ♠ en 9-11 pt.: Multi."
+   },
+   {
+    "na": "2♦",
+    "h": [
+     "A74",
+     "85",
+     "HV93",
+     "B762"
+    ],
+    "bod": "2♥",
+    "waarom": "0-14 pt.: vraag welke hoge kleur het is."
+   },
+   {
+    "na": "2♦ > 2♥",
+    "h": [
+     "HVT963",
+     "85",
+     "A74",
+     "92"
+    ],
+    "bod": "2♠",
+    "waarom": "Jij bent openaar: je kleur is ♠, dus je corrigeert."
+   }
+  ]
+ },
+ {
+  "id": "strict",
+  "groep": "Onze zwakke en sterke openingen",
+  "naam": "Strict 5 M+",
+  "kort": "2♥ of 2♠ met een vijfkaart en weinig punten.",
+  "uitleg": "Een preëmptieve opening met een 5-kaart hoog. Niet kwetsbaar mag het ook met een 6-kaart en 6-8 pt.; kwetsbaar is het altijd een 5-kaart met 10-11 pt. Verhogen is ook preëmptief. Alleen 2SA is een sterke vraag.",
+  "stap": [
+   {
+    "na": "",
+    "bod": [
+     "2♥",
+     "2♠"
+    ]
+   },
+   {
+    "na": "2♥"
+   },
+   {
+    "na": "2♥ > 2SA"
+   }
+  ],
+  "vb": [
+   {
+    "na": "",
+    "h": [
+     "V4",
+     "HB975",
+     "T863",
+     "72"
+    ],
+    "bod": "2♥",
+    "waarom": "Niet kwetsbaar: 5 krt. ♥ en 6-11 pt."
+   },
+   {
+    "na": "2♥",
+    "h": [
+     "A4",
+     "H83",
+     "AV95",
+     "HV92"
+    ],
+    "bod": "2SA",
+    "waarom": "15+ pt.: vraag naar kracht en verdeling."
+   },
+   {
+    "na": "2♥ > 2SA",
+    "h": [
+     "V84",
+     "HB975",
+     "T63",
+     "72"
+    ],
+    "bod": "3♦",
+    "waarom": "Jij bent openaar: minimum met 3 krt. ♠ ernaast."
+   }
+  ]
+ },
+ {
+  "id": "negatief",
+  "groep": "Zij bieden tussen",
+  "naam": "Negatief doublet",
+  "kort": "Doublet toont de hoge kleur die nog niet geboden is.",
+  "uitleg": "Biedt de tegenpartij tussen, dan is jouw doublet niet voor straf. Het belooft een vierkaart in een niet-geboden hoge kleur. Na 1♥ - (1♠) en 1♠ - (2♥) toont het juist 4 krt. ♣ en 4 krt. ♦.",
+  "stap": [
+   {
+    "na": "1♣ > (1♦)"
+   },
+   {
+    "na": "1♣ > (1♥)"
+   },
+   {
+    "na": "1♦ > (1♠)"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♣ > (1♥)",
+    "h": [
+     "HB74",
+     "85",
+     "A963",
+     "T82"
+    ],
+    "bod": "dbl",
+    "waarom": "4 krt. ♠ en 6+ pt."
+   },
+   {
+    "na": "1♣ > (1♥)",
+    "h": [
+     "HB974",
+     "85",
+     "A96",
+     "T82"
+    ],
+    "bod": "1♠",
+    "waarom": "Met een 5 krt. bied je 1♠."
+   },
+   {
+    "na": "1♣ > (1♦)",
+    "h": [
+     "85",
+     "HV74",
+     "963",
+     "AB52"
+    ],
+    "bod": "dbl",
+    "waarom": "4 krt. ♥: doublet. 1♥ zou een 5 krt. beloven."
+   },
+   {
+    "na": "1♦ > (1♠)",
+    "h": [
+     "84",
+     "HV73",
+     "B52",
+     "V964"
+    ],
+    "bod": "dbl",
+    "waarom": "4 krt. ♥ en 6+ pt."
+   }
+  ]
+ },
+ {
+  "id": "support",
+  "groep": "Zij bieden tussen",
+  "naam": "Supportdoublet",
+  "kort": "Openaar toont precies een driekaart steun.",
+  "uitleg": "Partner heeft 1♥ of 1♠ geboden en de tegenpartij komt ertussen. Met doublet vertel je dat je 3 kaarten in zijn kleur hebt. Na een doublet doe je dat met redoublet.",
+  "stap": [
+   {
+    "na": "1♣ > 1♥ > (1♠)"
+   },
+   {
+    "na": "1♣ > 1♥ > (dbl)"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♣ > 1♥ > (1♠)",
+    "h": [
+     "85",
+     "HV4",
+     "A73",
+     "AV962"
+    ],
+    "bod": "dbl",
+    "waarom": "3 krt. ♥."
+   },
+   {
+    "na": "1♦ > 1♠ > (dbl)",
+    "h": [
+     "HB4",
+     "72",
+     "AH853",
+     "B94"
+    ],
+    "bod": "rdbl",
+    "waarom": "3 krt. ♠ na een doublet: redoublet."
+   }
+  ]
+ },
+ {
+  "id": "leb1sa",
+  "groep": "Zij bieden tussen",
+  "naam": "Lebensohl na 1SA",
+  "kort": "Zwakke en sterke handen uit elkaar houden.",
+  "uitleg": "De tegenpartij volgt over onze 1SA. Direct op 3-niveau is mancheforcing; zwakke handen gaan via 2SA, waarop openaar verplicht 3♣ biedt. Onthoud: direct 3SA is mét stop.",
+  "stap": [
+   {
+    "na": "1SA > (2♥)"
+   },
+   {
+    "na": "1SA > (2♥) > 2SA > 3♣"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1SA > (2♥)",
+    "h": [
+     "84",
+     "96",
+     "HVT752",
+     "B83"
+    ],
+    "bod": "2SA",
+    "waarom": "Zwak met lange ♦: via 2SA en daarna 3♦."
+   },
+   {
+    "na": "1SA > (2♥)",
+    "h": [
+     "A54",
+     "HB4",
+     "V975",
+     "H83"
+    ],
+    "bod": "3SA",
+    "waarom": "Manchekracht mét ♥-stop: direct 3SA."
+   },
+   {
+    "na": "1SA > (2♠)",
+    "h": [
+     "84",
+     "AV5",
+     "HV73",
+     "B962"
+    ],
+    "bod": "2SA",
+    "waarom": "Manchekracht zonder ♠-stop: begin met 2SA."
+   },
+   {
+    "na": "1SA > (2♠) > 2SA > 3♣",
+    "h": [
+     "84",
+     "AV5",
+     "HV73",
+     "B962"
+    ],
+    "bod": "3SA",
+    "waarom": "Nu toont 3SA dat je géén stop hebt."
+   }
+  ]
+ },
+ {
+  "id": "leb1k",
+  "groep": "Zij bieden tussen",
+  "naam": "Lebensohl na 1 in een kleur",
+  "kort": "Dezelfde gedachte na een zwak volgbod op 2-niveau.",
+  "uitleg": "Kun je je kleur nog op 2-niveau bieden, dan is dat 6-11 pt. Lukt dat niet, dan gaat de zwakke hand via 2SA. Direct op 3-niveau is altijd 12+ en mancheforcing.",
+  "stap": [
+   {
+    "na": "1♣ > (2♥)"
+   },
+   {
+    "na": "1♣ > (2♥) > 2SA > 3♣"
+   }
+  ],
+  "vb": [
+   {
+    "na": "1♣ > (2♥)",
+    "h": [
+     "HVT64",
+     "85",
+     "B73",
+     "952"
+    ],
+    "bod": "2♠",
+    "waarom": "5 krt. ♠ kan nog op 2-niveau: 6-11 pt., niet forcing."
+   },
+   {
+    "na": "1♦ > (2♠)",
+    "h": [
+     "84",
+     "AB9732",
+     "85",
+     "HT6"
+    ],
+    "bod": "2SA",
+    "waarom": "♥ kan niet meer op 2-niveau: via 2SA en daarna 3♥."
+   },
+   {
+    "na": "1♥ > (2♠)",
+    "h": [
+     "84",
+     "H73",
+     "AB52",
+     "9864"
+    ],
+    "bod": "2SA",
+    "waarom": "Steun met 6-11 pt.: via 2SA en daarna 3♥. Direct 3♥ is 12+."
+   },
+   {
+    "na": "1♣ > (2♥)",
+    "h": [
+     "AB4",
+     "HV5",
+     "HB93",
+     "T72"
+    ],
+    "bod": "3SA",
+    "waarom": "12+ pt. mét ♥-stopper."
+   }
+  ]
+ },
+ {
+  "id": "raptor",
+  "groep": "Zij openen en wij volgen",
+  "naam": "Raptor",
+  "kort": "1SA-volgbod: vierkaart hoog met langere lage kleur.",
+  "uitleg": "Direct na hun opening is 1SA niet evenwichtig. Je toont een 4-kaart in een ongeboden hoge kleur en een 5+ kaart in een ongeboden lage kleur. In de uitpas is 1SA gewoon reëel.",
+  "stap": [
+   {
+    "na": "(1♥)",
+    "bod": [
+     "1SA"
+    ]
+   },
+   {
+    "na": "(1♥) > 1SA"
+   }
+  ],
+  "vb": [
+   {
+    "na": "(1♥)",
+    "h": [
+     "HB74",
+     "95",
+     "AV963",
+     "H8"
+    ],
+    "bod": "1SA",
+    "waarom": "4 krt. ♠ en 5 krt. ♦."
+   },
+   {
+    "na": "(1♣)",
+    "h": [
+     "85",
+     "AV74",
+     "HB963",
+     "H4"
+    ],
+    "bod": "1SA",
+    "waarom": "4 krt. ♥ en 5 krt. ♦."
+   }
+  ]
+ },
+ {
+  "id": "infodbl",
+  "groep": "Zij openen en wij volgen",
+  "naam": "Informatiedoublet",
+  "kort": "Steun voor alle andere kleuren.",
+  "uitleg": "Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door. Verhoogt de tegenpartij, dan is doublet van partner \"teruggekaatst\": kies jij maar een kleur.",
+  "stap": [
+   {
+    "na": "(1♥)",
+    "bod": [
+     "dbl"
+    ]
+   },
+   {
+    "na": "(1♥) > dbl"
+   },
+   {
+    "na": "(1♥) > dbl > (2♥)"
+   }
+  ],
+  "vb": [
+   {
+    "na": "(1♣)",
+    "h": [
+     "AV74",
+     "HVB5",
+     "H963",
+     "4"
+    ],
+    "bod": "dbl",
+    "waarom": "Kort in ♣, steun voor alle andere kleuren en 11-15 pt."
+   },
+   {
+    "na": "(1♥) > dbl > (2♥)",
+    "h": [
+     "B8",
+     "742",
+     "HB63",
+     "AT95"
+    ],
+    "bod": "dbl",
+    "waarom": "8+ pt. zonder duidelijke kleur: partner mag kiezen."
+   }
+  ]
+ },
+ {
+  "id": "tweekleuren",
+  "groep": "Zij openen en wij volgen",
+  "naam": "Tweekleuren-volgbod",
+  "kort": "Twee lange kleuren in één bod.",
+  "uitleg": "Hun kleur bieden op 2-niveau of 2SA springen toont twee kleuren. Welke dat zijn, hangt af van hun opening.",
+  "stap": [
+   {
+    "na": "(1♣)",
+    "bod": [
+     "2♣",
+     "2SA"
+    ]
+   },
+   {
+    "na": "(1♦)",
+    "bod": [
+     "2♦",
+     "2SA"
+    ]
+   },
+   {
+    "na": "(1♥)",
+    "bod": [
+     "2♥",
+     "2SA"
+    ]
+   },
+   {
+    "na": "(1♠)",
+    "bod": [
+     "2♠",
+     "2SA"
+    ]
+   }
+  ],
+  "vb": [
+   {
+    "na": "(1♣)",
+    "h": [
+     "HB74",
+     "V9853",
+     "B6",
+     "82"
+    ],
+    "bod": "2♣",
+    "waarom": "Beide hoge kleuren en 6-10 pt."
+   },
+   {
+    "na": "(1♠)",
+    "h": [
+     "5",
+     "AV974",
+     "HB863",
+     "82"
+    ],
+    "bod": "2♠",
+    "waarom": "5 krt. ♥ en 5 krt. ♦."
+   },
+   {
+    "na": "(1♥)",
+    "h": [
+     "85",
+     "4",
+     "HV973",
+     "AT852"
+    ],
+    "bod": "2SA",
+    "waarom": "5/5 in ♣ en ♦."
+   }
+  ]
+ },
+ {
+  "id": "landy",
+  "groep": "Zij openen en wij volgen",
+  "naam": "Multi Landy",
+  "kort": "Tussenbieden na een sterke 1SA.",
+  "uitleg": "Tegen een 1SA van 15-17 pt. toont elk bod een verdeling. Tegen een zwakke SA en in de uitpas spelen jullie dit niet; dan is alles reëel.",
+  "stap": [
+   {
+    "na": "(1SA sterk)"
+   }
+  ],
+  "vb": [
+   {
+    "na": "(1SA sterk)",
+    "h": [
+     "AV973",
+     "85",
+     "HB64",
+     "72"
+    ],
+    "bod": "2♠",
+    "waarom": "Muiderberg: precies 5 krt. ♠ met een 4 krt. ♦."
+   },
+   {
+    "na": "(1SA sterk)",
+    "h": [
+     "HVT74",
+     "AB63",
+     "85",
+     "92"
+    ],
+    "bod": "2♣",
+    "waarom": "Beide hoge kleuren."
+   },
+   {
+    "na": "(1SA sterk)",
+    "h": [
+     "AVB963",
+     "5",
+     "H82",
+     "T74"
+    ],
+    "bod": "2♦",
+    "waarom": "6 krt. in één hoge kleur."
+   },
+   {
+    "na": "(1SA sterk)",
+    "h": [
+     "5",
+     "84",
+     "AVB73",
+     "HT962"
+    ],
+    "bod": "2SA",
+    "waarom": "5/5 in ♣ en ♦."
+   }
+  ]
+ },
+ {
+  "id": "zwak2",
+  "groep": "Zij openen en wij volgen",
+  "naam": "Tegen een zwakke 2",
+  "kort": "Doublet, volgbod of wereldconventie.",
+  "uitleg": "Na een zwakke 2♦, 2♥ of 2♠ is doublet informatief. Partner gebruikt daarna Lebensohl: zwak via 2SA, 8-11 pt. direct op 3-niveau. Een bod op 4-niveau kan een sterke 5-5 tonen.",
+  "stap": [
+   {
+    "na": "(2♥)"
+   },
+   {
+    "na": "(2♥) > dbl"
+   },
+   {
+    "na": "(2♥) > dbl > 2SA > 3♣"
+   }
+  ],
+  "vb": [
+   {
+    "na": "(2♥)",
+    "h": [
+     "HB74",
+     "5",
+     "AV83",
+     "HT62"
+    ],
+    "bod": "dbl",
+    "waarom": "Kort in ♥, steun voor de rest."
+   },
+   {
+    "na": "(2♥) > dbl",
+    "h": [
+     "V853",
+     "974",
+     "B62",
+     "T84"
+    ],
+    "bod": "2♠",
+    "waarom": "Zwak, en ♠ kan nog op 2-niveau."
+   },
+   {
+    "na": "(2♠) > dbl",
+    "h": [
+     "974",
+     "T853",
+     "V62",
+     "T84"
+    ],
+    "bod": "2SA",
+    "waarom": "Zwak: via 2SA en daarna 3♥."
+   },
+   {
+    "na": "(2♥)",
+    "h": [
+     "AHB74",
+     "5",
+     "AHV63",
+     "82"
+    ],
+    "bod": "4♦",
+    "waarom": "Wereldconventie: sterke 5-5 in ♦ en ♠."
+   }
+  ]
+ },
+ {
+  "id": "tegenmulti",
+  "groep": "Zij openen en wij volgen",
+  "naam": "Tegen Multi 2♦",
+  "kort": "Begrensd bieden zolang hun kleur onbekend is.",
+  "uitleg": "Je weet nog niet of ze ♥ of ♠ hebben. Daarom past een sterke onevenwichtige hand eerst en biedt die later alsnog.",
+  "stap": [
+   {
+    "na": "(2♦ Multi)"
+   }
+  ],
+  "vb": [
+   {
+    "na": "(2♦ Multi)",
+    "h": [
+     "A5",
+     "AHB974",
+     "V63",
+     "85"
+    ],
+    "bod": "3♥",
+    "waarom": "Goede 6 krt. ♥ met 12-15 pt."
+   },
+   {
+    "na": "(2♦ Multi)",
+    "h": [
+     "AV4",
+     "HB5",
+     "A973",
+     "H82"
+    ],
+    "bod": "2SA",
+    "waarom": "Evenwichtig met 16-18 pt."
+   },
+   {
+    "na": "(2♦ Multi)",
+    "h": [
+     "AH963",
+     "7",
+     "AVB4",
+     "HV5"
+    ],
+    "bod": "pas",
+    "waarom": "Sterk en onevenwichtig: eerst passen, later bieden."
+   }
+  ]
+ },
+ {
+  "id": "rkc",
+  "groep": "Slem en uitkomen",
+  "naam": "RKC Blackwood 0314",
+  "kort": "Azen en troefheer tellen.",
+  "uitleg": "Bij een vaste troef vraagt 4SA naar de vier azen en de troefheer. Biedt de tegenpartij ertussen, dan geldt DOPI/ROPI.",
+  "stap": [
+   {
+    "na": "4SA (troef)"
+   },
+   {
+    "na": "4SA (troef) > 5♣ > eerstvolgende kleur"
+   }
+  ],
+  "vb": [
+   {
+    "na": "4SA (troef)",
+    "h": [
+     "AH974",
+     "V5",
+     "A83",
+     "762"
+    ],
+    "bod": "5♣",
+    "waarom": "Twee azen en de troefheer: 3 keycards.",
+    "bij": "Troef is ♠"
+   },
+   {
+    "na": "4SA (troef)",
+    "h": [
+     "AV974",
+     "A5",
+     "B83",
+     "H62"
+    ],
+    "bod": "5♠",
+    "waarom": "Twee azen en de troefvrouw.",
+    "bij": "Troef is ♠"
+   }
+  ]
+ },
+ {
+  "id": "controles",
+  "groep": "Slem en uitkomen",
+  "naam": "Controlebiedingen",
+  "kort": "Laten zien waar je geen slagen verliest.",
+  "uitleg": "Is de troef bekend en is er sleminteresse, dan bied je vanaf 3♠ je controles van laag naar hoog. Een kleur overslaan zegt dus ook iets.",
+  "stap": [
+   {
+    "na": "Controles"
+   },
+   {
+    "na": "Slemzone"
+   }
+  ],
+  "vb": []
+ },
+ {
+  "id": "azen",
+  "groep": "Slem en uitkomen",
+  "naam": "Azen vragen bij SA",
+  "kort": "4SA zonder troefkleur.",
+  "uitleg": "Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.",
+  "stap": [
+   {
+    "na": "4SA (in SA)"
+   }
+  ],
+  "vb": [
+   {
+    "na": "4SA (in SA)",
+    "h": [
+     "A74",
+     "HV5",
+     "A83",
+     "HB62"
+    ],
+    "bod": "5♥",
+    "waarom": "Twee azen."
+   }
+  ]
+ },
+ {
+  "id": "uitkomst",
+  "groep": "Slem en uitkomen",
+  "naam": "Uitkomen en signaleren",
+  "kort": "Welke kaart speel je voor?",
+  "uitleg": "Tegen SA wil je slagen ontwikkelen, tegen een troefcontract vooral niets weggeven.",
+  "stap": [
+   {
+    "na": "Uitkomst SA"
+   },
+   {
+    "na": "Uitkomst troef"
+   },
+   {
+    "na": "Signaleren"
+   }
+  ],
+  "vb": []
+ }
+]

@@ -1,0 +1,630 @@
+{
+ "datum": "25 december 2026",
+ "besluiten": [
+  {
+   "groep": "Na 1SA",
+   "punten": [
+    "Invite met 8 goede of 9 pt. zonder 4 krt. hoog: 2♣ en daarna 2SA. 1SA - 2SA is alleen de transfer voor ♦.",
+    "1SA - 2♣ - 2♥ - 2♠ is 8-9 pt. met 4 krt. ♠. Openaar: pas of 4♠ met 4 krt. ♠, 2SA of 3SA zonder.",
+    "10+ pt. met een 4 krt. hoog: altijd 3♣. 2♣ is hooguit 9 pt.",
+    "1SA - 3SA is 10-14 pt."
+   ]
+  },
+  {
+   "groep": "Openingen en herbiedingen",
+   "punten": [
+    "Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.",
+    "Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.",
+    "Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.",
+    "1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.",
+    "Antwoorden op Checkback na 2SA vastgelegd.",
+    "1♦ - 3♦ belooft 4+ krt. ♦."
+   ]
+  },
+  {
+   "groep": "Na 2SA, 2♣ en Multi",
+   "punten": [
+    "2SA - 3♠ is zwak met lange ♣/♦.",
+    "2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.",
+    "2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.",
+    "2♦ - 2♠ met ♥: 3♥ met 9-10 pt., 4♥ met 11 pt."
+   ]
+  },
+  {
+   "groep": "Zij bieden tussen",
+   "punten": [
+    "1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.",
+    "1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.",
+    "Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.",
+    "1♣ - 1♦ - (1♥): 4 krt. ♠ is 1♠. Doublet heeft geen betekenis."
+   ]
+  },
+  {
+   "groep": "Zij openen",
+   "punten": [
+    "(1♥) - doublet - (2♥) - doublet: 8+ pt., partner kiest een kleur.",
+    "Informatiedoublet is 11-15 pt.",
+    "(1♥) - 2♥ blijft 6-10 pt. en (1♠) - 2♠ blijft 8-11 pt.",
+    "Muiderberg: precies 5 krt. hoog en minstens 4 krt. laag.",
+    "Tegen Multi: 3♥/3♠ is een 6 krt. met 12-15 pt."
+   ]
+  },
+  {
+   "groep": "Correcties in de tekst",
+   "punten": [
+    "2♠ - 2SA - 3SA: \"geen 3 krt. ♠\" is \"geen 3 krt. ♥\" geworden.",
+    "2♥/♠ - 2SA - 4♥/♠ is vervallen: die hand opent 2♦.",
+    "Two-way checkback: de 13+ pt. hoort bij partner, niet bij openaar.",
+    "Two-way checkback: 2♣ is altijd 11-12 pt., ook met een 5-5. Eerder stond hier ten onrechte \"t/m 12\".",
+    "Na 1SA van openaar: met 6-10 pt. en een 5 krt. bied je gewoon 2 in je kleur, om te spelen."
+   ]
+  }
+ ],
+ "biedingen": [
+  {
+   "k": "2♦",
+   "was": "9-11 of sterk. Multi: 6 krt. ♥ of ♠ (9-11 pt.), óf 8-9 slagen in ♣/♦, óf een sterke hand met 9 slagen in ♥/♠, óf 25/26 SA.",
+   "nu": "9-11 of sterk. Multi: 6 krt. ♥ of ♠ (9-11 pt.), óf 9 slagen in ♣/♦, óf een sterke hand met 9 slagen in ♥/♠, óf 25/26 SA."
+  },
+  {
+   "k": "2♥",
+   "was": "6-11 pt. Strict 5 M+: 5 krt. ♥, of 6 krt. ♥ met 6-8 pt. Géén 5/4 met ♠. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
+   "nu": "6-11 pt. Strict 5 M+, géén 5/4 met ♠.\n• Niet kwetsbaar: 5 krt. ♥ met 6-11 pt., of 6 krt. ♥ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♥ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
+  },
+  {
+   "k": "2♠",
+   "was": "6-11 pt. Strict 5 M+: 5 krt. ♠, of 6 krt. ♠ met 6-8 pt. Géén 5/4 met ♥. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
+   "nu": "6-11 pt. Strict 5 M+, géén 5/4 met ♥.\n• Niet kwetsbaar: 5 krt. ♠ met 6-11 pt., of 6 krt. ♠ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♠ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
+  },
+  {
+   "k": "1♣ > 1♥ > #",
+   "was": "",
+   "nu": ""
+  },
+  {
+   "k": "1♣ > 1♥ > 1SA",
+   "was": "Evenwichtige hand, geen passend ander bod.",
+   "nu": "12-13 pt. Evenwichtige hand, geen passend ander bod."
+  },
+  {
+   "k": "1♣ > 1♥ > 1SA > 2♦ > 2♥",
+   "was": "13+ pt. 3 krt. ♥. Vervolg: common sense.",
+   "nu": "3 krt. ♥. Vervolg: common sense."
+  },
+  {
+   "k": "1♣ > 1♥ > 1SA > 2♦ > 2SA",
+   "was": "13+ pt. Geen 3 krt. ♥.",
+   "nu": "Geen 3 krt. ♥."
+  },
+  {
+   "k": "1♣ > 1♥ > 1♠ > 2♦ > 2♥",
+   "was": "13+ pt. 3 krt. ♥. Vervolg: common sense.",
+   "nu": "3 krt. ♥. Vervolg: common sense."
+  },
+  {
+   "k": "1♣ > 1♥ > 1♠ > 2♦ > 2SA",
+   "was": "13+ pt. Geen 3 krt. ♥.",
+   "nu": "Geen 3 krt. ♥."
+  },
+  {
+   "k": "1♣ > 1♠ > #",
+   "was": "",
+   "nu": ""
+  },
+  {
+   "k": "1♣ > 1♠ > 1SA",
+   "was": "Evenwichtige hand, geen passend ander bod.",
+   "nu": "12-13 pt. Evenwichtige hand, geen passend ander bod."
+  },
+  {
+   "k": "1♣ > 1♠ > 1SA > 2♦ > 2♠",
+   "was": "13+ pt. 3 krt. ♠. Vervolg: common sense.",
+   "nu": "3 krt. ♠. Vervolg: common sense."
+  },
+  {
+   "k": "1♣ > 1♠ > 1SA > 2♦ > 2SA",
+   "was": "13+ pt. Geen 3 krt. ♠.",
+   "nu": "Geen 3 krt. ♠."
+  },
+  {
+   "k": "1♦ > 1♥ > #",
+   "was": "",
+   "nu": ""
+  },
+  {
+   "k": "1♦ > 1♥ > 1SA",
+   "was": "Evenwichtige hand, geen passend ander bod.",
+   "nu": "12-13 pt. Evenwichtige hand, geen passend ander bod."
+  },
+  {
+   "k": "1♦ > 1♥ > 1SA > 2♦ > 2♥",
+   "was": "13+ pt. 3 krt. ♥. Vervolg: common sense.",
+   "nu": "3 krt. ♥. Vervolg: common sense."
+  },
+  {
+   "k": "1♦ > 1♥ > 1SA > 2♦ > 2SA",
+   "was": "13+ pt. Geen 3 krt. ♥.",
+   "nu": "Geen 3 krt. ♥."
+  },
+  {
+   "k": "1♦ > 1♥ > 1♠ > 2♦ > 2♥",
+   "was": "13+ pt. 3 krt. ♥. Vervolg: common sense.",
+   "nu": "3 krt. ♥. Vervolg: common sense."
+  },
+  {
+   "k": "1♦ > 1♥ > 1♠ > 2♦ > 2SA",
+   "was": "13+ pt. Geen 3 krt. ♥.",
+   "nu": "Geen 3 krt. ♥."
+  },
+  {
+   "k": "1♦ > 1♠ > #",
+   "was": "",
+   "nu": ""
+  },
+  {
+   "k": "1♦ > 1♠ > 1SA",
+   "was": "Evenwichtige hand, geen passend ander bod.",
+   "nu": "12-13 pt. Evenwichtige hand, geen passend ander bod."
+  },
+  {
+   "k": "1♦ > 1♠ > 1SA > 2♦ > 2♠",
+   "was": "13+ pt. 3 krt. ♠. Vervolg: common sense.",
+   "nu": "3 krt. ♠. Vervolg: common sense."
+  },
+  {
+   "k": "1♦ > 1♠ > 1SA > 2♦ > 2SA",
+   "was": "13+ pt. Geen 3 krt. ♠.",
+   "nu": "Geen 3 krt. ♠."
+  },
+  {
+   "k": "1♥ > 2♣ > #",
+   "was": "Mogelijke handen van partner:\n• 4 krt. ♣ en 4 krt. ♠, 11+ pt.\n• 3 krt. ♥, 11-12 pt.: later 3♥\n• 6 krt. ♠, 12+ pt.: later 2♠\n• 3+ krt. ♥, 16-19 pt.: later 4♥\n• hooguit 2 krt. ♥, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♣, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.",
+   "nu": "Mogelijke handen van partner:\n• 4 krt. ♣ en 4 krt. ♠, 11+ pt.\n• 3 krt. ♥, 11-12 pt.: later 3♥\n• 6 krt. ♠, 12+ pt.: later 2♠\n• 3+ krt. ♥, 16-19 pt.: later 4♥\n• hooguit 2 krt. ♥, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♣, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.\nHerbiedingen van openaar: common sense."
+  },
+  {
+   "k": "1♥ > 2♦ > #",
+   "was": "Mogelijke handen van partner:\n• 4 krt. ♦ en 4 krt. ♠, 11+ pt.\n• 3 krt. ♥, 11-12 pt.: later 3♥\n• 6 krt. ♠, 12+ pt.: later 2♠\n• 3+ krt. ♥, 16-19 pt.: later 4♥\n• hooguit 2 krt. ♥, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♦, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.",
+   "nu": "Mogelijke handen van partner:\n• 4 krt. ♦ en 4 krt. ♠, 11+ pt.\n• 3 krt. ♥, 11-12 pt.: later 3♥\n• 6 krt. ♠, 12+ pt.: later 2♠\n• 3+ krt. ♥, 16-19 pt.: later 4♥\n• hooguit 2 krt. ♥, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♦, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.\nHerbiedingen van openaar: common sense."
+  },
+  {
+   "k": "1♠ > 2♣ > #",
+   "was": "Mogelijke handen van partner:\n• 4 krt. ♣ en 4 krt. ♥, 11+ pt.\n• 3 krt. ♠, 11-12 pt.: later 3♠\n• 3+ krt. ♠, 16-19 pt.: later 4♠\n• hooguit 2 krt. ♠, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♣, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.",
+   "nu": "Mogelijke handen van partner:\n• 4 krt. ♣ en 4 krt. ♥, 11+ pt.\n• 3 krt. ♠, 11-12 pt.: later 3♠\n• 3+ krt. ♠, 16-19 pt.: later 4♠\n• hooguit 2 krt. ♠, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♣, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.\nHerbiedingen van openaar: common sense."
+  },
+  {
+   "k": "1♠ > 2♦ > #",
+   "was": "Mogelijke handen van partner:\n• 4 krt. ♦ en 4 krt. ♥, 11+ pt.\n• 3 krt. ♠, 11-12 pt.: later 3♠\n• 3+ krt. ♠, 16-19 pt.: later 4♠\n• hooguit 2 krt. ♠, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♦, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.",
+   "nu": "Mogelijke handen van partner:\n• 4 krt. ♦ en 4 krt. ♥, 11+ pt.\n• 3 krt. ♠, 11-12 pt.: later 3♠\n• 3+ krt. ♠, 16-19 pt.: later 4♠\n• hooguit 2 krt. ♠, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♦, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.\nHerbiedingen van openaar: common sense."
+  },
+  {
+   "k": "1SA > 2♣",
+   "was": "0+ pt. (Garbage) Stayman. Drie mogelijke handen:\n1. Stayman met 8+ pt.\n2. 4441-verdeling met < 8 pt.\n3. 5/4 in ♥/♠",
+   "nu": "0-9 pt. (Garbage) Stayman, hooguit 9 pt. Belooft niet altijd een 4 krt. hoog. Mogelijke handen:\n1. 8-9 pt. met een 4 krt. ♥/♠\n2. 8 goede of 9 pt. zonder 4 krt. ♥/♠, daarna 2SA\n3. 4441-verdeling met < 8 pt.\n4. 5/4 in ♥/♠"
+  },
+  {
+   "k": "1SA > 2SA",
+   "was": "0-7 óf 8-9 pt. Transfer met 6 krt. ♦ (0-7), óf inviterend met 8 goede of 9 pt.",
+   "nu": "0-7 pt. Transfer: 6 krt. ♦."
+  },
+  {
+   "k": "1SA > 3♣",
+   "was": "10+ pt. Niemeijer: vraagt naar hoge kleuren.",
+   "nu": "10+ pt. Niemeijer: vraagt naar hoge kleuren. Met een 4 krt. ♥/♠ en 10+ pt. bied je altijd 3♣."
+  },
+  {
+   "k": "1SA > 3SA",
+   "was": "10+ pt. Om te spelen, vanaf 10 goede of 11 pt. Openaar past.",
+   "nu": "10-14 pt. Om te spelen, vanaf 10 goede of 11 pt. Geen 4 krt. ♥/♠. Openaar past."
+  },
+  {
+   "k": "1SA > 2♣ > 2♦ > 2SA",
+   "was": "8-9 pt. Inviterend.",
+   "nu": "8-9 pt. Inviterend met 8 goede of 9 pt., met of zonder 4 krt. ♥/♠."
+  },
+  {
+   "k": "1SA > 2♣ > 2♦ > 3SA",
+   "was": "10-14 pt. Om te spelen.",
+   "nu": ""
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 2SA",
+   "was": "8-9 pt. Geen fit.",
+   "nu": "8-9 pt. Inviterend met 8 goede of 9 pt., geen fit in ♥ en geen 4 krt. ♠."
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 3SA",
+   "was": "10-14 pt. Geen fit.",
+   "nu": ""
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 4♥",
+   "was": "10-14 pt. Troefsteun.",
+   "nu": ""
+  },
+  {
+   "k": "1SA > 2♣ > 2♠ > 2SA",
+   "was": "8-9 pt. Geen fit.",
+   "nu": "8-9 pt. Inviterend met 8 goede of 9 pt., geen fit in ♠. Met of zonder 4 krt. ♥."
+  },
+  {
+   "k": "1SA > 2♣ > 2♠ > 3SA",
+   "was": "10-14 pt. Geen fit.",
+   "nu": ""
+  },
+  {
+   "k": "1SA > 2♣ > 2♠ > 4♠",
+   "was": "10-14 pt. Troefsteun.",
+   "nu": ""
+  },
+  {
+   "k": "1SA > 2SA > #",
+   "was": "Dit vervolg geldt alleen als 2SA de transfer voor ♦ is. Is het de invite: pas met 14-16, 3SA met 16 goede of 17 pt.",
+   "nu": ""
+  },
+  {
+   "k": "2SA > 3♣",
+   "was": "Niemeijer: vraagt naar hoge kleuren.",
+   "nu": "Niemeijer: vraagt naar hoge kleuren. Ook de weg naar 3SA met een vlakke hand."
+  },
+  {
+   "k": "2SA > 3♠",
+   "was": "zwak. 5+ krt. ♣/♦.",
+   "nu": "zwak. 5+ krt. ♣/♦, om in die kleur te spelen. Geen sleminteresse."
+  },
+  {
+   "k": "2SA > 3SA",
+   "was": "5-9 pt. 5 krt. ♠ en 4 krt. ♥. Openaar past.",
+   "nu": "5-9 pt. 5 krt. ♠ en 4 krt. ♥. Openaar past. Met een gewone vlakke hand ga je via 3♣."
+  },
+  {
+   "k": "2♣ > 2SA > #",
+   "was": "",
+   "nu": ""
+  },
+  {
+   "k": "2♣ > 2SA > 3SA",
+   "was": "10 pt. 4-4 in ♥/♠.",
+   "nu": "9-10 pt. 4-4 in ♥/♠."
+  },
+  {
+   "k": "2♦ > 2♥ > 3♣",
+   "was": "8-9 slagen in ♣.",
+   "nu": "9 slagen in ♣."
+  },
+  {
+   "k": "2♦ > 2♥ > 3♦",
+   "was": "8-9 slagen in ♦.",
+   "nu": "9 slagen in ♦."
+  },
+  {
+   "k": "2♦ > 2♠ > 3♥",
+   "was": "9-11 pt. Zwak met 6 krt. ♥.",
+   "nu": "9-10 pt. Zwak met 6 krt. ♥."
+  },
+  {
+   "k": "2♥ > 2SA > 4♥",
+   "was": "9-11 pt. 6 krt. ♥.",
+   "nu": ""
+  },
+  {
+   "k": "2♠ > 2SA > 3SA",
+   "was": "9-11 pt. Geen 3 krt. ♠.",
+   "nu": "9-11 pt. Geen 3 krt. ♥."
+  },
+  {
+   "k": "2♠ > 2SA > 4♠",
+   "was": "9-11 pt. 6 krt. ♠.",
+   "nu": ""
+  },
+  {
+   "k": "1♣ > (1♦) > dbl",
+   "was": "6+ pt. 4 krt. ♥ en 4 krt. ♠.",
+   "nu": "6+ pt. 4 krt. ♥ en/of ♠."
+  },
+  {
+   "k": "1♣ > (1♦) > 1♥",
+   "was": "6+ pt. 4+ krt. ♥.",
+   "nu": "6+ pt. 5+ krt. ♥."
+  },
+  {
+   "k": "1♣ > (1♦) > 1♠",
+   "was": "6+ pt. 4+ krt. ♠.",
+   "nu": "6+ pt. 5+ krt. ♠."
+  },
+  {
+   "k": "1♥ > (2♣) > 2SA",
+   "was": "11-12 pt. Met dekking.",
+   "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
+  },
+  {
+   "k": "1♥ > (2♦) > 2SA",
+   "was": "11-12 pt. Met dekking.",
+   "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
+  },
+  {
+   "k": "1♠ > (2♣) > 2SA",
+   "was": "11-12 pt. Met dekking.",
+   "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
+  },
+  {
+   "k": "1♠ > (2♦) > 2SA",
+   "was": "11-12 pt. Met dekking.",
+   "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
+  },
+  {
+   "k": "1♠ > (2♥) > 2SA",
+   "was": "11-12 pt. Met dekking.",
+   "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
+  },
+  {
+   "k": "1♣ > 1♦ > (1♥) > dbl",
+   "was": "11-14 pt. 4 krt. ♠ en 5 krt. ♣.",
+   "nu": ""
+  },
+  {
+   "k": "(1♣) > dbl",
+   "was": "11-14, 16+ of 18+ pt. Drie mogelijkheden:\n• 11-14 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling",
+   "nu": "11-15, 16+ of 18+ pt. Drie mogelijkheden:\n• 11-15 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling"
+  },
+  {
+   "k": "(1♦) > dbl",
+   "was": "11-14, 16+ of 18+ pt. Drie mogelijkheden:\n• 11-14 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling",
+   "nu": "11-15, 16+ of 18+ pt. Drie mogelijkheden:\n• 11-15 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling"
+  },
+  {
+   "k": "(1♥) > dbl",
+   "was": "11-14, 16+ of 18+ pt. Drie mogelijkheden:\n• 11-14 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling",
+   "nu": "11-15, 16+ of 18+ pt. Drie mogelijkheden:\n• 11-15 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling"
+  },
+  {
+   "k": "(1♠) > dbl",
+   "was": "11-14, 16+ of 18+ pt. Drie mogelijkheden:\n• 11-14 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling",
+   "nu": "11-15, 16+ of 18+ pt. Drie mogelijkheden:\n• 11-15 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling"
+  },
+  {
+   "k": "(1SA sterk) > 2♥",
+   "was": "8-15 pt. Muiderberg: ♥ met een lage kleur.",
+   "nu": "8-15 pt. Muiderberg: precies 5 krt. ♥ en 4+ krt. ♣/♦."
+  },
+  {
+   "k": "(1SA sterk) > 2♠",
+   "was": "8-15 pt. Muiderberg: ♠ met een lage kleur.",
+   "nu": "8-15 pt. Muiderberg: precies 5 krt. ♠ en 4+ krt. ♣/♦."
+  },
+  {
+   "k": "(2♦ Multi) > 2♥",
+   "was": "10-15 pt. Goede 5+ krt. ♥.",
+   "nu": "10-15 pt. Goede 5 krt. ♥, of een 6 krt. met 10-11 pt."
+  },
+  {
+   "k": "(2♦ Multi) > 2♠",
+   "was": "10-15 pt. Goede 5+ krt. ♠.",
+   "nu": "10-15 pt. Goede 5 krt. ♠, of een 6 krt. met 10-11 pt."
+  },
+  {
+   "k": "(2♦ Multi) > 3♥",
+   "was": "12-15 pt. Goede 5+ krt. ♥, liefst 6+.",
+   "nu": "12-15 pt. Goede 6 krt. ♥."
+  },
+  {
+   "k": "(2♦ Multi) > 3♠",
+   "was": "12-15 pt. Goede 5+ krt. ♠, liefst 6+.",
+   "nu": "12-15 pt. Goede 6 krt. ♠."
+  },
+  {
+   "k": "Doublet > teruggekaatst",
+   "was": "Staat in het biedboek zonder uitleg.",
+   "nu": "8+ pt. (1♥) - doublet - (2♥) - doublet: de tegenpartij verhoogt na het doublet van partner. Jij hebt genoeg om te bieden en laat partner de kleur kiezen."
+  },
+  {
+   "k": "1♣ > 1♥ > 2♥",
+   "was": "",
+   "nu": "12-14 pt. Steun: 4 krt. ♥."
+  },
+  {
+   "k": "1♣ > 1♥ > 3♥",
+   "was": "",
+   "nu": "15-17 pt. Steun: 4 krt. ♥."
+  },
+  {
+   "k": "1♣ > 1♠ > 2♠",
+   "was": "",
+   "nu": "12-14 pt. Steun: 4 krt. ♠."
+  },
+  {
+   "k": "1♣ > 1♠ > 3♠",
+   "was": "",
+   "nu": "15-17 pt. Steun: 4 krt. ♠."
+  },
+  {
+   "k": "1♦ > 1♥ > 2♥",
+   "was": "",
+   "nu": "12-14 pt. Steun: 4 krt. ♥."
+  },
+  {
+   "k": "1♦ > 1♥ > 3♥",
+   "was": "",
+   "nu": "15-17 pt. Steun: 4 krt. ♥."
+  },
+  {
+   "k": "1♦ > 1♠ > 2♠",
+   "was": "",
+   "nu": "12-14 pt. Steun: 4 krt. ♠."
+  },
+  {
+   "k": "1♦ > 1♠ > 3♠",
+   "was": "",
+   "nu": "15-17 pt. Steun: 4 krt. ♠."
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 2♠",
+   "was": "",
+   "nu": "8-9 pt. Inviterend met 4 krt. ♠, geen fit in ♥. Openaar kiest ♠ of SA."
+  },
+  {
+   "k": "1SA > 2♣ > 2♦ > 2SA > pas",
+   "was": "",
+   "nu": "14-16 pt. Minimum."
+  },
+  {
+   "k": "1SA > 2♣ > 2♦ > 2SA > 3SA",
+   "was": "",
+   "nu": "16-17 pt. 16 goede of 17 pt.: de manche."
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 2SA > pas",
+   "was": "",
+   "nu": "14-16 pt. Minimum."
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 2SA > 3SA",
+   "was": "",
+   "nu": "16-17 pt. 16 goede of 17 pt.: de manche."
+  },
+  {
+   "k": "1SA > 2♣ > 2♠ > 2SA > pas",
+   "was": "",
+   "nu": "14-16 pt. Minimum."
+  },
+  {
+   "k": "1SA > 2♣ > 2♠ > 2SA > 3SA",
+   "was": "",
+   "nu": "16-17 pt. 16 goede of 17 pt.: de manche."
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 2♠ > pas",
+   "was": "",
+   "nu": "14-16 pt. Minimum met 4 krt. ♠."
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 2♠ > 2SA",
+   "was": "",
+   "nu": "14-16 pt. Minimum zonder 4 krt. ♠."
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 2♠ > 3SA",
+   "was": "",
+   "nu": "16-17 pt. 16 goede of 17 pt., zonder 4 krt. ♠."
+  },
+  {
+   "k": "1SA > 2♣ > 2♥ > 2♠ > 4♠",
+   "was": "",
+   "nu": "16-17 pt. 16 goede of 17 pt., met 4 krt. ♠."
+  },
+  {
+   "k": "1♣ > 1♥ > 4♥",
+   "was": "",
+   "nu": "18-19 pt. Steun: 4 krt. ♥."
+  },
+  {
+   "k": "1♣ > 1♥ > 2SA > 3♣ > 3♦",
+   "was": "",
+   "nu": "18-19 pt. Geen 3 krt. ♥."
+  },
+  {
+   "k": "1♣ > 1♥ > 2SA > 3♣ > 3♥",
+   "was": "",
+   "nu": "18-19 pt. 3 krt. ♥."
+  },
+  {
+   "k": "1♣ > 1♠ > 4♠",
+   "was": "",
+   "nu": "18-19 pt. Steun: 4 krt. ♠."
+  },
+  {
+   "k": "1♣ > 1♠ > 2SA > 3♣ > 3♦",
+   "was": "",
+   "nu": "18-19 pt. Geen 3 krt. ♠ en geen 4 krt. ♥."
+  },
+  {
+   "k": "1♣ > 1♠ > 2SA > 3♣ > 3♥",
+   "was": "",
+   "nu": "18-19 pt. 4 krt. ♥, geen 3 krt. ♠."
+  },
+  {
+   "k": "1♣ > 1♠ > 2SA > 3♣ > 3♠",
+   "was": "",
+   "nu": "18-19 pt. 3 krt. ♠."
+  },
+  {
+   "k": "1♦ > 1♥ > 4♥",
+   "was": "",
+   "nu": "18-19 pt. Steun: 4 krt. ♥."
+  },
+  {
+   "k": "1♦ > 1♥ > 2SA > 3♣ > 3♦",
+   "was": "",
+   "nu": "18-19 pt. Geen 3 krt. ♥."
+  },
+  {
+   "k": "1♦ > 1♥ > 2SA > 3♣ > 3♥",
+   "was": "",
+   "nu": "18-19 pt. 3 krt. ♥."
+  },
+  {
+   "k": "1♦ > 1♠ > 4♠",
+   "was": "",
+   "nu": "18-19 pt. Steun: 4 krt. ♠."
+  },
+  {
+   "k": "1♦ > 1♠ > 2SA > 3♣ > 3♦",
+   "was": "",
+   "nu": "18-19 pt. Geen 3 krt. ♠ en geen 4 krt. ♥."
+  },
+  {
+   "k": "1♦ > 1♠ > 2SA > 3♣ > 3♥",
+   "was": "",
+   "nu": "18-19 pt. 4 krt. ♥, geen 3 krt. ♠."
+  },
+  {
+   "k": "1♦ > 1♠ > 2SA > 3♣ > 3♠",
+   "was": "",
+   "nu": "18-19 pt. 3 krt. ♠."
+  },
+  {
+   "k": "2♦ > 2♠ > 4♥",
+   "was": "",
+   "nu": "11 pt. Maximum met 6 krt. ♥."
+  },
+  {
+   "k": "(1♣) > dbl > (2♣)",
+   "was": "",
+   "nu": "Tegenpartij verhoogt."
+  },
+  {
+   "k": "(1♣) > dbl > (2♣) > dbl",
+   "was": "",
+   "nu": "8+ pt. Teruggekaatst doublet: laat partner de kleur kiezen."
+  },
+  {
+   "k": "(1♦) > dbl > (2♦)",
+   "was": "",
+   "nu": "Tegenpartij verhoogt."
+  },
+  {
+   "k": "(1♦) > dbl > (2♦) > dbl",
+   "was": "",
+   "nu": "8+ pt. Teruggekaatst doublet: laat partner de kleur kiezen."
+  },
+  {
+   "k": "(1♥) > dbl > (2♥)",
+   "was": "",
+   "nu": "Tegenpartij verhoogt."
+  },
+  {
+   "k": "(1♥) > dbl > (2♥) > dbl",
+   "was": "",
+   "nu": "8+ pt. Teruggekaatst doublet: laat partner de kleur kiezen."
+  },
+  {
+   "k": "(1♠) > dbl > (2♠)",
+   "was": "",
+   "nu": "Tegenpartij verhoogt."
+  },
+  {
+   "k": "(1♠) > dbl > (2♠) > dbl",
+   "was": "",
+   "nu": "8+ pt. Teruggekaatst doublet: laat partner de kleur kiezen."
+  }
+ ]
+}
