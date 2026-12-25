@@ -14,7 +14,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met opslag op het toestel, delen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright)
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt
 
 ## Twee versies
 

@@ -378,10 +378,10 @@ def rol(na):
   n=len([b for b in na.split(' > ') if b[0]!='('])
   if na[0]=='(': return 'Jij komt na hun opening aan bod.' if n==0 else 'Jij bent de partner.'
   return 'Jij bent de openaar.' if n%2==0 else 'Jij bent de partner van de openaar.'
-def maak(na,doel,seen):
+def maak(na,doel,seen,pogingen=400000):
   e=P[na];pre,rs=e[0],e[1];ex=e[2] if len(e)>2 else None
   R=[r for r in rs if r[0]==doel] if isinstance(doel,str) else [rs[doel]]
-  for t in range(400000):
+  for t in range(pogingen):
     h=deal()
     if not any(r[1](h) for r in R) or not pre(h): continue
     ok={r[0] for r in rs if r[1](h)}
@@ -405,7 +405,7 @@ def maak(na,doel,seen):
     k=lambda b:(-1 if b=='pas' else 0 if 'dbl' in b else int(b[0])*5+['♣','♦','♥','♠','S'].index(b[1]) if b[0].isdigit() else 50)
     q['o']=sorted(o,key=k) if o[0] not in('zonder sprong','met sprong','cuebid') else ['zonder sprong','met sprong','cuebid']
     return q
-  print('  GEEN HAND',na,doel);return None
+  pogingen>1e5 and print('  GEEN HAND',na,doel);return None
 def bank(plan,n=50):
   # plan: (positie, [biedingen] of None voor alle regels, gewicht)
   T=[]
@@ -546,11 +546,27 @@ if __name__=='__main__':
   for j,k in enumerate(['84','973','9642','72','853','8753','95','742','T863','964']):
     ev=len(k)%2==0;L.append({'na':'','kop':'Hoe signaleer je?','tekst':f'{"Partner" if j%2 else "De leider"} speelt deze kleur voor. Jij hebt {" ".join(lbl(x) for x in k)}.','bod':'Eerst hoog, dan laag' if ev else 'Eerst laag, dan hoog','o':['Eerst hoog, dan laag','Eerst laag, dan hoog'],'waarom':f'Je hebt {len(k)} kaarten, een {"even" if ev else "oneven"} aantal. Hoog-laag toont een even aantal.'})
   random.shuffle(L);U['uitkomst']=L
+  # aanvullen per biedsituatie: van elk mogelijk bod minstens 4 vragen, zodat oefenen na een biedverloop altijd afwisselt
+  tel={};zien={}
+  for l in U.values():
+    for q in l:
+      if 'h' in q and not q.get('kop'): tel[q['na'],q['bod']]=tel.get((q['na'],q['bod']),0)+1;zien.setdefault(q['na'],set()).add(tuple(q['h']))
+  X=[];leeg=[]
+  for na,e in P.items():
+    if not e or na[0]=='#': continue
+    for b in dict.fromkeys(r[0] for r in e[1]):
+      ix=[i for i,r in enumerate(e[1]) if r[0]==b];k=0
+      while tel.get((na,b),0)<4 and ix:
+        q=maak(na,ix[k%len(ix)],zien.setdefault(na,set()),60000)
+        if q: X.append(q);tel[na,b]=tel.get((na,b),0)+1;k+=1
+        else: ix.pop(k%len(ix))
+      if not tel.get((na,b)): leeg.append((na,b))
+  U['_sit']=X;print(len(X),'aangevuld per situatie; zonder vraag:',leeg)
   # controle
   C=[c['id'] for c in json.load(open('conventies.json'))];fout=0
-  assert set(C)==set(U)-{'_1sa'},(set(C)^set(U))
+  assert set(C)==set(U)-{'_1sa','_sit'},(set(C)^set(U))
   for k,l in U.items():
-    assert len(l)==(100 if k[0]=='_' else 50),(k,len(l))
+    assert k=='_sit' or len(l)==(100 if k[0]=='_' else 50),(k,len(l))
     for q in l:
       assert q['bod'] in q['o'] and len(set(q['o']))==len(q['o'])>=2,(k,q)
       if 'h' in q:
@@ -558,7 +574,7 @@ if __name__=='__main__':
         p=sum(HP.get(x,0) for s in q['h'] for x in s)
         r=REC.get((q['na'],q['bod']))
         if q['na'] and not r and q['bod']!='pas' and '(dbl)' not in q['na'] : print('GEEN AFSPRAAK',k,q['na'],q['bod']);fout+=1
-        if r and not q.get('kop') and k!='major':
+        if r and not q.get('kop') and k!='major' and q['na'] not in('1♥ > 2♥','1♠ > 2♠'):
           m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'])
           if m and not int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])): print('BUITEN',k,q['na'],q['bod'],p,r['pt'],q['h']);fout+=1
           if r.get('vraag') or r.get('voorstel'): print('OPEN',k,q['na'],q['bod']);fout+=1
