@@ -9,7 +9,7 @@ const T=['Opzoeken','Biedverloop','Oefenen','Open punten','Wijzigingen'],G=['Wij
 const HIST='<h2 style="margin-top:28px">Eerdere versies van het biedboek</h2>'+[['Oktober 2025','Basissysteem.'],['20 mei 2026','Uitbreiding met zwakke SA in de 3e en 4e hand (vooralsnog niet spelen), Niemeijer 3♣ en Jacoby 3♦/♥ na 1SA, transfer 2♠ en 2SA na 1SA, aangepaste slemconventies.'],['25 augustus 2026','Two-way checkback Stayman, 2SA - 3SA als bijbod met 5-4 ♠/♥, Strict 5 M+ inclusief 6 krt. zwak, inverted minors vervallen na een bod maar niet na doublet, 2♣ met 8 of 10 slagen en 2♦ met 9 slagen, verder bieden na een reële zwakke 2-opening en na een Multi 2♦ van de tegenstanders.'],['25 september 2026','Checkback Stayman na 2SA-herbieding, vervolg na een obstructief 2♦/♥/♠-volgbod na voorpas van partner. Nog te bespreken: doublet na 1♣ - (1♦).']].map(([d,t])=>`<div class="uit"><b>${d}</b>\n${kl(t)}</div>`).join('');
 let BES=null;
 const BHTML=()=>BES?`<h2 style="margin-top:28px">Besluiten van ${esc(BES.datum)}</h2>${BES.besluiten.map(g=>`<div class="uit" style="white-space:normal"><b>${kl(g.groep)}</b><ul style="margin:4px 0;padding-inline-start:20px">${g.punten.map(p=>`<li>${kl(p)}</li>`).join('')}</ul></div>`).join('')}<details><summary>Alle ${BES.biedingen.length} gewijzigde biedingen, met de vorige tekst</summary>${BES.biedingen.map(b=>`<div class="uit"><b>${kl(toon(b.k.replace(/( > )?#$/,' (toelichting)')))}</b>\n${b.nu?kl(b.nu):'Vervallen.'}\n<span class="dim">${b.was?'Was: '+kl(b.was):'Nieuw.'}</span></div>`).join('')}</details>`:'';
-let menu=false,basis=[],wijz={},R=[],kind=new Map(),op=new Map(),tab=T[0],groep=G[0],kies='',form=null,q='',db=null,wacht=false,sessie=null,VR=null,OP=[],BSL=[],eff={},van=null,cd=0,C=[],conv='',eigen=[],vf=null,BU=null,od=0;
+let menu=false,basis=[],wijz={},R=[],kind=new Map(),op=new Map(),tab=T[0],groep=G[0],kies='',form=null,q='',db=null,wacht=false,sessie=null,VR=null,OP=[],BSL=[],eff={},van=null,cd=0,C=[],conv='',eigen=[],vf=null,BU=null,od=0,terug=null;
 
 // Basis uit biedsysteem.json, met daaroverheen de wijzigingen uit de database
 const docId=k=>[...k].map(c=>/[a-z0-9]/i.test(c)?c:'-'+c.charCodeAt(0).toString(16)+'-').join('');
@@ -79,13 +79,17 @@ function oefknop(k){const p=k.split(' > '),o=p.slice(0,-1).join(' > '),eigen=!zi
 function stand(k){const l=kind.get(k)||[],r=op.get(k),slem=gr(k)===G[2],st=status(r);
  const n=l.filter(x=>!x.bod),wij=l.filter(x=>x.bod&&!(zij(x.bod)||x.bod.startsWith('pas-pas'))),ov=l.filter(x=>x.bod&&(zij(x.bod)||x.bod.startsWith('pas-pas')));
  const cv=C.filter(c=>c.stap.some(s=>s.bod?s.bod.some(b=>(s.na?s.na+' > ':'')+b===k):s.na===k));
- return (inbundel()?`<div class="act" style="padding-top:0">${terugbalk()}</div>`:'')+strook(k)+(form&&!form.nieuw&&form.r===r?formulier():`<section class="kern"><div class="kernkop">${kaart(r.bod)}<div>${rolvan(k.split(' > '),k.split(' > ').length-1)?`<small class="dim">${rolvan(k.split(' > '),k.split(' > ').length-1)} biedt</small>`:''}<p>${kl(r.tekst||'Geen nadere omschrijving.')}</p></div></div><span class="lb ${st[1]}">${st[0]}</span>${r.vraag?`<p>${kl(r.vraag)}</p>`:''}${feiten(r)}</section>`)
+ return strook(k)+(form&&!form.nieuw&&form.r===r?formulier():`<section class="kern"><div class="kernkop">${kaart(r.bod)}<div>${rolvan(k.split(' > '),k.split(' > ').length-1)?`<small class="dim">${rolvan(k.split(' > '),k.split(' > ').length-1)} biedt</small>`:''}<p>${kl(r.tekst||'Geen nadere omschrijving.')}</p></div></div><span class="lb ${st[1]}">${st[0]}</span>${r.vraag?`<p>${kl(r.vraag)}</p>`:''}${feiten(r)}</section>`)
  +puntblok(k)+n.filter(x=>x.tekst||x.vraag).map(toelicht).join('')+(form?.nieuw&&form.r.na===k?formulier():'')
  +(wij.length?`<h3>${slem?'Antwoorden':`${beurt(k)[0].toUpperCase()+beurt(k).slice(1)} kan nu bieden`}</h3>`+wij.map(bodrij).join(''):ov.length?'':`<p class="dim">${r.doel==='Eindbod'||r.bod==='pas'?'Hier eindigt het bieden.':'Het vervolg is nog niet vastgesteld.'}</p>`)
  +(ov.length?`<h3>${slem?'Bij een tussenbod':'Als de tegenpartij ertussen komt'}</h3>`+ov.map(bodrij).join(''):'')
  +`<h3>Leren en oefenen</h3><div class="act">${oefknop(k)}${cv.map(c=>`<button class="knop" data-a="uitleg" data-n="0" data-k="${c.id}">Uitleg ${kl(c.naam)}</button><button class="knop" data-a="uitleg" data-n="1" data-k="${c.id}">Voorbeelden</button>`).join('')}${!slem&&/[Ff]it|[Ss]teun|slem/.test(r.tekst)&&!zij(r.bod)?`<button class="knop" data-a="slem" data-k="">Slemafspraken</button>`:''}</div>`
  +herkomst(r)+(db?`<div class="act"><button class="knop" data-a="bewerk" data-k="${esc(k)}">Bewerk dit bod</button><button class="knop" data-a="nieuw" data-k="${esc(k)}">Vervolg toevoegen</button></div>`:'')}
-const terugbalk=()=>inbundel()?'<button class="knop terug" data-a="tab" data-k="2">‹ Terug naar de oefening</button>':van?`<button class="knop terug" data-a="terugsit" data-k="">‹ Terug naar ${kl(toon(van.kies))}</button>`:'';
+// Wie vanuit het oefenen iets opzoekt, gaat met één tik terug naar dezelfde vraag of uitslag. De sessie zelf blijft ongemoeid.
+const kanterug=()=>tab!==T[2]&&!!sessie&&terug?.s===sessie;
+const oefbalk=()=>kanterug()?`<div class="oefbalk"><button class="knop vol terug" data-a="terugoef" data-k="">‹ Terug naar ${sessie.soort==='verg'?'de vergelijking':sessie.soort==='uitn'?'de uitnodiging':sessie.i>=sessie.l.length?'de uitslag':'de oefenvraag'}</button></div>`:'';
+const terugoef=()=>{const t=terug;terug=null;van=t.van;tab=T[2];conv='';cd=0;vf=null;form=null;q='';teken();if(t.open)app.querySelector('details')?.setAttribute('open','');scrollTo(0,t.y)};
+const terugbalk=()=>kanterug()?'':van?`<button class="knop terug" data-a="terugsit" data-k="">‹ Terug naar ${kl(toon(van.kies))}</button>`:'';
 function begin0(){const l=(kind.get('')||[]).filter(r=>r.groep===groep),n=l.filter(r=>!r.bod),b=l.filter(r=>r.bod);
  const blok=(t,f)=>{const x=b.filter(f);return x.length?`<h3>${t}</h3>`+x.map(bodrij).join(''):''};
  const tb=()=>{const m=new Map();R.forEach(r=>{if(r.bod&&(zij(r.bod)||r.bod.startsWith('pas-pas'))&&r.na&&gr(r.na)===G[0]){const o=r.na.split(' > ')[0];(m.get(o)||m.set(o,[]).get(o)).push(r)}});return[...m].map(([o,x])=>`<h3>Na onze opening ${kl(o)}</h3><div class="act" style="padding-top:0">${x.map(r=>`<button class="knop" data-a="ga" data-k="${esc(sl(r))}">${kl(toon(sl(r)).replace('pas-pas-(dbl)','pas – pas – (dbl)'))}</button>`).join('')}</div>`).join('')};
@@ -185,7 +189,7 @@ function kiesbundel(b,aantal=10){const o=vlees(),P=bundelpoel(b),in_=new Map(),u
  const N=BU.neutraal;return uit.map(({w,v})=>({...metkeus(v),c:w.conv||'',ow:in_.get(vkey(v)),...(N.kop[v.kop]?{kop:N.kop[v.kop]}:{}),...(N.bij[v.bij]?{bij:N.bij[v.bij]}:{})}))}
 function startbundel(id){const b=bundel(id),l=b?kiesbundel(b):[];if(!l.length)return meld('Hier zijn nu geen vragen voor.');
  van=null;sessie={soort:'vb',k:'b:'+id,i:0,goed:0,keus:'',n:10,l};tab=T[2];teken();scrollTo(0,0)}
-const inbundel=()=>!!sessie?.k?.startsWith?.('b:')&&sessie.i<sessie.l.length;
+
 
 // Flashcards: goed = 3, 7, 21, 60 dagen later terug; fout = morgen terug
 const lees=()=>{try{return JSON.parse(localStorage.getItem('biedboek-kaarten')||'{}')}catch{return{}}},bewaar=o=>{try{localStorage.setItem('biedboek-kaarten',JSON.stringify(o))}catch{}};
@@ -269,7 +273,7 @@ function teken(){
  else if(tab===T[3])h=openpunten();
  else{const e=Object.entries(wijz).sort((a,b)=>(b[1].op||0)-(a[1].op||0));
   h='<h2>Wijzigingen</h2><p class="dim">Aanpassingen die in dit biedboek zelf zijn gemaakt.</p>'+[...BSL].sort((x,y)=>y.op-x.op).map(b=>`<div class="uit"><b>${kl(b.titel)}</b> <span class="dim">${dag2(b.op)}</span>\n${b.punt?kl(OP.find(o=>o.id===b.punt)?.keuzes[b.keuze]?.t||''):b.sets.length===1?Object.entries(b.sets[0].set||{}).filter(([v])=>['forcing','aard','pt','doel'].includes(v)).map(([,t])=>esc(t)).join(', ')||'Bevestigd.':b.sets.length+' voorstellen overgenomen.'}${db?`<div class="act" style="padding-bottom:0"><button class="knop" data-a="terugb" data-k="${esc(b.id)}">Draai terug</button></div>`:''}</div>`).join('')+(e.map(([k,r])=>`<div class="uit"><b>${kl(toon(k.replace('#','')))}</b> <span class="dim">${r.op?new Date(r.op).toLocaleDateString('nl-NL',{day:'numeric',month:'long'}):''}</span>\n${r.weg?'Verwijderd.':inh(r)}${(o=>o&&(o.tekst||o.pt)?`\n<span class="dim">Was: ${kl((o.pt?o.pt+' pt. ':'')+o.tekst)}</span>`:o?'':'\n<span class="dim">Nieuw toegevoegd.</span>')(basis.find(b=>sl(b)+(b.bod?'':'#')===k))}${db?`<div class="act" style="padding-bottom:0"><button class="knop" data-a="terug" data-k="${esc(k)}">Draai terug</button></div>`:''}</div>`).join('')||(BSL.length?'':'<p>Nog geen nieuwe wijzigingen.</p>'))+BHTML()+HIST}
- app.innerHTML=h;
+ app.innerHTML=oefbalk()+h;
  if(fid==='zoek'&&$('zoek')){$('zoek').focus();$('zoek').setSelectionRange(sel,sel)}else if(fa)[...document.querySelectorAll('[data-a]')].find(x=>x.dataset.a===fa&&x.dataset.k===fk)?.focus({preventScroll:true})}
 let mt;const meld=t=>{$('meld').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('meld').textContent='',5000)};
 const sluit=()=>{form=null;if(wacht){wacht=false;bouw()}teken()};
@@ -278,8 +282,10 @@ const ga=k=>{form=null;van=null;kies=k;if(k)groep=sit(k);tab=T[1];teken();scroll
 const vind=k=>k.endsWith(' > #')?R.find(r=>!r.bod&&r.na===k.slice(0,-4)):op.get(k);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.k,a=b.dataset.a,S=sessie;
  if(a!=='menu')menu=false;
+ if(tab===T[2]&&S&&(a==='conv'||a==='ga'||a==='tab'&&(S.soort==='vb'||S.soort==='kaart')&&S.i<S.l.length))terug={s:S,van,y:scrollY,open:!!app.querySelector('details[open]')};
  if(a==='menu'){menu=!menu;teken()}
- else if(a==='tab'){const zelfde=tab===T[k];if(T[k]===T[1]&&zelfde){kies='';if(groep!==TB)groep=G[0]}if(T[k]!==T[1]&&k<3&&tab===T[1]&&kies&&!(k==2&&inbundel()))van={kies,groep};if(T[k]===T[1])van=null;tab=T[k];if(sessie&&zelfde)sessie=null;conv='';cd=0;vf=null;form=null;q='';teken();scrollTo(0,0)}
+ else if(a==='terugoef'||a==='tab'&&k==='2'&&kanterug()){if(form||vf)return meld('Sla eerst je wijziging op of annuleer.');if(kanterug())terugoef()}
+ else if(a==='tab'){const zelfde=tab===T[k];if(T[k]===T[1]&&zelfde){kies='';if(groep!==TB)groep=G[0]}if(T[k]!==T[1]&&k<3&&tab===T[1]&&kies)van={kies,groep};if(T[k]===T[1])van=null;tab=T[k];if(sessie&&zelfde)sessie=null;conv='';cd=0;vf=null;form=null;q='';teken();scrollTo(0,0)}
  else if(a==='opnieuw'){van=null;kies='';groep=G[0];form=null;teken();scrollTo(0,0)}
  else if(a==='terugsit'){const v=van;van=null;sessie=null;conv='';kies=v.kies;groep=v.groep;tab=T[1];teken();scrollTo(0,0)}
  else if(a==='uitleg'){van={kies,groep};conv=k;cd=+b.dataset.n;tab=T[0];teken();scrollTo(0,0)}
@@ -331,10 +337,10 @@ document.addEventListener('submit',async e=>{e.preventDefault();
  if(!r.tekst&&!r.pt&&!r.vraag)return meld('Vul de betekenis in.');
  const knop=e.target.querySelector('.vol');knop.disabled=true;
  if(await zet(sl(r)+(r.bod?'':'#'),r)){if(r.bod)kies=r.na||sl(r);sluit();meld('Opgeslagen.')}else knop.disabled=false});
-const staat=()=>({v:3,van,cd,tab,groep,kies,q,sessie,form,conv,vf,od});
+const staat=()=>({v:3,van,cd,tab,groep,kies,q,sessie,form,conv,vf,od,terug:terug&&terug.s===sessie?{...terug,s:1}:null});
 window.claude?.hot?.snapshot?.(staat);
 const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw 0;basis=await r.json();const v=await fetch('conventies.json');if(!v.ok)throw 0;C=await v.json();try{BES=await(await fetch('besluiten.json')).json()}catch{}try{OP=await(await fetch('open.json')).json()}catch{}try{VR=await(await fetch('vragen.json')).json()}catch{}try{BU=await(await fetch('bundels.json')).json()}catch{}}catch{app.innerHTML='<p>De biedafspraken konden niet laden. Ververs de pagina.</p>';return}
- bouw();if(d?.v===3){({tab,groep,kies,q,sessie}=d);conv=d.conv||'';vf=d.vf||null;cd=d.cd||0;van=d.van||null;od=d.od||0;if(d.form){form=d.form;if(!form.nieuw)form.r=R.find(r=>r.na===form.r.na&&r.bod===form.r.bod)||null;if(!form.r)form=null}}teken();
+ bouw();if(d?.v===3){({tab,groep,kies,q,sessie}=d);conv=d.conv||'';vf=d.vf||null;cd=d.cd||0;van=d.van||null;od=d.od||0;terug=d.terug&&sessie?{...d.terug,s:sessie}:null;if(d.form){form=d.form;if(!form.nieuw)form.r=R.find(r=>r.na===form.r.na&&r.bod===form.r.bod)||null;if(!form.r)form=null}}teken();
  uithash();if(linkin)setTimeout(linkopen,3000);addEventListener('hashchange',()=>{uithash();linkopen()});
  try{const x=await window.claude?.use?.('db');if(!x)return linkopen();
   x.collection('voorbeelden').onSnapshot(s=>{eigen=s.docs.map(v=>({id:v.id,...v.data(),eigen:true})).filter(v=>Array.isArray(v.h)&&v.h.length===4&&v.h.every(s=>typeof s==='string')&&typeof v.na==='string'&&typeof v.bod==='string');if(!vf&&!form)teken()},()=>{});
