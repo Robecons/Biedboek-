@@ -15,11 +15,12 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `keuzes.py`: leest de genomen keuzes uit `keuzes.json` en geeft het biedsysteem met die keuzes erin (`stelsel()`)
 - `besloten.py`: regels en oefenvragen (lijst `_bes`) bij de keuzes van 26 december 2026, met een eigen startgetal. Verandert ook wat `partij.py` en de voorbeeldhanden in `conv.py` volgen
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
-- `partij.py`: verdelingen voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
+- `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
+- `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met opslag op het toestel, delen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt hele biedingen met partner, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
 
 ## Twee versies
 
@@ -46,7 +47,7 @@ Zonder `KEUZES` blijft `keuzes.json` in de hoofdmap zoals het is.
 
 ## Hele bieding met partner
 
-- `partij.py` neemt alleen verdelingen op waarin het biedboek elk bod tot en met de laatste pas eenduidig beschrijft. Houdt een vervolg op of past een hand op twee regels, dan valt de verdeling af. `python3 partij.py -v` (aantal ervoor mag ook) toont alle biedingen die meedoen.
+- De app houdt van de gedeelde spellen alleen die waarin het biedboek elk bod tot en met de laatste pas eenduidig beschrijft. Dat lukt bij ongeveer een op de drie spellen waarin wij openen. Kiest de speler een thema of conventie, dan komt daar in elk spel minstens één bod uit voor (indeling: `bundel.py`). Houdt het biedboek bij een onderwerp altijd halverwege op, zoals bij inverted minors, dan stopt het spel daar; `regels.py` toont welke onderwerpen dat zijn. `python3 partij.py -v` toont alle biedingen die voorkomen.
 - De speler mag afwijken. Per verdeling staat daarom ook vast wat partner dan biedt. Is daar geen afspraak voor, dan stopt de bieding en meldt de app dat.
 - Zonder letterlijke tekst in het biedboek zijn alleen vanzelfsprekende slotbiedingen toegevoegd: passen als partner je uitnodiging afslaat of de manche is bereikt, en na Niemeijer de manche in de gevonden fit, anders 3SA.
 - `merk` bevat per bod een code van de tekst. Verandert iemand een afspraak, dan laat de app verdelingen met dat bod weg tot er opnieuw is gebouwd.

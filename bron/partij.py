@@ -1,6 +1,5 @@
-# Hele biedingen met partner: verdelingen waarin het biedboek elk bod beschrijft, tot en met de laatste pas.
+# Regels om een hele bieding met partner te spelen, tot en met de laatste pas. regels.py zet ze om voor de app.
 # De regels komen uit bank.py. Hier staan alleen de vervolgen die bank.py niet als oefenvraag heeft.
-# Voor elke verdeling ligt vast wat partner biedt, ook als de speler een ander bod kiest dan het biedboek.
 import json,random,re,sys
 import bank
 from besloten import openen as openen_,vlak12,derde   # vult de regels in bank.py aan met wat later is besloten
@@ -83,14 +82,15 @@ def hand(c):
   return Hd([''.join(sorted(x,key=RK.index)) for x in h])
 # Tegenstanders krijgen handen waarmee passen geloofwaardig is
 stil=lambda h:h.p<=11 and not h.r20 and max(h.l)<=(5 if h.p>=6 else 6) and not(h.p>=9 and max(h.S,h.H)>=5)
-def lijn(H,kw):
+def lijn(H,kw,langs=None):   # langs: verzamelt elk bod dat voorkomt, ook als de bieding later vastloopt
   na=''
   for i in range(14):
     r=bod(na,H[i%2],kw)
     if not r or not na and r[0]=='pas': return None
     na=(na+' > ' if na else '')+r[0]
+    if langs is not None: langs.add(na)
     if r[0]=='pas': return na
-# Zelfde code als code() in app.js. De app laat een verdeling weg als een afspraak daarin sinds het bouwen is veranderd.
+# Zelfde code als code() in app.js. De app deelt geen spel met een afspraak die sinds het bouwen is veranderd.
 def merk(k):
   r=SYS.get(k)
   if not r: return ''
@@ -99,44 +99,13 @@ def merk(k):
   x^=x>>15;u=''
   for _ in range(3): u+='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_'[x%64];x//=64
   return u
-def boom(H,kw,jij):   # alles wat partner kan antwoorden, ook na een afwijkend bod
-  W={};rij=['']
-  while rij:
-    na=rij.pop();n=len(na.split(' > ')) if na else 0;r=bod(na,H[n%2],kw);v=na+' > ' if na else ''
-    if n%2==jij:
-      if r: W[na]=list(r)
-      rij+=[v+b for b in dict.fromkeys(KIND.get(na,[])+([r[0]] if r else [])) if b!='pas']
-    elif r:
-      W[na]=r[0]
-      if r[0]!='pas': rij.append(v+r[0])
-  return W
-def maak(delen,per=3):
-  uit=[];tel={}
-  for _ in range(delen):
-    c=random.sample(DECK,52);H=[hand(c[:13]),hand(c[13:26])];kw=random.random()<.4
-    if H[0].p<5: continue
-    l=lijn(H,kw);n=l and l.count(' > ')
-    if not l: continue
-    for jij in random.sample((0,1),2):
-      if tel.get((l,jij),0)<(2 if n<2 else per): break
-    else: continue
-    rest=c[26:]
-    for _ in range(60):
-      T=[hand(rest[:13]),hand(rest[13:])]
-      if all(map(stil,T)): break
-      random.shuffle(rest)
-    else: continue
-    tel[l,jij]=tel.get((l,jij),0)+1
-    uit.append({'kw':int(kw),'jij':jij,'l':l,'h':[H[jij].h,T[0].h,H[1-jij].h,T[1].h],'w':boom(H,kw,jij)})
-  return uit
+def proef(n):   # willekeurige spellen: hoe vaak opent onze kant, en hoe vaak kan het biedboek de bieding helemaal afmaken?
+  L={};open_=0;langs=set()
+  for _ in range(n):
+    c=random.sample(DECK,26);H=[hand(c[:13]),hand(c[13:])];b=bod('',H[0],0);open_+=bool(b and b[0]!='pas');l=lijn(H,0,langs)
+    if l: L[l]=L.get(l,0)+1
+  return L,open_,langs
 if __name__=='__main__':
-  U=maak(int(sys.argv[1]) if len(sys.argv)>1 else 150000);random.shuffle(U)
-  L=sorted({u['l'] for u in U})
-  for u in U:
-    assert sorted(k for h in u['h'] for s,x in enumerate(h) for k in [SU[s]+y for y in x])==sorted(SU[s]+k for s,k in DECK)
-  T=sorted({w[1] for u in U for w in u['w'].values() if isinstance(w,list)});I={t:i for i,t in enumerate(T)}
-  K=sorted({' > '.join(p[:i+1]) for u in U for k in [u['l'],*u['w'],*(k+' > '+(w if isinstance(w,str) else w[0]) for k,w in u['w'].items() if k)] for p in [k.split(' > ')] for i in range(len(p))} & set(SYS))
-  D=[{**u,'w':{k:w if isinstance(w,str) else [w[0],I[w[1]]] for k,w in u['w'].items()}} for u in U]
-  json.dump({'uitleg':T,'merk':{k:merk(k) for k in K},'delen':D},open('partijen.json','w'),ensure_ascii=False,separators=(',',':'))
-  print(len(U),'verdelingen,',len(L),'verschillende biedingen,',sum(len(u['w']) for u in U),'stappen')
-  if '-v' in sys.argv: print('\n'.join(f"{sum(u['l']==l for u in U)} {l}" for l in L))
+  n=next((int(a) for a in sys.argv[1:] if a.isdigit()),60000);L,o,_=proef(n)
+  print(f'{n} willekeurige spellen: onze kant opent {o} keer, het biedboek maakt {sum(L.values())} biedingen af, {len(L)} verschillende')
+  if '-v' in sys.argv: print('\n'.join(f'{k} {l}' for l,k in sorted(L.items(),key=lambda x:-x[1])))
