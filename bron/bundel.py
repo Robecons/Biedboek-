@@ -1,0 +1,94 @@
+# Oefenbundels per thema: verwijst per onderwerp naar bestaande vragen in vragen.json.
+# De indeling kijkt naar het biedverloop en het juiste bod van elke vraag, niet naar het lijstje waar de vraag in staat.
+import json,re
+V=json.load(open('vragen.json'));REC={(r['na'],r['bod']):r for r in json.load(open('biedsysteem.json'))}
+HP=dict(A=4,H=3,V=2,B=1)
+# Zelfde sleutel als vkey in app.js. Hieraan hangt ook de voortgang op het toestel: niet veranderen.
+def vid(v): return v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or [])
+def pt(v): return sum(HP.get(x,0) for s in v.get('h') or [] for x in s)
+M='[♥♠]';L='[♣♦]';K='[♣♦♥♠]'
+def r(na,bod='.*'):  # vraag past als het biedverloop en het juiste bod allebei passen
+  a,b=re.compile(na),re.compile(bod);return lambda v:not v.get('kop') and bool(a.fullmatch(v['na']) and b.fullmatch(v['bod']))
+def kop(k,t=''): return lambda v:v.get('kop')==k and t in v['tekst']
+def of(*f): return lambda v:any(g(v) for g in f)
+# id, titel, omschrijving, onderwerpen: (id, naam na het antwoord, conventie voor de uitleg of None, regel)
+BUNDELS=[
+('sa','Na onze SA-opening','Vragen naar een hoge kleur, transfers of gewoon SA, na 1SA en 2SA.',[
+ ('stayman','Stayman','stayman',of(r('1SA','2♣'),r('1SA > 2♣( > .*)?'))),
+ ('jacoby','Jacoby-transfer','jacoby',of(r('[12]SA > 2[♦♥]( > .*)?|2SA > 3[♦♥]( > .*)?'),r('1SA','2[♦♥]'),r('2SA','3[♦♥]'))),
+ ('minor','Transfer naar ♣ en ♦','minor',of(r('1SA','2♠|2SA'),r('1SA > (2♠|2SA)'))),
+ ('niemeijer','Niemeijer','niemeijer',of(r('[12]SA','3♣'),r('[12]SA > 3♣( > .*)?'))),
+ ('sa2','Na onze 2SA-opening','sa2',r('2SA( > .*)?')),
+ ('gewoon1sa','Geen conventie: passen of 3SA na 1SA',None,r('1SA','pas|3SA'))]),
+('laag','Na onze opening in een lage kleur','Antwoorden op 1♣ en 1♦, en hoe het daarna verdergaat.',[
+ ('walsh','Walsh','walsh',r('1♣',f'1[♦♥♠]')),
+ ('inverted','Inverted minors','inverted',of(r('1♣','[23]♣'),r('1♦','[23]♦'))),
+ ('invertedna','Vervolg na inverted minors','inverted',r('1♣ > 2♣|1♦ > 2♦')),
+ ('gewoonlaag','Gewoon antwoord op 1♣ of 1♦',None,of(r('1[♣♦]','[123]SA'),r('1♣','2[♦♥♠]'),r('1♦',f'1{M}|2[♣♥♠]|3♣')))]),
+('hoog','Na onze opening in een hoge kleur','Met of zonder fit na 1♥ en 1♠: hoe sterk ben je en wat vertel je?',[
+ ('major','Major-verhogingen','major',of(r('1♥','[234]♥'),r('1♠','[234]♠'))),
+ ('trial','Trial bids en het vervolg na een verhoging','major',r('(1♥ > 2♥|1♠ > 2♠)( > .*)?')),
+ ('relay','2♣/2♦-relay','relay',r('1'+M,'2'+L)),
+ ('gewoonhoog','Gewoon antwoord zonder fit',None,of(r('1♥','1♠|2♠|[123]SA|3'+L),r('1♠','2♥|[123]SA|3'+L)))]),
+('zonderfit','Verder bieden zonder gevonden fit','Na de herbieding van de openaar alsnog de beste speelsoort zoeken.',[
+ ('twoway','Two-way checkback','twoway',r(f'1{L} > 1{M} > 1SA( > .*)?')),
+ ('checkback2','Checkback na 2SA','checkback2',r(f'1{L} > 1{M} > 2SA( > .*)?')),
+ ('vierde','Vierde kleur forcing','vierde',of(kop('Wat antwoord je op de vierde kleur?'),kop('Hoeveel punten beloof je met de vierde kleur?')))]),
+('twee','Onze bijzondere 2-openingen','Welke opening past bij je hand, en hoe gaat het verder?',[
+ ('tweeklaver','2♣: zwak hoog of sterk','tweeklaver',of(r('','2♣'),r('2♣( > .*)?'))),
+ ('multi','2♦ Multi','multi',of(r('','2♦'),r('2♦( > .*)?'))),
+ ('strict','Strict 5 M+','strict',of(r('','2'+M),r(f'2{M}( > .*)?'))),
+ ('gewoonopen','Geen 2-opening: 1♥, 1♠ of pas',None,r('','1[♥♠]|pas'))]),
+('tussen','Zij bieden tussen','Wij openen en de tegenpartij mengt zich erin.',[
+ ('negatief','Negatief doublet of een eigen kleur','negatief',r(rf'1{L} > \((1{K}|2♣)\)')),
+ ('support','Supportdoublet of een ander bod','support',r(rf'1{L} > 1{M} > \(.*\)')),
+ ('leb1sa','Lebensohl na 1SA','leb1sa',r(r'1SA > \(.*\)( > .*)?')),
+ ('leb1k','Lebensohl na 1 in een kleur','leb1k',r(rf'1{K} > \(2[♦♥♠]\)( > .*)?'))]),
+('tegen1','Tegen hun kleuropening','Zij openen 1 in een kleur: doublet, volgbod of iets bijzonders?',[
+ ('infodbl','Informatiedoublet','infodbl',of(r(rf'\(1{K}\)','dbl'),r(rf'\(1{K}\) > dbl( > .*)?'))),
+ ('raptor','Raptor','raptor',r(rf'\(1{K}\)','1SA')),
+ ('tweekleuren','Tweekleuren-volgbod','tweekleuren',of(r(rf'\(1{K}\)','2SA'),*[r(rf'\(1{k}\)','2'+k) for k in '♣♦♥♠'])),
+ ('gewoonvolg','Gewoon volgbod',None,of(*[r(rf'\(1{k}\)',f'[12](?!{k}){K}') for k in '♣♦♥♠']))]),
+('tegenbijz','Tegen hun bijzondere openingen','Zij openen een sterke 1SA, een zwakke 2 of Multi 2♦.',[
+ ('landy','Multi Landy','landy',r(r'\(1SA sterk\)( > .*)?')),
+ ('zwak2','Tegen een zwakke 2','zwak2',r(r'\((2♥|2♠|2♦ zwak)\)( > .*)?')),
+ ('tegenmulti','Tegen Multi 2♦','tegenmulti',r(r'\(2♦ Multi\)( > .*)?'))]),
+('slem','Slemonderzoek','Hoe ver ga je, en hoe vraag en beantwoord je het?',[
+ ('controles','Controlebiedingen','controles',kop('Welke controle bied je?')),
+ ('slemzone','Slemzone: hoe ver ga je?','controles',kop('Hoe ver ga je?')),
+ ('rkc','RKC Blackwood 0314','rkc',r(r'4SA \(troef\)( > .*)?')),
+ ('azen','Azen vragen bij SA','azen',r(r'4SA \(in SA\)( > .*)?'))]),
+('uitkomst','Uitkomen en signaleren','Welke kaart speel je, tegen SA en tegen een troefcontract?',[
+ ('uitsa','Uitkomen tegen SA','uitkomst',kop('Met welke kaart kom je uit?','tegen 3SA')),
+ ('uittroef','Uitkomen tegen een troefcontract','uitkomst',kop('Met welke kaart kom je uit?','tegen een troefcontract')),
+ ('signaal','Signaleren','uitkomst',kop('Hoe signaleer je?'))])]
+# Teksten die vooraf het antwoord of de conventie verraden, met de neutrale tekst in een themaronde
+NEUTRAAL={'kop':{'Wat antwoord je op de vierde kleur?':'Wat bied je?','Hoeveel punten beloof je met de vierde kleur?':'Hoeveel punten beloof je met je laatste bod?','Welke controle bied je?':'Wat bied je?'},
+ 'bij':{'Jullie spelen SA. Partner vraagt met 4SA azen.':'Jullie spelen SA. Partner vraagt met 4SA.'}}
+# Vragen die in geen bundel komen. Ze blijven gewoon in de losse oefeningen staan.
+KW='Kwetsbaarheid telt mee, maar staat niet bij de vraag'
+def buiten(v):
+  if v.get('kop')=='Welk bod is hier de vierde kleur?': return 'De vraag noemt zelf de conventie'
+  if v.get('kop'): return
+  a=REC.get((v['na'],v['bod']))
+  if not a and v['bod']!='pas': return 'Dit bod staat niet als afspraak in het biedboek'
+  if a and re.search('Let op kwetsbaarheid|Kwetsbaarheid en speelsterkte',a['tekst']) and pt(v)<8: return KW
+if __name__=='__main__':
+  alle=[(c,v) for c,l in V.items() for v in l];ids=[vid(v) for _,v in alle];assert len(set(ids))==len(ids),'dubbele vraag-id'
+  weg={};uit=[];zit={}
+  for _,v in alle:
+    w=buiten(v)
+    if w: weg.setdefault(w,[]).append(v)
+  af={vid(v) for l in weg.values() for v in l}
+  for b,titel,kort,ows in BUNDELS:
+    print(titel);o=[]
+    for i,naam,conv,f in ows:
+      l=[vid(v) for _,v in alle if f(v) and vid(v) not in af];assert l,(b,i)
+      for x in l: zit.setdefault(x,set()).add(b)
+      print(f'  {len(l):4} {naam}');o.append({'id':i,'naam':naam,'conv':conv,'v':l})
+    uit.append({'id':b,'titel':titel,'kort':kort,'ow':o})
+  rest=[(c,v['na'],v['bod']) for c,v in alle if vid(v) not in zit and vid(v) not in af];assert not rest,('zonder bundel',rest[:9])
+  assert all(len(b)==1 for b in zit.values())
+  for w,l in weg.items(): print(f'niet in een bundel: {len(l)} - {w}',sorted({(v["na"] or v["tekst"])+" > "+v["bod"] for v in l})[:12])
+  json.dump({'neutraal':NEUTRAAL,'bundels':uit},open('bundels.json','w'),ensure_ascii=False,separators=(',',':'))
+  print(len(zit),'vragen in',len(uit),'bundels')
