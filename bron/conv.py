@@ -59,11 +59,12 @@ c('inverted',G,'Inverted minors','Steun in ♣ of ♦: laag is sterk, hoog is zw
  ('1♣','85 A73 H6 HB9842','2♣',11,'2326','11 pt., 6 krt. ♣ en geen vierkaart hoog.'),
  ('1♦','94 863 HT8652 97','3♦',3,'2362','Zwak met lange steun: maak het de tegenpartij lastig.'),
  ('1♣ > 2♣','AB42 HT3 V85 H96','2SA',13,'4333','Jij bent openaar: gebalanceerd minimum met beide hoge kleuren gedekt.')])
-c('walsh',G,'Walsh','Na 1♣ gaat een vierkaart hoog voor ruiten.','Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.',
- ['1♣ :: 1♦ 1♥ 1♠'],[
+c('walsh',G,'Walsh','Na 1♣ gaat een vierkaart hoog voor ruiten.','Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.\n\nNa 1♦ heeft partner dus meestal geen vierkaart hoog. Daarom toont openaar met 1♥ of 1♠ een sterke hand: 16-19 pt. met minstens een 5-kaart ♣. Met 12-13 pt. en een vlakke hand biedt hij 1SA, ook met een vierkaart hoog.',
+ ['1♣ :: 1♦ 1♥ 1♠','1♣ > 1♦'],[
  ('1♣','AB74 85 HV963 72','1♠',10,'4252','Je ruiten zijn langer, maar onder 12 pt. gaat de hoge kleur voor.'),
  ('1♣','B52 84 HV863 T72','1♦',6,'3253','Geen vierkaart hoog en minder dan 12 pt.'),
- ('1♣','AB74 8 AHV63 T72','1♦',14,'4153','Mancheforcing met 5 krt. ♦ en 4 krt. ♠: eerst 1♦, later ♠.')])
+ ('1♣','AB74 8 AHV63 T72','1♦',14,'4153','Mancheforcing met 5 krt. ♦ en 4 krt. ♠: eerst 1♦, later ♠.'),
+ ('1♣ > 1♦','AH74 8 V53 HT962','2♣',12,'4135','Jij bent openaar: 5 krt. ♣ met een singleton en 11-15 pt. 1♠ zou 16-19 pt. zijn.')])
 c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek naar de manche.','De enkele verhoging is 6-10 pt. Openaar met 15-17 pt. vraagt met een trial bid of partner aan de goede kant zit. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.',
  ['1♥ :: 2♥ 3♥ 4♥','1♥ > 2♥','1♥ > 2♥ > 3♣','1♥ > 2♥ > 2SA'],[
  ('1♥','84 H973 A852 964','2♥',7,'2443','Fit en 6-10 pt.'),
@@ -85,8 +86,9 @@ c('checkback2',G,'Checkback na 2SA','Na 2SA van openaar is 3♣ een vraag.','Ope
  ['1♣ > 1♠ > 2SA','1♣ > 1♠ > 2SA > 3♣','1♣ > 1♥ > 2SA > 3♣'],[('1♣ > 1♠ > 2SA > 3♣','A74 AHB5 H63 A98','3♠',19,'3433','Jij bent openaar: 3 krt. ♠ gaat voor de 4 krt. ♥.'),('1♣ > 1♠ > 2SA','HB963 A5 9742 83','3♣',8,'5242','5 krt. ♠: vraag of openaar er 3 heeft.')])
 c('vierde',G,'Vierde kleur forcing','De laatste kleur bieden is een vraag, geen kleur.','Zijn er drie kleuren geboden, dan vraagt de vierde kleur in de eerste plaats om dekking voor SA.',['4e kleur'])
 G='Onze zwakke en sterke openingen'
-c('tweeklaver',G,'2♣: zwak hoog of sterk','Zwak met beide hoge kleuren, of juist een sterke hand.','Meestal heeft openaar 6-10 pt. met ♥ en ♠. Partner kiest een kleur, of vraagt met 2SA vanaf 15 pt. Biedt openaar daarna zelf hoger door, dan heeft hij de sterke variant.',
- [' :: 2♣','2♣','2♣ > 2SA'],[
+c('tweeklaver',G,'2♣: zwak hoog of sterk','Zwak met beide hoge kleuren, of juist een sterke hand.','Meestal heeft openaar 6-10 pt. met ♥ en ♠. Partner kiest een kleur, of vraagt met 2SA vanaf 15 pt. Heeft partner geen voorkeur, dan biedt hij 2♦. De zwakke hand noemt daarna zijn langste hoge kleur, en met 4-4 altijd 2♥. Biedt openaar daarna zelf hoger door, dan heeft hij de sterke variant.',
+ [' :: 2♣','2♣','2♣ > 2♦ :: 2♥ 2♠','2♣ > 2SA'],[
+ ('2♣ > 2♦','HV84 B963 72 A84','2♥',10,'4423','Jij bent openaar: met 4-4 altijd 2♥.'),
  ('','HB74 V9853 B6 82','2♣',7,'4522','4 krt. ♠, 5 krt. ♥ en 6-10 pt.'),
  ('2♣','A5 982 HT74 B963','2♥',8,'2344','Voorkeur voor ♥, met 3 kaarten.'),
  ('2♣ > 2SA','AB74 HB63 85 942','3SA',9,'4423','Jij bent openaar: 4/4 hoog met 9-10 pt.'),

@@ -158,7 +158,7 @@ for M in '♥♠':
    ('2SA',lambda h,M=M,o=o:h.n(M)<3 and h.n(o)<4 and 11<=h.p<=12 and h.bal,'Geen fit, evenwichtig en 11-12 pt.'),
    ('3SA',lambda h,M=M,o=o:h.n(M)<3 and h.n(o)<4 and 13<=h.p<=15 and h.bal,'Geen fit, evenwichtig en 13-15 pt.'),
    *[('3'+m,lambda h,M=M,o=o,m=m:h.n(M)<3 and h.n(o)<4 and h.n(m)>=6 and 8<=h.p<=11,f'6 krt. {m} en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig.') for m in '♣♦']]
-  if M=='♥': L+=[('1♠',lambda h:h.H<3 and h.S>=4 and 6<=h.p<=9,'4+ krt. ♠ en geen fit in ♥.'),('2♠',lambda h:h.H<3 and h.S>=5 and 11<=h.p<=15 and max(h.D,h.C)<5,'5+ krt. ♠, 10+ pt. en geen fit: sprong naar 2♠.'),('1SA',lambda h:h.H<3 and h.S<4 and max(h.D,h.C)<6 and 6<=h.p<=10,'6-10 pt., geen fit en geen 4 krt. ♠.')]
+  if M=='♥': L+=[('1♠',lambda h:h.H<3 and h.S>=4 and 6<=h.p<=9,'4+ krt. ♠ en geen fit in ♥.'),('2♠',lambda h:h.H<3 and h.S>=5 and (10 if NAKIJK else 11)<=h.p<=15 and max(h.D,h.C)<5,'5+ krt. ♠, 10+ pt. en geen fit: sprong naar 2♠.'),('1SA',lambda h:h.H<3 and h.S<4 and max(h.D,h.C)<6 and 6<=h.p<=10,'6-10 pt., geen fit en geen 4 krt. ♠.')]
   else: L+=[('2♥',lambda h:h.S<3 and h.H>=5 and 10<=h.p<=15 and max(h.D,h.C)<5,'5 krt. ♥, 10+ pt. en geen fit in ♠.'),('1SA',lambda h:h.S<3 and h.H<=5 and max(h.D,h.C)<6 and 6<=h.p<=10,'6-10 pt. en geen fit in ♠.')]
   pos('1'+M,lambda h:max(h.l)<=7,*L)
 def los(k):

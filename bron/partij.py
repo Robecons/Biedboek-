@@ -3,7 +3,7 @@
 # Voor elke verdeling ligt vast wat partner biedt, ook als de speler een ander bod kiest dan het biedboek.
 import json,random,re,sys
 import bank
-import besloten   # vult de regels in bank.py aan met wat later is besloten
+from besloten import openen as openen_,vlak12   # vult de regels in bank.py aan met wat later is besloten
 from keuzes import stelsel
 from bank import P,REC,ANY,O,SU,RK,DECK,Hd,openhand,opening,owhy,no4,z2
 assert bank.NAKIJK is False;bank.NAKIJK=True   # openen met een 7 krt. en herwaarderen na 2♦ - 2♠ zoals besloten
@@ -16,23 +16,15 @@ for k,r in SYS.items():
   if wij(k) and (r['na'] or r['groep']=='Wij openen'): KIND.setdefault(r['na'],[]).append(r['bod'])
 # ---------- regels: per biedverloop (voorwaarde, [(bod, wanneer, waarom)], extra uitleg)
 Q={na:(e[0],list(e[1]),e[2] if len(e)>2 else None) for na,e in P.items() if e and na and na[0]!='#' and '(' not in na}
+# 4-3-3-3 met 12-13 pt.: 1♦ belooft 4 krt., dus 1♣. Hier apart, zodat de oefenvragen uit besloten.py gelijk blijven
+openen=lambda h,kw:'1♣' if vlak12(h) else openen_(h,kw)
+for na in('1♣ > 1♦','1♣ > 1♥','1♣ > 1♠'): e=Q[na];Q[na]=(lambda h,f=e[0]:vlak12(h) or f(h),)+e[1:]
 def zet(na,*rs,pre=ANY): assert na not in Q,na;Q[na]=(pre,list(rs),None)
 def bij(na,*rs): Q[na][1].extend(rs)
 def pas(na,w): zet(na,('pas',ANY,w))
 for m in '♣♦':
   for M in '♥♠':
-    o=O[M];n=f'1{m} > 1{M}';fit=lambda h,M=M:h.n(M)==4;geen=lambda h,M=M:h.n(M)<4 and not(M=='♥' and h.S>=4)
-    lang=lambda h,m=m,geen=geen:geen(h) and h.n(m)==6 and h.q[1]<4
-    rs=[(f'{x}{M}',lambda h,a=a,b=b,fit=fit:fit(h) and a<=h.p<=b,f'4 krt. steun in {M} en {a}-{b} pt.') for x,a,b in((2,12,14),(3,15,17),(4,18,19))]
-    rs+=[('1SA',lambda h,geen=geen:geen(h) and h.bal and 12<=h.p<=13,'Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA.'),
-      ('2SA',lambda h,geen=geen:geen(h) and h.bal and 18<=h.p<=19,'Evenwichtig met 18-19 pt.: 2SA.')]
-    rs+=[(b,lambda h,a=a,c=c,lang=lang:lang(h) and a<=h.p<=c,f'6 krt. {m} en {a}-{c} pt.') for b,a,c in(('2'+m,11,14),('3'+m,15,17),('3SA',18,19))]
-    if M=='♥': rs.append(('1♠',lambda h:h.S==4 and h.H<4 and 12<=h.p<=17,'4 krt. ♠ en geen 4 krt. ♥: 1♠.'))
-    if M=='♥' and m=='♣': rs.append(('2♠',lambda h:h.S==4 and h.H<4 and 18<=h.p<=19,'4 krt. ♠ en 18-19 pt.: sprong naar 2♠.'))
-    if m=='♦': rs.append(('2♣',lambda h,geen=geen:geen(h) and h.D>=5 and h.C>=4 and 12<=h.p<=17,'5 krt. ♦ en 4 krt. ♣: je tweede kleur.'))
-    else: rs.append(('2♦',lambda h,geen=geen:geen(h) and h.C>=5 and h.D>=4 and h.C>h.D and 16<=h.p<=19,'Langere ♣ dan ♦ en 16-19 pt.: reverse.'))
-    if M=='♠': rs.append(('2♥',lambda h,m=m:h.S<4 and h.H==4 and h.n(m)>=5 and 16<=h.p<=19,f'5 krt. {m}, 4 krt. ♥ en 16-19 pt.: reverse.'))
-    zet(n,*rs)
+    o=O[M];n=f'1{m} > 1{M}'
     # checkback na 1SA en na 1♠
     s=n+' > 1SA';Q[s]=(ANY,[(b,lambda h,f=f,pre=Q[s][0]:pre(h) and f(h),w) for b,f,w in Q[s][1]],None)
     bij(s,('pas',lambda h,M=M,o=o:h.n(M)==4 and h.n(o)<(5 if M=='♥' else 4) and 6<=h.p<=10 and max(h.D,h.C)<6,f'6-10 pt. en maar 4 krt. {M}: je speelt 1SA.'))
@@ -63,6 +55,7 @@ for o in('1SA','2SA'):
 zet('2SA > 3♥',('4♠',lambda h:h.S==4 and h.p==22,'4 krt. ♠ en 22 pt.: sprong.'),('3♠',lambda h:not(h.S==4 and h.p==22),'Gewoon de transfer aannemen.'),pre=Q['2SA > 3♦'][0])
 zet('2SA > 3♠',('4♣',ANY,'Verplicht: partner past of biedt 4♦.'))
 for M in '♥♠': zet(f'2♣ > 2{M}',('pas',z2,f'Partner heeft voorkeur voor {M} en jij bent zwak: passen.'))
+for M in '♥♠': zet(f'2♣ > 2♦ > 2{M}',('pas',lambda h:h.p<=9,'Partner is zwak en jij hebt niet genoeg voor de manche: passen.'))
 zet('2♦ > 2♥ > 2♠',('pas',lambda h:h.p<=9,'Partner is zwak met 6 krt. ♠ en jij hebt niet genoeg voor de manche: passen.'))
 for M in '♥♠': bij('2'+M,('pas',lambda h,M=M:h.n(M)<=2 and h.p<=13 and max(h.n(s) for s in SU if s!=M)<6,f'Hooguit 2 krt. {M} en geen 15 pt.: geen geschikte verhoging, dus passen.'))
 for k,r in SYS.items():   # eindbod volgens het biedboek
@@ -73,13 +66,6 @@ for na,(pre,rs,ex) in Q.items():
   for r in rs: assert r[0]=='pas' or r[0] in KIND.get(na,[]) or '3♣ > 3♦ > ' in na,(na,r[0])   # na Niemeijer kiest openaar de manche
 # ---------- het bod van het biedboek, of None als er geen (eenduidige) afspraak is
 vast=lambda r:not(r.get('vraag') or r.get('voorstel') or (r.get('vs') or {}).get('pt'))
-def openen(h,kw):
-  if h.p in(18,19) and max(h.l)<7 and h.q[1]<6:
-    if h.bal and h.p==19 and h.D<4 and max(h.S,h.H)<5: return '2SA'
-    if max(h.S,h.H)>=5: return None if h.S==h.H else '1♠' if h.S>h.H else '1♥'
-    return '1♦' if h.D>h.C and h.D>=4 else '1♣' if h.C>h.D else None
-  if besloten.vlak12(h): return '1♣'
-  return opening(h,kw)
 def bod(na,h,kw):
   if not na: b=openen(h,kw);return (b,('19 pt., evenwichtig, zonder 4 krt. ♦ en zonder 5 krt. hoog: 2SA.' if b=='2SA' and h.p==19 else owhy(b,kw)(h))) if b else None
   e=Q.get(na)
