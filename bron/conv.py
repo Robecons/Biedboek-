@@ -47,8 +47,8 @@ c('niemeijer',G,'Niemeijer','Sterk vragen naar 4- én 5-kaarten hoog.','Je hebt 
  ('1SA > 3♣','A5 HVB72 AB3 985','3♥',15,'2533','Jij bent openaar met een 5 krt. ♥.'),
  ('1SA > 3♣','HV84 A73 AB3 H85','3♦',17,'4333','Jij bent openaar: geen 5 krt., wel een 4 krt. hoog.'),
  ('1SA > 3♣ > 3♦','AB72 H5 V864 H93','3♥',13,'4243','Je hebt 4 krt. ♠, dus je biedt 3♥. Dit is de omgekeerde stap.')])
-c('sa2',G,'Na onze 2SA-opening','Weinig ruimte, dus elk bod telt.','Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.\n\nMet een 6-kaart en sleminteresse (vanaf 8 pt.) gebruik je een transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ begin je met 3♠. Openaar biedt verplicht 4♣ en daarna betekent 4♥: 6-kaart ♣ met sleminteresse. Dat zegt niets over ♥. Openaar biedt 5♣ met een minimum; met een maximum vraagt hij azen met 4SA of biedt hij 6♣. Wil je zelf al naar slem, dan vraag je na 4♣ azen met 4SA.',
- ['2SA','2SA > 3♣','2SA > 3♣ > 3♦','2SA > 3♠','2SA > 3♠ > 4♣'],[
+c('sa2',G,'Na onze 2SA-opening','Weinig ruimte, dus elk bod telt.','Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.\n\nMet een 6-kaart en sleminteresse (vanaf 8 pt.) gebruik je een transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ begin je met 3♠. Openaar biedt verplicht 4♣ en daarna betekent 4♥: 6-kaart ♣ met sleminteresse. Dat zegt niets over ♥. Openaar biedt 5♣ met een minimum; met een maximum vraagt hij azen met 4SA of biedt hij 6♣. Die 4♥ kan vanaf 8 pt.; met minder pas je op 4♣. Wil je zelf al naar slem, dan bied je na 4♣ 4SA: RKC 0314 met ♣ als troef.\n\nMet een 6-kaart ♥ of ♠ en 8+ pt. bied je dus altijd 4♦ of 4♥, en niet 3♦ of 3♥.',
+ ['2SA','2SA > 3♣','2SA > 3♣ > 3♦','2SA > 3♠','2SA > 3♠ > 4♣','2SA > 3♠ > 4♣ > 4SA'],[
  ('2SA','84 632 B5 VT9742','3♠',3,'2326','Zwak met lange ♣: na 4♣ van openaar pas je.'),
  ('2SA','H75 V63 B862 B97','3♣',7,'3343','Vlakke hand: via 3♣ naar 3SA.'),
  ('2SA','HB974 V863 85 T2','3SA',6,'5422','Precies 5 krt. ♠ en 4 krt. ♥.'),
@@ -174,7 +174,7 @@ print(len(C),'conventies',sum(len(x['vb']) for x in C),'handen')
 
 # elk voorbeeld moet volgens de rekenregels precies het genoemde bod opleveren
 import bank,besloten   # besloten.py vult de regels aan met de keuzes van 26 december 2026
-bank.NAKIJK=True   # voorbeelden volgen de huidige regels
+besloten.derde();bank.NAKIJK=True   # voorbeelden volgen de huidige regels
 for x in C:
   for v in x['vb']:
     if v['na'] in bank.P and bank.P[v['na']] and 'open' not in v and x['id']!='major':
