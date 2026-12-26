@@ -89,6 +89,36 @@ for m,M,s in STEUN:
   pos(f'{s} > 3{M}',lambda h,m=m,M=M:h.n(M)==4 and 12<=h.p<=14 and (bank.opening(h,False)=='1'+m or m=='♣' and vlak12(h)),
    ('pas',lambda h:hwd(h)==12,lambda h:hwdt(h,'Met 12 pt. heb je een minimum en pas je.')),
    ('4'+M,lambda h:hwd(h)>=13,lambda h,M=M:hwdt(h,f'Vanaf 13 pt. neem je de uitnodiging aan met 4{M}.')))
+# ---------- keuzes die pas na de eerdere vragen zijn genomen. Apart, zodat het trekken van die vragen gelijk blijft
+def derde():
+  # openaar na 1♥ - 1♠: met 12-14 pt. gaat steun voor een tweede kleur; 2♥ en 3♥ met een 6 krt.
+  t3=lambda h,m:h.n(m)>=4 and h.n(m)>h.n('♦' if m=='♣' else '♣') and h.S<=3 and not(h.S==3 and(h.p<15 or h.p>17))
+  een6=lambda h:h.H==6 and h.S<3 and max(h.D,h.C)<4
+  w=lambda h,m:f'5+ krt. ♥ en 4+ krt. {m} met 12-17 pt.: je tweede kleur.'+(' Met 3 krt. ♠ steun je alleen met 12-14 pt.' if h.S==3 else '')
+  pos('1♥ > 1♠',lambda h:openen(h,0)=='1♥' and h.H<=6 and h.H>h.S,
+   ('2♠',lambda h:3<=h.S<=4 and 12<=h.p<=14,lambda h:f'{h.S} krt. ♠ en 12-14 pt.: 2♠.'+(' Steun gaat voor je tweede kleur.' if max(h.D,h.C)>=4 else '')),
+   ('2♥',lambda h:een6(h) and 11<=h.p<=14,'6 krt. ♥, geen steun in ♠ en 11-14 pt.: 2♥.'),('3♥',lambda h:een6(h) and 15<=h.p<=17,'6 krt. ♥, geen steun in ♠ en 15-17 pt.: 3♥. Partner mag passen.'),
+   *[('2'+m,lambda h,m=m:t3(h,m) and 12<=h.p<=17,lambda h,m=m:w(h,m)) for m in '♣♦'],
+   *[r for r in P['1♥ > 1♠'][1] if r[0] in('1SA','3♠','4♠','3♣','3♦')])
+  # 5-5 na 1SA: 3♦ of 3♥ vanaf 9 pt.
+  h55=lambda h:sum(x==5 for x in h.l)==2 and max(h.S,h.H)==5
+  e=P['1SA'];P['1SA']=(lambda h,e=e:e[0](h) or h55(h) and 9<=h.p<=14,tuple((b,lambda h,f=f:not h55(h) and f(h),u) for b,f,u in e[1])+(
+   ('3♦',lambda h:h55(h) and h.S<5 and h.p>=9,'5-5 met ♥ en 9+ pt.: 3♦. Je tweede kleur bied je daarna.'),
+   ('3♥',lambda h:h55(h) and h.S==5 and h.p>=9,lambda h:'5-5 met ♠ en 9+ pt.: 3♥. '+('Daarna laat je met 4♥ ook je ♥ zien.' if h.H==5 else 'Je tweede kleur bied je daarna.')))) +tuple(e[2:])
+  for t,M in(('3♦','♥'),('3♥','♠')):
+    n=f'1SA > {t} > 3{M}';e=P[n];P[n]=(lambda h,M=M,e=e:e[0](h) or h55(h) and h.n(M)==5 and h.p==9,)+tuple(e[1:])
+  # 2SA - 3♠ - 4♣: ♣ met sleminteresse vanaf 8 pt.; 4SA is RKC met ♣ als troef. Vanaf hoeveel punten je zelf 4SA biedt is niet afgesproken
+  k6=lambda h:h.C==6 and no4(h) and h.D<5
+  e=P['2SA'];P['2SA']=(lambda h,e=e:e[0](h) or k6(h) and 5<=h.p<=9,e[1]+(('3♠',lambda h:k6(h) and 5<=h.p<=9,lambda h:'6 krt. ♣: via 3♠. '+('Na 4♣ laat je met 4♥ je sleminteresse zien.' if h.p>=8 else 'Na 4♣ van openaar pas je.')),))+tuple(e[2:])
+  n='2SA > 3♠ > 4♣';e=P[n];P[n]=(lambda h,e=e:e[0](h) or k6(h) and 5<=h.p<=9,(('pas',lambda h:h.C>=6 and h.p<=7,'♣ is je lange kleur en je hebt geen 8 pt.: passen.'),('4♥',lambda h:k6(h) and h.p>=8,'6 krt. ♣ en 8+ pt.: 4♥ toont sleminteresse in ♣. Het zegt niets over ♥.'),*[r for r in e[1] if r[0]!='pas']))+tuple(e[2:])
+  def rkc(b):
+    def f(h):
+      k=bank.kc(h,'♣');v='V' in h.k('♣');return k<5 and b==['5♣','5♦','5♠' if v else '5♥','5♣','5♦'][k]
+    return f
+  def tel(h):
+    k=bank.kc(h,'♣');a=sum('A' in x for x in h.h)
+    return f'RKC met ♣ als troef: {a} {"aas" if a==1 else "azen"}'+(' en ♣H' if 'H' in h.k('♣') else ', geen ♣H')+f', dus {k} keycard{"" if k==1 else "s"}.'+(f' Met twee keycards vertel je ook over ♣V: die heb je {"wel" if "V" in h.k("♣") else "niet"}.' if k==2 else ' 5♣ is 0 of 3, 5♦ is 1 of 4.')
+  pos(n+' > 4SA',bank.sa2,*[(b,rkc(b),tel) for b in('5♣','5♦','5♥','5♠')])
 # (biedverloop, bod, aantal, alleen handen die hieraan voldoen, conventie waar de vraag bij meetelt)
 PLAN=[*[('2SA',b,5,None,'sa2') for b in('4♣','4♦','4♥')],('1SA','2♣',8,h54,'stayman'),('1SA','3♦',5,None,None),('1SA','3♥',5,None,None),('1SA','3SA',4,lambda h:h.p==15,None),('1SA','4SA',5,None,None),('1SA','6SA',5,None,None),
  *[('1SA > 2♣ > 2♦',b,4,h54,'stayman') for b in('2♥','2♠','3♥','3♠')],
@@ -103,12 +133,18 @@ PLAN=[*[('2SA',b,5,None,'sa2') for b in('4♣','4♦','4♥')],('1SA','2♣',8,h
  *[(f'1{m} > 1{M}','2'+M,3,lambda h,M=M:h.n(M)==3,None) for m,M in(('♣','♥'),('♣','♠'),('♦','♠'))],
  ('1♥','2♠',5,lambda h:h.p==10,None),
  # herwaarderen na steun
- *[(s,b,3,None,None) for _,M,s in STEUN for b in('pas','3'+M,'4'+M)],*[(f'{s} > 3{M}',b,2,None,None) for m,M,s in STEUN for b in('pas','4'+M) if b!='pas' or m=='♣']]   # na 1♦ heeft openaar altijd een doubleton, dus nooit 12
+ *[(s,b,3,None,None) for _,M,s in STEUN for b in('pas','3'+M,'4'+M)],*[(f'{s} > 3{M}',b,2,None,None) for m,M,s in STEUN for b in('pas','4'+M) if b!='pas' or m=='♣'],   # na 1♦ heeft openaar altijd een doubleton, dus nooit 12
+ derde,
+ ('1♥ > 1♠','2♠',6,lambda h:max(h.D,h.C)>=4,None),('1♥ > 1♠','2♥',6,None,None),('1♥ > 1♠','3♥',6,None,None),*[('1♥ > 1♠','2'+m,3,lambda h:h.S==3,None) for m in '♣♦'],
+ ('1SA','3♦',5,lambda h:h.p==9,None),('1SA','3♥',5,lambda h:h.p==9,None),*[(f'1SA > {t} > 3{M}',b,2,None,None) for t,M in(('3♦','♥'),('3♥','♠')) for b in('4♣','4♦')],('1SA > 3♥ > 3♠','4♥',3,None,None),
+ ('2SA','3♠',4,lambda h:h.p>=8,'sa2'),('2SA > 3♠ > 4♣','4♥',5,None,'sa2'),('2SA > 3♠ > 4♣','pas',3,lambda h:h.p>=5,'sa2'),*[('2SA > 3♠ > 4♣ > 4SA',b,3,None,'sa2') for b in('5♣','5♦','5♥','5♠')]]
 if __name__=='__main__':
   from keuzes import stelsel
   bank.NAKIJK=True;S=stelsel();U=json.load(open('vragen.json'));U.pop('_bes',None)
   sl=lambda q:q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or []);had={sl(q) for l in U.values() for q in l};uit=[]
-  for na,b,n,f,cv in PLAN:
+  for stap in PLAN:
+    if callable(stap): stap();continue
+    na,b,n,f,cv=stap
     pre,rs=P[na][:2];seen=set();tel=k=0
     if f: P[na]=(lambda h,pre=pre,f=f:pre(h) and f(h),)+tuple(P[na][1:])
     ix=[i for i,r in enumerate(rs) if r[0]==b]
