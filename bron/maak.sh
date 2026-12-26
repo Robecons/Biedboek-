@@ -2,10 +2,12 @@
 # Bouwt de hele app opnieuw. Stopt bij de eerste fout.
 set -e
 cd "$(dirname "$0")"
+python3 keuzes.py   # met KEUZES=export.txt: ververst eerst keuzes.json
 python3 gen.py      # biedafspraken, open punten en besluiten
 python3 conv.py     # uitleg en voorbeeldhanden, getoetst aan de regels in bank.py
 python3 bank.py     # oefenvragen
 python3 tussen.py   # extra oefenvragen met een tussenbod van de tegenpartij
+python3 besloten.py # oefenvragen bij de keuzes van 26 december 2026
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 partij.py   # verdelingen om een hele bieding met partner te spelen
 python3 web.py      # zet alles in de hoofdmap en vernieuwt sw.js

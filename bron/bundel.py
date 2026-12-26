@@ -1,7 +1,8 @@
 # Oefenbundels per thema: verwijst per onderwerp naar bestaande vragen in vragen.json.
 # De indeling kijkt naar het biedverloop en het juiste bod van elke vraag, niet naar het lijstje waar de vraag in staat.
 import json,re
-V=json.load(open('vragen.json'));REC={(r['na'],r['bod']):r for r in json.load(open('biedsysteem.json'))}
+from keuzes import stelsel
+V=json.load(open('vragen.json'));REC={(r['na'],r['bod']):r for r in stelsel().values()}
 HP=dict(A=4,H=3,V=2,B=1)
 # Zelfde sleutel als vkey in app.js. Hieraan hangt ook de voortgang op het toestel: niet veranderen.
 def vid(v): return v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or [])
@@ -21,7 +22,8 @@ BUNDELS=[
  ('minor','Transfer naar ♣ en ♦','minor',of(r('1SA','2♠|2SA'),r('1SA > (2♠|2SA)'))),
  ('niemeijer','Niemeijer','niemeijer',of(r('[12]SA','3♣'),r('[12]SA > 3♣( > .*)?'))),
  ('sa2','Na onze 2SA-opening','sa2',r('2SA( > .*)?')),
- ('gewoon1sa','Geen conventie: passen of 3SA na 1SA',None,r('1SA','pas|3SA'))]),
+ ('tweehoog','Tweekleurenhand met manchekracht',None,of(r('1SA','3[♦♥]'),r('1SA > 3[♦♥]( > .*)?'))),
+ ('gewoon1sa','Geen conventie: passen of SA na 1SA',None,of(r('1SA','pas|[346]SA'),r('1SA > 4SA')))]),
 ('laag','Na onze opening in een lage kleur','Antwoorden op 1♣ en 1♦, en hoe het daarna verdergaat.',[
  ('walsh','Walsh','walsh',r('1♣',f'1[♦♥♠]')),
  ('inverted','Inverted minors','inverted',of(r('1♣','[23]♣'),r('1♦','[23]♦'))),
@@ -31,7 +33,8 @@ BUNDELS=[
  ('major','Major-verhogingen','major',of(r('1♥','[234]♥'),r('1♠','[234]♠'))),
  ('trial','Trial bids en het vervolg na een verhoging','major',r('(1♥ > 2♥|1♠ > 2♠)( > .*)?')),
  ('relay','2♣/2♦-relay','relay',r('1'+M,'2'+L)),
- ('gewoonhoog','Gewoon antwoord zonder fit',None,of(r('1♥','1♠|2♠|[123]SA|3'+L),r('1♠','2♥|[123]SA|3'+L)))]),
+ ('gewoonhoog','Gewoon antwoord zonder fit',None,of(r('1♥','1♠|2♠|[123]SA|3'+L),r('1♠','2♥|[123]SA|3'+L))),
+ ('na1s','Openaar na 1♥ – 1♠',None,r('1♥ > 1♠'))]),
 ('zonderfit','Verder bieden zonder gevonden fit','Na de herbieding van de openaar alsnog de beste speelsoort zoeken.',[
  ('twoway','Two-way checkback','twoway',r(f'1{L} > 1{M} > 1SA( > .*)?')),
  ('checkback2','Checkback na 2SA','checkback2',r(f'1{L} > 1{M} > 2SA( > .*)?')),

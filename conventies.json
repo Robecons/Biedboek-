@@ -4,7 +4,7 @@
   "groep": "Na onze SA-opening",
   "naam": "Stayman",
   "kort": "Zoeken naar een 4-4 fit in ♥ of ♠.",
-  "uitleg": "Met een 4-4 fit in ♥ of ♠ speelt de manche vaak beter dan 3SA. Daarom vraag je eerst of openaar een hoge kleur heeft.\n\nJullie gebruiken 2♣ ook als omweg om te inviteren, omdat een directe 2SA de transfer voor ♦ is. Daardoor weet openaar na 2♣ nog niet zeker of je een vierkaart hoog hebt.\n\nGarbage Stayman is de noodrem: met een zwakke 4-4-4-1 speel je liever een kleur dan 1SA.",
+  "uitleg": "Met een 4-4 fit in ♥ of ♠ speelt de manche vaak beter dan 3SA. Daarom vraag je eerst of openaar een hoge kleur heeft.\n\nJullie gebruiken 2♣ ook als omweg om te inviteren, omdat een directe 2SA de transfer voor ♦ is. Daardoor weet openaar na 2♣ nog niet zeker of je een vierkaart hoog hebt.\n\nGarbage Stayman is de noodrem: met een zwakke 4-4-4-1 met een singleton ♣ speel je liever een kleur dan 1SA.\n\nMet 5-4 in ♥ en ♠ begin je t/m 9 pt. ook met 2♣. Na 2♦ bied je dan je vijfkaart: 2♥/2♠ met 0-7 pt., 3♥/3♠ met 8-9 pt. Vanaf 10 pt. bied je direct 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠).",
   "stap": [
    {
     "na": "1SA",
@@ -54,8 +54,7 @@
      "7"
     ],
     "bod": "2♣",
-    "waarom": "Zwakke 4441: Garbage Stayman. Na 2♦, 2♥ of 2♠ pas je.",
-    "open": "4441"
+    "waarom": "Zwakke 4441: Garbage Stayman. Na 2♦, 2♥ of 2♠ pas je."
    },
    {
     "na": "1SA > 2♣ > 2♥",
@@ -78,6 +77,28 @@
     ],
     "bod": "3♥",
     "waarom": "Fit in ♥ en 8-9 pt.: inviteren."
+   },
+   {
+    "na": "1SA",
+    "h": [
+     "HB974",
+     "AV63",
+     "85",
+     "72"
+    ],
+    "bod": "3♥",
+    "waarom": "5 krt. ♠ en 4 krt. ♥ met 10 pt.: 3♥. Na 3♠ van openaar bied je 3SA."
+   },
+   {
+    "na": "1SA > 2♣ > 2♦",
+    "h": [
+     "HB974",
+     "A863",
+     "85",
+     "72"
+    ],
+    "bod": "3♠",
+    "waarom": "5 krt. ♠, 4 krt. ♥ en 8-9 pt.: inviteren in je vijfkaart."
    },
    {
     "na": "1SA > 2♣ > 2♦",
@@ -229,7 +250,7 @@
   "groep": "Na onze SA-opening",
   "naam": "Niemeijer",
   "kort": "Sterk vragen naar 4- én 5-kaarten hoog.",
-  "uitleg": "Je hebt genoeg voor de manche en zoekt de beste. Anders dan bij Stayman hoor je ook meteen of openaar een vijfkaart hoog heeft.\n\nNa 3♦ bied je de hoge kleur die je níet hebt. Zo wordt openaar leider in de fit.",
+  "uitleg": "Je hebt genoeg voor de manche en zoekt de beste. Anders dan bij Stayman hoor je ook meteen of openaar een vijfkaart hoog heeft.\n\nNa 3♦ bied je de hoge kleur die je níet hebt. Zo wordt openaar leider in de fit.\n\nMet 5-4 in ♥ en ♠ gebruik je Niemeijer niet: dan bied je 3♦ of 3♥.",
   "stap": [
    {
     "na": "1SA",
@@ -302,7 +323,7 @@
   "groep": "Na onze SA-opening",
   "naam": "Na onze 2SA-opening",
   "kort": "Weinig ruimte, dus elk bod telt.",
-  "uitleg": "Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.",
+  "uitleg": "Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.\n\nMet een 6-kaart en sleminteresse (vanaf 8 pt.) gebruik je een transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ begin je met 3♠. Openaar biedt verplicht 4♣ en daarna betekent 4♥: 6-kaart ♣ met sleminteresse. Dat zegt niets over ♥. Openaar biedt 5♣ met een minimum; met een maximum vraagt hij azen met 4SA of biedt hij 6♣. Wil je zelf al naar slem, dan vraag je na 4♣ azen met 4SA.",
   "stap": [
    {
     "na": "2SA"
@@ -315,6 +336,9 @@
    },
    {
     "na": "2SA > 3♠"
+   },
+   {
+    "na": "2SA > 3♠ > 4♣"
    }
   ],
   "vb": [
@@ -350,6 +374,17 @@
     ],
     "bod": "3SA",
     "waarom": "Precies 5 krt. ♠ en 4 krt. ♥."
+   },
+   {
+    "na": "2SA",
+    "h": [
+     "84",
+     "AHT964",
+     "V73",
+     "52"
+    ],
+    "bod": "4♦",
+    "waarom": "6 krt. ♥ en 8+ pt.: sleminteresse. 4♦ is de transfer voor ♥."
    }
   ]
  },
@@ -810,7 +845,7 @@
   "groep": "Onze zwakke en sterke openingen",
   "naam": "2♦ Multi",
   "kort": "Zwakke zeskaart hoog, of een sterke hand.",
-  "uitleg": "Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.",
+  "uitleg": "Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.\n\nWat bied je op 2♦?\n• 2♥: t/m 11 pt., of t/m 14 pt. zonder steun in ♥\n• 2♠: 12-14 pt. met minstens 3 krt. ♥\n• 2SA: vanaf 15 pt.",
   "stap": [
    {
     "na": "",
@@ -874,7 +909,18 @@
      "B762"
     ],
     "bod": "2♥",
-    "waarom": "0-14 pt.: vraag welke hoge kleur het is."
+    "waarom": "Geen 3 krt. ♥ en minder dan 15 pt.: vraag welke hoge kleur het is."
+   },
+   {
+    "na": "2♦",
+    "h": [
+     "84",
+     "HV5",
+     "AB93",
+     "VT62"
+    ],
+    "bod": "2♠",
+    "waarom": "12 pt. met 3 krt. ♥: 2♠. Heeft partner ♥, dan is de manche kansrijk."
    },
    {
     "na": "2♦ > 2♥",
@@ -1561,7 +1607,7 @@
   "groep": "Slem en uitkomen",
   "naam": "Azen vragen bij SA",
   "kort": "4SA zonder troefkleur.",
-  "uitleg": "Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.",
+  "uitleg": "Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.\n\nUitzondering: direct na onze 1SA vraagt 4SA geen azen. Dan nodigt het met 16-17 pt. uit voor 6SA. Met 15 pt. bied je 3SA, met 18 pt. of meer direct 6SA.",
   "stap": [
    {
     "na": "4SA (in SA)"

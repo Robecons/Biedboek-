@@ -1,0 +1,75 @@
+# Oefenvragen (lijst _bes in vragen.json) en regels bij de keuzes van 26 december 2026.
+# Een eigen bestand met een eigen startgetal: zo blijven alle andere vragen en hun sleutels gelijk.
+# Wie dit bestand importeert, krijgt de regels ook in bank.P. tussen.py doet dat bewust niet, om dezelfde reden.
+import json,random,re
+import bank
+from bank import P,VOL,pos,maak,sa1,no4,M4,HP
+bank.openhand=lambda na,h:False   # 5-4 en 4-4-4-1 na 1SA zijn besloten
+P.update(VOL)
+random.seed(20261227)
+def anders(na,f,*rs,pre=None):   # regel van een bod vervangen (f(bod, uitleg)) en nieuwe regels toevoegen
+  e=P[na];P[na]=(pre or e[0],tuple(r for r in e[1] if not f(r[0],r[2] if isinstance(r[2],str) else ''))+rs)+tuple(e[2:])
+h54=lambda h:sorted((h.S,h.H))==[4,5]
+vlak=lambda h:h.bal and no4(h)
+anders('1SA',lambda b,w:b=='3SA' or w.startswith('5-4 in de'),
+ ('2♣',lambda h:h54(h) and h.p<=9,'5-4 in ♥ en ♠ en hooguit 9 pt.: eerst 2♣. Vanaf 10 pt. bied je 3♦ of 3♥.'),
+ ('3SA',lambda h:no4(h) and 11<=h.p<=15 and max(h.l)<6,'11-15 pt. zonder vierkaart hoog: gewoon 3SA.'),
+ ('4SA',lambda h:vlak(h) and 16<=h.p<=17,'Vlak met 16-17 pt.: 4SA nodigt uit voor 6SA. Het vraagt geen azen.'),
+ ('6SA',lambda h:vlak(h) and 18<=h.p<=21,'Vlak met 18+ pt.: samen heb je minstens 32 pt., dus 6SA.'),
+ pre=lambda h:h.p<=21 and sum(x>=5 for x in h.l)<=1 and max(h.l)<=7)
+b2=lambda h:P['1SA'][0](h) and [r[0] for r in P['1SA'][1] if r[1](h)]==['2♣']
+anders('1SA > 2♣ > 2♦',lambda b,w:b in('3♥','3♠'),*[('3'+M,lambda h,M=M:h54(h) and h.n(M)==5 and 8<=h.p<=9,f'8-9 pt. met 5 krt. {M} en 4 krt. in de andere hoge kleur: inviterend.') for M in '♥♠'],pre=b2)
+for M in '♥♠': P['1SA > 2♣ > 2'+M]=(b2,)+tuple(P['1SA > 2♣ > 2'+M][1:])
+for t,M,o in(('3♦','♥','♠'),('3♥','♠','♥')):
+  pos(f'1SA > {t}',sa1,('3'+M,lambda h:True,'Verplicht: je biedt de volgende kleur.'))
+  pos(f'1SA > {t} > 3{M}',lambda h,M=M:h.n(M)==5 and 10<=h.p<=14,
+   ('3SA',lambda h,o=o:h.n(o)==4,f'5 krt. {M} en 4 krt. {o} met 10+ pt.: 3SA maakt je verdeling bekend.'),
+   *[('4'+m,lambda h,m=m:h.n(m)==5,f'5 krt. {M} en 5 krt. {m}: die tweede kleur bied je nu.') for m in '♣♦'],
+   *([('4♥',lambda h:h.H==5,'5-5 in ♥ en ♠: na 3♥ en 3♠ bied je 4♥.')] if M=='♠' else []))
+pos('1SA > 4SA',sa1,('pas',lambda h:h.p<=15,'14-15 pt. is een minimum: passen.'),('6SA',lambda h:h.p>=16,'16-17 pt. is een maximum: 6SA.'))
+bank.slemtransfers();e=P['2SA'];P['2SA']=(lambda h:h.p<=11 and sum(x>=5 for x in h.l)<=1 and (h.p<=9 or bank.slem6(h)),)+tuple(e[1:])
+# ---------- openaar na 1♥ - 1♠. Met 3 krt. ♠ én een tweede kleur passen 2♠ en 2♣/2♦ allebei: geen vraag
+tk=lambda h,m:h.n(m)>=4 and h.n(m)>h.n('♦' if m=='♣' else '♣') and h.S<3
+pos('1♥ > 1♠',lambda h:h.p>=12 and 5<=h.H<=6 and h.H>h.S and h.H>=max(h.l) and not sa1(h) and not(h.S>=3 and max(h.D,h.C)>=4),
+ ('1SA',lambda h:h.H==5 and h.bal and h.S<=2 and max(h.D,h.C)<4 and h.p<=13,'12-13 pt., vlak, hooguit 2 krt. ♠ en geen tweede kleur: 1SA.'),
+ ('2♠',lambda h:h.H==5 and 3<=h.S<=4 and h.p<=14,lambda h:f'{h.S} krt. ♠ en 12-14 pt.: 2♠ laat de steun en je minimum zien.'),
+ ('3♠',lambda h:h.S==4 and 15<=h.p<=17,'4 krt. ♠ en 15-17 pt.: steunen met een sprong.'),
+ ('4♠',lambda h:h.S==4 and 18<=h.p<=19,'4 krt. ♠ en 18-19 pt.: direct de manche.'),
+ *[('2'+m,lambda h,m=m:tk(h,m) and h.p<=17,f'5+ krt. ♥ en 4+ krt. {m} met 12-17 pt.: je tweede kleur.') for m in '♣♦'],
+ *[('3'+m,lambda h,m=m:tk(h,m) and 18<=h.p<=19,f'5+ krt. ♥ en 4+ krt. {m} met 18-19 pt.: je tweede kleur met een sprong, mancheforcing.') for m in '♣♦'])
+# (biedverloop, bod, aantal, alleen handen die hieraan voldoen, conventie waar de vraag bij meetelt)
+PLAN=[*[('2SA',b,5,None,'sa2') for b in('4♣','4♦','4♥')],('1SA','2♣',8,h54,'stayman'),('1SA','3♦',5,None,None),('1SA','3♥',5,None,None),('1SA','3SA',4,lambda h:h.p==15,None),('1SA','4SA',5,None,None),('1SA','6SA',5,None,None),
+ *[('1SA > 2♣ > 2♦',b,4,h54,'stayman') for b in('2♥','2♠','3♥','3♠')],
+ *[(f'1SA > {t} > 3{M}','3SA',4,None,None) for t,M in(('3♦','♥'),('3♥','♠'))],
+ ('1SA > 4SA','pas',5,None,None),('1SA > 4SA','6SA',5,None,None),
+ *[('1♥ > 1♠',b,n,None,None) for b,n in(('1SA',6),('2♠',8),('3♠',5),('4♠',5),('2♣',5),('2♦',5),('3♣',4),('3♦',4))]]
+if __name__=='__main__':
+  from keuzes import stelsel
+  bank.NAKIJK=True;S=stelsel();U=json.load(open('vragen.json'));U.pop('_bes',None)
+  sl=lambda q:q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or []);had={sl(q) for l in U.values() for q in l};uit=[]
+  for na,b,n,f,cv in PLAN:
+    pre,rs=P[na][:2];seen=set();tel=k=0
+    if f: P[na]=(lambda h,pre=pre,f=f:pre(h) and f(h),)+tuple(P[na][1:])
+    ix=[i for i,r in enumerate(rs) if r[0]==b]
+    while tel<n:
+      assert ix,('geen hand',na,b)
+      # bij de verkeerde vergelijkingshand mag de beperking f niet meetellen, daarom pas daarna zoeken
+      q=maak(na,ix[k%len(ix)],seen,400000);k+=1
+      if not q: ix.pop((k-1)%len(ix));continue
+      if sl(q) in had: continue
+      P_=P[na];P[na]=(pre,)+tuple(P_[1:]);q.pop('anders',None);h=bank.Hd(q['h']);assert bank.een(na,h)==b,(na,b,q['h'])
+      z=bank.anders(na,h,b);P[na]=P_
+      if z:
+        q['anders']=z
+        if z['bod'] not in q['o']:
+          for i in range(len(q['o'])):
+            if q['o'][i]!=b: q['o'][i]=z['bod'];break
+          q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
+      r=S[na+' > '+b];m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'] or '');p=h.p
+      assert not r.get('voorstel') and not r.get('vraag') and not (r.get('vs') or {}).get('pt'),('open',na,b)
+      assert not m or int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])),('buiten',na,b,p,r['pt'])
+      assert b in q['o'] and len(set(q['o']))==len(q['o'])>=2,q
+      if cv: q['cv']=cv
+      uit.append(q);tel+=1
+    P[na]=(pre,)+tuple(P[na][1:])
+  U['_bes']=uit;json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'));print(len(uit),'vragen bij de keuzes van 26 december')
