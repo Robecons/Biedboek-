@@ -20,7 +20,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met opslag op het toestel, delen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt hele biedingen met partner, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt hele biedingen met partner, `melden.py` controleert de meldingen in beide versies, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
 
 ## Twee versies
 
@@ -59,6 +59,15 @@ Na een serie handen kan iemand een link delen. Alles zit achter het hekje van di
 
 - Een hand wordt herkend aan `vkey`, een antwoord aan de tekst van de keuze. Verandert een vraag in `bank.py`, dan valt die hand weg uit oude links; de app meldt dat.
 - Links gaan altijd naar de web-app, ook vanuit de Claude-versie, omdat claude.ai geen gegevens achter het hekje doorgeeft. Een link plakken kan in beide versies.
+
+## Melden dat iets niet klopt
+
+Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". De app maakt dan een bericht dat de gebruiker zelf verstuurt.
+
+- Er wordt niets online bewaard en niets gewijzigd. Een melding is een signaal: alleen de beheerder voert wijzigingen door, via dit project.
+- Er staan geen naam, nummer of adres in de app. De gebruiker kiest zelf de ontvanger.
+- `Code` in een melding: bij een oefenvraag `code(vkey(v),5)`, bij een hele bieding `pcode(d)`. Daarmee vind je de vraag of verdeling terug in `vragen.json` of `partijen.json`.
+- In de Claude-versie mag alleen wie bewerkrechten heeft opslaan (databaseregels voor `bids` en `voorbeelden`: schrijven vanaf `admin`). In de web-app blijven eigen keuzes op het toestel; de melding zegt het erbij als die er zijn.
 
 ## Met of zonder tussenbiedingen
 
