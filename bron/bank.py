@@ -373,6 +373,7 @@ def een(na,h):
   ok={r[0] for r in e[1] if r[1](h)}
   return ok.pop() if len(ok)==1 else None
 LB=lambda s,k:SU[s]+('10' if k=='T' else k)
+HERW={'2♦ > 2♠':hwm}   # biedverlopen waarin je punten na herwaardering telt
 def anders(na,h,bod):
   best=[]
   for s in range(4):
@@ -380,7 +381,7 @@ def anders(na,h,bod):
       for n in RK:
         if n in h.h[s] or HP.get(n,0)==HP.get(k,0): continue
         g=[list(x) for x in h.h];g[s][i]=n;x=Hd([''.join(sorted(y,key=RK.index)) for y in g]);b=een(na,x)
-        if b and b!=bod: best.append((abs(x.p-h.p),random.random(),b,f'Had je {LB(s,n)} in plaats van {LB(s,k)}, dus {hwm(x)} pt. na herwaardering, dan was het {b}.' if na=='2♦ > 2♠' and hwm(x)!=x.p else f'Had je {LB(s,n)} in plaats van {LB(s,k)}, dus {x.p} pt., dan was het {b}.'))
+        if b and b!=bod: best.append((abs(x.p-h.p),random.random(),b,f'Had je {LB(s,n)} in plaats van {LB(s,k)}, dus {HERW[na](x)} pt. na herwaardering, dan was het {b}.' if na in HERW and HERW[na](x)!=x.p else f'Had je {LB(s,n)} in plaats van {LB(s,k)}, dus {x.p} pt., dan was het {b}.'))
     kl=[k for k in h.h[s] if k not in HP]
     if kl:
       for t in range(4):
