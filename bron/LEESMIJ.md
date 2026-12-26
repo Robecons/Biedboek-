@@ -64,7 +64,7 @@ De instelling bovenaan bij Oefenen (Allebei, Zonder, Met) staat op het toestel, 
 
 Hier ontbreekt een afspraak, dus er zijn geen vragen over:
 
-- steun voor 1♣/1♦ na een volgbod op 1-niveau of 1♦ - (2♣), nu inverted minors vervallen
+- steun voor 1♦ na 1♦ - (2♣), nu inverted minors vervallen. Op 1-niveau is het besloten: 2 is 6-10 pt., 3 is 11-12 pt.
 - pas en SA-biedingen na 1♣/1♦ en een volgbod op 1-niveau
 - 1SA - (dbl) met 8-9 pt.: redoublet voor straf, of de gewone antwoorden (system on)
 - 1♠ - (2♥) met fit: 2♠ is gewoon 6-10 pt. en 3♠ is 8-11 pt.

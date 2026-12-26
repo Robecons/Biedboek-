@@ -28,6 +28,7 @@ def regel(r):
   if t.startswith('Reverse'): return x(R1,'',None,NAT)
   if 'ancheforcing' in t and 'óf' not in t and 'niet' not in t.lower(): return x(MF,'',None,K if b=='cuebid' else NAT,'15+')
   if t.startswith(('Support',)): return x(R1,'Toont 3 krt. steun; partner kiest het contract.',None,K,'Elke kracht')
+  if 'Inverted minors gelden hier niet' in t: return x(NF,f'Begrensd op {pt.split("-")[-1]} pt.; openaar mag passen.',None,NAT)
   # wij openen, zonder tussenbod
   if not zijo and not tb:
     if o=='1♥' and d==1 or o=='1♠' and d==1:

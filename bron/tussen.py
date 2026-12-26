@@ -104,11 +104,11 @@ for o in '♣♦♥♠':
   L+=[('2'+s,lambda h,s=s,o=o,bij=bij:h.p<=16 and bij(h)==[s] and h.n(o)==5,f'5 krt. {o} en 4 krt. {s} met 11-17 pt.') for s in lo]
   pos(f'1{o} > pas-pas-(dbl)',lambda h,o=o,lang=lang:h.p>=12 and h.n(o)>=lang and h.n(o)==max(h.l) and h.l.count(h.n(o))==1 and not sa(h) and max(h.S if o!='♠' else 0,h.H if o!='♥' else 0)<=4,*L)
 NIEUW=[na for na in P if na in ALS or na in CV or re.fullmatch(r'1[♥♠] > \((1♠|2[♣♦♥])\)|1. > \(1SA\)|1♣ > 1♦ > \(1.\)|1. > pas-pas-\(dbl\)',na)]
-def maaklijst(n=4):
+def maaklijst(n=4,alleen={}):
   out=[];leeg=[]
   for na in NIEUW:
     seen=set()
-    for b in dict.fromkeys(r[0] for r in P[na][1]):
+    for b in alleen.get(na) or dict.fromkeys(r[0] for r in P[na][1]):
       ix=[i for i,r in enumerate(P[na][1]) if r[0]==b];k=tel=0
       while tel<n and ix:
         q=maak(na,ix[k%len(ix)],seen,150000)
@@ -127,6 +127,18 @@ def maaklijst(n=4):
         out.append(q)
       if not tel: leeg.append((na,b))
   print(len(out),'vragen met tussenbod erbij; zonder vraag:',leeg);return out
+# ---------- steun voor 1♣/1♦ na een volgbod op 1-niveau. Met een eigen startgetal, zodat de vragen hierboven gelijk blijven
+def steunlaag():
+  global NIEUW
+  random.seed(20261227);NIEUW=[];doel={}
+  for m,X in(('♣','♦'),('♣','♥'),('♣','♠'),('♦','♥'),('♦','♠')):
+    na=f'1{m} > (1{X})';oud,rs=P[na][0],P[na][1];n=5 if m=='♣' else 4;an=[s for s in '♣♦♥♠' if s not in(m,X)]
+    fit=lambda h,m=m,X=X,n=n,an=an:n<=h.n(m)<=6 and h.nost(X) and h.n(X)<5 and all(h.n(s)<(4 if s in '♥♠' else 5) for s in an)
+    P[na]=(lambda h,oud=oud,fit=fit:oud(h) or fit(h),tuple(rs)+(
+      ('2'+m,lambda h,fit=fit:fit(h) and 6<=h.p<=10,f'Steun in {m} en 6-10 pt.: de enkele verhoging. Na een volgbod gelden inverted minors niet.'),
+      ('3'+m,lambda h,fit=fit:fit(h) and 11<=h.p<=12,f'Steun in {m} en 11-12 pt.: de sprong. Na een volgbod gelden inverted minors niet.')))
+    CV[na]={'2'+m:'inverted','3'+m:'inverted'};NIEUW.append(na);doel[na]=('2'+m,'3'+m)
+  return maaklijst(6,doel)
 # RKC met een tussenbod: DOPI en ROPI. Alleen handen met 0, 1, 3 of 4 keycards; daarboven gelden de gewone stappen
 def dopi():
   L=[];seen=set();doel=['dbl','pas','rdbl','pas']*5
@@ -140,5 +152,5 @@ def dopi():
   return L
 if __name__=='__main__':
   U=json.load(open('vragen.json'));U.pop('_tb',None);sl=lambda q:q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or []);had={sl(q) for l in U.values() for q in l}
-  U['_tb']=[q for q in maaklijst()+dopi() if sl(q) not in had]
+  U['_tb']=[q for q in maaklijst()+dopi()+steunlaag() if sl(q) not in had]
   json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'))

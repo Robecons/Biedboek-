@@ -4,7 +4,7 @@ BESLUITEN=[
 ('Na 1SA',['Invite met 8 goede of 9 pt. zonder 4 krt. hoog: 2♣ en daarna 2SA. 1SA - 2SA is alleen de transfer voor ♦.','1SA - 2♣ - 2♥ - 2♠ is 8-9 pt. met 4 krt. ♠. Openaar: pas of 4♠ met 4 krt. ♠, 2SA of 3SA zonder.','10+ pt. met een 4 krt. hoog: altijd 3♣. 2♣ is hooguit 9 pt.','1SA - 3SA is 10-14 pt.']),
 ('Openingen en herbiedingen',['Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.','Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.','Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.','1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.','Antwoorden op Checkback na 2SA vastgelegd.','1♦ - 3♦ belooft 4+ krt. ♦.','1♥ - 1♠ is één ronde forcing: openaar biedt altijd nog een keer.','1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.','1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.','7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠.']),
 ('Na 2SA, 2♣ en Multi',['2SA - 3♠ is zwak met lange ♣/♦.','2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.','2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.','2♦ - 2♠ met ♥: 3♥ met 9-10 pt., 4♥ vanaf 11 pt., na herwaardering. Een singleton telt 2 pt. en een renonce 3 pt.; de zesde kaart telt niet mee.']),
-('Zij bieden tussen',['1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.','1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.','Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.','1♣ - 1♦ - (1♥): 4 krt. ♠ is 1♠. Doublet heeft geen betekenis.']),
+('Zij bieden tussen',['Na een volgbod op 1-niveau op 1♣ of 1♦ is de enkele verhoging 6-10 pt. en de sprong 11-12 pt. Inverted minors gelden dan niet.','1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.','1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.','Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.','1♣ - 1♦ - (1♥): 4 krt. ♠ is 1♠. Doublet heeft geen betekenis.']),
 ('Zij openen',['(1♥) - doublet - (2♥) - doublet: 8+ pt., partner kiest een kleur.','Informatiedoublet is 11-15 pt.','(1♥) - 2♥ blijft 6-10 pt. en (1♠) - 2♠ blijft 8-11 pt.','Muiderberg: precies 5 krt. hoog en minstens 4 krt. laag.','Tegen Multi: 3♥/3♠ is een 6 krt. met 12-15 pt.']),
 ('Correcties in de tekst',['2♠ - 2SA - 3SA: "geen 3 krt. ♠" is "geen 3 krt. ♥" geworden.','2♥/♠ - 2SA - 4♥/♠ is vervallen: die hand opent 2♦.','Two-way checkback: de 13+ pt. hoort bij partner, niet bij openaar.','Two-way checkback: 2♣ is altijd 11-12 pt., ook met een 5-5. Eerder stond hier ten onrechte "t/m 12".','Na 1SA van openaar: met 6-10 pt. en een 5 krt. bied je gewoon 2 in je kleur, om te spelen.'])]
 rang=lambda b:(lambda m:int(m[1])*5+['♣','♦','♥','♠','SA'].index(m[2]) if m else (0 if re.match(r'pas|r?dbl',b) else 99))(re.match(r'([1-7])(♣|♦|♥|♠|SA)$',b))
@@ -78,6 +78,10 @@ def besluit(rows):
   z('1♣ > (1♦)','dbl','6+','4 krt. ♥ en/of ♠.')
   for M in '♥♠': z('1♣ > (1♦)','1'+M,None,f'5+ krt. {M}.')
   z('1♥ > (2♠)','3♥')
+  # steun na een volgbod op 1-niveau: gewoon in plaats van inverted (besloten op 26 december 2026)
+  for m,v in (('♣','♦'),('♣','♥'),('♣','♠'),('♦','♥'),('♦','♠')):
+    n='5+' if m=='♣' else '4+'
+    nieuw(f'1{m} > (1{v})','2'+m,'6-10',f'Steun: {n} krt. {m}. Inverted minors gelden hier niet.');nieuw(f'1{m} > (1{v})','3'+m,'11-12',f'Steun: {n} krt. {m}. Inverted minors gelden hier niet.')
   for o,v in (('1♥','2♣'),('1♥','2♦'),('1♠','2♣'),('1♠','2♦'),('1♠','2♥')): z(f'{o} > ({v})','2SA',None,'Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod.')
   weg('1♣ > 1♦ > (1♥)','dbl')
   # zij openen

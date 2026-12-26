@@ -54,7 +54,7 @@ c('sa2',G,'Na onze 2SA-opening','Weinig ruimte, dus elk bod telt.','Openaar heef
  ('2SA','HB974 V863 85 T2','3SA',6,'5422','Precies 5 krt. ♠ en 4 krt. ♥.'),
  ('2SA','84 AHT964 V73 52','4♦',9,'2632','6 krt. ♥ en 8+ pt.: sleminteresse. 4♦ is de transfer voor ♥.')])
 G='Na onze opening van 1 in een kleur'
-c('inverted',G,'Inverted minors','Steun in ♣ of ♦: laag is sterk, hoog is zwak.','Na 1♣ of 1♦ is de enkele verhoging 11-12 pt. en de sprong naar 3 juist 0-5 pt. Beide ontkennen een vierkaart hoog. Na een doublet blijft dit gelden, na een ander tussenbod niet.',
+c('inverted',G,'Inverted minors','Steun in ♣ of ♦: laag is sterk, hoog is zwak.','Na 1♣ of 1♦ is de enkele verhoging 11-12 pt. en de sprong naar 3 juist 0-5 pt. Beide ontkennen een vierkaart hoog. Na een doublet blijft dit gelden, na een ander tussenbod niet. Volgen zij op 1-niveau, dan is de enkele verhoging gewoon 6-10 pt. en de sprong 11-12 pt.',
  ['1♣ :: 2♣ 3♣ 1SA','1♣ > 2♣','1♦ :: 2♦ 3♦','1♦ > 2♦'],[
  ('1♣','85 A73 H6 HB9842','2♣',11,'2326','11 pt., 6 krt. ♣ en geen vierkaart hoog.'),
  ('1♦','94 863 HT8652 97','3♦',3,'2362','Zwak met lange steun: maak het de tegenpartij lastig.'),
