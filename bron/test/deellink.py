@@ -1,8 +1,8 @@
 # Draai vanuit de map bron, na sh maak.sh: oefenen, link delen, meespelen en vergelijken
 import subprocess,time,json
 from playwright.sync_api import sync_playwright as P
-U='http://localhost:8125/'
-srv=subprocess.Popen(['python3','-m','http.server','8125','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
+U='http://localhost:8126/'
+srv=subprocess.Popen(['python3','-m','http.server','8126','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 try:
  with P() as p:
   b=p.chromium.launch()
@@ -35,11 +35,11 @@ try:
   # link openen terwijl de app al openstaat
   A.evaluate('u=>{location.hash=u.split("#")[1]}',la);A.wait_for_timeout(200);assert 'wil met je vergelijken' in A.inner_text('main')
   # alle onderwerpen: de link geeft precies dezelfde handen terug
-  C=speler();start(C);C.click('#tab2');ids=C.evaluate("[...document.querySelectorAll('[data-a=oefc]')].map(x=>x.dataset.k)")
+  C=speler();start(C);C.click('#tab2');ids=C.evaluate("[...document.querySelectorAll('[data-a=vb][data-k^=\"b:\"]')].map(x=>x.dataset.k)");C.click('[data-a=od][data-k="1"]');ids+=C.evaluate("[...document.querySelectorAll('[data-a=oefc]')].map(x=>x.dataset.k)")
   D=speler();start(D)
   for i in ids:
     C.evaluate("k=>{const x=document.createElement('button');x.dataset.a='vb';x.dataset.k=k;document.body.append(x);x.click();x.remove()}",i);r=ronde(C,lambda n,j:j%n);C.fill('#bijnaam','C');C.click('[data-a=deel]');C.wait_for_selector('#deellink');u=C.input_value('#deellink')
-    D.click('#tab2');D.click('#tab2') if not D.locator('#plak').count() else None;D.fill('#plak',u);D.click('#plakf button');D.click('[data-a=speelmee]');q=ronde(D,lambda n,j:j%n);assert q==r,(i,q,r);assert f'{len(r)} van {len(r)}' in D.inner_text('main');smal(D,i);D.click('[data-a=klaar]')
+    D.click('#tab2');D.click('#tab2') if not D.locator('#plak').count() else None;D.fill('#plak',u);D.click('#plakf button');D.click('[data-a=speelmee]');assert not i.startswith('b:') or 'conventie' not in D.inner_text('main').lower();q=ronde(D,lambda n,j:j%n);assert q==r,(i,q,r);assert f'{len(r)} van {len(r)}' in D.inner_text('main');smal(D,i);D.click('[data-a=klaar]')
     C.click('[data-a=klaar]')
   print(len(ids),'onderwerpen heen en terug goed');assert not A.fouten+B.fouten+C.fouten+D.fouten,A.fouten+B.fouten+C.fouten+D.fouten
 finally: srv.kill()

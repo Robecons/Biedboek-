@@ -14,7 +14,7 @@ ff=''.join(f"@font-face{{font-family:{n};font-weight:{w};font-display:swap;src:u
 h=h.replace('<style>\n','<style>\n'+ff,1).replace('<script src="app.js"></script>','<script src="web.js"></script>\n<script src="app.js"></script>')
 assert 'googleapis' not in h and 'claude' not in h.lower()
 open(W+'index.html','w').write(h)
-for f in 'biedsysteem conventies besluiten open vragen'.split(): shutil.copy(f+'.json',W)
+for f in 'biedsysteem conventies besluiten open vragen bundels'.split(): shutil.copy(f+'.json',W)
 if os.environ.get('KEUZES'):  # export van de collectie bids uit de Claude-versie, een JSON-object per regel
   L=[json.loads(l) for l in open(os.environ['KEUZES']) if l.strip().startswith('{')];D=[x for x in L if 'data' in x]
   json.dump({'soort':'biedboek-keuzes','docs':{'bids/'+x['id']:x['data'] for x in D}},open(W+'keuzes.json','w'),ensure_ascii=False,indent=1);print(len(D),'keuzes')
