@@ -13,6 +13,7 @@ def plek(v): return v['als'] if 'als' in v and (v['na'],v['bod']) not in REC els
 def r(na,bod='.*'):  # vraag past als het biedverloop en het juiste bod allebei passen
   a,b=re.compile(na),re.compile(bod);return lambda v:not v.get('kop') and bool(a.fullmatch(plek(v)) and b.fullmatch(v['bod']))
 def kop(k,t=''): return lambda v:v.get('kop')==k and t in v['tekst']
+steunlaag=lambda v:of(r(rf'1♣ > \(1{K}\)','[23]♣'),r(rf'1♦ > \(1{K}\)','[23]♦'))(v)
 def of(*f): return lambda v:any(g(v) for g in f)
 # id, titel, omschrijving, onderwerpen: (id, naam na het antwoord, conventie voor de uitleg of None, regel)
 BUNDELS=[
@@ -45,7 +46,8 @@ BUNDELS=[
  ('strict','Strict 5 M+','strict',of(r('','2'+M),r(f'2{M}( > .*)?'))),
  ('gewoonopen','Geen 2-opening: 1♥, 1♠, 3♥ of pas',None,r('','[13][♥♠]|pas'))]),
 ('tussen','Zij bieden tussen','Wij openen en de tegenpartij mengt zich erin.',[
- ('negatief','Negatief doublet of een eigen kleur','negatief',r(rf'1{L} > \((1{K}|2♣)\)')),
+ ('negatief','Negatief doublet of een eigen kleur','negatief',lambda v:r(rf'1{L} > \((1{K}|2♣)\)')(v) and not steunlaag(v)),
+ ('steunlaag','Steun voor onze lage kleur','inverted',lambda v:steunlaag(v)),
  ('support','Supportdoublet of een ander bod','support',r(rf'1{L} > 1{M} > \(.*\)')),
  ('leb1sa','Lebensohl na 1SA','leb1sa',r(r'1SA > \(.*\)( > .*)?')),
  ('leb1k','Lebensohl na 1 in een kleur','leb1k',of(r(rf'1♣ > \(2[♦♥♠]\)( > .*)?'),r(rf'1[♦♥] > \(2♠\)( > .*)?|1♦ > \(2♥\)( > .*)?'))),

@@ -37,6 +37,7 @@
   {
    "groep": "Zij bieden tussen",
    "punten": [
+    "Na een volgbod op 1-niveau op 1♣ of 1♦ is de enkele verhoging 6-10 pt. en de sprong 11-12 pt. Inverted minors gelden dan niet.",
     "1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.",
     "1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.",
     "Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.",
@@ -481,6 +482,16 @@
    "nu": "8-9 pt. Inviterend met 4 krt. ♠, geen fit in ♥. Openaar kiest ♠ of SA."
   },
   {
+   "k": "1♣ > (1♠) > 2♣",
+   "was": "",
+   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♦ > (1♠) > 2♦",
+   "was": "",
+   "nu": "6-10 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet."
+  },
+  {
    "k": "1SA > 2♣ > 2♦ > 2SA > pas",
    "was": "",
    "nu": "14-16 pt. Minimum."
@@ -634,6 +645,46 @@
    "k": "2♦ > 2♠ > 4♥",
    "was": "",
    "nu": "11+ pt. Maximum met 6 krt. ♥, na herwaardering: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee."
+  },
+  {
+   "k": "1♣ > (1♦) > 2♣",
+   "was": "",
+   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♣ > (1♦) > 3♣",
+   "was": "",
+   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♣ > (1♥) > 2♣",
+   "was": "",
+   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♣ > (1♥) > 3♣",
+   "was": "",
+   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♣ > (1♠) > 3♣",
+   "was": "",
+   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♦ > (1♥) > 2♦",
+   "was": "",
+   "nu": "6-10 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♦ > (1♥) > 3♦",
+   "was": "",
+   "nu": "11-12 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♦ > (1♠) > 3♦",
+   "was": "",
+   "nu": "11-12 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet."
   },
   {
    "k": "(1♣) > dbl > (2♣)",
