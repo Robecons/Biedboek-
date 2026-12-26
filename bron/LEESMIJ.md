@@ -73,6 +73,14 @@ Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag 
 - Bewerkknoppen (Bewerk, Neem over, Draai terug, eigen voorbeelden) staan alleen in de Claude-versie, voor wie daar mag bewerken: `mag` in `app.js`, via `canEdit()`. De databaseregels voor `bids` en `voorbeelden` (schrijven vanaf `admin`) houden anderen ook echt tegen.
 - In de web-app zijn er geen bewerkknoppen. Wie daar vroeger eigen keuzes maakte, houdt ze op dat toestel en kan ze bij Meer, Wijzigingen terugdraaien. Het gedeelde biedboek komt dan terug. Een melding zegt het erbij als er eigen keuzes zijn.
 
+## Overzicht: hoe goed beheers je het systeem
+
+Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op het toestel (`biedboek-vragen`) en slaat zelf niets op.
+
+- Per onderwerp uit `bundels.json` telt van elke vraag het laatste antwoord. Vanaf 10 beantwoorde vragen volgt een oordeel: vanaf 80% gaat het goed, daaronder vraagt het aandacht (`GENOEG` en `GOEDDEEL` in `app.js`).
+- De vragen die in geen bundel zitten, tellen niet mee. De instelling voor tussenbiedingen verandert het overzicht niet.
+- `test/oordeel.py` controleert dit.
+
 ## Met of zonder tussenbiedingen
 
 De instelling bovenaan bij Oefenen (Allebei, Zonder, Met) staat op het toestel, onder `biedboek-tussenbod`. "Met" is: wij openen en de tegenpartij komt ertussen. Vragen waarbij zij openen, horen bij Zonder en Allebei. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
