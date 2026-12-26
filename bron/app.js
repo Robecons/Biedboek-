@@ -154,7 +154,7 @@ function convzoek(z){const w=z.toLowerCase().split(/\s+/).filter(Boolean),v=volg
 // Vragenbank: 50 per onderdeel (vragen.json), met voortgang per apparaat
 const vkey=v=>v.na+(v.tekst||'')+v.bod+(v.h||[]).join('.');
 const vlees=()=>{try{return JSON.parse(localStorage.getItem('biedboek-vragen')||'{}')}catch{return{}}},vzet=(v,g)=>{const o=vlees();o[vkey(v)]=g?1:0;try{localStorage.setItem('biedboek-vragen',JSON.stringify(o))}catch{}};
-const poel=id=>{const b=[...(VR?.[id]||[]),...(VR?._tb||[]).filter(v=>v.cv===id)].filter(v=>v.kop||!vfout(v)).map(v=>({...v,c:id}));return[...b,...vast(vbs(C.find(c=>c.id===id)).filter(v=>v.eigen||!VR))].filter(tbpast)};
+const poel=id=>{const b=[...(VR?.[id]||[]),...[...(VR?._tb||[]),...(VR?._bes||[])].filter(v=>v.cv===id)].filter(v=>v.kop||!vfout(v)).map(v=>({...v,c:id}));return[...b,...vast(vbs(C.find(c=>c.id===id)).filter(v=>v.eigen||!VR))].filter(tbpast)};
 const stand50=id=>{const o=vlees(),p=poel(id);return{n:p.length,goed:p.filter(v=>o[vkey(v)]===1).length,fout:p.filter(v=>o[vkey(v)]===0).length}};
 const tegel=c=>`<button class="tegel" data-a="conv" data-k="${c.id}"><b>${kl(c.naam)}</b><span>${kl(c.kort)}</span></button>`;
 function convlijst(){const z=q.trim(),g=[...new Set(C.map(c=>c.groep))],f=z?convzoek(z):null;

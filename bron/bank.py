@@ -85,10 +85,14 @@ for o,f in(('1SA',sa1),('2SA',sa2)):
    ('3♥',lambda h:h.S==4 and h.H<4,'Je hebt 4 krt. ♠. Je biedt de kleur die je níet hebt, dus 3♥.'),('3♠',lambda h:h.H==4 and h.S<4,'Je hebt 4 krt. ♥. Je biedt de kleur die je níet hebt, dus 3♠.'),
    ('4♦',lambda h:h.S==h.H==4,'Allebei de hoge kleuren: partner mag kiezen.'),('3SA',no4,'Geen vierkaart hoog: 3SA.'))
 W2=lambda h:h.p<=9 and sum(x>=5 for x in h.l)<=1
+# Na 2SA met een 6 krt. en 8+ pt.: transfer op 4-niveau (besloten op 26 december 2026). Pas na het trekken van de handen, zie nakijken()
+slem6=lambda h:NAKIJK and max(h.l)>=6 and h.p>=8
+def slemtransfers():
+  e=P['2SA'];P['2SA']=(e[0],e[1]+tuple((b,lambda h,s=s:h.n(s)==6 and h.p>=8 and all(h.n(x)<4 for x in '♠♥' if x!=s),f'6 krt. {s} en 8+ pt.: sleminteresse. Met {b} laat je openaar {s} zien.') for b,s in(('4♣','♦'),('4♦','♥'),('4♥','♠'))))
 pos('2SA',W2,
  ('pas',lambda h:h.p<=4 and max(h.S,h.H)<5 and max(h.D,h.C)<6,'0-4 pt. zonder lange kleur: passen.'),
  ('3♣',lambda h:h.p>=5 and max(h.S,h.H)<5 and max(h.D,h.C)<6,'5-9 pt. zonder 5 krt. hoog: via 3♣. Direct 3SA zou 5 krt. ♠ en 4 krt. ♥ tonen.'),
- ('3♦',lambda h:h.H>=5 and h.S<4,'5+ krt. ♥: Jacoby op 3-niveau, met elke kracht.'),('3♥',lambda h:h.S>=5 and h.H<4,'5+ krt. ♠: Jacoby op 3-niveau, met elke kracht.'),
+ ('3♦',lambda h:h.H>=5 and h.S<4 and not slem6(h),'5+ krt. ♥: Jacoby op 3-niveau, met elke kracht.'),('3♥',lambda h:h.S>=5 and h.H<4 and not slem6(h),'5+ krt. ♠: Jacoby op 3-niveau, met elke kracht.'),
  ('3♠',lambda h:h.p<=4 and max(h.D,h.C)>=6 and no4(h),'Zwak met een lange lage kleur: partner biedt 4♣, jij past of corrigeert naar 4♦.'),
  ('3SA',lambda h:h.S==5 and h.H==4 and h.p>=5,'Precies 5 krt. ♠ en 4 krt. ♥ met 5-9 pt.'))
 pos('2SA > 3♠ > 4♣',lambda h:h.p<=4 and max(h.D,h.C)>=6 and no4(h),('pas',lambda h:h.C>=6,'♣ is je lange kleur: passen.'),('4♦',lambda h:h.D>=6,'♦ is je lange kleur: corrigeren.'))
@@ -239,7 +243,7 @@ pos('2♣',lambda h:sum(x>=5 for x in h.l)<=1 and h.p<=19,
 z2=lambda h:6<=h.p<=10 and h.S>=4 and h.H>=4 and h.S+h.H<=9
 pos('2♣ > 2SA',z2,('3♣',lambda h:h.p<=8 and h.S+h.H==9,'6-8 pt. met 5/4 hoog.'),('3♦',lambda h:h.p<=8 and h.S==h.H,'6-8 pt. met 4/4 hoog.'),('3♥',lambda h:h.p>=9 and h.S==5,'9-10 pt. met 5 krt. ♠ en 4 krt. ♥.'),('3♠',lambda h:h.p>=9 and h.H==5,'9-10 pt. met 4 krt. ♠ en 5 krt. ♥.'),('3SA',lambda h:h.p>=9 and h.S==h.H,'9-10 pt. met 4/4 hoog.'))
 mu=lambda h:max(h.S,h.H)==6 and min(h.S,h.H)<4 and 9<=h.p<=11 and max(h.D,h.C)<5
-pos('2♦',lambda h:max(h.S,h.H)<5 and max(h.l)<6,('2♥',lambda h:h.p<=9,'Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is.'),('2♥',lambda h:10<=h.p<=13 and h.H<3,'Geen steun in ♥ en geen 14+ pt.: gewoon 2♥ als vraag.'),('2♠',lambda h:11<=h.p<=13 and h.H>=3 and h.S<3,'Steun in ♥ en kracht: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen.'),('2SA',lambda h:15<=h.p<=19,'14+ pt.: vragen naar kleur en kracht.'))
+pos('2♦',lambda h:max(h.S,h.H)<5 and max(h.l)<6,('2♥',lambda h:h.p<=(11 if NAKIJK else 9),'Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is.'),('2♥',lambda h:10<=h.p<=13 and h.H<3,'Geen steun in ♥ en geen 15+ pt.: gewoon 2♥ als vraag.'),('2♠',lambda h:(12 if NAKIJK else 11)<=h.p<=13 and h.H>=3 and h.S<3,'Steun in ♥ en 12-14 pt.: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen.'),('2SA',lambda h:15<=h.p<=19,'15+ pt.: vragen naar kleur en kracht.'))
 pos('2♦ > 2♥',mu,('pas',lambda h:h.H==6,'♥ is je kleur: passen.'),('2♠',lambda h:h.S==6,'♠ is je kleur: corrigeren.'))
 # 2♦ - 2♠ met ♥: herwaarderen voor een singleton (2) of renonce (3), niet voor de zesde kaart (besloten op 26 december 2026)
 kort=lambda h:sum({1:2,0:3}.get(x,0) for x in h.l)
@@ -354,7 +358,7 @@ def kc(h,t): return sum('A' in x for x in h.h)+('H' in h.k(t))
 P['rkc']=P['azen']=None
 # ---------- samenstellen
 # Handen die een open punt raken doen niet mee; hun biedingen blijven wel als afleider
-AFL={}
+AFL={};VOL={}   # VOL: alle regels, voor de open punten die inmiddels zijn besloten (besloten.py)
 def openhand(na,h):
   if not na.startswith('1SA') or '(' in na: return False
   if len(na.split(' > '))%2==0: return False   # openaar aan bod
@@ -362,7 +366,7 @@ def openhand(na,h):
 for na,e in list(P.items()):
   if e and na.startswith('1SA') and '(' not in na and len(na.split(' > '))%2==1:
     weg=[r for r in e[1] if isinstance(r[2],str) and re.search(r'4-4-4-1|5-4 in de|5 krt\. .( met 4 krt|: om te|: inviterend)|^Zwak: 2|^Zwak met 5',r[2]) and 'transfer' not in r[2]]
-    if weg: P[na]=(e[0],tuple(r for r in e[1] if r not in weg))+tuple(e[2:]); AFL[na]=[r[0] for r in weg]
+    if weg: VOL[na]=e;P[na]=(e[0],tuple(r for r in e[1] if r not in weg))+tuple(e[2:]); AFL[na]=[r[0] for r in weg]
 def een(na,h):
   e=P[na]
   if not e[0](h) or openhand(na,h): return None
@@ -467,6 +471,29 @@ def nakijken(U):
       if zelfde: continue
       q.pop('anders',None);z=anders(na,h,b)
       if z: q['anders']=z
+  for i,r in enumerate(P[na][1]):
+    while tel.get(r[0],0)<4: U['_sit'].append(maak(na,i,zien));tel[r[0]]=tel.get(r[0],0)+1
+  # 2SA met een 6 krt. en 8+ pt.: transfer op 4-niveau
+  slemtransfers()
+  for k,l in U.items():
+    for q in l:
+      if q['na']!='2SA' or q.get('kop'): continue
+      h=Hd(q['h'])
+      if not slem6(h): continue
+      b=een('2SA',h);assert b,(k,q);print('verbeterd:',k,q['h'],q['bod'],'wordt',b)
+      if b not in q['o']: q['o'][next(i for i,x in enumerate(q['o']) if x not in('pas',q['bod']))]=b
+      q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
+      q.update(bod=b,waarom=next(r[2] for r in P['2SA'][1] if r[0]==b and r[1](h)));q.pop('anders',None)
+  # 2♦ - 2♠ is sinds 26 december 2026 12-14 pt. met steun in ♥; met 11 pt. bied je 2♥
+  na='2♦';tel={};zien=set()
+  for k,l in U.items():
+    for q in l:
+      if q['na']!=na or q.get('kop'): continue
+      h=Hd(q['h']);b=een(na,h);assert b in q['o'],(k,q);tel[b]=tel.get(b,0)+1;zien.add(tuple(q['h']))
+      oud=q['bod']
+      if b!=oud: print('verbeterd:',k,q['h'],oud,'wordt',b);q.update(bod=b,waarom='Met steun in ♥ is 2♠ 12-14 pt. Met 11 pt. of minder vraag je gewoon met 2♥ welke hoge kleur het is.')
+      q.pop('anders',None);z=anders(na,h,b)
+      if z and z['bod'] in q['o']: q['anders']=z
   for i,r in enumerate(P[na][1]):
     while tel.get(r[0],0)<4: U['_sit'].append(maak(na,i,zien));tel[r[0]]=tel.get(r[0],0)+1
 def both(f): return [x for M in '♥♠' for x in f(M)]

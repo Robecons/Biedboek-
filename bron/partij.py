@@ -3,18 +3,13 @@
 # Voor elke verdeling ligt vast wat partner biedt, ook als de speler een ander bod kiest dan het biedboek.
 import json,random,re,sys
 import bank
+import besloten   # vult de regels in bank.py aan met wat later is besloten
+from keuzes import stelsel
 from bank import P,REC,ANY,O,SU,RK,DECK,Hd,openhand,opening,owhy,no4,z2
 assert bank.NAKIJK is False;bank.NAKIJK=True   # openen met een 7 krt. en herwaarderen na 2♦ - 2♠ zoals besloten
 random.seed(20261226)
 # ---------- wat er geboden kan worden: het biedsysteem met de genomen keuzes
-SYS={(r['na']+' > ' if r['na'] else '')+r['bod']:r for r in REC.values() if r['bod']}
-for d in sorted(json.load(open('../keuzes.json'))['docs'].values(),key=lambda d:d.get('op',0)):
-  for s in d.get('sets') or []:
-    k=s['k'];p=k.split(' > ')
-    if k in SYS:
-      SYS[k]={**SYS[k],**s.get('set',{})}
-      for a,b in s.get('ver',[]): SYS[k]['verd']=SYS[k].get('verd','').replace(a,b,1)
-    elif 'set' in s: SYS[k]=dict(na=' > '.join(p[:-1]),bod=p[-1],pt='',tekst='',**{x:y for x,y in s['set'].items() if x not in('na','bod','pt','tekst')})|{x:s['set'][x] for x in('pt','tekst') if x in s['set']}
+SYS=stelsel()
 BOD=re.compile(r'([1-7](♣|♦|♥|♠|SA)|pas)$');wij=lambda k:all(BOD.match(b) for b in k.split(' > '))
 KIND={}
 for k,r in SYS.items():

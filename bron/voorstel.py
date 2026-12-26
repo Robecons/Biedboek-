@@ -72,7 +72,10 @@ def regel(r):
       if b in('3♥','3♠') and b[1]==o[1]: return x(NF,'',None,NAT)
       return x(R1,'Partner kiest tussen 3 en 4 in de troefkleur.','Inviterend',K if b=='2SA' else NAT)
     if na.startswith(('1♥ > 2♥','1♠ > 2♠')): return x(NF,'Antwoord op de uitnodiging.','Eindbod' if b[0]=='4' else None,NAT)
-    if na=='1♥ > 1♠': return x(MF if b[0]=='3' else NF,'',None,NAT)
+    if na=='1♥ > 1♠': 
+      if b=='3♠': return x(NF,'Uitnodiging: partner past met een minimum.','Inviterend',NAT)
+      if b=='4♠': return x(NF,'De manche is geboden.','Eindbod',NAT)
+      return x(MF,'',None,NAT) if b[0]=='3' else x(NF,'Minimum; partner mag passen.',None,NAT)
     if na=='1♠ > 2♥': return x(NF,'Minimum; partner past met 10-11 pt.' if b=='2SA' else 'Om te spelen.',None if b=='2SA' else 'Eindbod',NAT)
     if o=='1SA':
       if na=='1SA > 2♣': return x(R1,'Je kunt niet in deze kunstmatige kleur spelen.',None,K) if b in('3♣','3♦') else x(NF,'Bijbieder past met een zwakke hand.',None,NAT)
@@ -118,8 +121,8 @@ def regel(r):
         return x(R1,'Partner moet een kleur kiezen.',None,K,'Sterk, telt in slagen')
       if na=='2♦ > 2♠': return x(NF,'Partner past met een minimum.' if b=='3♥' else 'De manche is geboden.',None if b=='3♥' else 'Eindbod',NAT)
       if na=='2♦ > 2SA':
-        if b=='3SA': return x(R1,'Samen minstens 39 pt.: partner biedt slem.',None,NAT)
-        return x(R1,'Partner kiest tussen deelscore en manche.',None,K) if pt=='9-10' else x(MF,'11 plus minstens 14 pt. is genoeg voor de manche.',None,K)
+        if b=='3SA': return x(R1,'Samen minstens 40 pt.: partner biedt slem.',None,NAT)
+        return x(R1,'Partner kiest tussen deelscore en manche.',None,K) if pt=='9-10' else x(MF,'11 plus minstens 15 pt. is genoeg voor de manche.',None,K)
     if o in('2♥','2♠'):
       if d==1:
         if b=='2SA': return x(R1,'Openaar moet antwoorden.',None,K)
@@ -236,7 +239,7 @@ def punten(OPEN):
   def kz(id,*l,advies=0,reden=None):
     O[id]['keuzes']=[{'t':t,'sets':s} for t,s in l];O[id]['advies']=advies;O[id].pop('voorstel',None);O[id]['reden']=reden
   s54='• 5-4 in ♥ en ♠'
-  kz('vijfvier',('T/m 9 pt. via 2♣. Vanaf 10 pt. via 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠).',[ver(A+'2♣',[s54,'• 5-4 in ♥ en ♠, t/m 9 pt.']),*[bij(A+x,uitz='Met 5-4 in ♥ en ♠ gaat 2♣ voor t/m 9 pt., en 3♦/3♥ vanaf 10 pt.') for x in('2♦','2♥')],*[bij(A+x,vw='Met 5-4 in ♥ en ♠: vanaf 10 pt.') for x in('3♦','3♥')],S(A+'3♣',uitz='Met 5-4 in ♥ en ♠ bied je 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠).'),S(A+'2♣',uitz='Vanaf 10 pt. met een 4 krt. ♥/♠ bied je 3♣. Met 5-4 in ♥ en ♠ bied je dan 3♦ of 3♥.')]),
+  kz('vijfvier',('T/m 9 pt. via 2♣. Vanaf 10 pt. via 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠).',[ver(A+'2♣',[s54,'• 5-4 in ♥ en ♠, t/m 9 pt.']),*[bij(A+x,uitz='Met 5-4 in ♥ en ♠ gaat 2♣ voor t/m 9 pt., en 3♦/3♥ vanaf 10 pt.') for x in('2♦','2♥')],*[bij(A+x,vw='Met 5-4 in ♥ en ♠: vanaf 10 pt.') for x in('3♦','3♥')],S(A+'3♣',uitz='Met 5-4 in ♥ en ♠ bied je 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠).'),S(A+'2♣',uitz='Vanaf 10 pt. met een 4 krt. ♥/♠ bied je 3♣. Met 5-4 in ♥ en ♠ bied je dan 3♦ of 3♥.'),*[S(A+x+' > 3SA',pt='10+',blijf=True) for x in('3♦ > 3♥','3♥ > 3♠')]]),
    ('Altijd Jacoby met de 5 krt.; de 4 krt. laat je dan zitten.',[ver(A+'2♣',['\n'+s54,'']),*[bij(A+x,vw='Ook met 4 krt. in de andere hoge kleur.') for x in('2♦','2♥')],ver(A+'3♦',['5 krt. ♥ met 4 krt. ♠, of ','']),ver(A+'3♥',['5 krt. ♠ met 4 krt. ♥, of ','']),S(A+'3♣',uitz='Met 5-4 in ♥ en ♠ gaat Jacoby voor.'),*[weg(A+'2♣ > 2♦ > '+x) for x in('2♥','2♠','3♥','3♠')],weg(A+'3♦ > 3♥ > 3SA'),weg(A+'3♥ > 3♠ > 3SA')]),
    reden='Elke route in het biedboek krijgt dan een eigen plek en je vindt ook de fit in de 4 krt. Met de voorbeeldhand bied je 3♥.')
   g='• 4-4-4-1 met minder dan 8 pt.'
@@ -294,7 +297,10 @@ def bundel(rows,OPEN):
   def h(id,titel,na,l,vast,vraag,a,b,reden):
     G.append(dict(id=id,soort='Kracht',titel=titel,na=na,raakt=l,vast=vast,onduidelijk=vraag,keuzes=[{'t':t,'sets':[S(k,pt=p) for k in l]} for t,p in(a,b)],advies=0,reden=reden,groep=True))
   h('gm2s','Multi: 2♠ als antwoord op 2♦','2♦ > 2♠',['2♦ > 2♠'],'2♠ toont een kansrijke manche als openaar ♥ heeft.','Hoeveel punten hoort daarbij?',('10-13 pt. met steun in ♥.','10-13, met steun in ♥'),('Geen vaste grens: speelkracht en steun in ♥ bepalen het.','Geen vaste grens, met steun in ♥'),'Vanaf 14 pt. bied je 2SA.')
-  h('gslem','2SA – 4 in een kleur als sleminvite','2SA > 4♣',['2SA > 4'+m for m in '♣♦♥♠'],'Je hebt een 6 krt. en nodigt uit voor slem.','Vanaf hoeveel punten doe je dat?',('Vanaf 8 pt.','8+'),('Vanaf 10 pt.','10+'),'Met een 6 krt. en 20-22 pt. tegenover je is 8 pt. al genoeg om uit te nodigen.')
+  # besloten op 26 december 2026, afwijkend van het eerste voorstel (10-13 pt.)
+  G[-1]['keuzes'][0]={'t':'2♠ is 12-14 pt. met minstens 3 krt. ♥. 2♥ is t/m 11 pt., of zonder steun in ♥. 2SA is vanaf 15 pt.','sets':[S('2♦ > 2♠',pt='12-14',verd='Minstens 3 krt. ♥.'),S('2♦ > 2♥',vw='Met 3+ krt. ♥ is het hooguit 11 pt.; met 12-14 pt. bied je dan 2♠.'),S('2♦ > 2SA',pt='15+',blijf=True)]}
+  G[-1]['reden']='Met minstens negen harten samen is de manche vaak al met 23-24 pt. goed te spelen. Vanaf 15 pt. bied je 2SA.'
+  h('gslem','2SA – 4 in een kleur als sleminvite','2SA > 4♣',['2SA > 4'+m for m in '♣♦♥'],'Je hebt een 6 krt. en nodigt uit voor slem.','Vanaf hoeveel punten doe je dat?',('Vanaf 8 pt.','8+'),('Vanaf 10 pt.','10+'),'Met een 6 krt. en 20-22 pt. tegenover je is 8 pt. al genoeg om uit te nodigen.')
   # doorgetrokken biedingen
   for id,na,t in(('d1','1♣ > 1♦','Herbieding van openaar na 1♣ – 1♦'),('d2','1♦ > 2♣','Herbieding van openaar na 1♦ – 2♣'),('d3','1♦ > 1♥','1♦ – 1♥ – 2♠')):
     l=[k for k,r in V.items() if r.get('voorstel') and r['na']==na];assert l,id
@@ -338,10 +344,23 @@ def merk(rows):
   print(n,'met merkteken')
 def punten2(rows,OPEN):
   V={(r['na']+' > ' if r['na'] else '')+r['bod']:r for r in rows if r['bod']}
+  # 4SA en 6SA na 1SA staan in de basis, zodat er ook oefenvragen over kunnen zijn
+  for o in OPEN:
+    if o['id']=='slem1sa':
+      for x in o['keuzes'][0]['sets']:
+        if x['k']!='1SA > 3SA': V[x['k']].update(x['set'])
   l=['2SA > 4'+m for m in '♣♦♥♠']
   for k in l: V[k]['aard']=None;V[k].setdefault('vs',{})['aard']=NAT
-  OPEN.append(dict(id='c2sa4',soort='Tegenstrijdig of geen voorrang',groep=True,titel='2SA – 4♣/4♦/4♥/4♠: eigen kleur of transfer?',na='2SA > 4♣',raakt=l,vast='Je hebt een 6 krt. en sleminteresse.',onduidelijk='Het Word-biedboek zegt twee dingen: in het overzicht zijn 3♠ t/m 4♥ transfers, in het hoofdstuk over 2SA biedt je je eigen 6 krt.'.replace('biedt je je','bied je je')+' Wat geldt?',
-    keuzes=[{'t':'Je biedt je eigen 6 krt.','sets':[S(k,aard=NAT) for k in l]},{'t':'Transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠.','sets':[S('2SA > 4'+a,aard=K,tekst=f'Transfer: 6 krt. {b}, sleminvite.') for a,b in(('♣','♦'),('♦','♥'),('♥','♠'))]+[weg('2SA > 4♠')]}],advies=0,reden='Het hoofdstuk is uitgebreider, en 3♠ is bij jullie al het zwakke bod met ♣ of ♦.'))
+  q='2SA > 3♠ > 4♣'
+  # besloten op 26 december 2026: transfers, en ♣ met sleminteresse via 3♠
+  tr=[S('2SA > 4'+a,aard=K,forcing=R1,pas='Nee',tekst=f'Transfer: 6 krt. {b} met sleminteresse. Vervolg: common sense.',verd=f'6 krt. {b}.',blijf=True) for a,b in(('♣','♦'),('♦','♥'),('♥','♠'))]+[weg('2SA > 4♠'),
+    S('2SA > 3♠',pt='zwak, of sleminteresse met ♣',tekst='5+ krt. ♣/♦, om in die kleur te spelen. Of een 6 krt. ♣ met sleminteresse.',vw='Na 4♣ vertelt je volgende bod welke hand je hebt.',blijf=True),
+    S(q,tekst='Verplicht. Zwak: partner past of biedt 4♦. Met ♣ en sleminteresse: 4♥ of 4SA.',blijf=True),
+    N(q+' > 4♥','6 krt. ♣ met sleminteresse. Zegt niets over ♥.','','6 krt. ♣.',f=R1,aard=K,doel='Inviterend'),
+    N(q+' > 4♥ > 4SA','Maximum: vraagt azen.','',f=R1,aard=K),N(q+' > 4♥ > 5♣','Minimum.','',doel='Eindbod'),N(q+' > 4♥ > 6♣','Maximum: klein slem.','',doel='Eindbod'),
+    N(q+' > 4SA','Lange ♣: wil naar slem en vraagt azen.','','Lange ♣.',f=R1,aard=K)]
+  OPEN.append(dict(id='c2sa4',soort='Tegenstrijdig of geen voorrang',groep=True,titel='2SA – 4♣/4♦/4♥/4♠: eigen kleur of transfer?',na='2SA > 4♣',raakt=l,vast='Je hebt een 6 krt. en sleminteresse.',onduidelijk='Het Word-biedboek zegt twee dingen: in het overzicht zijn 3♠ t/m 4♥ transfers, in het hoofdstuk over 2SA bied je je eigen 6 krt. Wat geldt?',
+    keuzes=[{'t':'Transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ bied je 3♠, en na 4♣ dan 4♥ (sleminteresse) of 4SA (vraagt azen).','sets':tr},{'t':'Je biedt je eigen 6 krt.','sets':[S(k,aard=NAT) for k in l]}],advies=0,reden='Zo heeft elke kleur een eigen route en blijft 4SA azen vragen.'))
   p=[N('2♣ > 2♥ > pas','Zwakke hand.','6-10'),N('2♣ > 2♠ > pas','Zwakke hand.','6-10')]
   OPEN.append(dict(id='c2kl',soort='Ontbreekt',titel='2♣ – 2♦: welke hoge kleur biedt openaar?',na='2♣ > 2♦',raakt=['2♣ > 2♦'],vast='2♦ zegt: geen voorkeur voor ♥ of ♠. Openaar heeft meestal 6-10 pt. met beide hoge kleuren.',onduidelijk='Het Word-biedboek noemt niet wat openaar met de zwakke hand doet.',hand=['HV84','AB963','72','84'],
     keuzes=[{'t':'Zijn langste hoge kleur; met 4-4 biedt hij 2♥.','sets':p+[N('2♣ > 2♦ > 2♥','Zwak: ♥ is het langst, of 4-4.','6-10'),N('2♣ > 2♦ > 2♠','Zwak: ♠ is het langst.','6-10')]},{'t':'Zijn langste hoge kleur; met 4-4 biedt hij de beste.','sets':p+[N('2♣ > 2♦ > 2♥','Zwak: ♥ is het langst, of 4-4 met de beste ♥.','6-10'),N('2♣ > 2♦ > 2♠','Zwak: ♠ is het langst, of 4-4 met de beste ♠.','6-10')]}],advies=0,reden='Een vaste regel is het makkelijkst te onthouden. De voorbeeldhand biedt 2♥.'))

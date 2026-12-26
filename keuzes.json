@@ -695,6 +695,897 @@
     }
    ],
    "titel": "Antwoord met 10+ punten op 1♥ of 1♠"
+  },
+  "bids/besluit-1798316175783": {
+   "k": "besluit:1798316175783",
+   "na": "",
+   "bod": "",
+   "titel": "5-4 in ♥ en ♠ tegenover 1SA",
+   "sets": [
+    {
+     "k": "1SA > 2♣",
+     "ver": [
+      [
+       "• 5-4 in ♥ en ♠",
+       "• 5-4 in ♥ en ♠, t/m 9 pt."
+      ]
+     ]
+    },
+    {
+     "k": "1SA > 2♦",
+     "bij": {
+      "uitz": "Met 5-4 in ♥ en ♠ gaat 2♣ voor t/m 9 pt., en 3♦/3♥ vanaf 10 pt."
+     }
+    },
+    {
+     "k": "1SA > 2♥",
+     "bij": {
+      "uitz": "Met 5-4 in ♥ en ♠ gaat 2♣ voor t/m 9 pt., en 3♦/3♥ vanaf 10 pt."
+     }
+    },
+    {
+     "k": "1SA > 3♦",
+     "bij": {
+      "vw": "Met 5-4 in ♥ en ♠: vanaf 10 pt."
+     }
+    },
+    {
+     "k": "1SA > 3♥",
+     "bij": {
+      "vw": "Met 5-4 in ♥ en ♠: vanaf 10 pt."
+     }
+    },
+    {
+     "k": "1SA > 3♣",
+     "set": {
+      "uitz": "Met 5-4 in ♥ en ♠ bied je 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠)."
+     }
+    },
+    {
+     "k": "1SA > 2♣",
+     "set": {
+      "uitz": "Vanaf 10 pt. met een 4 krt. ♥/♠ bied je 3♣. Met 5-4 in ♥ en ♠ bied je dan 3♦ of 3♥."
+     }
+    },
+    {
+     "k": "1SA > 3♦ > 3♥ > 3SA",
+     "set": {
+      "pt": "10+",
+      "blijf": true
+     }
+    },
+    {
+     "k": "1SA > 3♥ > 3♠ > 3SA",
+     "set": {
+      "pt": "10+",
+      "blijf": true
+     }
+    }
+   ],
+   "op": 1798316175783,
+   "punt": "vijfvier",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175784": {
+   "k": "besluit:1798316175784",
+   "na": "",
+   "bod": "",
+   "titel": "Wat zijn \"goede\" punten?",
+   "sets": [
+    {
+     "k": "1SA > 2♣ > 2♦ > 2SA",
+     "bij": {
+      "vw": "Goede punten: een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed."
+     }
+    },
+    {
+     "k": "1SA > 2♣ > 2♥ > 2SA",
+     "bij": {
+      "vw": "Goede punten: een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed."
+     }
+    },
+    {
+     "k": "1SA > 2♣ > 2♠ > 2SA",
+     "bij": {
+      "vw": "Goede punten: een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed."
+     }
+    },
+    {
+     "k": "1SA > 3SA",
+     "bij": {
+      "vw": "Goede punten: een 5 krt., of minstens twee tienen of negens bij je honneurs. Een 4-3-3-3 is nooit goed."
+     }
+    }
+   ],
+   "op": 1798316175784,
+   "punt": "goede",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175785": {
+   "k": "besluit:1798316175785",
+   "na": "",
+   "bod": "",
+   "titel": "15 of meer punten tegenover 1SA",
+   "sets": [
+    {
+     "k": "1SA > 3SA",
+     "set": {
+      "pt": "10-15",
+      "blijf": true
+     }
+    },
+    {
+     "k": "1SA > 4SA",
+     "set": {
+      "tekst": "Nodigt uit voor 6SA. Openaar past met een minimum.",
+      "pt": "16-17",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek",
+      "verd": "Vlakke hand zonder 4 krt. hoog.",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "1SA > 4SA > pas",
+     "set": {
+      "tekst": "Minimum.",
+      "pt": "14-15",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek",
+      "doel": "Eindbod"
+     }
+    },
+    {
+     "k": "1SA > 4SA > 6SA",
+     "set": {
+      "tekst": "Maximum.",
+      "pt": "16-17",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek",
+      "doel": "Eindbod"
+     }
+    },
+    {
+     "k": "1SA > 6SA",
+     "set": {
+      "tekst": "Samen minstens 32 pt.",
+      "pt": "18+",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek",
+      "verd": "Vlakke hand.",
+      "doel": "Eindbod"
+     }
+    }
+   ],
+   "op": 1798316175785,
+   "punt": "slem1sa",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175786": {
+   "k": "besluit:1798316175786",
+   "na": "",
+   "bod": "",
+   "titel": "Multi met negen slagen",
+   "sets": [
+    {
+     "k": "2♦ > 2SA > 4♣",
+     "set": {
+      "tekst": "9 slagen in ♣.",
+      "pt": "Sterk, telt in slagen",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    },
+    {
+     "k": "2♦ > 2SA > 4♦",
+     "set": {
+      "tekst": "9 slagen in ♦.",
+      "pt": "Sterk, telt in slagen",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    },
+    {
+     "k": "2♦ > 2SA > 4♥",
+     "set": {
+      "tekst": "9 slagen in ♥.",
+      "pt": "Sterk, telt in slagen",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    },
+    {
+     "k": "2♦ > 2SA > 4♠",
+     "set": {
+      "tekst": "9 slagen in ♠.",
+      "pt": "Sterk, telt in slagen",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    }
+   ],
+   "op": 1798316175786,
+   "punt": "multi9",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175787": {
+   "k": "besluit:1798316175787",
+   "na": "",
+   "bod": "",
+   "titel": "1♠ na 1♥",
+   "sets": [
+    {
+     "k": "1♥ > 1♠",
+     "set": {
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "doel": ""
+     }
+    }
+   ],
+   "op": 1798316175787,
+   "punt": "g1s",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175788": {
+   "k": "besluit:1798316175788",
+   "na": "",
+   "bod": "",
+   "titel": "Inverted minor: 1♣ – 2♣ en 1♦ – 2♦",
+   "sets": [
+    {
+     "k": "1♣ > 2♣",
+     "set": {
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♦ > 2♦",
+     "set": {
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "doel": ""
+     }
+    }
+   ],
+   "op": 1798316175788,
+   "punt": "ginv",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175789": {
+   "k": "besluit:1798316175789",
+   "na": "",
+   "bod": "",
+   "titel": "Sterke hand met 8 of 9 slagen",
+   "sets": [
+    {
+     "k": "2♣ > 2♦ > 3♣",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♦ > 3♦",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♦ > 3♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♦ > 3♠",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♥ > 3♣",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♥ > 3♦",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♥ > 3♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♥ > 3♠",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♠ > 3♣",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♠ > 3♦",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♠ > 3♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♣ > 2♠ > 3♠",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♦ > 2♥ > 3♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2♦ > 2♥ > 3♠",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": "Inviterend"
+     }
+    }
+   ],
+   "op": 1798316175789,
+   "punt": "g8",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175790": {
+   "k": "besluit:1798316175790",
+   "na": "",
+   "bod": "",
+   "titel": "2SA met 23-24 punten",
+   "sets": [
+    {
+     "k": "2♣ > 2♦ > 2SA",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "2♣ > 2♥ > 2SA",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "2♣ > 2♠ > 2SA",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    }
+   ],
+   "op": 1798316175790,
+   "punt": "g23",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175791": {
+   "k": "besluit:1798316175791",
+   "na": "",
+   "bod": "",
+   "titel": "Nieuwe kleur na hun volgbod, 8-11 punten",
+   "sets": [
+    {
+     "k": "1♣ > (1♠) > 2♦",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♣ > (1♠) > 2♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♦ > (1♠) > 2♣",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♦ > (1♠) > 2♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♦ > (2♣) > 2♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♦ > (2♣) > 2♠",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♥ > (1♠) > 2♣",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♥ > (1♠) > 2♦",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♥ > (2♣) > 2♦",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♥ > (2♣) > 2♠",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♠ > (2♣) > 2♦",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♠ > (2♣) > 2♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♠ > (2♦) > 2♥",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♠ > (2♦) > 3♣",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♠ > (2♥) > 3♣",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♠ > (2♥) > 3♦",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    }
+   ],
+   "op": 1798316175791,
+   "punt": "gvrij",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175792": {
+   "k": "besluit:1798316175792",
+   "na": "",
+   "bod": "",
+   "titel": "Nieuwe kleur na ons volgbod, 8-11 punten",
+   "sets": [
+    {
+     "k": "(1♣) > 1♦ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "(1♣) > 1♥ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "(1♣) > 1♠ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "(1♦) > 1♥ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "(1♦) > 1♠ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "(1♥) > 1♠ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "(2♦ zwak) > 2♥ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "(2♦ zwak) > 2♠ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "(2♥) > 2♠ > nieuwe kleur",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    }
+   ],
+   "op": 1798316175792,
+   "punt": "gvolg",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175793": {
+   "k": "besluit:1798316175793",
+   "na": "",
+   "bod": "",
+   "titel": "1♦ – 2♣ – 3♦",
+   "sets": [
+    {
+     "k": "1♦ > 2♣ > 3♦",
+     "set": {
+      "forcing": "Mancheforcing",
+      "pas": "Nee",
+      "doel": ""
+     }
+    }
+   ],
+   "op": 1798316175793,
+   "punt": "gdrie",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175794": {
+   "k": "besluit:1798316175794",
+   "na": "",
+   "bod": "",
+   "titel": "Doublet op hun Multi 2♦",
+   "sets": [
+    {
+     "k": "(2♦ Multi) > dbl",
+     "set": {
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "doel": ""
+     }
+    }
+   ],
+   "op": 1798316175794,
+   "punt": "gmdbl",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175795": {
+   "k": "besluit:1798316175795",
+   "na": "",
+   "bod": "",
+   "titel": "Multi: 2♠ als antwoord op 2♦",
+   "sets": [
+    {
+     "k": "2♦ > 2♠",
+     "set": {
+      "pt": "12-14",
+      "verd": "Minstens 3 krt. ♥."
+     }
+    },
+    {
+     "k": "2♦ > 2♥",
+     "set": {
+      "vw": "Met 3+ krt. ♥ is het hooguit 11 pt.; met 12-14 pt. bied je dan 2♠."
+     }
+    },
+    {
+     "k": "2♦ > 2SA",
+     "set": {
+      "pt": "15+",
+      "blijf": true
+     }
+    }
+   ],
+   "op": 1798316175795,
+   "punt": "gm2s",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175796": {
+   "k": "besluit:1798316175796",
+   "na": "",
+   "bod": "",
+   "titel": "2SA – 4♣/4♦/4♥/4♠: eigen kleur of transfer?",
+   "sets": [
+    {
+     "k": "2SA > 4♣",
+     "set": {
+      "aard": "Kunstmatig",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "tekst": "Transfer: 6 krt. ♦ met sleminteresse. Vervolg: common sense.",
+      "verd": "6 krt. ♦.",
+      "blijf": true
+     }
+    },
+    {
+     "k": "2SA > 4♦",
+     "set": {
+      "aard": "Kunstmatig",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "tekst": "Transfer: 6 krt. ♥ met sleminteresse. Vervolg: common sense.",
+      "verd": "6 krt. ♥.",
+      "blijf": true
+     }
+    },
+    {
+     "k": "2SA > 4♥",
+     "set": {
+      "aard": "Kunstmatig",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "tekst": "Transfer: 6 krt. ♠ met sleminteresse. Vervolg: common sense.",
+      "verd": "6 krt. ♠.",
+      "blijf": true
+     }
+    },
+    {
+     "k": "2SA > 4♠",
+     "set": {
+      "weg": true
+     }
+    },
+    {
+     "k": "2SA > 3♠",
+     "set": {
+      "pt": "zwak, of sleminteresse met ♣",
+      "tekst": "5+ krt. ♣/♦, om in die kleur te spelen. Of een 6 krt. ♣ met sleminteresse.",
+      "vw": "Na 4♣ vertelt je volgende bod welke hand je hebt.",
+      "blijf": true
+     }
+    },
+    {
+     "k": "2SA > 3♠ > 4♣",
+     "set": {
+      "tekst": "Verplicht. Zwak: partner past of biedt 4♦. Met ♣ en sleminteresse: 4♥ of 4SA.",
+      "blijf": true
+     }
+    },
+    {
+     "k": "2SA > 3♠ > 4♣ > 4♥",
+     "set": {
+      "tekst": "6 krt. ♣ met sleminteresse. Zegt niets over ♥.",
+      "pt": "",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "aard": "Kunstmatig",
+      "vol": true,
+      "basis": "biedboek",
+      "verd": "6 krt. ♣.",
+      "doel": "Inviterend"
+     }
+    },
+    {
+     "k": "2SA > 3♠ > 4♣ > 4♥ > 4SA",
+     "set": {
+      "tekst": "Maximum: vraagt azen.",
+      "pt": "",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "aard": "Kunstmatig",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    },
+    {
+     "k": "2SA > 3♠ > 4♣ > 4♥ > 5♣",
+     "set": {
+      "tekst": "Minimum.",
+      "pt": "",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek",
+      "doel": "Eindbod"
+     }
+    },
+    {
+     "k": "2SA > 3♠ > 4♣ > 4♥ > 6♣",
+     "set": {
+      "tekst": "Maximum: klein slem.",
+      "pt": "",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek",
+      "doel": "Eindbod"
+     }
+    },
+    {
+     "k": "2SA > 3♠ > 4♣ > 4SA",
+     "set": {
+      "tekst": "Lange ♣: wil naar slem en vraagt azen.",
+      "pt": "",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "aard": "Kunstmatig",
+      "vol": true,
+      "basis": "biedboek",
+      "verd": "Lange ♣."
+     }
+    }
+   ],
+   "op": 1798316175796,
+   "punt": "c2sa4",
+   "keuze": 0
+  },
+  "bids/besluit-1798316175797": {
+   "k": "besluit:1798316175797",
+   "na": "",
+   "bod": "",
+   "titel": "2SA – 4 in een kleur als sleminvite",
+   "sets": [
+    {
+     "k": "2SA > 4♣",
+     "set": {
+      "pt": "8+"
+     }
+    },
+    {
+     "k": "2SA > 4♦",
+     "set": {
+      "pt": "8+"
+     }
+    },
+    {
+     "k": "2SA > 4♥",
+     "set": {
+      "pt": "8+"
+     }
+    }
+   ],
+   "op": 1798316175797,
+   "punt": "gslem",
+   "keuze": 0
   }
  }
 }

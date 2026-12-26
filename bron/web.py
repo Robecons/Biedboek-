@@ -15,9 +15,6 @@ h=h.replace('<style>\n','<style>\n'+ff,1).replace('<script src="app.js"></script
 assert 'googleapis' not in h and 'claude' not in h.lower()
 open(W+'index.html','w').write(h)
 for f in 'biedsysteem conventies besluiten open vragen bundels partijen'.split(): shutil.copy(f+'.json',W)
-if os.environ.get('KEUZES'):  # export van de collectie bids uit de Claude-versie, een JSON-object per regel
-  L=[json.loads(l) for l in open(os.environ['KEUZES']) if l.strip().startswith('{')];D=[x for x in L if 'data' in x]
-  json.dump({'soort':'biedboek-keuzes','docs':{'bids/'+x['id']:x['data'] for x in D}},open(W+'keuzes.json','w'),ensure_ascii=False,indent=1);print(len(D),'keuzes')
 json.dump({'name':'Interactief biedboek','short_name':'Biedboek','lang':'nl','start_url':'./','scope':'./','display':'standalone','background_color':'#ffffff','theme_color':'#123f7a','icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/icon-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(W+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open(W+'web.js','w').write('''// Opslag en delen voor de losse web-app. Gedeelde keuzes staan in keuzes.json; eigen keuzes blijven op dit toestel.
 {

@@ -17,17 +17,18 @@ def c(id,groep,naam,kort,uitleg,stap,vb=()):
     assert ''.join(map(str,n))==vorm,(id,hand,n,vorm); assert (na,bod) in K,(id,na,bod)
     e={'na':na,'h':h,'bod':bod,'waarom':why}
     if len(v)>6: e['bij']=v[6]
-    if na=='1SA' and sorted(n)==[1,4,4,4]: e['open']='4441'
     ex.append(e)
   C.append({'id':id,'groep':groep,'naam':naam,'kort':kort,'uitleg':uitleg,'stap':st,'vb':ex})
 G='Na onze SA-opening'
-c('stayman',G,'Stayman','Zoeken naar een 4-4 fit in ♥ of ♠.','Met een 4-4 fit in ♥ of ♠ speelt de manche vaak beter dan 3SA. Daarom vraag je eerst of openaar een hoge kleur heeft.\n\nJullie gebruiken 2♣ ook als omweg om te inviteren, omdat een directe 2SA de transfer voor ♦ is. Daardoor weet openaar na 2♣ nog niet zeker of je een vierkaart hoog hebt.\n\nGarbage Stayman is de noodrem: met een zwakke 4-4-4-1 speel je liever een kleur dan 1SA.',
+c('stayman',G,'Stayman','Zoeken naar een 4-4 fit in ♥ of ♠.','Met een 4-4 fit in ♥ of ♠ speelt de manche vaak beter dan 3SA. Daarom vraag je eerst of openaar een hoge kleur heeft.\n\nJullie gebruiken 2♣ ook als omweg om te inviteren, omdat een directe 2SA de transfer voor ♦ is. Daardoor weet openaar na 2♣ nog niet zeker of je een vierkaart hoog hebt.\n\nGarbage Stayman is de noodrem: met een zwakke 4-4-4-1 met een singleton ♣ speel je liever een kleur dan 1SA.\n\nMet 5-4 in ♥ en ♠ begin je t/m 9 pt. ook met 2♣. Na 2♦ bied je dan je vijfkaart: 2♥/2♠ met 0-7 pt., 3♥/3♠ met 8-9 pt. Vanaf 10 pt. bied je direct 3♦ (5 krt. ♥) of 3♥ (5 krt. ♠).',
  ['1SA :: 2♣','1SA > 2♣','1SA > 2♣ > 2♦','1SA > 2♣ > 2♥'],[
  ('1SA','HV74 A6 8532 974','2♣',9,'4243','9 pt. met 4 krt. ♠: Stayman, op zoek naar een fit.'),
  ('1SA','H74 A62 V853 T97','2♣',9,'3343','9 pt. zonder vierkaart hoog: inviteren via 2♣, daarna 2SA.'),
  ('1SA','V874 B963 T852 7','2♣',3,'4441','Zwakke 4441: Garbage Stayman. Na 2♦, 2♥ of 2♠ pas je.'),
  ('1SA > 2♣ > 2♥','HV74 A6 8532 974','2♠',9,'4243','Geen fit in ♥, wel 4 krt. ♠ en 8-9 pt.: 2♠ is inviterend.'),
  ('1SA > 2♣ > 2♥','V85 HB74 H63 974','3♥',9,'3433','Fit in ♥ en 8-9 pt.: inviteren.'),
+ ('1SA','HB974 AV63 85 72','3♥',10,'5422','5 krt. ♠ en 4 krt. ♥ met 10 pt.: 3♥. Na 3♠ van openaar bied je 3SA.'),
+ ('1SA > 2♣ > 2♦','HB974 A863 85 72','3♠',8,'5422','5 krt. ♠, 4 krt. ♥ en 8-9 pt.: inviteren in je vijfkaart.'),
  ('1SA > 2♣ > 2♦','V93 HB74 H82 974','2SA',9,'3433','Geen fit gevonden, 8-9 pt.: inviteren.')])
 c('jacoby',G,'Jacoby-transfer','Met een 5-kaart hoog laat je openaar jouw kleur bieden.','Je biedt de kleur onder je eigen kleur en laat openaar jouw kleur bieden. Zo wordt de sterke hand leider en blijven zijn honneurs verborgen. Je krijgt bovendien een extra beurt om je kracht te vertellen.',
  ['1SA :: 2♦ 2♥','1SA > 2♦','1SA > 2♦ > 2♥','2SA :: 3♦ 3♥'],[
@@ -40,17 +41,18 @@ c('minor',G,'Transfer naar ♣ en ♦','Zwakke hand met een lange lage kleur.','
  ('1SA','85 973 62 HB9754','2♠',4,'2326','6 krt. ♣ en 0-7 pt.'),
  ('1SA','94 B63 HT9752 83','2SA',4,'2362','6 krt. ♦ en 0-7 pt.'),
  ('1SA > 2♠','AB5 HV42 A83 V76','2SA',16,'3433','Jij bent openaar: 3 krt. ♣ met de vrouw, dus je toont steun.')])
-c('niemeijer',G,'Niemeijer','Sterk vragen naar 4- én 5-kaarten hoog.','Je hebt genoeg voor de manche en zoekt de beste. Anders dan bij Stayman hoor je ook meteen of openaar een vijfkaart hoog heeft.\n\nNa 3♦ bied je de hoge kleur die je níet hebt. Zo wordt openaar leider in de fit.',
+c('niemeijer',G,'Niemeijer','Sterk vragen naar 4- én 5-kaarten hoog.','Je hebt genoeg voor de manche en zoekt de beste. Anders dan bij Stayman hoor je ook meteen of openaar een vijfkaart hoog heeft.\n\nNa 3♦ bied je de hoge kleur die je níet hebt. Zo wordt openaar leider in de fit.\n\nMet 5-4 in ♥ en ♠ gebruik je Niemeijer niet: dan bied je 3♦ of 3♥.',
  ['1SA :: 3♣','1SA > 3♣','1SA > 3♣ > 3♦','2SA :: 3♣'],[
  ('1SA','HV74 A6 V853 B97','3♣',12,'4243','10+ pt. en een vierkaart hoog: Niemeijer, geen Stayman.'),
  ('1SA > 3♣','A5 HVB72 AB3 985','3♥',15,'2533','Jij bent openaar met een 5 krt. ♥.'),
  ('1SA > 3♣','HV84 A73 AB3 H85','3♦',17,'4333','Jij bent openaar: geen 5 krt., wel een 4 krt. hoog.'),
  ('1SA > 3♣ > 3♦','AB72 H5 V864 H93','3♥',13,'4243','Je hebt 4 krt. ♠, dus je biedt 3♥. Dit is de omgekeerde stap.')])
-c('sa2',G,'Na onze 2SA-opening','Weinig ruimte, dus elk bod telt.','Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.',
- ['2SA','2SA > 3♣','2SA > 3♣ > 3♦','2SA > 3♠'],[
+c('sa2',G,'Na onze 2SA-opening','Weinig ruimte, dus elk bod telt.','Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.\n\nMet een 6-kaart en sleminteresse (vanaf 8 pt.) gebruik je een transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ begin je met 3♠. Openaar biedt verplicht 4♣ en daarna betekent 4♥: 6-kaart ♣ met sleminteresse. Dat zegt niets over ♥. Openaar biedt 5♣ met een minimum; met een maximum vraagt hij azen met 4SA of biedt hij 6♣. Wil je zelf al naar slem, dan vraag je na 4♣ azen met 4SA.',
+ ['2SA','2SA > 3♣','2SA > 3♣ > 3♦','2SA > 3♠','2SA > 3♠ > 4♣'],[
  ('2SA','84 632 B5 VT9742','3♠',3,'2326','Zwak met lange ♣: na 4♣ van openaar pas je.'),
  ('2SA','H75 V63 B862 B97','3♣',7,'3343','Vlakke hand: via 3♣ naar 3SA.'),
- ('2SA','HB974 V863 85 T2','3SA',6,'5422','Precies 5 krt. ♠ en 4 krt. ♥.')])
+ ('2SA','HB974 V863 85 T2','3SA',6,'5422','Precies 5 krt. ♠ en 4 krt. ♥.'),
+ ('2SA','84 AHT964 V73 52','4♦',9,'2632','6 krt. ♥ en 8+ pt.: sleminteresse. 4♦ is de transfer voor ♥.')])
 G='Na onze opening van 1 in een kleur'
 c('inverted',G,'Inverted minors','Steun in ♣ of ♦: laag is sterk, hoog is zwak.','Na 1♣ of 1♦ is de enkele verhoging 11-12 pt. en de sprong naar 3 juist 0-5 pt. Beide ontkennen een vierkaart hoog. Na een doublet blijft dit gelden, na een ander tussenbod niet.',
  ['1♣ :: 2♣ 3♣ 1SA','1♣ > 2♣','1♦ :: 2♦ 3♦','1♦ > 2♦'],[
@@ -89,12 +91,13 @@ c('tweeklaver',G,'2♣: zwak hoog of sterk','Zwak met beide hoge kleuren, of jui
  ('2♣','A5 982 HT74 B963','2♥',8,'2344','Voorkeur voor ♥, met 3 kaarten.'),
  ('2♣ > 2SA','AB74 HB63 85 942','3SA',9,'4423','Jij bent openaar: 4/4 hoog met 9-10 pt.'),
  ('2♣','AH5 HV2 A974 V86','2SA',18,'3343','15+ pt.: vraag naar verdeling en kracht.')])
-c('multi',G,'2♦ Multi','Zwakke zeskaart hoog, of een sterke hand.','Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.',
+c('multi',G,'2♦ Multi','Zwakke zeskaart hoog, of een sterke hand.','Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.\n\nWat bied je op 2♦?\n• 2♥: t/m 11 pt., of t/m 14 pt. zonder steun in ♥\n• 2♠: 12-14 pt. met minstens 3 krt. ♥\n• 2SA: vanaf 15 pt.',
  [' :: 2♦','2♦','2♦ > 2♥','2♦ > 2♠','2♦ > 2SA'],[
  ('2♦ > 2♠','85 HVT963 A74 92','3♥',9,'2632','Jij bent openaar met ♥ en 9-10 pt., zonder singleton of renonce: 3♥.'),
  ('2♦ > 2♠','9 AHBT42 T63 V93','4♥',10,'1633','10 pt. plus 2 voor je singleton is 12 pt. Vanaf 11 pt. bied je 4♥.'),
  ('','HVT963 85 A74 92','2♦',9,'6232','6 krt. ♠ en 9-11 pt.: Multi.'),
- ('2♦','A74 85 HV93 B762','2♥',10,'3244','0-14 pt.: vraag welke hoge kleur het is.'),
+ ('2♦','A74 85 HV93 B762','2♥',10,'3244','Geen 3 krt. ♥ en minder dan 15 pt.: vraag welke hoge kleur het is.'),
+ ('2♦','84 HV5 AB93 V1062'.replace('10','T'),'2♠',12,'2344','12 pt. met 3 krt. ♥: 2♠. Heeft partner ♥, dan is de manche kansrijk.'),
  ('2♦ > 2♥','HVT963 85 A74 92','2♠',9,'6232','Jij bent openaar: je kleur is ♠, dus je corrigeert.')])
 c('strict',G,'Strict 5 M+','2♥ of 2♠ met een vijfkaart en weinig punten.','Een preëmptieve opening met een 5-kaart hoog. Niet kwetsbaar mag het ook met een 6-kaart en 6-8 pt.; kwetsbaar is het altijd een 5-kaart met 10-11 pt. Verhogen is ook preëmptief. Alleen 2SA is een sterke vraag.',
  [' :: 2♥ 2♠','2♥','2♥ > 2SA'],[
@@ -161,14 +164,14 @@ c('rkc',G,'RKC Blackwood 0314','Azen en troefheer tellen.','Bij een vaste troef 
  ('4SA (troef)','AH974 V5 A83 762','5♣',13,'5233','Twee azen en de troefheer: 3 keycards.','Troef is ♠'),
  ('4SA (troef)','AV974 A5 B83 H62','5♠',14,'5233','Twee azen en de troefvrouw.','Troef is ♠')])
 c('controles',G,'Controlebiedingen','Laten zien waar je geen slagen verliest.','Is de troef bekend en is er sleminteresse, dan bied je vanaf 3♠ je controles van laag naar hoog. Een kleur overslaan zegt dus ook iets.',['Controles','Slemzone'])
-c('azen',G,'Azen vragen bij SA','4SA zonder troefkleur.','Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.',['4SA (in SA)'],[
+c('azen',G,'Azen vragen bij SA','4SA zonder troefkleur.','Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.\n\nUitzondering: direct na onze 1SA vraagt 4SA geen azen. Dan nodigt het met 16-17 pt. uit voor 6SA. Met 15 pt. bied je 3SA, met 18 pt. of meer direct 6SA.',['4SA (in SA)'],[
  ('4SA (in SA)','A74 HV5 A83 HB62','5♥',17,'3334','Twee azen.')])
 c('uitkomst',G,'Uitkomen en signaleren','Welke kaart speel je voor?','Tegen SA wil je slagen ontwikkelen, tegen een troefcontract vooral niets weggeven.',['Uitkomst SA','Uitkomst troef','Signaleren'])
 json.dump(C,open('conventies.json','w'),ensure_ascii=False,indent=1)
 print(len(C),'conventies',sum(len(x['vb']) for x in C),'handen')
 
 # elk voorbeeld moet volgens de rekenregels precies het genoemde bod opleveren
-import bank
+import bank,besloten   # besloten.py vult de regels aan met de keuzes van 26 december 2026
 bank.NAKIJK=True   # voorbeelden volgen de huidige regels
 for x in C:
   for v in x['vb']:
