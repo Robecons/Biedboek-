@@ -183,8 +183,9 @@ const isopen=r=>!!(r.vs?.pt||r.vraag||r.voorstel);
 const vaststaand=v=>{if(v.kop)return true;const h=hoort(v),p=v.na?v.na.split(' > '):[];
  if(vfout(v)||!p.every((_,i)=>op.has(p.slice(0,i+1).join(' > '))))return false;
  return h?!isopen(h)&&h.groep!==G3:v.bod==='pas'&&!(kind.get(v.als||v.na)||[]).some(isopen)};
-const bundel=id=>BU?.bundels.find(b=>b.id===id);
-const bundelpoel=b=>{const m=vindex(),e=eigen.filter(v=>v.h&&hoort(v));return b.ow.map(w=>{const l=w.v.map(x=>m.get(x)).filter(Boolean),z=new Set(e.length?l.map(v=>v.na+'|'+v.bod):[]);return{w,l:[...l,...e.filter(v=>z.has(v.na+'|'+v.bod))].filter(v=>vaststaand(v)&&tbpast(v))}}).filter(x=>x.l.length)};
+// 'sa' is het hele thema, 'sa/stayman' alleen dat onderwerp eruit (vanuit het overzicht; volgt de instelling voor tussenbiedingen niet)
+const bundel=id=>{const[t,w]=id.split('/'),b=BU?.bundels.find(b=>b.id===t),o=w&&b?.ow.find(x=>x.id===w);return w?o&&{...b,id,titel:o.naam,ow:[o],los:true}:b};
+const bundelpoel=b=>{const m=vindex(),e=eigen.filter(v=>v.h&&hoort(v));return b.ow.map(w=>{const l=w.v.map(x=>m.get(x)).filter(Boolean),z=new Set(e.length?l.map(v=>v.na+'|'+v.bod):[]);return{w,l:[...l,...e.filter(v=>z.has(v.na+'|'+v.bod))].filter(v=>vaststaand(v)&&(b.los||tbpast(v)))}}).filter(x=>x.l.length)};
 const bundelstand=b=>{const o=vlees(),s=new Set(bundelpoel(b).flatMap(x=>x.l.map(vkey)));return{n:s.size,goed:[...s].filter(k=>o[k]===1).length}};
 // Tien vragen, om en om uit elk onderwerp. Eerst hooguit drie eerdere fouten, dan nieuwe vragen, en binnen een onderwerp steeds een ander bod.
 function kiesbundel(b,aantal=10){const o=vlees(),P=bundelpoel(b),in_=new Map(),uit=[],had=new Set(),bod={};let fout=0;
@@ -198,7 +199,18 @@ function kiesbundel(b,aantal=10){const o=vlees(),P=bundelpoel(b),in_=new Map(),u
  const N=BU.neutraal;return uit.map(({w,v})=>({...metkeus(v),c:w.conv||'',ow:in_.get(vkey(v)),...(N.kop[v.kop]?{kop:N.kop[v.kop]}:{}),...(N.bij[v.bij]?{bij:N.bij[v.bij]}:{})}))}
 function startbundel(id){const b=bundel(id),l=b?kiesbundel(b):[];if(!l.length)return meld('Hier zijn nu geen vragen voor.');
  van=null;sessie={soort:'vb',k:'b:'+id,i:0,goed:0,keus:'',n:10,l};tab=T[2];teken();scrollTo(0,0)}
-
+// Overzicht per onderwerp uit de bestaande voortgang. Van elke vraag telt het laatste antwoord. Onder de 10 antwoorden volgt geen oordeel.
+const GENOEG=10,GOEDDEEL=.8,OORDEEL=[['let','Vraagt aandacht'],['goed','Gaat goed'],['weinig','Nog te weinig geoefend']];
+const oordeel=()=>{const o=vlees();return(BU?.bundels||[]).flatMap(b=>b.ow.map(w=>{const s=new Set((bundelpoel(bundel(b.id+'/'+w.id))[0]?.l||[]).map(vkey)),a=[...s].filter(k=>k in o),goed=a.filter(k=>o[k]===1).length;
+ return{id:b.id+'/'+w.id,naam:w.naam,thema:b.titel,n:s.size,gedaan:a.length,goed,soort:a.length<Math.min(GENOEG,s.size)?'weinig':goed>=GOEDDEEL*a.length?'goed':'let'}})).filter(x=>x.n)};
+function oordeelscherm(){const l=oordeel(),van_=s=>l.filter(x=>x.soort===s),let_=van_('let').sort((a,b)=>a.goed/a.gedaan-b.goed/b.gedaan),goed=van_('goed'),weinig=van_('weinig'),klaar=let_.length+goed.length,pn=Object.values(plees());
+ const rij=x=>`<section class="bdl"><h3>${kl(x.naam)}</h3><p>${kl(x.thema)}</p><small>${x.gedaan?`${x.goed} van ${x.gedaan} goed`:'Nog niet geoefend'}</small><button class="knop" data-a="vb" data-k="b:${x.id}" aria-label="Oefen ${esc(x.naam)}">Oefen</button></section>`,lijst=x=>`<div class="bdls">${x.map(rij).join('')}</div>`;
+ return `<h2>Hoe goed beheers je het systeem?</h2><p>${klaar?`Over ${klaar} van de ${l.length} onderwerpen is iets te zeggen. ${goed.length===klaar?klaar===1?'Dat gaat goed.':'Die gaan allemaal goed.':`Daarvan ${goed.length===1?'gaat er 1':`gaan er ${goed.length}`} goed.`}`:'Je hebt nog te weinig geoefend voor een oordeel. Na tien vragen over een onderwerp zie je hier hoe het gaat.'}</p>
+ <div class="tel">${OORDEEL.map(([s,t])=>`<div><b>${van_(s).length}</b>${t}</div>`).join('')}</div>
+ ${let_.length?`<h3>Vraagt aandacht</h3>${lijst(let_)}`:''}${goed.length?`<h3>Gaat goed</h3>${lijst(goed)}`:''}${weinig.length?`<details class="weinig"${klaar?'':' open'}><summary>Nog te weinig geoefend (${weinig.length})</summary>${lijst(weinig)}</details>`:''}
+ ${pn.length?`<h3>Hele bieding met partner</h3><p>${pn.filter(x=>x===1).length} van ${pn.length} ${pn.length===1?'verdeling':'verdelingen'} helemaal volgens het biedboek.</p>`:''}
+ <p class="dim" style="margin-top:20px">Een onderwerp gaat goed als minstens 80% van je antwoorden klopt. Van elke vraag telt je laatste antwoord. Bij minder dan tien beantwoorde vragen volgt geen oordeel. Dit gaat alleen over wat je op dit apparaat hebt geoefend.</p><div class="act"><button class="knop" data-a="klaar">Terug naar Oefenen</button></div>`}
+const oordeelopen=()=>{van=null;sessie={soort:'oordeel',k:'',i:0,l:[]};tab=T[2];teken();scrollTo(0,0)};
 
 // Flashcards: goed = 3, 7, 21, 60 dagen later terug; fout = morgen terug
 const lees=()=>{try{return JSON.parse(localStorage.getItem('biedboek-kaarten')||'{}')}catch{return{}}},bewaar=o=>{try{localStorage.setItem('biedboek-kaarten',JSON.stringify(o))}catch{}};
@@ -218,12 +230,14 @@ function oefen(){
   const biedsit=()=>`<p class="dim">Kies bij Biedverloop een situatie en tik onderaan op Oefen. Het biedverloop dat je kiest, bepaalt dan zelf of er een tussenbod is. Of begin hier:</p><button class="knop vol" data-a="oefsit" data-n="1sa" data-k="${tkeus==='met'?'1SA > (2♥)':'1SA'}">${tkeus==='met'?'Antwoorden na 1SA – (2'+kl('♥')+')':'Antwoorden op 1SA'}</button>
   <h3>Wat betekent dit bod?</h3><p class="dim">Tien kaartjes uit jullie eigen systeem. Wat je niet wist, komt morgen terug.</p><div class="act">${D.map(([n,k])=>{const l=bij(k),t=l.filter(r=>s[sl(r)]?.d<=nu).length;return `<button class="knop" data-a="start" data-k="${esc(k)}">${kl(n)}${t?` <span class="dim">${t} te herhalen</span>`:''}</button>`}).join('')}</div>`;
   return `${VR?`<h2 id="tkop">Biedt de tegenpartij tussen?</h2><nav class="deel" aria-labelledby="tkop">${TK.map(([k,t])=>`<button data-a="tkeus" data-k="${k}" aria-pressed="${tkeus===k}">${t}</button>`).join('')}</nav><p class="dim">${{'':'Je krijgt vragen met en zonder tussenbod door elkaar.',zonder:'Als wij openen, past de tegenpartij steeds.',met:'Je krijgt alleen vragen waarbij wij openen en de tegenpartij ertussen komt.'}[tkeus]}</p>`:''}<h2 class="ruim">Alles door elkaar</h2><p class="dim">Handen uit het hele systeem, met uitleg na elk antwoord.</p><div class="act" style="padding-top:0"><button class="knop vol" data-a="vb" data-k="">10 handen door elkaar</button></div>
+  ${VR&&BU?'<h2 class="ruim">Hoe goed beheers je het systeem?</h2><p class="dim">Zie per onderwerp wat goed gaat, wat aandacht vraagt en waar je nog te weinig hebt geoefend.</p><div class="act" style="padding-top:0"><button class="knop" data-a="oordeel">Bekijk je overzicht</button></div>':''}
   ${partijblok()}<h2 class="ruim" style="margin-bottom:12px">Gericht oefenen</h2><nav class="deel" aria-label="Soort oefening">${O.map((o,i)=>i||BU?`<button data-a="od" data-k="${i}" aria-pressed="${d===i}">${o}</button>`:'').join('')}</nav>${[thema,conventie,biedsit][d]()}
   <p class="dim" style="margin-top:20px">Alleen vaste afspraken doen mee. Open vragen en voorstellen worden niet goed of fout gerekend. Je voortgang wordt op dit apparaat bewaard. Een vraag telt in elke oefenvorm mee.</p>${VR?plakblok():''}`}
  const S=sessie,n=S.l.length;
  if(S.soort==='uitn'||S.soort==='verg')return deelscherm(S);
  if(S.soort==='partij')return partijscherm(S);
- if(S.i>=n)return `<h2>${S.goed} van de ${n} goed</h2><p>${S.goed===n?'Deze zitten er goed in.':S.soort!=='kaart'?'De vragen die fout gingen, komen in een volgende ronde als eerste terug.':'De kaartjes die je niet wist, komen morgen terug.'}</p><div class="act"><button class="knop vol" data-a="weer">Nog een ronde</button><button class="knop" data-a="klaar">${van?'Terug naar '+kl(toon(van.kies)):'Terug naar overzicht'}</button></div>${S.soort==='vb'?(S.tegen?vergelijk(S.l,[S.tegen,{naam:'Jij',a:S.a}]):'')+deelblok(S):''}`;
+ if(S.soort==='oordeel')return oordeelscherm();
+ if(S.i>=n)return `<h2>${S.goed} van de ${n} goed</h2><p>${S.goed===n?'Deze zitten er goed in.':S.soort!=='kaart'?'De vragen die fout gingen, komen in een volgende ronde als eerste terug.':'De kaartjes die je niet wist, komen morgen terug.'}</p><div class="act"><button class="knop vol" data-a="weer">Nog een ronde</button><button class="knop" data-a="klaar">${van?'Terug naar '+kl(toon(van.kies)):S.k?.startsWith?.('b:')&&S.k.includes('/')?'Terug naar je overzicht':'Terug naar overzicht'}</button></div>${S.soort==='vb'?(S.tegen?vergelijk(S.l,[S.tegen,{naam:'Jij',a:S.a}]):'')+deelblok(S):''}`;
  const bu=S.k?.startsWith?.('b:')?bundel(S.k.slice(2)):null,kop=`<p class="dim">${bu?kl(bu.titel)+' · ':''}${S.i+1} van ${n} · ${S.goed} goed</p>${bu&&n<S.n&&!S.i?`<p class="dim">Dit thema heeft nu ${n} geschikte ${n===1?'vraag':'vragen'}. Deze ronde is dus korter dan ${S.n}.</p>`:''}`,stop=`<button class="knop" data-a="klaar">${van?'Stoppen en terug':'Stoppen'}</button>`;
  if(S.soort==='vb'){const v=S.l[S.i],o=S.keus,b=v.kop?null:hoort(v);
   const lang=v.o.some(x=>x.length>4);return kop+`<h2>${kl(v.kop||'Wat bied je?')}</h2>${situatie(v)}${v.h?handje(v.h):''}<div class="keus${lang?' breed':''}">${v.o.map(x=>`<button class="bid ${o?(x===v.bod?'goed':x===o?'fout':''):''}" data-a="keus" data-k="${esc(x)}" ${o?'disabled':''}>${kl(x)}</button>`).join('')}</div>
@@ -354,6 +368,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='terug'){if(await zet(k,null))meld('Teruggedraaid.')}
  else if(a==='oefen'||a==='start'){if(a==='oefen')van={kies,groep};start(k)}
  else if(a==='weer')S.soort==='vb'?startvb(S.k,S.n===10?10:S.n<0&&!S.l.some(v=>vlees()[vkey(v)]===0)?10:S.n):start(S.k);
+ else if(a==='oordeel')oordeelopen();
+ else if(a==='klaar'&&S?.soort==='vb'&&/^b:.*\//.test(S.k)&&!van)oordeelopen();
  else if(a==='klaar'){const c=S.soort==='vb'?(/^[sb]:/.test(S.k)?'':S.k):S.k?.startsWith?.('c:')?S.k.slice(2):'';sessie=null;if(van){const v=van;van=null;kies=v.kies;groep=v.groep;tab=T[1]}else if(c){conv=c;cd=2;tab=T[0]}teken();scrollTo(0,0)}
  else if(a==='conv'){conv=k;cd=0;vf=null;tab=T[0];teken();scrollTo(0,0)}
  else if(a==='vb')startvb(k,+(b.dataset.n||10));
