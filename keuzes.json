@@ -1586,6 +1586,247 @@
    "op": 1798316175797,
    "punt": "gslem",
    "keuze": 0
+  },
+  "bids/besluit-1798316827899": {
+   "k": "besluit:1798316827899",
+   "na": "",
+   "bod": "",
+   "titel": "Herbieding van openaar na 1♣ – 1♦",
+   "sets": [
+    {
+     "k": "1♣ > 1♦ > 1♥",
+     "set": {
+      "pt": "16-19",
+      "tekst": "4 krt. ♥ en minstens 5 krt. ♣. Eén ronde forcing.",
+      "verd": "4 krt. ♥, 5+ krt. ♣.",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "voorstel": false,
+      "blijf": true
+     }
+    },
+    {
+     "k": "1♣ > 1♦ > 1♠",
+     "set": {
+      "pt": "16-19",
+      "tekst": "4 krt. ♠ en minstens 5 krt. ♣. Eén ronde forcing.",
+      "verd": "4 krt. ♠, 5+ krt. ♣.",
+      "forcing": "Eén ronde forcing",
+      "pas": "Nee",
+      "voorstel": false,
+      "blijf": true
+     }
+    },
+    {
+     "k": "1♣ > 1♦ > 2♣",
+     "set": {
+      "pt": "11-15",
+      "tekst": "6 krt. ♣, of 5 krt. ♣ met een singleton of renonce.",
+      "voorstel": false,
+      "blijf": true
+     }
+    },
+    {
+     "k": "1♣ > 1♦ > 3♣",
+     "set": {
+      "voorstel": false
+     }
+    },
+    {
+     "k": "1♣ > 1♦ > 3SA",
+     "set": {
+      "voorstel": false
+     }
+    }
+   ],
+   "op": 1798316827899,
+   "punt": "d1",
+   "keuze": 0
+  },
+  "bids/besluit-1798316827900": {
+   "k": "besluit:1798316827900",
+   "na": "",
+   "bod": "",
+   "titel": "Herbieding van openaar na 1♦ – 2♣",
+   "sets": [
+    {
+     "k": "1♦ > 2♣ > 2♦",
+     "set": {
+      "voorstel": false
+     }
+    },
+    {
+     "k": "1♦ > 2♣ > 2♥",
+     "set": {
+      "voorstel": false
+     }
+    },
+    {
+     "k": "1♦ > 2♣ > 2♠",
+     "set": {
+      "voorstel": false
+     }
+    },
+    {
+     "k": "1♦ > 2♣ > 3♦",
+     "set": {
+      "voorstel": false
+     }
+    },
+    {
+     "k": "1♦ > 2♣ > 3SA",
+     "set": {
+      "voorstel": false
+     }
+    }
+   ],
+   "op": 1798316827900,
+   "punt": "d2",
+   "keuze": 0
+  },
+  "bids/besluit-1798316827901": {
+   "k": "besluit:1798316827901",
+   "na": "",
+   "bod": "",
+   "titel": "1♦ – 1♥ – 2♠",
+   "sets": [
+    {
+     "k": "1♦ > 1♥ > 2♠",
+     "set": {
+      "voorstel": false
+     }
+    }
+   ],
+   "op": 1798316827901,
+   "punt": "d3",
+   "keuze": 0
+  },
+  "bids/besluit-1798316827902": {
+   "k": "besluit:1798316827902",
+   "na": "",
+   "bod": "",
+   "titel": "2♣ – 2♦: welke hoge kleur biedt openaar?",
+   "sets": [
+    {
+     "k": "2♣ > 2♥ > pas",
+     "set": {
+      "tekst": "Zwakke hand.",
+      "pt": "6-10",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    },
+    {
+     "k": "2♣ > 2♠ > pas",
+     "set": {
+      "tekst": "Zwakke hand.",
+      "pt": "6-10",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    },
+    {
+     "k": "2♣ > 2♦ > 2♥",
+     "set": {
+      "tekst": "Zwak: ♥ is het langst, of 4-4.",
+      "pt": "6-10",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    },
+    {
+     "k": "2♣ > 2♦ > 2♠",
+     "set": {
+      "tekst": "Zwak: ♠ is het langst.",
+      "pt": "6-10",
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "aard": "Natuurlijk",
+      "vol": true,
+      "basis": "biedboek"
+     }
+    }
+   ],
+   "op": 1798316827902,
+   "punt": "c2kl",
+   "keuze": 0
+  },
+  "bids/besluit-1798316827903": {
+   "k": "besluit:1798316827903",
+   "na": "",
+   "bod": "",
+   "titel": "Hoeveel steun voor partners hoge kleur?",
+   "sets": [
+    {
+     "k": "1♣ > 1♥ > 2♥",
+     "set": {
+      "tekst": "Steun: 4 krt. ♥, of 3 krt. met een singleton of renonce.",
+      "blijf": true
+     }
+    },
+    {
+     "k": "1♣ > 1♠ > 2♠",
+     "set": {
+      "tekst": "Steun: 4 krt. ♠, of 3 krt. met een singleton of renonce.",
+      "blijf": true
+     }
+    },
+    {
+     "k": "1♦ > 1♥ > 2♥",
+     "set": {
+      "tekst": "Steun: 4 krt. ♥, of 3 krt. met een singleton of renonce.",
+      "blijf": true
+     }
+    },
+    {
+     "k": "1♦ > 1♠ > 2♠",
+     "set": {
+      "tekst": "Steun: 4 krt. ♠, of 3 krt. met een singleton of renonce.",
+      "blijf": true
+     }
+    }
+   ],
+   "op": 1798316827903,
+   "punt": "c4steun",
+   "keuze": 0
+  },
+  "bids/besluit-1798316827904": {
+   "k": "besluit:1798316827904",
+   "na": "",
+   "bod": "",
+   "titel": "Teruggekaatst doublet na andere openingen",
+   "sets": [
+    {
+     "k": "(1♣) > dbl > (2♣) > dbl",
+     "set": {
+      "voorstel": false
+     }
+    },
+    {
+     "k": "(1♦) > dbl > (2♦) > dbl",
+     "set": {
+      "voorstel": false
+     }
+    },
+    {
+     "k": "(1♠) > dbl > (2♠) > dbl",
+     "set": {
+      "voorstel": false
+     }
+    }
+   ],
+   "op": 1798316827904,
+   "punt": "cterug",
+   "keuze": 0
   }
  }
 }
