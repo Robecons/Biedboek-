@@ -139,6 +139,16 @@ def steunlaag():
       ('3'+m,lambda h,fit=fit:fit(h) and 11<=h.p<=12,f'Steun in {m} en 11-12 pt.: de sprong. Na een volgbod gelden inverted minors niet.')))
     CV[na]={'2'+m:'inverted','3'+m:'inverted'};NIEUW.append(na);doel[na]=('2'+m,'3'+m)
   return maaklijst(6,doel)
+# 1SA na een volgbod op 1-niveau: dekking hoeft niet. Weer een eigen startgetal
+def sazonder():
+  global NIEUW
+  random.seed(20261228);NIEUW=[];doel={}
+  for m,X in(('♣','♦'),('♣','♥'),('♣','♠'),('♦','♥'),('♦','♠')):
+    na=f'1{m} > (1{X})';oud,rs=P[na][0],P[na][1];an=[s for s in '♣♦♥♠' if s not in(m,X)];n=5 if m=='♣' else 4
+    f=lambda h,m=m,X=X,n=n,an=an:6<=h.p<=10 and h.bal and h.n(m)<n and h.n(X)<5 and all(h.n(s)<(4 if s in '♥♠' else 5) for s in an)
+    w=lambda h,X=X:f'6-10 pt., geen fit en geen vierkaart hoog om te bieden: 1SA. '+(f'Je hebt geen dekking in {X}, maar dat hoeft ook niet.' if h.nost(X) else f'Dekking in {X} hoeft niet.')
+    P[na]=(lambda h,oud=oud,f=f:oud(h) or f(h),tuple(rs)+(('1SA',lambda h,f=f,X=X:f(h) and h.nost(X),w),('1SA',lambda h,f=f,X=X:f(h) and not h.nost(X),w)));NIEUW.append(na);doel[na]=('1SA',)
+  return maaklijst(8,doel)
 # RKC met een tussenbod: DOPI en ROPI. Alleen handen met 0, 1, 3 of 4 keycards; daarboven gelden de gewone stappen
 def dopi():
   L=[];seen=set();doel=['dbl','pas','rdbl','pas']*5
@@ -152,5 +162,5 @@ def dopi():
   return L
 if __name__=='__main__':
   U=json.load(open('vragen.json'));U.pop('_tb',None);sl=lambda q:q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or []);had={sl(q) for l in U.values() for q in l}
-  U['_tb']=[q for q in maaklijst()+dopi()+steunlaag() if sl(q) not in had]
+  U['_tb']=[q for q in maaklijst()+dopi()+steunlaag()+sazonder() if sl(q) not in had]
   json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'))

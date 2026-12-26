@@ -113,7 +113,7 @@ c('negatief',G,'Negatief doublet','Doublet toont de hoge kleur die nog niet gebo
  ('1♣ > (1♥)','HB974 85 A96 T82','1♠',8,'5233','Met een 5 krt. bied je 1♠.'),
  ('1♣ > (1♦)','85 HV74 963 AB52','dbl',10,'2434','4 krt. ♥: doublet. 1♥ zou een 5 krt. beloven.'),
  ('1♦ > (1♠)','84 HV73 B52 V964','dbl',8,'2434','4 krt. ♥ en 6+ pt.')])
-c('support',G,'Supportdoublet','Openaar toont precies een driekaart steun.','Partner heeft 1♥ of 1♠ geboden en de tegenpartij komt ertussen. Met doublet vertel je dat je 3 kaarten in zijn kleur hebt. Na een doublet doe je dat met redoublet.',
+c('support',G,'Supportdoublet','Openaar toont precies een driekaart steun.','Partner heeft 1♥ of 1♠ geboden en de tegenpartij komt ertussen. Met doublet vertel je dat je 3 kaarten in zijn kleur hebt. Na een doublet doe je dat met redoublet. Heb je 4 kaarten, dan steun je gewoon: enkel met 12-14 pt., met een sprong met 15-17 pt.',
  ['1♣ > 1♥ > (1♠)','1♣ > 1♥ > (dbl)'],[
  ('1♣ > 1♥ > (1♠)','85 HV4 A73 AV962','dbl',15,'2335','3 krt. ♥.'),
  ('1♦ > 1♠ > (dbl)','HB4 72 AH853 B94','rdbl',12,'3253','3 krt. ♠ na een doublet: redoublet.')])
