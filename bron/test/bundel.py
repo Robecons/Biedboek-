@@ -59,7 +59,7 @@ with P() as p:
   g.click('[data-a=klaar]')
   # dezelfde voortgang bij conventie en bundel; oude voortgang blijft
   x=vid(V['stayman'][0]);g.evaluate(f"s=>localStorage.setItem('{SL}',s)",json.dumps({x:1}))
-  g.reload();g.wait_for_selector('.tegel');g.click('#tab2');eis('1 van' in g.locator('.bdl').first.inner_text(),'bundel telt bestaande voortgang');g.click('[data-a=od][data-k="1"]');eis('1/50' in g.locator('[data-a=oefc][data-k=stayman]').inner_text(),'conventie telt bestaande voortgang')
+  g.reload();g.wait_for_selector('.tegel');g.click('#tab2');eis('1 van' in g.locator('.bdl').first.inner_text(),'bundel telt bestaande voortgang');g.click('[data-a=od][data-k="1"]');eis(f'1/{50+sum(v.get("cv")=="stayman" for v in V["_tb"])}' in g.locator('[data-a=oefc][data-k=stayman]').inner_text(),'conventie telt bestaande voortgang')
   # losse conventie, biedsituatie, kaartjes en alles door elkaar
   g.click('[data-a=oefc][data-k=stayman]');g.click('[data-a=vb][data-k=stayman]');n=0
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();eis(not g.locator('.onderw').count(),'los zonder onderwerp');g.click('[data-a=volg]');n+=1

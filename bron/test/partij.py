@@ -1,8 +1,8 @@
 # Draai vanuit de map bron, na maak.sh: speelt hele biedingen met partner, goed en met afwijkende biedingen
 import json,subprocess,time,random,sys
 from playwright.sync_api import sync_playwright as P
-U='http://localhost:8126/';random.seed(3)
-srv=subprocess.Popen(['python3','-m','http.server','8126','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
+U='http://localhost:8129/';random.seed(3)
+srv=subprocess.Popen(['python3','-m','http.server','8129','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 D=json.load(open('partijen.json'));fout=[]
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)

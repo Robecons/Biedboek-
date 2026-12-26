@@ -1,0 +1,48 @@
+# Draai vanuit de map bron, na maak.sh: controleert de instelling met of zonder tussenbiedingen.
+# Sneller in delen naast elkaar: tussenbod.py zonder | met | allebei | situatie0 | situatie1
+import json,re,subprocess,time,sys
+from playwright.sync_api import sync_playwright as P
+DEEL=['zonder','met','allebei','situatie0','situatie1'];deel=sys.argv[1:] or DEEL;PO=str(8130+DEEL.index(deel[0]))
+U=f'http://localhost:{PO}/';srv=subprocess.Popen(['python3','-m','http.server',PO,'-d','..'],stdout=-3,stderr=-3);time.sleep(1)
+V=json.load(open('vragen.json'));vid=lambda v:v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or [])
+Q={vid(v):v for l in V.values() for v in l};assert len(Q)==sum(map(len,V.values())),'dubbele sleutel'
+zij=lambda b:b[0]=='(' or b.startswith('pas-pas')
+def met(v): p=v['na'].split(' > ');return bool(v.get('tb')) or bool(v['na']) and p[0][0]!='(' and any(map(zij,p))
+fout=[]
+def eis(ok,t):
+  if not ok: fout.append(t);print('FOUT',t)
+try:
+ with P() as p:
+  b=p.chromium.launch();c=b.new_context(viewport={'width':320,'height':700},service_workers='block');g=c.new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
+  def begin(): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.wait_for_selector('[data-a=tkeus]')
+  stand=lambda:g.evaluate("JSON.parse(localStorage.getItem('biedboek-vragen')||'{}')")
+  def ronde(soort):
+    n=0;s=set()
+    while g.locator('[data-a=keus]').count():
+      voor=stand();g.locator('[data-a=keus]').first.click();na=stand();t=g.inner_text('main');eis('undefined' not in t and 'NaN' not in t,t[:200])
+      for k in na:
+        if k not in voor: s.add(k);eis(not soort or met(Q[k])==(soort=='met'),(soort,k))
+      eis(g.evaluate('document.documentElement.scrollWidth<=innerWidth'),'breed');g.click('[data-a=volg]');n+=1
+    g.click('[data-a=klaar]');return n,s
+  begin();eis(g.locator('[data-a=tkeus][aria-pressed=true]').inner_text()=='Allebei','begint met allebei')
+  for k in[{'allebei':''}.get(x,x) for x in deel if x[0]!='s']:
+    g.evaluate("localStorage.removeItem('biedboek-vragen')");begin();g.click(f'[data-a=tkeus][data-k="{k}"]');begin()  # keuze blijft na herladen
+    eis(g.locator('[data-a=tkeus][aria-pressed=true]').get_attribute('data-k')==k,'onthouden')
+    for _ in range(3): n,s=ronde(k) if g.click('[data-a=vb][data-k=""]') is None else 0;eis(n==10,('door elkaar',k,n))
+    aan=[x.get_attribute('data-k') for x in g.locator('.bdl button:enabled').all()];print(repr(k),'themas:',aan)
+    for x in aan: g.click(f'[data-a=vb][data-k="{x}"]');n,s=ronde(k);eis(n==10,(x,k,n))
+    g.click('[data-a=od][data-k="1"]');cs=[x.get_attribute('data-k') for x in g.locator('[data-a=oefc]').all()];print('  conventies:',len(cs))
+    for x in cs:
+      g.click(f'[data-a=oefc][data-k="{x}"]');g.locator(f'[data-a=vb][data-k="{x}"]').first.click();n,s=ronde(k);eis(n>=1,(x,k,n));g.click('#tab2')
+    g.click('[data-a=od][data-k="2"]');g.click('[data-a=oefsit][data-n="1sa"]');n,s=ronde(k);eis(n==10,('1sa',n))
+  # elke nieuwe vraag: afspraak en uitleg kloppen op het scherm, en oefenen kan vanuit het biedverloop
+  G=lambda k:g.evaluate("k=>{const x=document.createElement('button');x.dataset.a='ga';x.dataset.k=k;document.body.append(x);x.click();x.remove()}",k)
+  for na in[n for i,n in enumerate(sorted({v['na'] for v in V['_tb'] if v['na']})) if f'situatie{i%2}' in deel]:
+    G(na);l=g.locator(f'[data-a=oefsit][data-k="{na}"]');eis(l.count()==1,('geen oefenknop',na))
+    if l.count():
+      l.click()
+      while g.locator('[data-a=keus]').count():
+        g.locator('[data-a=keus]').first.click();j=g.locator('.keus .goed').get_attribute('data-k');t=g.inner_text('main');eis('Onze afspraak' in t or j=='pas',('zonder afspraak',na,j));eis('Met tussenbod' in t,na);g.click('[data-a=volg]')
+      g.click('[data-a=klaar]')
+finally: srv.kill()
+print('klaar, fouten:',len(fout));sys.exit(bool(fout))

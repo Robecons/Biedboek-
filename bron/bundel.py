@@ -7,8 +7,10 @@ HP=dict(A=4,H=3,V=2,B=1)
 def vid(v): return v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or [])
 def pt(v): return sum(HP.get(x,0) for s in v.get('h') or [] for x in s)
 M='[♥♠]';L='[♣♦]';K='[♣♦♥♠]'
+# Waar de afspraak staat: na een tussenbod soms bij het biedverloop zonder tussenbod (system on, of steun met fit)
+def plek(v): return v['als'] if 'als' in v and (v['na'],v['bod']) not in REC else v['na']
 def r(na,bod='.*'):  # vraag past als het biedverloop en het juiste bod allebei passen
-  a,b=re.compile(na),re.compile(bod);return lambda v:not v.get('kop') and bool(a.fullmatch(v['na']) and b.fullmatch(v['bod']))
+  a,b=re.compile(na),re.compile(bod);return lambda v:not v.get('kop') and bool(a.fullmatch(plek(v)) and b.fullmatch(v['bod']))
 def kop(k,t=''): return lambda v:v.get('kop')==k and t in v['tekst']
 def of(*f): return lambda v:any(g(v) for g in f)
 # id, titel, omschrijving, onderwerpen: (id, naam na het antwoord, conventie voor de uitleg of None, regel)
@@ -43,7 +45,11 @@ BUNDELS=[
  ('negatief','Negatief doublet of een eigen kleur','negatief',r(rf'1{L} > \((1{K}|2♣)\)')),
  ('support','Supportdoublet of een ander bod','support',r(rf'1{L} > 1{M} > \(.*\)')),
  ('leb1sa','Lebensohl na 1SA','leb1sa',r(r'1SA > \(.*\)( > .*)?')),
- ('leb1k','Lebensohl na 1 in een kleur','leb1k',r(rf'1{K} > \(2[♦♥♠]\)( > .*)?'))]),
+ ('leb1k','Lebensohl na 1 in een kleur','leb1k',of(r(rf'1♣ > \(2[♦♥♠]\)( > .*)?'),r(rf'1[♦♥] > \(2♠\)( > .*)?|1♦ > \(2♥\)( > .*)?'))),
+ ('na1hoog','Zij volgen op 1♥ of 1♠',None,r(r'1♥ > \((1♠|2♣|2♦)\)|1♠ > \((2♣|2♦|2♥)\)')),
+ ('na1sa','Zij volgen met 1SA',None,r(rf'1{K} > \(1SA\)')),
+ ('openaar','Openaar na 1♣, 1♦ en een volgbod',None,r(rf'1♣ > 1♦ > \(1{M}\)')),
+ ('heropen','Zij heropenen met een doublet',None,r(rf'1{K} > pas-pas-\(dbl\)'))]),
 ('tegen1','Tegen hun kleuropening','Zij openen 1 in een kleur: doublet, volgbod of iets bijzonders?',[
  ('infodbl','Informatiedoublet','infodbl',of(r(rf'\(1{K}\)','dbl'),r(rf'\(1{K}\) > dbl( > .*)?'))),
  ('raptor','Raptor','raptor',r(rf'\(1{K}\)','1SA')),
@@ -57,6 +63,7 @@ BUNDELS=[
  ('controles','Controlebiedingen','controles',kop('Welke controle bied je?')),
  ('slemzone','Slemzone: hoe ver ga je?','controles',kop('Hoe ver ga je?')),
  ('rkc','RKC Blackwood 0314','rkc',r(r'4SA \(troef\)( > .*)?')),
+ ('dopi','RKC met een tussenbod','rkc',lambda v:v.get('cv')=='rkc'),
  ('azen','Azen vragen bij SA','azen',r(r'4SA \(in SA\)( > .*)?'))]),
 ('uitkomst','Uitkomen en signaleren','Welke kaart speel je, tegen SA en tegen een troefcontract?',[
  ('uitsa','Uitkomen tegen SA','uitkomst',kop('Met welke kaart kom je uit?','tegen 3SA')),
@@ -70,7 +77,7 @@ KW='Kwetsbaarheid telt mee, maar staat niet bij de vraag'
 def buiten(v):
   if v.get('kop')=='Welk bod is hier de vierde kleur?': return 'De vraag noemt zelf de conventie'
   if v.get('kop'): return
-  a=REC.get((v['na'],v['bod']))
+  a=REC.get((plek(v),v['bod']))
   if not a and v['bod']!='pas': return 'Dit bod staat niet als afspraak in het biedboek'
   if a and re.search('Let op kwetsbaarheid|Kwetsbaarheid en speelsterkte',a['tekst']) and pt(v)<8: return KW
 if __name__=='__main__':

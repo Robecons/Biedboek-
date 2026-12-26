@@ -11,12 +11,13 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `voorstel.py`: ingevulde voorstellen, de overige open punten en het merkteken "(aangevuld)"
 - `conv.py`: uitleg en voorbeeldhanden per conventie
 - `bank.py`: regels waarmee de oefenvragen worden gemaakt
+- `tussen.py`: extra oefenvragen met een tussenbod van de tegenpartij (lijst `_tb`), met eigen regels en een eigen startgetal. Zo blijven de vragen uit `bank.py` gelijk. `als` bij een vraag wijst naar het biedverloop zonder tussenbod waar de afspraak staat (system on, of steun met fit); `cv` naar de conventie waar de vraag bij meetelt
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `partij.py`: verdelingen voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met opslag op het toestel, delen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `partij.py` speelt hele biedingen met partner, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt hele biedingen met partner, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
 
 ## Twee versies
 
@@ -50,3 +51,16 @@ Na een serie handen kan iemand een link delen. Alles zit achter het hekje van di
 
 - Een hand wordt herkend aan `vkey`, een antwoord aan de tekst van de keuze. Verandert een vraag in `bank.py`, dan valt die hand weg uit oude links; de app meldt dat.
 - Links gaan altijd naar de web-app, ook vanuit de Claude-versie, omdat claude.ai geen gegevens achter het hekje doorgeeft. Een link plakken kan in beide versies.
+
+## Met of zonder tussenbiedingen
+
+De instelling bovenaan bij Oefenen (Allebei, Zonder, Met) staat op het toestel, onder `biedboek-tussenbod`. "Met" is: wij openen en de tegenpartij komt ertussen. Vragen waarbij zij openen, horen bij Zonder en Allebei. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
+
+Hier ontbreekt een afspraak, dus er zijn geen vragen over:
+
+- steun voor 1♣/1♦ na een volgbod op 1-niveau of 1♦ - (2♣), nu inverted minors vervallen
+- pas en SA-biedingen na 1♣/1♦ en een volgbod op 1-niveau
+- 1SA - (dbl) met 8-9 pt.: redoublet voor straf, of de gewone antwoorden (system on)
+- 1♠ - (2♥) met fit: 2♠ is gewoon 6-10 pt. en 3♠ is 8-11 pt.
+- een tussenbod na 2SA, 2♦ Multi, 2♥ en 2♠
+- een tussenbod later in het bieden, bijvoorbeeld na Stayman, een transfer, een verhoging of checkback. Alleen support en 1♣ - 1♦ - (1♥/1♠) zijn vastgelegd.
