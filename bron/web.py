@@ -8,14 +8,14 @@ src=src.replace("<button class=\"knop\" data-a=\"tab\" data-k=\"3\">Open punten<
 src=src.replace('data-k="4">Wijzigingen</button></div>`','data-k="4">Wijzigingen en delen</button></div>`')
 open(W+'app.js','w').write(src)
 h=open('index.html').read()
-h=re.sub(r'<meta name="claude:search".*?>\n','<meta name="description" content="Bridge-biedsysteem met uitleg, voorbeelden en oefenvragen."><meta name="robots" content="noindex">\n<meta name="theme-color" content="#123f7a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Biedboek">\n<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n',h,flags=re.S)
+h=re.sub(r'<meta name="claude:search".*?>\n','<meta name="description" content="Ons Biedboek, vijfkaart hoog met Multi. Bridge-biedsysteem met uitleg, voorbeelden en oefenvragen."><meta name="robots" content="noindex">\n<meta name="theme-color" content="#123f7a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ons Biedboek">\n<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n',h,flags=re.S)
 h=re.sub(r'<link rel="stylesheet" href="https://fonts[^>]*>\n','',h)
 ff=''.join(f"@font-face{{font-family:{n};font-weight:{w};font-display:swap;src:url(fonts/{n.lower()}-latin-{w}-normal.woff2) format('woff2')}}\n" for n,l in(('Inter',(400,500,600)),('Outfit',(500,600,700))) for w in l)
 h=h.replace('<style>\n','<style>\n'+ff,1).replace('<script src="app.js"></script>','<script src="web.js"></script>\n<script src="app.js"></script>')
 assert 'googleapis' not in h and 'claude' not in h.lower()
 open(W+'index.html','w').write(h)
 for f in 'biedsysteem conventies besluiten open vragen bundels partijen'.split(): shutil.copy(f+'.json',W)
-json.dump({'name':'Interactief biedboek','short_name':'Biedboek','lang':'nl','start_url':'./','scope':'./','display':'standalone','background_color':'#ffffff','theme_color':'#123f7a','icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/icon-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(W+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
+json.dump({'name':'Ons Biedboek','short_name':'Ons Biedboek','description':'Vijfkaart hoog met Multi','lang':'nl','start_url':'./','scope':'./','display':'standalone','background_color':'#ffffff','theme_color':'#123f7a','icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/icon-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(W+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
 open(W+'web.js','w').write('''// Opslag en delen voor de losse web-app. Gedeelde keuzes staan in keuzes.json; eigen keuzes blijven op dit toestel.
 {
 const SL='biedboek-keuzes';let basis={},eigen={};const L={};

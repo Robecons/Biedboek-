@@ -1,6 +1,7 @@
 {
- "name": "Interactief biedboek",
- "short_name": "Biedboek",
+ "name": "Ons Biedboek",
+ "short_name": "Ons Biedboek",
+ "description": "Vijfkaart hoog met Multi",
  "lang": "nl",
  "start_url": "./",
  "scope": "./",
