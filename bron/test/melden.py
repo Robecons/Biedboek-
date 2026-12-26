@@ -2,11 +2,11 @@
 import subprocess,time,urllib.parse
 from playwright.sync_api import sync_playwright as P
 MOCK='''(()=>{const L={};window.claude={use:async()=>({doc:()=>({set:async()=>{window.GESCHREVEN=1;throw 0},delete:async()=>{throw 0}}),collection:c=>({onSnapshot:f=>{L[c]=f;f({docs:[]});window.VUUR=()=>L.bids({docs:[]})}})})}})()'''
-srv=[subprocess.Popen(['python3','-m','http.server',str(o),'-d',d],stdout=-3,stderr=-3) for o,d in((8128,'..'),(8129,'.'))];time.sleep(1)
+srv=[subprocess.Popen(['python3','-m','http.server',str(o),'-d',d],stdout=-3,stderr=-3) for o,d in((8128,'..'),(8132,'.'))];time.sleep(1)
 try:
  with P() as p:
   b=p.chromium.launch();E=[]
-  for poort in(8128,8129):
+  for poort in(8128,8132):
     web=poort==8128;c=b.new_context(viewport={'width':320,'height':640},service_workers='block');c.grant_permissions(['clipboard-read','clipboard-write']);g=c.new_page();g.on('pageerror',lambda e:E.append(str(e)))
     if not web:g.add_init_script(MOCK)
     g.goto(f'http://localhost:{poort}/');g.wait_for_selector('.tegel');g.wait_for_timeout(500)
