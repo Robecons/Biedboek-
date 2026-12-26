@@ -89,9 +89,10 @@ c('tweeklaver',G,'2♣: zwak hoog of sterk','Zwak met beide hoge kleuren, of jui
  ('2♣','A5 982 HT74 B963','2♥',8,'2344','Voorkeur voor ♥, met 3 kaarten.'),
  ('2♣ > 2SA','AB74 HB63 85 942','3SA',9,'4423','Jij bent openaar: 4/4 hoog met 9-10 pt.'),
  ('2♣','AH5 HV2 A974 V86','2SA',18,'3343','15+ pt.: vraag naar verdeling en kracht.')])
-c('multi',G,'2♦ Multi','Zwakke zeskaart hoog, of een sterke hand.','Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert.',
+c('multi',G,'2♦ Multi','Zwakke zeskaart hoog, of een sterke hand.','Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.',
  [' :: 2♦','2♦','2♦ > 2♥','2♦ > 2♠','2♦ > 2SA'],[
- ('2♦ > 2♠','85 HVT963 A74 92','3♥',9,'2632','Jij bent openaar met ♥ en 9-10 pt.: 3♥. Met 11 pt. bied je 4♥.'),
+ ('2♦ > 2♠','85 HVT963 A74 92','3♥',9,'2632','Jij bent openaar met ♥ en 9-10 pt., zonder singleton of renonce: 3♥.'),
+ ('2♦ > 2♠','9 AHBT42 T63 V93','4♥',10,'1633','10 pt. plus 2 voor je singleton is 12 pt. Vanaf 11 pt. bied je 4♥.'),
  ('','HVT963 85 A74 92','2♦',9,'6232','6 krt. ♠ en 9-11 pt.: Multi.'),
  ('2♦','A74 85 HV93 B762','2♥',10,'3244','0-14 pt.: vraag welke hoge kleur het is.'),
  ('2♦ > 2♥','HVT963 85 A74 92','2♠',9,'6232','Jij bent openaar: je kleur is ♠, dus je corrigeert.')])
@@ -168,6 +169,7 @@ print(len(C),'conventies',sum(len(x['vb']) for x in C),'handen')
 
 # elk voorbeeld moet volgens de rekenregels precies het genoemde bod opleveren
 import bank
+bank.NAKIJK=True   # voorbeelden volgen de huidige regels
 for x in C:
   for v in x['vb']:
     if v['na'] in bank.P and bank.P[v['na']] and 'open' not in v and x['id']!='major':

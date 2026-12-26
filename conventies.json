@@ -810,7 +810,7 @@
   "groep": "Onze zwakke en sterke openingen",
   "naam": "2♦ Multi",
   "kort": "Zwakke zeskaart hoog, of een sterke hand.",
-  "uitleg": "Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert.",
+  "uitleg": "Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.",
   "stap": [
    {
     "na": "",
@@ -841,7 +841,18 @@
      "92"
     ],
     "bod": "3♥",
-    "waarom": "Jij bent openaar met ♥ en 9-10 pt.: 3♥. Met 11 pt. bied je 4♥."
+    "waarom": "Jij bent openaar met ♥ en 9-10 pt., zonder singleton of renonce: 3♥."
+   },
+   {
+    "na": "2♦ > 2♠",
+    "h": [
+     "9",
+     "AHBT42",
+     "T63",
+     "V93"
+    ],
+    "bod": "4♥",
+    "waarom": "10 pt. plus 2 voor je singleton is 12 pt. Vanaf 11 pt. bied je 4♥."
    },
    {
     "na": "",
