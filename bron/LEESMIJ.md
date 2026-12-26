@@ -30,7 +30,8 @@ Zonder `KEUZES` blijft `keuzes.json` in de hoofdmap zoals het is.
 
 - De voortgang op het toestel hangt aan de sleutel van een vraag: biedverloop, tekst, bod en hand (`vkey` in `app.js`, `vid` in `bundel.py`). Verander die niet, anders raakt iemand zijn voortgang kwijt.
 - Aanpassen van een regel waarmee handen worden getrokken in `bank.py` verandert alle vragen die daarna komen, en dus hun sleutels. Verbeter een losse foute vraag daarom achteraf in `nakijken()`. Alleen de verbeterde vraag krijgt dan een nieuwe sleutel, omdat het juiste bod erin zit.
-- Openen met een 7-kaart hoog die ook aan de regel van 20 voldoet, is nog niet besloten: 1 in de kleur of 3 in de kleur. Twee zulke vragen doen tot dan niet mee; `maak.sh` noemt ze.
+- Een 7-kaart hoog met 9-11 pt. open je met 1 in de kleur als de regel van 20 klopt (besloten op 26 december 2026).
+- Na 2♦ - 2♠ met ♥ telt openaar een singleton (2) of renonce (3) mee, de zesde kaart niet (besloten op 26 december 2026).
 - Vul niets stilzwijgend aan. Wat niet in het Word-biedboek staat en niet is besloten, krijgt "(aangevuld)" of wordt een open punt met een voorstel.
 - Een keuze in de database gaat voor op de basistekst. Verander de `id` van een open punt daarom niet.
 - Zet geen persoonsnamen in de bestanden: de repository en de app zijn openbaar.
