@@ -30,6 +30,7 @@ def regel(r):
   if t.startswith(('Support',)): return x(R1,'Toont 3 krt. steun; partner kiest het contract.',None,K,'Elke kracht')
   if tb==[1] and ('Inverted minors gelden hier niet' in t or b=='1SA' and 'hoeft niet' in t): return x(NF,f'Begrensd op {pt.split("-")[-1]} pt.; openaar mag passen.',None,NAT)
   if re.fullmatch(r'1[♣♦] > 1[♥♠] > \(dbl\)',na) and b!='rdbl': return x(NF,f'Begrensd op {pt.split("-")[-1]} pt.; partner mag passen.',None,NAT)
+  if tb==[1] and o in('1♥','1♠') and b[1:]==o[1:] and re.match(r'[34]\+ krt',t): return x(NF,'Om te spelen.','Eindbod',NAT) if b[0]=='4' else x(NF,'De kracht is begrensd.',None,NAT)
   # wij openen, zonder tussenbod
   if not zijo and not tb:
     if o=='1♥' and d==1 or o=='1♠' and d==1:
