@@ -3,7 +3,7 @@
 # Voor elke verdeling ligt vast wat partner biedt, ook als de speler een ander bod kiest dan het biedboek.
 import json,random,re,sys
 import bank
-from besloten import openen,derde   # vult de regels in bank.py aan met wat later is besloten
+from besloten import openen as openen_,vlak12,derde   # vult de regels in bank.py aan met wat later is besloten
 from keuzes import stelsel
 from bank import P,REC,ANY,O,SU,RK,DECK,Hd,openhand,opening,owhy,no4,z2
 assert bank.NAKIJK is False;bank.NAKIJK=True   # openen met een 7 krt. en herwaarderen na 2♦ - 2♠ zoals besloten
@@ -16,6 +16,9 @@ for k,r in SYS.items():
   if wij(k) and (r['na'] or r['groep']=='Wij openen'): KIND.setdefault(r['na'],[]).append(r['bod'])
 # ---------- regels: per biedverloop (voorwaarde, [(bod, wanneer, waarom)], extra uitleg)
 Q={na:(e[0],list(e[1]),e[2] if len(e)>2 else None) for na,e in P.items() if e and na and na[0]!='#' and '(' not in na}
+# 4-3-3-3 met 12-13 pt.: 1♦ belooft 4 krt., dus 1♣. Hier apart, zodat de oefenvragen uit besloten.py gelijk blijven
+openen=lambda h,kw:'1♣' if vlak12(h) else openen_(h,kw)
+for na in('1♣ > 1♦','1♣ > 1♥','1♣ > 1♠'): e=Q[na];Q[na]=(lambda h,f=e[0]:vlak12(h) or f(h),)+e[1:]
 def zet(na,*rs,pre=ANY): assert na not in Q,na;Q[na]=(pre,list(rs),None)
 def bij(na,*rs): Q[na][1].extend(rs)
 def pas(na,w): zet(na,('pas',ANY,w))

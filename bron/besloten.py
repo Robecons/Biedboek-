@@ -72,6 +72,23 @@ pos('1♦ > 2♣',lambda h:openen(h,0)=='1♦',
  ('3♦',lambda h:h.D==6 and 15<=h.p<=17,'6 krt. ♦ en 15-17 pt.: 3♦, mancheforcing.'),('3SA',lambda h:h.D==6 and 18<=h.p<=19,'6 krt. ♦ en 18-19 pt.: 3SA.'))
 # onze 2♣ na 2♦ van partner: de langste hoge kleur, met 4-4 altijd 2♥
 pos('2♣ > 2♦',bank.z2,('2♥',lambda h:h.H>=h.S,lambda h:'4-4 in de hoge kleuren: dan bied je altijd 2♥.' if h.S==h.H else '♥ is je langste hoge kleur.'),('2♠',lambda h:h.S>h.H,'♠ is je langste hoge kleur.'))
+# ---------- 1♣/1♦ - 1♥/1♠ - 2♥/2♠: allebei herwaarderen met 4+ krt. in de kleur. Geldt alleen in dit biedverloop
+STEUN=[(m,M,f'1{m} > 1{M} > 2{M}') for m in '♣♦' for M in '♥♠']
+hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)
+def hwdt(h,w):
+  n=[(sum(x==k for x in h.l),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
+  t=' en '.join({1:a,2:a.replace('een ','twee ')+'s'}[c] for c,a in n if c)
+  return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
+vlak12=lambda h:h.D==h.C==3 and max(h.S,h.H)==4 and 12<=h.p<=13   # 4-3-3-3: 1♦ belooft 4 krt., dus 1♣
+for m,M,s in STEUN:
+  bank.HERW[s]=bank.HERW[f'{s} > 3{M}']=hwd
+  pos(s,lambda h,m=m,M=M:h.n(M)>=4 and hwd(h)<=16 and bank.een('1'+m,h)=='1'+M,
+   ('pas',lambda h:hwd(h)<=10,lambda h:hwdt(h,'T/m 10 pt. pas je.')),
+   ('3'+M,lambda h:11<=hwd(h)<=12,lambda h,M=M:hwdt(h,f'Met 11-12 pt. nodig je uit met 3{M}.')),
+   ('4'+M,lambda h:hwd(h)>=13,lambda h,M=M:hwdt(h,f'Vanaf 13 pt. bied je 4{M}.')))
+  pos(f'{s} > 3{M}',lambda h,m=m,M=M:h.n(M)==4 and 12<=h.p<=14 and (bank.opening(h,False)=='1'+m or m=='♣' and vlak12(h)),
+   ('pas',lambda h:hwd(h)==12,lambda h:hwdt(h,'Met 12 pt. heb je een minimum en pas je.')),
+   ('4'+M,lambda h:hwd(h)>=13,lambda h,M=M:hwdt(h,f'Vanaf 13 pt. neem je de uitnodiging aan met 4{M}.')))
 # ---------- keuzes die pas na de eerdere vragen zijn genomen. Apart, zodat het trekken van die vragen gelijk blijft
 def derde():
   # openaar na 1♥ - 1♠: met 12-14 pt. gaat steun voor een tweede kleur; 2♥ en 3♥ met een 6 krt.
@@ -115,6 +132,8 @@ PLAN=[*[('2SA',b,5,None,'sa2') for b in('4♣','4♦','4♥')],('1SA','2♣',8,h
  # na 1♦ - 1♥ past met 3 krt. ♥ altijd ook 2♣ of 2♦
  *[(f'1{m} > 1{M}','2'+M,3,lambda h,M=M:h.n(M)==3,None) for m,M in(('♣','♥'),('♣','♠'),('♦','♠'))],
  ('1♥','2♠',5,lambda h:h.p==10,None),
+ # herwaarderen na steun
+ *[(s,b,3,None,None) for _,M,s in STEUN for b in('pas','3'+M,'4'+M)],*[(f'{s} > 3{M}',b,2,None,None) for m,M,s in STEUN for b in('pas','4'+M) if b!='pas' or m=='♣'],   # na 1♦ heeft openaar altijd een doubleton, dus nooit 12
  derde,
  ('1♥ > 1♠','2♠',6,lambda h:max(h.D,h.C)>=4,None),('1♥ > 1♠','2♥',6,None,None),('1♥ > 1♠','3♥',6,None,None),*[('1♥ > 1♠','2'+m,3,lambda h:h.S==3,None) for m in '♣♦'],
  ('1SA','3♦',5,lambda h:h.p==9,None),('1SA','3♥',5,lambda h:h.p==9,None),*[(f'1SA > {t} > 3{M}',b,2,None,None) for t,M in(('3♦','♥'),('3♥','♠')) for b in('4♣','4♦')],('1SA > 3♥ > 3♠','4♥',3,None,None),
@@ -143,7 +162,7 @@ if __name__=='__main__':
           for i in range(len(q['o'])):
             if q['o'][i]!=b: q['o'][i]=z['bod'];break
           q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
-      r=S[na+' > '+b];m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'] or '');p=h.p
+      r=S[na+' > '+b];m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'] or '');p=hwd(h) if bank.HERW.get(na)is hwd else h.p
       assert not r.get('voorstel') and not r.get('vraag') and not (r.get('vs') or {}).get('pt'),('open',na,b)
       assert not m or int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])),('buiten',na,b,p,r['pt'])
       assert b in q['o'] and len(set(q['o']))==len(q['o'])>=2,q
