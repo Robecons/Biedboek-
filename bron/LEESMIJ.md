@@ -1,4 +1,4 @@
-# Werkbestanden van het interactieve biedboek
+# Werkbestanden van Ons Biedboek
 
 De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet de JSON-bestanden in de hoofdmap. Bouw daarna alles opnieuw met `sh maak.sh`.
 
@@ -24,7 +24,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 
 ## Twee versies
 
-De Claude-versie heet "Interactief biedboek" en gebruikt `index.html`, `app.js` en de zeven JSON-bestanden uit deze map. Keuzes staan daar in de database, in de collectie `bids`. Zet ze over met een export (een JSON-object per regel):
+De app heet in beide versies "Ons Biedboek", met als ondertitel "Vijfkaart hoog met Multi". Het onderdeel met de conventies en de zoekbalk heet "Afspraken". De Claude-versie gebruikt `index.html`, `app.js` en de zeven JSON-bestanden uit deze map. Keuzes staan daar in de database, in de collectie `bids`. Zet ze over met een export (een JSON-object per regel):
 
     KEUZES=export.txt sh maak.sh
 
