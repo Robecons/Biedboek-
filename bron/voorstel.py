@@ -306,6 +306,13 @@ def bundel(rows,OPEN):
     l=[k for k,r in V.items() if r.get('voorstel') and r['na']==na];assert l,id
     G.append(dict(id=id,soort='Nog bevestigen',titel=t,na=na,raakt=l,toonbod=True,vast='Deze biedingen stonden niet in het Word-biedboek. Ik heb ze doorgetrokken uit een vergelijkbare serie.' if len(l)>1 else 'Dit bod stond niet in het Word-biedboek. Het is doorgetrokken uit een vergelijkbare serie.',onduidelijk='Willen jullie ze zo spelen?' if len(l)>1 else 'Willen jullie het zo spelen?',
       keuzes=[{'t':'Ja, zo vastleggen.','sets':[S(k,voorstel=False) for k in l]},{'t':'Nee, uit het biedboek halen.','sets':[weg(k) for k in l]}],advies=0,reden='De biedingen sluiten aan op de afspraken na 1♥ en 1♠.',groep=True))
+  # besloten op 26 december 2026: na 1♣ - 1♦ anders dan het voorstel, na 1♦ - 2♣ met 2SA erbij
+  n='1♣ > 1♦ > ';q=next(o for o in G if o['id']=='d1')
+  q['keuzes'][0]={'t':'1♥/1♠ is 16-19 pt. met minstens 5 krt. ♣ en forcing. 1SA is 12-13 pt. en vlak. 2♣ is 11-15 pt. met 6 krt. ♣, of 5 krt. ♣ met een singleton of renonce. 3♣ en 3SA beloven 6 krt. ♣.','sets':
+    [S(n+'1'+M,pt='16-19',tekst=f'4 krt. {M} en minstens 5 krt. ♣. Eén ronde forcing.',verd=f'4 krt. {M}, 5+ krt. ♣.',forcing=R1,pas='Nee',voorstel=False,blijf=True) for M in '♥♠']+
+    [S(n+'2♣',pt='11-15',tekst='6 krt. ♣, of 5 krt. ♣ met een singleton of renonce.',voorstel=False,blijf=True),S(n+'3♣',voorstel=False),S(n+'3SA',voorstel=False)]}
+  q['reden']='Partner heeft door Walsh meestal geen vierkaart hoog. Daarom toon je die alleen met een sterke hand.'
+  q=next(o for o in G if o['id']=='d2');q['keuzes'][0]['t']='Ja, zo vastleggen, met 2SA als 12-13 pt., vlak en niet forcing.'
   G[-1]['vast']=G[-1]['vast'].replace('Ik heb ze','Ze zijn');G[-2]['vast']=G[-2]['vast'].replace('Ik heb ze','Ze zijn');G[-3]['vast']=G[-3]['vast'].replace('Ik heb ze','Ze zijn')
   open_f={k for o in G if o['soort']=='Forcing' for k in o['raakt']};open_p={k for o in G if o['soort']=='Kracht' for k in o['raakt']}
   n=0
@@ -364,9 +371,10 @@ def punten2(rows,OPEN):
   p=[N('2♣ > 2♥ > pas','Zwakke hand.','6-10'),N('2♣ > 2♠ > pas','Zwakke hand.','6-10')]
   OPEN.append(dict(id='c2kl',soort='Ontbreekt',titel='2♣ – 2♦: welke hoge kleur biedt openaar?',na='2♣ > 2♦',raakt=['2♣ > 2♦'],vast='2♦ zegt: geen voorkeur voor ♥ of ♠. Openaar heeft meestal 6-10 pt. met beide hoge kleuren.',onduidelijk='Het Word-biedboek noemt niet wat openaar met de zwakke hand doet.',hand=['HV84','AB963','72','84'],
     keuzes=[{'t':'Zijn langste hoge kleur; met 4-4 biedt hij 2♥.','sets':p+[N('2♣ > 2♦ > 2♥','Zwak: ♥ is het langst, of 4-4.','6-10'),N('2♣ > 2♦ > 2♠','Zwak: ♠ is het langst.','6-10')]},{'t':'Zijn langste hoge kleur; met 4-4 biedt hij de beste.','sets':p+[N('2♣ > 2♦ > 2♥','Zwak: ♥ is het langst, of 4-4 met de beste ♥.','6-10'),N('2♣ > 2♦ > 2♠','Zwak: ♠ is het langst, of 4-4 met de beste ♠.','6-10')]}],advies=0,reden='Een vaste regel is het makkelijkst te onthouden. De voorbeeldhand biedt 2♥.'))
-  st=[k for k,r in V.items() if r['tekst'].startswith('Steun: 4 krt.') and r['pt']=='12-14']
+  for x in OPEN[-1]['keuzes'][0]['sets']: V[x['k']].update(x['set'])   # staan in de basis, zodat er oefenvragen over kunnen zijn
+  st=[k for k,r in V.items() if r['tekst'].startswith('Steun: 4 krt.') and r['pt']=='12-14' and not k.startswith('1♥')]
   OPEN.append(dict(id='c4steun',soort='Onduidelijk',titel='Hoeveel steun voor partners hoge kleur?',na='1♣ > 1♥',raakt=st,vast='Steun is 12-14, 15-17 of 18-19 pt., afhankelijk van de hoogte.',onduidelijk='Belooft 2♥ of 2♠ altijd een 4 krt.? Dat staat niet in het Word-biedboek.',
-    keuzes=[{'t':'Ja, altijd 4 krt.','sets':[S(k,bev4=True) for k in st]},{'t':'Meestal 4 krt., maar 3 krt. met een singleton of renonce mag ook.','sets':[S(k,tekst=V[k]['tekst'].replace('Steun: 4 krt.','Steun: 4 krt., of 3 krt. met een singleton of renonce, in').replace('in '+k[-1]+'.',' in '+k[-1]+'.').replace('  ',' ')) for k in st]}],advies=0,reden='Partner belooft maar 4 krt. Zo weet hij zeker dat er een 4-4 fit is.'))
+    keuzes=[{'t':'Meestal 4 krt., maar 2♥ of 2♠ mag met 3 krt. en een singleton of renonce. 3 en 4 in de kleur beloven altijd 4 krt.','sets':[S(k,tekst=f'Steun: 4 krt. {k[-1]}, of 3 krt. met een singleton of renonce.',blijf=True) for k in st]},{'t':'Ja, altijd 4 krt.','sets':[S(k,bev4=True) for k in st]}],advies=0,reden='Met 5-4-3-1 is er anders geen passend bod.'))
   t=[k for k in V if re.match(r'\(1[♣♦♠]\) > dbl > \(2.\) > dbl$',k)];assert len(t)==3
   for k in t: V[k]['voorstel']=True
   OPEN.append(dict(id='cterug',soort='Nog bevestigen',groep=True,titel='Teruggekaatst doublet na andere openingen',na='(1♠) > dbl > (2♠)',raakt=t,toonbod=True,vast='Jullie hebben afgesproken: na (1♥) – dbl – (2♥) is doublet 8+ pt. en laat je partner kiezen.',onduidelijk='Geldt dat ook als zij 1♣, 1♦ of 1♠ openen? Dat is er zonder jullie bevestiging bij gezet.',

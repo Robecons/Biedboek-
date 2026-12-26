@@ -2851,24 +2851,39 @@
   "onduidelijk": "Willen jullie ze zo spelen?",
   "keuzes": [
    {
-    "t": "Ja, zo vastleggen.",
+    "t": "1♥/1♠ is 16-19 pt. met minstens 5 krt. ♣ en forcing. 1SA is 12-13 pt. en vlak. 2♣ is 11-15 pt. met 6 krt. ♣, of 5 krt. ♣ met een singleton of renonce. 3♣ en 3SA beloven 6 krt. ♣.",
     "sets": [
      {
       "k": "1♣ > 1♦ > 1♥",
       "set": {
-       "voorstel": false
+       "pt": "16-19",
+       "tekst": "4 krt. ♥ en minstens 5 krt. ♣. Eén ronde forcing.",
+       "verd": "4 krt. ♥, 5+ krt. ♣.",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "voorstel": false,
+       "blijf": true
       }
      },
      {
       "k": "1♣ > 1♦ > 1♠",
       "set": {
-       "voorstel": false
+       "pt": "16-19",
+       "tekst": "4 krt. ♠ en minstens 5 krt. ♣. Eén ronde forcing.",
+       "verd": "4 krt. ♠, 5+ krt. ♣.",
+       "forcing": "Eén ronde forcing",
+       "pas": "Nee",
+       "voorstel": false,
+       "blijf": true
       }
      },
      {
       "k": "1♣ > 1♦ > 2♣",
       "set": {
-       "voorstel": false
+       "pt": "11-15",
+       "tekst": "6 krt. ♣, of 5 krt. ♣ met een singleton of renonce.",
+       "voorstel": false,
+       "blijf": true
       }
      },
      {
@@ -2922,7 +2937,7 @@
    }
   ],
   "advies": 0,
-  "reden": "De biedingen sluiten aan op de afspraken na 1♥ en 1♠.",
+  "reden": "Partner heeft door Walsh meestal geen vierkaart hoog. Daarom toon je die alleen met een sterke hand.",
   "groep": true
  },
  {
@@ -2942,7 +2957,7 @@
   "onduidelijk": "Willen jullie ze zo spelen?",
   "keuzes": [
    {
-    "t": "Ja, zo vastleggen.",
+    "t": "Ja, zo vastleggen, met 2SA als 12-13 pt., vlak en niet forcing.",
     "sets": [
      {
       "k": "1♦ > 2♣ > 2♦",
@@ -3370,6 +3385,39 @@
   "onduidelijk": "Belooft 2♥ of 2♠ altijd een 4 krt.? Dat staat niet in het Word-biedboek.",
   "keuzes": [
    {
+    "t": "Meestal 4 krt., maar 2♥ of 2♠ mag met 3 krt. en een singleton of renonce. 3 en 4 in de kleur beloven altijd 4 krt.",
+    "sets": [
+     {
+      "k": "1♣ > 1♥ > 2♥",
+      "set": {
+       "tekst": "Steun: 4 krt. ♥, of 3 krt. met een singleton of renonce.",
+       "blijf": true
+      }
+     },
+     {
+      "k": "1♣ > 1♠ > 2♠",
+      "set": {
+       "tekst": "Steun: 4 krt. ♠, of 3 krt. met een singleton of renonce.",
+       "blijf": true
+      }
+     },
+     {
+      "k": "1♦ > 1♥ > 2♥",
+      "set": {
+       "tekst": "Steun: 4 krt. ♥, of 3 krt. met een singleton of renonce.",
+       "blijf": true
+      }
+     },
+     {
+      "k": "1♦ > 1♠ > 2♠",
+      "set": {
+       "tekst": "Steun: 4 krt. ♠, of 3 krt. met een singleton of renonce.",
+       "blijf": true
+      }
+     }
+    ]
+   },
+   {
     "t": "Ja, altijd 4 krt.",
     "sets": [
      {
@@ -3397,39 +3445,10 @@
       }
      }
     ]
-   },
-   {
-    "t": "Meestal 4 krt., maar 3 krt. met een singleton of renonce mag ook.",
-    "sets": [
-     {
-      "k": "1♣ > 1♥ > 2♥",
-      "set": {
-       "tekst": "Steun: 4 krt., of 3 krt. met een singleton of renonce, in ♥."
-      }
-     },
-     {
-      "k": "1♣ > 1♠ > 2♠",
-      "set": {
-       "tekst": "Steun: 4 krt., of 3 krt. met een singleton of renonce, in ♠."
-      }
-     },
-     {
-      "k": "1♦ > 1♥ > 2♥",
-      "set": {
-       "tekst": "Steun: 4 krt., of 3 krt. met een singleton of renonce, in ♥."
-      }
-     },
-     {
-      "k": "1♦ > 1♠ > 2♠",
-      "set": {
-       "tekst": "Steun: 4 krt., of 3 krt. met een singleton of renonce, in ♠."
-      }
-     }
-    ]
    }
   ],
   "advies": 0,
-  "reden": "Partner belooft maar 4 krt. Zo weet hij zeker dat er een 4-4 fit is."
+  "reden": "Met 5-4-3-1 is er anders geen passend bod."
  },
  {
   "id": "cterug",

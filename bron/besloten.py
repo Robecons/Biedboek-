@@ -3,7 +3,7 @@
 # Wie dit bestand importeert, krijgt de regels ook in bank.P. tussen.py doet dat bewust niet, om dezelfde reden.
 import json,random,re
 import bank
-from bank import P,VOL,pos,maak,sa1,no4,M4,HP
+from bank import P,VOL,O,pos,maak,sa1,no4,M4,HP
 bank.openhand=lambda na,h:False   # 5-4 en 4-4-4-1 na 1SA zijn besloten
 P.update(VOL)
 random.seed(20261227)
@@ -37,12 +37,52 @@ pos('1♥ > 1♠',lambda h:h.p>=12 and 5<=h.H<=6 and h.H>h.S and h.H>=max(h.l) a
  ('4♠',lambda h:h.S==4 and 18<=h.p<=19,'4 krt. ♠ en 18-19 pt.: direct de manche.'),
  *[('2'+m,lambda h,m=m:tk(h,m) and h.p<=17,f'5+ krt. ♥ en 4+ krt. {m} met 12-17 pt.: je tweede kleur.') for m in '♣♦'],
  *[('3'+m,lambda h,m=m:tk(h,m) and 18<=h.p<=19,f'5+ krt. ♥ en 4+ krt. {m} met 18-19 pt.: je tweede kleur met een sprong, mancheforcing.') for m in '♣♦'])
+# ---------- openaar na 1♣/1♦ en een antwoord. Passen er twee afspraken, dan is de hand geen vraag
+def openen(h,kw):
+  if h.p in(18,19) and max(h.l)<7 and h.q[1]<6:
+    if h.bal and h.p==19 and h.D<4 and max(h.S,h.H)<5: return '2SA'
+    if max(h.S,h.H)>=5: return None if h.S==h.H else '1♠' if h.S>h.H else '1♥'
+    return '1♦' if h.D>h.C and h.D>=4 else '1♣' if h.C>h.D else None
+  return bank.opening(h,kw)
+for m in '♣♦':
+  for M in '♥♠':
+    o=O[M];n=f'1{m} > 1{M}';fit=lambda h,M=M:h.n(M)==4;geen=lambda h,M=M:h.n(M)<4 and not(M=='♥' and h.S>=4)
+    lang=lambda h,m=m,geen=geen:geen(h) and h.n(m)==6 and h.q[1]<4
+    rs=[(f'{x}{M}',lambda h,a=a,b=b,fit=fit:fit(h) and a<=h.p<=b,f'4 krt. steun in {M} en {a}-{b} pt.') for x,a,b in((2,12,14),(3,15,17),(4,18,19))]
+    rs+=[('1SA',lambda h,geen=geen:geen(h) and h.bal and 12<=h.p<=13,'Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA.'),
+      ('2SA',lambda h,geen=geen:geen(h) and h.bal and 18<=h.p<=19,'Evenwichtig met 18-19 pt.: 2SA.')]
+    rs+=[(b,lambda h,a=a,c=c,lang=lang:lang(h) and a<=h.p<=c,f'6 krt. {m} en {a}-{c} pt.') for b,a,c in(('2'+m,11,14),('3'+m,15,17),('3SA',18,19))]
+    if M=='♥': rs.append(('1♠',lambda h:h.S==4 and h.H<4 and 12<=h.p<=17,'4 krt. ♠ en geen 4 krt. ♥: 1♠.'))
+    if M=='♥': rs.append(('2♠',lambda h:h.S==4 and h.H<4 and 18<=h.p<=19,'4 krt. ♠ en 18-19 pt.: sprong naar 2♠.'))
+    if m=='♦': rs.append(('2♣',lambda h,geen=geen:geen(h) and h.D>=5 and h.C>=4 and 12<=h.p<=17,'5 krt. ♦ en 4 krt. ♣: je tweede kleur.'))
+    else: rs.append(('2♦',lambda h,geen=geen:geen(h) and h.C>=5 and h.D>=4 and h.C>h.D and 16<=h.p<=19,'Langere ♣ dan ♦ en 16-19 pt.: reverse.'))
+    if M=='♠': rs.append(('2♥',lambda h,m=m:h.S<4 and h.H==4 and h.n(m)>=5 and 16<=h.p<=19,f'5 krt. {m}, 4 krt. ♥ en 16-19 pt.: reverse.'))
+    rs.append(('2'+M,lambda h,M=M:h.n(M)==3 and min(h.l)<=1 and 12<=h.p<=14,f'3 krt. {M} met een singleton of renonce en 12-14 pt.: ook dan steun je.'))
+    pos(n,lambda h,m=m:openen(h,0)=='1'+m,*rs)
+pos('1♣ > 1♦',lambda h:openen(h,0)=='1♣',
+ *[('1'+M,lambda h,M=M:h.n(M)==4 and h.C>=5 and 16<=h.p<=19,f'4 krt. {M}, minstens 5 krt. ♣ en 16-19 pt.: forcing.') for M in '♥♠'],
+ ('1SA',lambda h:h.bal and 12<=h.p<=13,lambda h:'Evenwichtig met 12-13 pt.: 1SA.'+(' Je vierkaart hoog sla je over: partner heeft er meestal geen, en 1♥ of 1♠ is 16-19 pt.' if max(h.S,h.H)==4 else '')),
+ ('2♣',lambda h:h.C==5 and min(h.l)<=1 and h.D<4 and 11<=h.p<=15,'5 krt. ♣ met een singleton of renonce en 11-15 pt.: 2♣.'),
+ ('2♣',lambda h:h.C==6 and 11<=h.p<=15,'6 krt. ♣ en 11-15 pt.: 2♣.'),
+ ('3♣',lambda h:h.C==6 and 15<=h.p<=17,'6 krt. ♣ en 15-17 pt.: 3♣.'),('3SA',lambda h:h.C==6 and 18<=h.p<=19,'6 krt. ♣ en 18-19 pt.: 3SA.'))
+pos('1♦ > 2♣',lambda h:openen(h,0)=='1♦',
+ ('2♦',lambda h:h.D==6 and 11<=h.p<=14,'6 krt. ♦ en 11-14 pt.: 2♦.'),
+ *[('2'+M,lambda h,M=M:h.n(M)==4 and h.D>=5 and 16<=h.p<=19,f'4 krt. {M}, langere ♦ en 16-19 pt.: reverse, rondeforcing.') for M in '♥♠'],
+ ('2SA',lambda h:h.bal and 12<=h.p<=13 and max(h.S,h.H)<4,'Evenwichtig met 12-13 pt.: 2SA. Partner mag passen.'),
+ ('3♦',lambda h:h.D==6 and 15<=h.p<=17,'6 krt. ♦ en 15-17 pt.: 3♦, mancheforcing.'),('3SA',lambda h:h.D==6 and 18<=h.p<=19,'6 krt. ♦ en 18-19 pt.: 3SA.'))
+# onze 2♣ na 2♦ van partner: de langste hoge kleur, met 4-4 altijd 2♥
+pos('2♣ > 2♦',bank.z2,('2♥',lambda h:h.H>=h.S,lambda h:'4-4 in de hoge kleuren: dan bied je altijd 2♥.' if h.S==h.H else '♥ is je langste hoge kleur.'),('2♠',lambda h:h.S>h.H,'♠ is je langste hoge kleur.'))
 # (biedverloop, bod, aantal, alleen handen die hieraan voldoen, conventie waar de vraag bij meetelt)
 PLAN=[*[('2SA',b,5,None,'sa2') for b in('4♣','4♦','4♥')],('1SA','2♣',8,h54,'stayman'),('1SA','3♦',5,None,None),('1SA','3♥',5,None,None),('1SA','3SA',4,lambda h:h.p==15,None),('1SA','4SA',5,None,None),('1SA','6SA',5,None,None),
  *[('1SA > 2♣ > 2♦',b,4,h54,'stayman') for b in('2♥','2♠','3♥','3♠')],
  *[(f'1SA > {t} > 3{M}','3SA',4,None,None) for t,M in(('3♦','♥'),('3♥','♠'))],
  ('1SA > 4SA','pas',5,None,None),('1SA > 4SA','6SA',5,None,None),
- *[('1♥ > 1♠',b,n,None,None) for b,n in(('1SA',6),('2♠',8),('3♠',5),('4♠',5),('2♣',5),('2♦',5),('3♣',4),('3♦',4))]]
+ *[('1♥ > 1♠',b,n,None,None) for b,n in(('1SA',6),('2♠',8),('3♠',5),('4♠',5),('2♣',5),('2♦',5),('3♣',4),('3♦',4))],
+ # tweede ronde
+ *[('1♣ > 1♦',b,5,None,'walsh') for b in('1♥','1♠','1SA','2♣','3♣','3SA')],*[('1♦ > 2♣',b,4,None,None) for b in('2♦','2♥','2♠','2SA','3♦','3SA')],
+ ('2♣ > 2♦','2♥',6,None,'tweeklaver'),('2♣ > 2♦','2♠',4,None,'tweeklaver'),
+ *[(f'1{m} > 1{M}',b,3,None,None) for m in '♣♦' for M in '♥♠' for b in dict.fromkeys(r[0] for r in P[f'1{m} > 1{M}'][1])],
+ *[(f'1{m} > 1{M}','2'+M,3,lambda h,M=M:h.n(M)==3,None) for m,M in(('♣','♥'),('♣','♠'),('♦','♠'))]]   # na 1♦ - 1♥ past met 3 krt. ♥ altijd ook 2♣ of 2♦
 if __name__=='__main__':
   from keuzes import stelsel
   bank.NAKIJK=True;S=stelsel();U=json.load(open('vragen.json'));U.pop('_bes',None)

@@ -2,7 +2,7 @@
 import re
 BESLUITEN=[
 ('Na 1SA',['Invite met 8 goede of 9 pt. zonder 4 krt. hoog: 2♣ en daarna 2SA. 1SA - 2SA is alleen de transfer voor ♦.','1SA - 2♣ - 2♥ - 2♠ is 8-9 pt. met 4 krt. ♠. Openaar: pas of 4♠ met 4 krt. ♠, 2SA of 3SA zonder.','10+ pt. met een 4 krt. hoog: altijd 3♣. 2♣ is hooguit 9 pt.','1SA - 3SA is 10-14 pt.']),
-('Openingen en herbiedingen',['Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.','Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.','Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.','1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.','Antwoorden op Checkback na 2SA vastgelegd.','1♦ - 3♦ belooft 4+ krt. ♦.','1♥ - 1♠ is één ronde forcing: openaar biedt altijd nog een keer.','1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.','1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.','7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠.']),
+('Openingen en herbiedingen',['Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.','Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.','Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.','1♣ - 1♦ - 1SA en 1♦ - 2♣ - 2SA zijn 12-13 pt., evenwichtig. Partner mag passen.','1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.','Antwoorden op Checkback na 2SA vastgelegd.','1♦ - 3♦ belooft 4+ krt. ♦.','1♥ - 1♠ is één ronde forcing: openaar biedt altijd nog een keer.','1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.','1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.','7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠.']),
 ('Na 2SA, 2♣ en Multi',['2SA - 3♠ is zwak met lange ♣/♦.','2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.','2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.','2♦ - 2♠ met ♥: 3♥ met 9-10 pt., 4♥ vanaf 11 pt., na herwaardering. Een singleton telt 2 pt. en een renonce 3 pt.; de zesde kaart telt niet mee.']),
 ('Zij bieden tussen',['1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.','1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.','Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.','1♣ - 1♦ - (1♥): 4 krt. ♠ is 1♠. Doublet heeft geen betekenis.']),
 ('Zij openen',['(1♥) - doublet - (2♥) - doublet: 8+ pt., partner kiest een kleur.','Informatiedoublet is 11-15 pt.','(1♥) - 2♥ blijft 6-10 pt. en (1♠) - 2♠ blijft 8-11 pt.','Muiderberg: precies 5 krt. hoog en minstens 4 krt. laag.','Tegen Multi: 3♥/3♠ is een 6 krt. met 12-15 pt.']),
@@ -40,6 +40,9 @@ def besluit(rows):
   nieuw(p,'pas','14-16','Minimum met 4 krt. ♠.');nieuw(p,'2SA','14-16','Minimum zonder 4 krt. ♠.');nieuw(p,'3SA','16-17','16 goede of 17 pt., zonder 4 krt. ♠.');nieuw(p,'4♠','16-17','16 goede of 17 pt., met 4 krt. ♠.')
   nieuw('1SA','4SA','16-17','Nodigt uit voor 6SA.');nieuw('1SA','6SA','18+','Samen minstens 32 pt.');nieuw('1SA > 4SA','pas','14-15','Minimum.');nieuw('1SA > 4SA','6SA','16-17','Maximum.')
   g('4SA (in SA)','')['tekst']+=' Uitzondering: direct na onze 1SA vraagt 4SA geen azen, maar nodigt het uit voor 6SA (16-17 pt.).'
+  nieuw('1♣ > 1♦','1SA','12-13','Evenwichtig, eventueel met een 4 krt. ♥ of ♠. Niet forcing.');nieuw('1♦ > 2♣','2SA','12-13','Evenwichtig. Niet forcing.')
+  for M in '♥♠': nieuw('2♣ > 2'+M,'pas','6-10','Zwakke hand.')
+  nieuw('2♣ > 2♦','2♥','6-10','Zwak: ♥ is het langst, of 4-4.');nieuw('2♣ > 2♦','2♠','6-10','Zwak: ♠ is het langst.')
   # openaar na 1♥ - 1♠ (besloten op 26 december 2026)
   nieuw('1♥ > 1♠','1SA','12-13','Evenwichtig met 5 krt. ♥, hooguit 2 krt. ♠ en geen tweede kleur. Niet forcing.')
   nieuw('1♥ > 1♠','2♠','12-14','Steun: 3 of 4 krt. ♠. Niet forcing.')
@@ -92,4 +95,4 @@ def besluit(rows):
     z('(2♦ Multi)','2'+M,None,f'Goede 5 krt. {M}, of een 6 krt. met 10-11 pt.'); z('(2♦ Multi)','3'+M,None,f'Goede 6 krt. {M}.')
   # doorgetrokken biedingen die nog niet door jullie zijn bevestigd
   for r in rows:
-    if (r['na'] in('1♣ > 1♦','1♦ > 2♣') and r['bod'] and r['bod'][0]!='(') or (r['na'],r['bod'])==('1♦ > 1♥','2♠'): r['voorstel']=True
+    if (r['na'] in('1♣ > 1♦','1♦ > 2♣') and r['bod'] and r['bod'][0]!='(') or (r['na'],r['bod'])==('1♦ > 1♥','2♠'): r['voorstel']=(r['na'],r['bod']) not in(('1♣ > 1♦','1SA'),('1♦ > 2♣','2SA'))

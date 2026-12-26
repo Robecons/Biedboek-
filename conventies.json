@@ -458,7 +458,7 @@
   "groep": "Na onze opening van 1 in een kleur",
   "naam": "Walsh",
   "kort": "Na 1♣ gaat een vierkaart hoog voor ruiten.",
-  "uitleg": "Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.",
+  "uitleg": "Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.\n\nNa 1♦ heeft partner dus meestal geen vierkaart hoog. Daarom toont openaar met 1♥ of 1♠ een sterke hand: 16-19 pt. met minstens een 5-kaart ♣. Met 12-13 pt. en een vlakke hand biedt hij 1SA, ook met een vierkaart hoog.",
   "stap": [
    {
     "na": "1♣",
@@ -467,6 +467,9 @@
      "1♥",
      "1♠"
     ]
+   },
+   {
+    "na": "1♣ > 1♦"
    }
   ],
   "vb": [
@@ -502,6 +505,17 @@
     ],
     "bod": "1♦",
     "waarom": "Mancheforcing met 5 krt. ♦ en 4 krt. ♠: eerst 1♦, later ♠."
+   },
+   {
+    "na": "1♣ > 1♦",
+    "h": [
+     "AH74",
+     "8",
+     "V53",
+     "HT962"
+    ],
+    "bod": "2♣",
+    "waarom": "Jij bent openaar: 5 krt. ♣ met een singleton en 11-15 pt. 1♠ zou 16-19 pt. zijn."
    }
   ]
  },
@@ -778,7 +792,7 @@
   "groep": "Onze zwakke en sterke openingen",
   "naam": "2♣: zwak hoog of sterk",
   "kort": "Zwak met beide hoge kleuren, of juist een sterke hand.",
-  "uitleg": "Meestal heeft openaar 6-10 pt. met ♥ en ♠. Partner kiest een kleur, of vraagt met 2SA vanaf 15 pt. Biedt openaar daarna zelf hoger door, dan heeft hij de sterke variant.",
+  "uitleg": "Meestal heeft openaar 6-10 pt. met ♥ en ♠. Partner kiest een kleur, of vraagt met 2SA vanaf 15 pt. Heeft partner geen voorkeur, dan biedt hij 2♦. De zwakke hand noemt daarna zijn langste hoge kleur, en met 4-4 altijd 2♥. Biedt openaar daarna zelf hoger door, dan heeft hij de sterke variant.",
   "stap": [
    {
     "na": "",
@@ -790,10 +804,28 @@
     "na": "2♣"
    },
    {
+    "na": "2♣ > 2♦",
+    "bod": [
+     "2♥",
+     "2♠"
+    ]
+   },
+   {
     "na": "2♣ > 2SA"
    }
   ],
   "vb": [
+   {
+    "na": "2♣ > 2♦",
+    "h": [
+     "HV84",
+     "B963",
+     "72",
+     "A84"
+    ],
+    "bod": "2♥",
+    "waarom": "Jij bent openaar: met 4-4 altijd 2♥."
+   },
    {
     "na": "",
     "h": [
