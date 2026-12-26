@@ -1,7 +1,7 @@
 # Draai vanuit de map bron, na maak.sh: controleert het overzicht van wat goed gaat, aandacht vraagt en te weinig geoefend is
 import json,subprocess,time,sys
 from playwright.sync_api import sync_playwright as P
-U='http://localhost:8127/';srv=subprocess.Popen(['python3','-m','http.server','8127','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
+U='http://localhost:8142/';srv=subprocess.Popen(['python3','-m','http.server','8142','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 B=json.load(open('bundels.json'))['bundels'];ow={b['id']+'/'+o['id']:o for b in B for o in b['ow']};fout=[]
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
