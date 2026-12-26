@@ -64,6 +64,9 @@ def regel(r):
       if b[0]=='3' and b!='3SA': return x(MF,'15-17 plus minstens 10 pt. is genoeg voor de manche.',None,NAT) if z else x(NF,'Uitnodiging: 1♦ kan zwak zijn.','Inviterend',NAT)
       if b=='3SA': return x(NF,'Om te spelen.','Eindbod',NAT)
       return x(NF,'Minimum; partner mag passen met 10-11 pt.' if z else 'Minimum; 1♦ kan zwak zijn.',None,NAT)
+    if o in('1♣','1♦') and d in(3,4) and p[1] in('1♥','1♠') and p[2]=='2'+p[1][1:] and (d==3 or p[3]=='3'+p[1][1:]):
+      if b[0]=='3': return x(NF,'Uitnodiging: openaar past met een minimum.','Inviterend',NAT)
+      return x(NF,'De manche is geboden.','Eindbod',NAT)
     if d==3 and laatste=='2SA' and p[1] in('1♥','1♠'): return x(MF,'2SA was al genoeg voor de manche.',None,K,'6+')
     if d>=4 and p[2]=='2SA' and p[3]=='3♣': return x(MF,'Samen minstens 24 pt.',None,K if b=='3♦' else NAT)
     if d>=4 and p[3]=='2♣' and laatste=='2♦' and p[2] in('1SA','1♠'):
