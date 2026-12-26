@@ -9,7 +9,7 @@ const T=['Opzoeken','Biedverloop','Oefenen','Open punten','Wijzigingen'],G=['Wij
 const HIST='<h2 style="margin-top:28px">Eerdere versies van het biedboek</h2>'+[['Oktober 2025','Basissysteem.'],['20 mei 2026','Uitbreiding met zwakke SA in de 3e en 4e hand (vooralsnog niet spelen), Niemeijer 3♣ en Jacoby 3♦/♥ na 1SA, transfer 2♠ en 2SA na 1SA, aangepaste slemconventies.'],['25 augustus 2026','Two-way checkback Stayman, 2SA - 3SA als bijbod met 5-4 ♠/♥, Strict 5 M+ inclusief 6 krt. zwak, inverted minors vervallen na een bod maar niet na doublet, 2♣ met 8 of 10 slagen en 2♦ met 9 slagen, verder bieden na een reële zwakke 2-opening en na een Multi 2♦ van de tegenstanders.'],['25 september 2026','Checkback Stayman na 2SA-herbieding, vervolg na een obstructief 2♦/♥/♠-volgbod na voorpas van partner. Nog te bespreken: doublet na 1♣ - (1♦).']].map(([d,t])=>`<div class="uit"><b>${d}</b>\n${kl(t)}</div>`).join('');
 let BES=null;
 const BHTML=()=>BES?`<h2 style="margin-top:28px">Besluiten van ${esc(BES.datum)}</h2>${BES.besluiten.map(g=>`<div class="uit" style="white-space:normal"><b>${kl(g.groep)}</b><ul style="margin:4px 0;padding-inline-start:20px">${g.punten.map(p=>`<li>${kl(p)}</li>`).join('')}</ul></div>`).join('')}<details><summary>Alle ${BES.biedingen.length} gewijzigde biedingen, met de vorige tekst</summary>${BES.biedingen.map(b=>`<div class="uit"><b>${kl(toon(b.k.replace(/( > )?#$/,' (toelichting)')))}</b>\n${b.nu?kl(b.nu):'Vervallen.'}\n<span class="dim">${b.was?'Was: '+kl(b.was):'Nieuw.'}</span></div>`).join('')}</details>`:'';
-let menu=false,basis=[],wijz={},R=[],kind=new Map(),op=new Map(),tab=T[0],groep=G[0],kies='',form=null,q='',db=null,wacht=false,sessie=null,VR=null,OP=[],BSL=[],eff={},van=null,cd=0,C=[],conv='',eigen=[],vf=null,BU=null,od=0,terug=null;
+let menu=false,basis=[],wijz={},R=[],kind=new Map(),op=new Map(),tab=T[0],groep=G[0],kies='',form=null,q='',db=null,wacht=false,sessie=null,VR=null,OP=[],BSL=[],eff={},van=null,cd=0,C=[],conv='',eigen=[],vf=null,BU=null,PA=null,od=0,terug=null;
 
 // Basis uit biedsysteem.json, met daaroverheen de wijzigingen uit de database
 const docId=k=>[...k].map(c=>/[a-z0-9]/i.test(c)?c:'-'+c.charCodeAt(0).toString(16)+'-').join('');
@@ -87,7 +87,7 @@ function stand(k){const l=kind.get(k)||[],r=op.get(k),slem=gr(k)===G[2],st=statu
  +herkomst(r)+(db?`<div class="act"><button class="knop" data-a="bewerk" data-k="${esc(k)}">Bewerk dit bod</button><button class="knop" data-a="nieuw" data-k="${esc(k)}">Vervolg toevoegen</button></div>`:'')}
 // Wie vanuit het oefenen iets opzoekt, gaat met één tik terug naar dezelfde vraag of uitslag. De sessie zelf blijft ongemoeid.
 const kanterug=()=>tab!==T[2]&&!!sessie&&terug?.s===sessie;
-const oefbalk=()=>kanterug()?`<div class="oefbalk"><button class="knop vol terug" data-a="terugoef" data-k="">‹ Terug naar ${sessie.soort==='verg'?'de vergelijking':sessie.soort==='uitn'?'de uitnodiging':sessie.i>=sessie.l.length?'de uitslag':'de oefenvraag'}</button></div>`:'';
+const oefbalk=()=>kanterug()?`<div class="oefbalk"><button class="knop vol terug" data-a="terugoef" data-k="">‹ Terug naar ${sessie.soort==='verg'?'de vergelijking':sessie.soort==='uitn'?'de uitnodiging':sessie.soort==='partij'?'de bieding':sessie.i>=sessie.l.length?'de uitslag':'de oefenvraag'}</button></div>`:'';
 const terugoef=()=>{const t=terug;terug=null;van=t.van;tab=T[2];conv='';cd=0;vf=null;form=null;q='';teken();if(t.open)app.querySelector('details')?.setAttribute('open','');scrollTo(0,t.y)};
 const terugbalk=()=>kanterug()?'':van?`<button class="knop terug" data-a="terugsit" data-k="">‹ Terug naar ${kl(toon(van.kies))}</button>`:'';
 function begin0(){const l=(kind.get('')||[]).filter(r=>r.groep===groep),n=l.filter(r=>!r.bod),b=l.filter(r=>r.bod);
@@ -218,10 +218,11 @@ function oefen(){
   const biedsit=()=>`<p class="dim">Kies bij Biedverloop een situatie en tik onderaan op Oefen. Het biedverloop dat je kiest, bepaalt dan zelf of er een tussenbod is. Of begin hier:</p><button class="knop vol" data-a="oefsit" data-n="1sa" data-k="${tkeus==='met'?'1SA > (2♥)':'1SA'}">${tkeus==='met'?'Antwoorden na 1SA – (2'+kl('♥')+')':'Antwoorden op 1SA'}</button>
   <h3>Wat betekent dit bod?</h3><p class="dim">Tien kaartjes uit jullie eigen systeem. Wat je niet wist, komt morgen terug.</p><div class="act">${D.map(([n,k])=>{const l=bij(k),t=l.filter(r=>s[sl(r)]?.d<=nu).length;return `<button class="knop" data-a="start" data-k="${esc(k)}">${kl(n)}${t?` <span class="dim">${t} te herhalen</span>`:''}</button>`}).join('')}</div>`;
   return `${VR?`<h2 id="tkop">Biedt de tegenpartij tussen?</h2><nav class="deel" aria-labelledby="tkop">${TK.map(([k,t])=>`<button data-a="tkeus" data-k="${k}" aria-pressed="${tkeus===k}">${t}</button>`).join('')}</nav><p class="dim">${{'':'Je krijgt vragen met en zonder tussenbod door elkaar.',zonder:'Als wij openen, past de tegenpartij steeds.',met:'Je krijgt alleen vragen waarbij wij openen en de tegenpartij ertussen komt.'}[tkeus]}</p>`:''}<h2 class="ruim">Alles door elkaar</h2><p class="dim">Handen uit het hele systeem, met uitleg na elk antwoord.</p><div class="act" style="padding-top:0"><button class="knop vol" data-a="vb" data-k="">10 handen door elkaar</button></div>
-  <h2 class="ruim" style="margin-bottom:12px">Gericht oefenen</h2><nav class="deel" aria-label="Soort oefening">${O.map((o,i)=>i||BU?`<button data-a="od" data-k="${i}" aria-pressed="${d===i}">${o}</button>`:'').join('')}</nav>${[thema,conventie,biedsit][d]()}
+  ${partijblok()}<h2 class="ruim" style="margin-bottom:12px">Gericht oefenen</h2><nav class="deel" aria-label="Soort oefening">${O.map((o,i)=>i||BU?`<button data-a="od" data-k="${i}" aria-pressed="${d===i}">${o}</button>`:'').join('')}</nav>${[thema,conventie,biedsit][d]()}
   <p class="dim" style="margin-top:20px">Alleen vaste afspraken doen mee. Open vragen en voorstellen worden niet goed of fout gerekend. Je voortgang wordt op dit apparaat bewaard. Een vraag telt in elke oefenvorm mee.</p>${VR?plakblok():''}`}
  const S=sessie,n=S.l.length;
  if(S.soort==='uitn'||S.soort==='verg')return deelscherm(S);
+ if(S.soort==='partij')return partijscherm(S);
  if(S.i>=n)return `<h2>${S.goed} van de ${n} goed</h2><p>${S.goed===n?'Deze zitten er goed in.':S.soort!=='kaart'?'De vragen die fout gingen, komen in een volgende ronde als eerste terug.':'De kaartjes die je niet wist, komen morgen terug.'}</p><div class="act"><button class="knop vol" data-a="weer">Nog een ronde</button><button class="knop" data-a="klaar">${van?'Terug naar '+kl(toon(van.kies)):'Terug naar overzicht'}</button></div>${S.soort==='vb'?(S.tegen?vergelijk(S.l,[S.tegen,{naam:'Jij',a:S.a}]):'')+deelblok(S):''}`;
  const bu=S.k?.startsWith?.('b:')?bundel(S.k.slice(2)):null,kop=`<p class="dim">${bu?kl(bu.titel)+' · ':''}${S.i+1} van ${n} · ${S.goed} goed</p>${bu&&n<S.n&&!S.i?`<p class="dim">Dit thema heeft nu ${n} geschikte ${n===1?'vraag':'vragen'}. Deze ronde is dus korter dan ${S.n}.</p>`:''}`,stop=`<button class="knop" data-a="klaar">${van?'Stoppen en terug':'Stoppen'}</button>`;
  if(S.soort==='vb'){const v=S.l[S.i],o=S.keus,b=v.kop?null:hoort(v);
@@ -270,6 +271,42 @@ function deelscherm(S){const terug=`<button class="knop" data-a="klaar">Terug na
  return S.soort==='uitn'?`<h2>${esc(S.p[0].naam)} wil met je vergelijken</h2><p>Je krijgt ${S.l.length===1?'dezelfde hand':`dezelfde ${S.l.length} handen`}. Na afloop zie je per hand wat jullie allebei boden.</p>${mistekst(S.mis)}<div class="act"><button class="knop vol" data-a="speelmee">Start</button>${terug}</div>`
  :`<h2>${esc(S.p[0].naam)} en ${esc(S.p[1].naam)}</h2>${mistekst(S.mis)}${vergelijk(S.l,S.p)}<div class="act">${terug}</div>`}
 
+// Hele bieding met partner (partijen.json, gemaakt door partij.py). Per verdeling staat vast wat partner biedt, ook na een afwijkend bod.
+// Is een afspraak sinds het bouwen veranderd, dan klopt de code in merk niet meer en doet die verdeling niet mee.
+const klopt=k=>{const r=op.get(k),m=PA.merk[k];return m?!!r&&!r.vraag&&!r.voorstel&&code(`${r.pt}|${r.tekst}|${r.verd||''}`,3)===m:!r||r.bod==='pas'};
+const stappen=k=>{const p=k.split(' > ');return p.map((_,i)=>p.slice(0,i+1).join(' > '))};
+const plees=()=>{try{return JSON.parse(localStorage.getItem('biedboek-partijen')||'{}')}catch{return{}}};
+const pcode=d=>code(d.jij+'|'+d.kw+'|'+d.h.map(x=>x.join('.')).join('|'),6);
+const partijen=()=>(PA?.delen||[]).filter(d=>stappen(d.l).every(klopt));
+function partijblok(){const l=partijen();if(!l.length)return'';const n=Object.values(plees());
+ return `<h2 class="ruim">Hele bieding met partner</h2><p class="dim">Je ziet alleen je eigen hand. Jij biedt, partner biedt terug, tot de bieding klaar is. Daarna zie je alle handen. De tegenstanders passen${tkeus==='met'?'; met tussenbiedingen kan dit nog niet':''}.</p><div class="act" style="padding-top:0"><button class="knop vol" data-a="partij">Speel een verdeling</button></div>${n.length?`<p class="dim">${n.length} ${n.length===1?'verdeling':'verdelingen'} gespeeld, ${n.filter(x=>x===1).length} helemaal volgens het biedboek.</p>`:''}`}
+// Eerst nieuwe verdelingen, en een andere bieding dan de vorige
+function startpartij(){const o=plees(),l=partijen(),vorig=sessie?.d?.l,n=l.filter(d=>!(pcode(d)in o)),p=(n.length?n:l).filter((d,_,a)=>d.l!==vorig||a.every(x=>x.l===vorig));if(!p.length)return meld('Hier zijn nu geen verdelingen voor.');
+ const L=[...new Set(p.map(d=>d.l))],k=L[Math.floor(Math.random()*L.length)],d=schud(p.filter(x=>x.l===k))[0];
+ van=null;sessie={soort:'partij',k:'',i:0,l:[0],d,na:d.jij?d.w['']:'',log:[],mis:[],af:''};tab=T[2];teken();scrollTo(0,0)}
+const plus=(na,b)=>(na?na+' > ':'')+b;
+const boekbod=(d,na)=>{const w=d.w[na];return w&&klopt(plus(na,w[0]))?{bod:w[0],waarom:PA.uitleg[w[1]]}:null};
+function bied(S,b){if(S.af)return;const d=S.d,k=plus(S.na,b),w=boekbod(d,S.na);
+ if(b!=='pas'&&!op.has(k)&&w?.bod!==b){if(!S.mis.some(m=>m.na===S.na&&m.b===b))S.mis.push({na:S.na,b});meld(`Voor ${b} staat hier geen afspraak in het biedboek. Kies een ander bod.`);return}
+ S.log.push({na:S.na,b,w});S.na=k;
+ if(b==='pas')S.af='klaar';else{const p=d.w[k];if(typeof p!=='string'||!klopt(plus(k,p)))S.af='stil';else{S.na=plus(k,p);if(p==='pas')S.af='klaar'}}
+ if(S.af){const o=plees();o[pcode(d)]=S.log.every(x=>x.w?.bod===x.b)&&!S.mis.length?1:0;try{localStorage.setItem('biedboek-partijen',JSON.stringify(o))}catch{}}
+ teken();if(S.af)scrollTo(0,0)}
+function biedbak(na){const h=Math.max(0,...na.split(' > ').map(b=>/^[1-7]/.test(b)?rang(b):0)),rij=n=>['♣','♦','♥','♠','SA'].map(s=>n+s).map(b=>rang(b)>h?`<button class="bid" data-a="bied" data-k="${b}">${kl(b)}</button>`:'<span></span>').join('');
+ const v=[1,2,3,4,5,6,7].filter(n=>n*5+4>h),laag=v.filter(n=>n<5),hoog=v.filter(n=>n>4);
+ return `<div class="bak">${laag.map(rij).join('')}</div>${laag.length?`<details class="hoger"><summary>Hoger bieden</summary><div class="bak">${hoog.map(rij).join('')}</div></details>`:`<div class="bak">${hoog.map(rij).join('')}</div>`}<button class="bid pasbod" data-a="bied" data-k="pas">pas</button>`}
+function partijscherm(S){const d=S.d,stop=`<button class="knop" data-a="klaar">Stoppen</button>`,kw=`Jullie zijn ${d.kw?'':'niet '}kwetsbaar.`;
+ if(!S.af)return `<h2>Wat bied je?</h2><p class="dim">${kw}</p>${S.na?gang(S.na):'<p>Er is nog niet geboden. Jij mag openen.</p>'}${handje(d.h[0])}${biedbak(S.na)}<div class="act">${stop}</div>`;
+ const t=S.na.split(' > '),wie=i=>i%2===d.jij?'jij':'partner',e=t.filter(b=>b!=='pas').at(-1),goed=S.log.filter(x=>x.w?.bod===x.b).length,tel=S.log.filter(x=>x.w).length,recht=S.na===d.l;
+ const soort=e?.slice(1),zelf=t.findIndex(b=>b.slice(1)===soort),P=d.h.map(pnt);
+ const rijen=t.map((b,i)=>{const k=t.slice(0,i+1).join(' > '),r=op.get(k),uit=r?(r.pt?r.pt+(/[\d+]$/.test(r.pt)?' pt. ':'. '):'')+r.tekst:b==='pas'?'Einde van de bieding.':'',x=S.log.find(x=>x.na===t.slice(0,i).join(' > ')&&wie(i)==='jij');
+  return `<div class="uit stapje"><div class="kernkop">${kaart(b)}<div><small class="dim">${wie(i)}</small>${x?(x.w?x.w.bod===b?`<p><b>✓ Volgens het biedboek.</b> ${kl(x.w.waarom)}</p>`:`<p><b>✗ Het biedboek biedt ${kl(x.w.bod)}.</b> ${kl(x.w.waarom)}</p>${uit?`<p class="dim">Jouw bod betekent: ${kl(uit)}</p>`:''}`:`<p><b>Geen vaste afspraak</b> voor jouw hand op dit moment. Dit bod telt niet mee.</p>${uit?`<p class="dim">Jouw bod betekent: ${kl(uit)}</p>`:''}`):`<p>${kl(uit)}</p>`}${x?S.mis.filter(m=>m.na===x.na).map(m=>`<p class="dim">Je probeerde ook ${kl(m.b)}. Daar is hier geen afspraak voor.</p>`).join(''):''}${r?`<button class="link" data-a="ga" data-k="${esc(k)}">Naar de afspraak</button>`:''}</div></div></div>`}).join('');
+ const vak=(n,i)=>`<div class="plek"><b>${n}</b> <span class="dim">${P[i]} pt.</span>${handje(d.h[i],'klein')}</div>`;
+ return `<h2>${S.af==='stil'?'Hier stopt het biedboek':e?`Het contract is ${kl(e)}, gespeeld door ${wie(zelf)==='jij'?'jou':'partner'}`:'Er is niet geboden'}</h2><p>${S.af==='stil'?`Na ${kl(toon(S.na))} is er voor partners hand geen vaste afspraak. Partner biedt daarom niet verder.`:recht&&goed===S.log.length&&!S.mis.length?'De hele bieding ging volgens het biedboek.':`${goed} van je ${tel} ${tel===1?'bod':'biedingen'} volgens het biedboek.`}</p>
+ ${t[0]?gang(S.na,wie(t.length-1)==='partner'?'partner':'jij'):''}${recht?'':`<div class="punten"><b>Zo gaat het volgens het biedboek</b><p>${kl(toon(d.l))}</p></div>`}<div class="act"><button class="knop vol" data-a="partij">Volgende verdeling</button>${stop}</div>
+ <h3>Alle handen</h3><p class="dim">${kw} Samen hebben jullie ${P[0]+P[2]} punten.</p><div class="tafel">${vak('Partner',2)}${vak('Links',1)}${vak('Rechts',3)}${vak('Jij',0)}</div>
+ <h3>Bod voor bod</h3>${rijen}`}
+
 const vlak=(r,x='',s=status(r))=>`<button class="rij" style="grid-template-columns:minmax(0,1fr)" data-a="ga" data-k="${esc(r.bod?sl(r):r.na)}"><span><b>${kl(toon(r.bod?sl(r):r.na))}</b>${x} ${s[0]!=='Afgesproken'?`<span class="lb ${s[1]}">${s[0]}</span>`:r.vs?'<span class="lb open">Open vraag</span>':''}<br>${r.pt?`<span class="pt">${kl(r.pt)}${/[\d+]$/.test(r.pt)&&gr(sl(r))!==G[2]?' pt.':''}</span> `:''}${kl(r.tekst)}</span></button>`;
 function teken(){
  const f=document.activeElement,fk=f?.dataset?.k,fa=f?.dataset?.a,fid=f?.id,sel=fid==='zoek'?f.selectionStart:0,V=vragen();
@@ -291,7 +328,7 @@ const ga=k=>{form=null;van=null;kies=k;if(k)groep=sit(k);tab=T[1];teken();scroll
 const vind=k=>k.endsWith(' > #')?R.find(r=>!r.bod&&r.na===k.slice(0,-4)):op.get(k);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=b.dataset.k,a=b.dataset.a,S=sessie;
  if(a!=='menu')menu=false;
- if(tab===T[2]&&S&&(a==='conv'||a==='ga'||a==='tab'&&(S.soort==='vb'||S.soort==='kaart')&&S.i<S.l.length))terug={s:S,van,y:scrollY,open:!!app.querySelector('details[open]')};
+ if(tab===T[2]&&S&&(a==='conv'||a==='ga'||a==='tab'&&['vb','kaart','partij'].includes(S.soort)&&S.i<S.l.length))terug={s:S,van,y:scrollY,open:!!app.querySelector('details[open]')};
  if(a==='menu'){menu=!menu;teken()}
  else if(a==='terugoef'||a==='tab'&&k==='2'&&kanterug()){if(form||vf)return meld('Sla eerst je wijziging op of annuleer.');if(kanterug())terugoef()}
  else if(a==='tab'){const zelfde=tab===T[k];if(T[k]===T[1]&&zelfde){kies='';if(groep!==TB)groep=G[0]}if(T[k]!==T[1]&&k<3&&tab===T[1]&&kies)van={kies,groep};if(T[k]===T[1])van=null;tab=T[k];if(sessie&&zelfde)sessie=null;conv='';cd=0;vf=null;form=null;q='';teken();scrollTo(0,0)}
@@ -326,6 +363,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='toon'){S.toon=true;teken()}
  else if(a==='keus'){S.keus=k;(S.a??=[])[S.i]=k;const g=[].concat(S.l[S.i].bod).includes(k);if(g)S.goed++;if(S.soort==='vb')vzet(S.l[S.i],g);teken()}
  else if(a==='deel')deel(S);
+ else if(a==='partij')startpartij();
+ else if(a==='bied')bied(S,k);
  else if(a==='speelmee'){sessie={soort:'vb',k:'',i:0,goed:0,keus:'',n:10,l:S.l,a:[],tegen:S.p[0]};teken();scrollTo(0,0)}
  else if(a==='volg'){S.i++;S.keus='';teken()}
  else if(a==='wist'||a==='nietwist'){const o=lees(),c=S.l[S.i],n=a==='wist'?Math.min((o[c]?.n||0)+1,4):0;o[c]={n,d:dag()+[1,3,7,21,60][n]};bewaar(o);if(n)S.goed++;S.i++;S.toon=false;teken()}});
@@ -349,7 +388,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();
  if(await zet(sl(r)+(r.bod?'':'#'),r)){if(r.bod)kies=r.na||sl(r);sluit();meld('Opgeslagen.')}else knop.disabled=false});
 const staat=()=>({v:3,van,cd,tab,groep,kies,q,sessie,form,conv,vf,od,terug:terug&&terug.s===sessie?{...terug,s:1}:null});
 window.claude?.hot?.snapshot?.(staat);
-const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw 0;basis=await r.json();const v=await fetch('conventies.json');if(!v.ok)throw 0;C=await v.json();try{BES=await(await fetch('besluiten.json')).json()}catch{}try{OP=await(await fetch('open.json')).json()}catch{}try{VR=await(await fetch('vragen.json')).json()}catch{}try{BU=await(await fetch('bundels.json')).json()}catch{}}catch{app.innerHTML='<p>De biedafspraken konden niet laden. Ververs de pagina.</p>';return}
+const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw 0;basis=await r.json();const v=await fetch('conventies.json');if(!v.ok)throw 0;C=await v.json();try{BES=await(await fetch('besluiten.json')).json()}catch{}try{OP=await(await fetch('open.json')).json()}catch{}try{VR=await(await fetch('vragen.json')).json()}catch{}try{BU=await(await fetch('bundels.json')).json()}catch{}try{const p=await fetch('partijen.json');if(p.ok)PA=await p.json()}catch{}}catch{app.innerHTML='<p>De biedafspraken konden niet laden. Ververs de pagina.</p>';return}
  bouw();if(d?.v===3){({tab,groep,kies,q,sessie}=d);conv=d.conv||'';vf=d.vf||null;cd=d.cd||0;van=d.van||null;od=d.od||0;terug=d.terug&&sessie?{...d.terug,s:sessie}:null;if(d.form){form=d.form;if(!form.nieuw)form.r=R.find(r=>r.na===form.r.na&&r.bod===form.r.bod)||null;if(!form.r)form=null}}teken();
  uithash();if(linkin)setTimeout(linkopen,3000);addEventListener('hashchange',()=>{uithash();linkopen()});
  try{const x=await window.claude?.use?.('db');if(!x)return linkopen();
