@@ -203,12 +203,12 @@ function startbundel(id){const b=bundel(id),l=b?kiesbundel(b):[];if(!l.length)re
 const GENOEG=10,GOEDDEEL=.8,OORDEEL=[['let','Vraagt aandacht'],['goed','Gaat goed'],['weinig','Nog te weinig geoefend']];
 const oordeel=()=>{const o=vlees();return(BU?.bundels||[]).flatMap(b=>b.ow.map(w=>{const s=new Set((bundelpoel(bundel(b.id+'/'+w.id))[0]?.l||[]).map(vkey)),a=[...s].filter(k=>k in o),goed=a.filter(k=>o[k]===1).length;
  return{id:b.id+'/'+w.id,naam:w.naam,thema:b.titel,n:s.size,gedaan:a.length,goed,soort:a.length<Math.min(GENOEG,s.size)?'weinig':goed>=GOEDDEEL*a.length?'goed':'let'}})).filter(x=>x.n)};
-function oordeelscherm(){const l=oordeel(),van_=s=>l.filter(x=>x.soort===s),let_=van_('let').sort((a,b)=>a.goed/a.gedaan-b.goed/b.gedaan),goed=van_('goed'),weinig=van_('weinig'),klaar=let_.length+goed.length,pn=Object.values(plees());
+function oordeelscherm(){const l=oordeel(),van_=s=>l.filter(x=>x.soort===s),let_=van_('let').sort((a,b)=>a.goed/a.gedaan-b.goed/b.gedaan),goed=van_('goed'),weinig=van_('weinig'),klaar=let_.length+goed.length,pn=uitslag();
  const rij=x=>`<section class="bdl"><h3>${kl(x.naam)}</h3><p>${kl(x.thema)}</p><small>${x.gedaan?`${x.goed} van ${x.gedaan} goed`:'Nog niet geoefend'}</small><button class="knop" data-a="vb" data-k="b:${x.id}" aria-label="Oefen ${esc(x.naam)}">Oefen</button></section>`,lijst=x=>`<div class="bdls">${x.map(rij).join('')}</div>`;
  return `<h2>Hoe goed beheers je het systeem?</h2><p>${klaar?`Over ${klaar} van de ${l.length} onderwerpen is iets te zeggen. ${goed.length===klaar?klaar===1?'Dat gaat goed.':'Die gaan allemaal goed.':`Daarvan ${goed.length===1?'gaat er 1':`gaan er ${goed.length}`} goed.`}`:'Je hebt nog te weinig geoefend voor een oordeel. Na tien vragen over een onderwerp zie je hier hoe het gaat.'}</p>
  <div class="tel">${OORDEEL.map(([s,t])=>`<div><b>${van_(s).length}</b>${t}</div>`).join('')}</div>
  ${let_.length?`<h3>Vraagt aandacht</h3>${lijst(let_)}`:''}${goed.length?`<h3>Gaat goed</h3>${lijst(goed)}`:''}${weinig.length?`<details class="weinig"${klaar?'':' open'}><summary>Nog te weinig geoefend (${weinig.length})</summary>${lijst(weinig)}</details>`:''}
- ${pn.length?`<h3>Hele bieding met partner</h3><p>${pn.filter(x=>x===1).length} van ${pn.length} ${pn.length===1?'verdeling':'verdelingen'} helemaal volgens het biedboek.</p>`:''}
+ ${pn.n?`<h3>Hele bieding met partner</h3><p>${pn.goed} van ${pn.n} ${pn.n===1?'spel':'spellen'} helemaal volgens het biedboek.</p>`:''}
  <p class="dim" style="margin-top:20px">Een onderwerp gaat goed als minstens 80% van je antwoorden klopt. Van elke vraag telt je laatste antwoord. Bij minder dan tien beantwoorde vragen volgt geen oordeel. Dit gaat alleen over wat je op dit apparaat hebt geoefend.</p><div class="act"><button class="knop" data-a="klaar">Terug naar Oefenen</button></div>`}
 const oordeelopen=()=>{van=null;sessie={soort:'oordeel',k:'',i:0,l:[]};tab=T[2];teken();scrollTo(0,0)};
 

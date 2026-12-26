@@ -40,7 +40,9 @@ try:
       na=' > '.join(gang());p_=na.split(' > ');st=[' > '.join(p_[:i+1]) for i in range(len(p_))];handen.add(str(H))
       if goed:
         # partner bood zelf ook volgens de regels
-        jij=0 if R.lijn([h,T],kw)==na else 1 if R.lijn([T,h],kw)==na else None;half='Hier stopt het biedboek' in t
+        jij=int(next(x for x in g.locator('.schema').first.get_attribute('aria-label').split(': ',1)[1].split(', ') if x.split(' ')[0].lower() in('jij','partner')).lower().startswith('partner'))   # wie begon
+        if R.lijn([T,h] if jij else [h,T],kw)!=na: jij=None
+        half='Hier stopt het biedboek' in t
         if half: stil+=1;eis('Tot hier ging alles volgens het biedboek' in t,('half',na))
         else:
           eis(jij is not None and 'De hele bieding ging volgens het biedboek' in t,('lijn',na))
@@ -58,6 +60,7 @@ try:
     start('t:hoog',25);serie(False,'t:hoog',25);g.click('[data-a=klaar]')
     print(len(handen),'spellen gespeeld,',len(lijnen),'verschillende goede biedingen, waarvan',stil,'keer gestopt waar het biedboek ophoudt')
     eis('spellen gespeeld' in g.inner_text('main') and g.input_value('#spelwat')=='t:hoog' and g.input_value('#spelaantal')=='25','keuze en voortgang bewaard')
+    g.click('[data-a=oordeel]');eis('spellen helemaal volgens het biedboek' in g.inner_text('main'),'in het overzicht');g.click('[data-a=klaar]')
     # een bod zonder afspraak telt niet als bod; opzoeken en terug
     start('',1);eis('Spel 1 van' not in g.inner_text('main'),'geen teller bij een spel');klik('7SA');eis('geen afspraak' in g.inner_text('#meld'),'melding zonder afspraak');eis(g.locator('[data-a=bied]').count()>0,'mag opnieuw')
     h=g.evaluate(LEES,'.hand');g.click('#tab0');g.click('[data-a=terugoef]');eis(g.evaluate(LEES,'.hand')==h,'terug naar dezelfde bieding')
