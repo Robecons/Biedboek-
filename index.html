@@ -34,10 +34,11 @@ h1{font-size:22px;line-height:1.1;margin:0;font-weight:600}
 #tabs .chip{padding:0 4px}
 .chip[aria-pressed=true]{background:#fff;color:#123f7a}
 #menu{position:relative}.lijstje{position:absolute;right:0;top:48px;z-index:5;display:grid;min-width:220px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 8px 24px #0004}
-.lijstje button{min-height:48px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start}
+.lijstje button{min-height:48px;padding:0 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start}.lijstje a{display:flex;align-items:center;min-height:48px;padding:0 16px;color:inherit;text-decoration:none}
 </style>
 <header><div class="w"><div class="kop"><h1>Interactief biedboek</h1><div id="menu"></div></div><nav id="tabs" aria-label="Onderdelen"></nav></div></header>
 <style>
+.pdf{margin:0 0 4px}.pdf .knop{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
 main{padding-block:16px 56px;min-height:70vh}
 h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:600}
 .dim{color:var(--dim);font-size:14px;margin:4px 0 12px}
@@ -51,6 +52,7 @@ h2{font-size:22px;line-height:1.2;margin:0 0 6px;font-weight:600}
 .pt{font-weight:600;font-size:16px}.tx{white-space:pre-line}
 .sub{margin-inline-start:9px;padding-inline-start:9px;border-inline-start:2px solid var(--line)}
 .knop{min-height:44px;padding:0 16px;border:1px solid var(--dim);border-radius:8px;background:var(--bg);font-weight:500}
+a.knop{display:inline-flex;align-items:center;text-decoration:none}a.knop:not(.vol){color:inherit}#mb{margin-bottom:6px;font-size:14px;min-height:200px}
 .vol{background:var(--felt);border-color:var(--felt);color:#fff;font-weight:600}
 .act{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0 12px}
 form.uit label{display:block;font-weight:500;margin-top:8px}

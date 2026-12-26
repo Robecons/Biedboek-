@@ -3,8 +3,8 @@ import json,subprocess,time,random,sys
 sys.path.insert(0,'.')
 import partij as R
 from playwright.sync_api import sync_playwright as P
-U='http://localhost:8129/';random.seed(3)
-srv=subprocess.Popen(['python3','-m','http.server','8129','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
+U='http://localhost:8141/';random.seed(3)
+srv=subprocess.Popen(['python3','-m','http.server','8141','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 fout=[];SU='♠♥♦♣'
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
