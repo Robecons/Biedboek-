@@ -206,9 +206,10 @@ function oefen(){
   <h3>Wat betekent dit bod?</h3><p class="dim">Tien kaartjes uit jullie eigen systeem. Wat je niet wist, komt morgen terug.</p><div class="act">${D.map(([n,k])=>{const l=bij(k),t=l.filter(r=>s[sl(r)]?.d<=nu).length;return `<button class="knop" data-a="start" data-k="${esc(k)}">${kl(n)}${t?` <span class="dim">${t} te herhalen</span>`:''}</button>`}).join('')}</div>`;
   return `<h2>Alles door elkaar</h2><p class="dim">Handen uit het hele systeem, met uitleg na elk antwoord.</p><div class="act" style="padding-top:0"><button class="knop vol" data-a="vb" data-k="">10 handen door elkaar</button></div>
   <h2 class="ruim" style="margin-bottom:12px">Gericht oefenen</h2><nav class="deel" aria-label="Soort oefening">${O.map((o,i)=>i||BU?`<button data-a="od" data-k="${i}" aria-pressed="${d===i}">${o}</button>`:'').join('')}</nav>${[thema,conventie,biedsit][d]()}
-  <p class="dim" style="margin-top:20px">Alleen vaste afspraken doen mee. Open vragen en voorstellen worden niet goed of fout gerekend. Je voortgang wordt op dit apparaat bewaard. Een vraag telt in elke oefenvorm mee.</p>`}
+  <p class="dim" style="margin-top:20px">Alleen vaste afspraken doen mee. Open vragen en voorstellen worden niet goed of fout gerekend. Je voortgang wordt op dit apparaat bewaard. Een vraag telt in elke oefenvorm mee.</p>${VR?plakblok():''}`}
  const S=sessie,n=S.l.length;
- if(S.i>=n)return `<h2>${S.goed} van de ${n} goed</h2><p>${S.goed===n?'Deze zitten er goed in.':S.soort!=='kaart'?'De vragen die fout gingen, komen in een volgende ronde als eerste terug.':'De kaartjes die je niet wist, komen morgen terug.'}</p><div class="act"><button class="knop vol" data-a="weer">Nog een ronde</button><button class="knop" data-a="klaar">${van?'Terug naar '+kl(toon(van.kies)):'Terug naar overzicht'}</button></div>`;
+ if(S.soort==='uitn'||S.soort==='verg')return deelscherm(S);
+ if(S.i>=n)return `<h2>${S.goed} van de ${n} goed</h2><p>${S.goed===n?'Deze zitten er goed in.':S.soort!=='kaart'?'De vragen die fout gingen, komen in een volgende ronde als eerste terug.':'De kaartjes die je niet wist, komen morgen terug.'}</p><div class="act"><button class="knop vol" data-a="weer">Nog een ronde</button><button class="knop" data-a="klaar">${van?'Terug naar '+kl(toon(van.kies)):'Terug naar overzicht'}</button></div>${S.soort==='vb'?(S.tegen?vergelijk(S.l,[S.tegen,{naam:'Jij',a:S.a}]):'')+deelblok(S):''}`;
  const bu=S.k?.startsWith?.('b:')?bundel(S.k.slice(2)):null,kop=`<p class="dim">${bu?kl(bu.titel)+' · ':''}${S.i+1} van ${n} · ${S.goed} goed</p>${bu&&n<S.n&&!S.i?`<p class="dim">Dit thema heeft nu ${n} geschikte ${n===1?'vraag':'vragen'}. Deze ronde is dus korter dan ${S.n}.</p>`:''}`,stop=`<button class="knop" data-a="klaar">${van?'Stoppen en terug':'Stoppen'}</button>`;
  if(S.soort==='vb'){const v=S.l[S.i],o=S.keus,b=v.kop?null:hoort(v);
   const lang=v.o.some(x=>x.length>4);return kop+`<h2>${kl(v.kop||'Wat bied je?')}</h2>${situatie(v)}${v.h?handje(v.h):''}<div class="keus${lang?' breed':''}">${v.o.map(x=>`<button class="bid ${o?(x===v.bod?'goed':x===o?'fout':''):''}" data-a="keus" data-k="${esc(x)}" ${o?'disabled':''}>${kl(x)}</button>`).join('')}</div>
@@ -216,6 +217,45 @@ function oefen(){
  const r=op.get(S.l[S.i]);if(!r){S.i++;return oefen()}
  const p=sl(r).split(' > ');
  return kop+`${gr(sl(r))===G[2]||p.some(b=>!/^\(?([1-7](♣|♦|♥|♠|SA)|pas|r?dbl)/.test(b)&&!b.startsWith('pas-pas'))?`<h2>Wat betekent dit?</h2><div class="reeks">${p.map((b,i)=>kaart(b,i===p.length-1?'nu':'')).join('')}</div>`:`<h2>Wat betekent partners laatste bod?</h2>${gang(sl(r),'partner')}`}${S.toon?`<div class="uit">${inh(r)}</div><div class="act"><button class="knop vol" data-a="wist">Wist ik</button><button class="knop" data-a="nietwist">Wist ik niet</button>${stop}</div>`:`<div class="act"><button class="knop vol" data-a="toon">Toon antwoord</button>${stop}</div>`}`}
+
+// Vergelijken via een link: versie.bijnaam.vragen.antwoorden[.bijnaam.antwoorden].e, alles achter het hekje, dus niets gaat naar een server.
+// Een vraag is een code van 5 tekens uit vkey, een antwoord een code van 2 tekens uit de tekst van de keuze.
+const WEBAPP='https://robecons.github.io/Biedboek-/',B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',MAXDEEL=60;
+const code=(t,n)=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;x=(x^x>>>15)>>>0;let u='';for(;n--;x=Math.floor(x/64))u+=B64[x%64];return u};
+const tekst64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),van64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const naamnet=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,20);
+let bijnaam='',plak='',linkin='';try{bijnaam=naamnet(localStorage.getItem('biedboek-bijnaam'))}catch{}
+const maaklink=(l,p)=>(window.BIEDWEB&&/^http/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):WEBAPP)+'#v='+['1',tekst64(p[0].naam),l.map(v=>code(vkey(v),5)).join(''),p[0].a.map(x=>code(x,2)).join(''),...p.slice(1).flatMap(x=>[tekst64(x.naam),x.a.map(y=>code(y,2)).join('')]),'e'].join('.');
+function leeslink(t){const m=String(t).match(/#v=1\.([\w-]*)\.((?:[\w-]{5})+)\.((?:[\w-]{2})+)(?:\.([\w-]*)\.((?:[\w-]{2})+))?\.e/);if(!m||!VR)return null;
+ try{const ids=m[2].match(/.{5}/g),p=[[m[1],m[3]],...(m[5]?[[m[4],m[5]]]:[])].map(([n,a],i)=>({naam:naamnet(van64(n))||'Speler '+(i+1),a:a.match(/../g)}));
+  if(ids.length>MAXDEEL||p.some(x=>x.a.length!==ids.length))return null;
+  const N=BU?.neutraal,bank=new Map();for(const[c,l]of Object.entries(VR))for(const v of l){const k=code(vkey(v),5);if(!bank.has(k))bank.set(k,{...v,c:c[0]==='_'?'':c,...(N?.kop[v.kop]?{kop:N.kop[v.kop]}:{}),...(N?.bij[v.bij]?{bij:N.bij[v.bij]}:{})})}
+  const l=[],q=p.map(x=>({naam:x.naam,a:[]}));let mis=0;
+  ids.forEach((d,i)=>{const v=bank.get(d),a=v&&p.map(x=>v.o.find(o=>code(o,2)===x.a[i]));if(!v||a.some(x=>!x)||!v.kop&&gewijz((v.na?v.na+' > ':'')+v.bod)){mis++;return}l.push(v);a.forEach((x,j)=>q[j].a.push(x))});
+  return{l,p:q,mis}}catch{return null}}
+function openlink(t){const d=leeslink(t);if(!d)return meld('Deze link is niet compleet. Vraag om een nieuwe.');if(!d.l.length)return meld('De handen uit deze link staan niet meer in jouw biedboek.');
+ sessie={soort:d.p.length>1?'verg':'uitn',k:'',i:0,goed:0,keus:'',n:10,l:d.l,p:d.p,mis:d.mis};van=null;conv='';form=null;vf=null;plak='';tab=T[2];teken();scrollTo(0,0)}
+function uithash(){if(location.hash.startsWith('#v=')){linkin=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch{}}}
+const linkopen=()=>{if(linkin&&VR){const t=linkin;linkin='';openlink(t)}};
+const goedbod=(v,x)=>[].concat(v.bod).includes(x);
+const mistekst=n=>n?`<p class="dim">${n===1?'Eén hand is':n+' handen zijn'} weggelaten, omdat de afspraak in jouw biedboek anders is of de vraag niet meer bestaat.</p>`:'';
+function vergelijk(l,p){const kaartje=(v,i)=>`<div class="uit vb">${v.kop?`<b>${kl(v.kop)}</b>`:''}${situatie(v)}${v.h?handje(v.h,'klein'):''}<dl class="feiten">${p.map(x=>`<div><dt>${esc(x.naam)}</dt><dd><b>${kl(x.a[i])}</b> ${goedbod(v,x.a[i])?'✓ goed':'✗ anders dan het biedboek'}</dd></div>`).join('')}<div><dt>Biedboek</dt><dd><b>${kl([].concat(v.bod).join(' of '))}</b>. ${kl(v.waarom)}</dd></div></dl>${v.c?`<button class="knop" data-a="conv" data-k="${v.c}">Naar de uitleg</button>`:''}</div>`;
+ const eens=l.map((v,i)=>p.every(x=>x.a[i]===p[0].a[i])),A=l.map((v,i)=>eens[i]?'':kaartje(v,i)).filter(Boolean),E=l.map((v,i)=>eens[i]?kaartje(v,i):'').filter(Boolean);
+ return `<div class="tel">${p.map(x=>`<div><b>${x.a.filter((a,i)=>goedbod(l[i],a)).length} van ${l.length}</b>${esc(x.naam)} goed</div>`).join('')}<div><b>${E.length} van ${l.length}</b>hetzelfde geboden</div></div>
+ ${A.length?`<h3>Hier boden jullie verschillend (${A.length})</h3><div class="vbs">${A.join('')}</div>`:'<p>Jullie boden overal hetzelfde.</p>'}${E.length?`<details><summary>Hier boden jullie hetzelfde (${E.length})</summary><div class="vbs">${E.join('')}</div></details>`:''}`}
+const deelbaar=S=>S.l.map((v,i)=>[v,S.a?.[i]]).filter(([v,a])=>a&&!v.eigen);
+function deelblok(S){const n=deelbaar(S).length;if(!VR||!n||n>MAXDEEL)return'';
+ return `<div class="punten"><b>${S.tegen?'Stuur de vergelijking terug':'Vergelijk met je partner'}</b><p>${S.tegen?`Dan ziet ${esc(S.tegen.naam)} ook wat jij bood.`:`Je partner krijgt ${n===1?'dezelfde hand':`dezelfde ${n} handen`} en ziet pas na afloop wat jij bood.`}${n<S.l.length?' Je eigen voorbeeldhanden gaan niet mee.':''}</p><label for="bijnaam">Jouw bijnaam (staat in de link)</label><input id="bijnaam" maxlength="20" autocomplete="off" value="${esc(bijnaam)}"><div class="act"><button class="vol" data-a="deel">${S.tegen?'Stuur terug':'Deel deze handen'}</button></div>${S.link?`<label for="deellink">Of kopieer de link zelf</label><input id="deellink" readonly value="${esc(S.link)}">`:''}</div>`}
+async function deel(S){const n=naamnet(bijnaam);if(!n){meld('Vul eerst een bijnaam in.');$('bijnaam')?.focus();return}
+ bijnaam=n;try{localStorage.setItem('biedboek-bijnaam',n)}catch{}
+ const d=deelbaar(S),l=d.map(x=>x[0]),ik={naam:n,a:d.map(x=>x[1])};S.link=maaklink(l,S.tegen?[S.tegen,ik]:[ik]);teken();
+ const t=S.tegen?'Zo hebben wij geboden:':`Wat bied jij met deze ${l.length===1?'hand':l.length+' handen'}?`;
+ if(window.BIEDWEB&&navigator.share)try{await navigator.share({text:t+'\n'+S.link});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t+'\n'+S.link);meld('De link is gekopieerd. Plak hem in een bericht aan je partner.')}catch{$('deellink')?.select();meld('Kopieer de link hieronder en stuur hem naar je partner.')}}
+const plakblok=()=>`<h2 class="ruim">Vergelijk met je partner</h2><p class="dim">Doe een serie handen en tik na afloop op Deel deze handen. Kreeg je zelf een link? Tik erop, of plak hem hier.</p><form id="plakf"><label for="plak">Link van je partner</label><input id="plak" class="veld" autocomplete="off" value="${esc(plak)}"><div class="act"><button class="knop">Open de link</button></div></form>`;
+function deelscherm(S){const terug=`<button class="knop" data-a="klaar">Terug naar overzicht</button>`;
+ return S.soort==='uitn'?`<h2>${esc(S.p[0].naam)} wil met je vergelijken</h2><p>Je krijgt ${S.l.length===1?'dezelfde hand':`dezelfde ${S.l.length} handen`}. Na afloop zie je per hand wat jullie allebei boden.</p>${mistekst(S.mis)}<div class="act"><button class="knop vol" data-a="speelmee">Start</button>${terug}</div>`
+ :`<h2>${esc(S.p[0].naam)} en ${esc(S.p[1].naam)}</h2>${mistekst(S.mis)}${vergelijk(S.l,S.p)}<div class="act">${terug}</div>`}
 
 const vlak=(r,x='',s=status(r))=>`<button class="rij" style="grid-template-columns:minmax(0,1fr)" data-a="ga" data-k="${esc(r.bod?sl(r):r.na)}"><span><b>${kl(toon(r.bod?sl(r):r.na))}</b>${x} ${s[0]!=='Afgesproken'?`<span class="lb ${s[1]}">${s[0]}</span>`:r.vs?'<span class="lb open">Open vraag</span>':''}<br>${r.pt?`<span class="pt">${kl(r.pt)}${/[\d+]$/.test(r.pt)&&gr(sl(r))!==G[2]?' pt.':''}</span> `:''}${kl(r.tekst)}</span></button>`;
 function teken(){
@@ -268,11 +308,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='vbstop'){vf=null;teken()}
  else if(a==='vbweg'){if(b.dataset.zeker){try{await db.doc('voorbeelden/'+k).delete();meld('Voorbeeld verwijderd.')}catch{meld('Verwijderen is niet gelukt.')}}else{b.dataset.zeker=1;b.textContent='Zeker weten?'}}
  else if(a==='toon'){S.toon=true;teken()}
- else if(a==='keus'){S.keus=k;const g=[].concat(S.l[S.i].bod).includes(k);if(g)S.goed++;if(S.soort==='vb')vzet(S.l[S.i],g);teken()}
+ else if(a==='keus'){S.keus=k;(S.a??=[])[S.i]=k;const g=[].concat(S.l[S.i].bod).includes(k);if(g)S.goed++;if(S.soort==='vb')vzet(S.l[S.i],g);teken()}
+ else if(a==='deel')deel(S);
+ else if(a==='speelmee'){sessie={soort:'vb',k:'',i:0,goed:0,keus:'',n:10,l:S.l,a:[],tegen:S.p[0]};teken();scrollTo(0,0)}
  else if(a==='volg'){S.i++;S.keus='';teken()}
  else if(a==='wist'||a==='nietwist'){const o=lees(),c=S.l[S.i],n=a==='wist'?Math.min((o[c]?.n||0)+1,4):0;o[c]={n,d:dag()+[1,3,7,21,60][n]};bewaar(o);if(n)S.goed++;S.i++;S.toon=false;teken()}});
-document.addEventListener('input',e=>{if(e.target.id==='zoek'){q=e.target.value;teken()}else if(vf&&e.target.closest('#vf')){(vf.w??={})[e.target.id]=e.target.value}else if(form){(form.v??={})[e.target.id]=e.target.value}});
+document.addEventListener('input',e=>{if(e.target.id==='bijnaam')bijnaam=e.target.value;else if(e.target.id==='plak')plak=e.target.value;else if(e.target.id==='zoek'){q=e.target.value;teken()}else if(vf&&e.target.closest('#vf')){(vf.w??={})[e.target.id]=e.target.value}else if(form){(form.v??={})[e.target.id]=e.target.value}});
 document.addEventListener('submit',async e=>{e.preventDefault();
+ if(e.target.id==='plakf')return openlink(plak);
  if(e.target.id==='vf'){const h=[0,1,2,3].map(i=>$('v'+i).value.toUpperCase().replace(/10/g,'T').replace(/K/g,'H').replace(/Q/g,'V').replace(/J/g,'B').replace(/[\s,-]/g,'')),n=h.join('').length;
   if(h.some(s=>/[^AHVBT2-9]/.test(s)||new Set(s).size!==s.length))return meld('Gebruik A, H, V, B, 10 en 9 t/m 2, elke kaart één keer per kleur.');
   if(n!==13)return meld(`Je hebt ${n} kaarten ingevuld; het moeten er 13 zijn.`);
@@ -292,8 +335,9 @@ const staat=()=>({v:3,van,cd,tab,groep,kies,q,sessie,form,conv,vf,od});
 window.claude?.hot?.snapshot?.(staat);
 const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw 0;basis=await r.json();const v=await fetch('conventies.json');if(!v.ok)throw 0;C=await v.json();try{BES=await(await fetch('besluiten.json')).json()}catch{}try{OP=await(await fetch('open.json')).json()}catch{}try{VR=await(await fetch('vragen.json')).json()}catch{}try{BU=await(await fetch('bundels.json')).json()}catch{}}catch{app.innerHTML='<p>De biedafspraken konden niet laden. Ververs de pagina.</p>';return}
  bouw();if(d?.v===3){({tab,groep,kies,q,sessie}=d);conv=d.conv||'';vf=d.vf||null;cd=d.cd||0;van=d.van||null;od=d.od||0;if(d.form){form=d.form;if(!form.nieuw)form.r=R.find(r=>r.na===form.r.na&&r.bod===form.r.bod)||null;if(!form.r)form=null}}teken();
- try{const x=await window.claude?.use?.('db');if(!x)return;
+ uithash();if(linkin)setTimeout(linkopen,3000);addEventListener('hashchange',()=>{uithash();linkopen()});
+ try{const x=await window.claude?.use?.('db');if(!x)return linkopen();
   x.collection('voorbeelden').onSnapshot(s=>{eigen=s.docs.map(v=>({id:v.id,...v.data(),eigen:true})).filter(v=>Array.isArray(v.h)&&v.h.length===4&&v.h.every(s=>typeof s==='string')&&typeof v.na==='string'&&typeof v.bod==='string');if(!vf&&!form)teken()},()=>{});
-  x.collection('bids').onSnapshot(s=>{db=x;wijz={};BSL=[];s.docs.forEach(v=>{const r=v.data();if(typeof r?.k==='string'&&r.k.startsWith('besluit:')){if(Array.isArray(r.sets))BSL.push({...r,id:v.id,titel:r.titel||'',op:+r.op||0})}else if(r&&typeof r.k==='string'&&typeof r.na==='string'&&typeof r.bod==='string')wijz[r.k]={...r,pt:r.pt||'',tekst:r.tekst||'',hfst:r.hfst||''}});if(form||vf){wacht=true;bouw();return}bouw();teken()},()=>meld('De keuzes konden niet laden.'))}catch{}};
+  x.collection('bids').onSnapshot(s=>{db=x;wijz={};BSL=[];s.docs.forEach(v=>{const r=v.data();if(typeof r?.k==='string'&&r.k.startsWith('besluit:')){if(Array.isArray(r.sets))BSL.push({...r,id:v.id,titel:r.titel||'',op:+r.op||0})}else if(r&&typeof r.k==='string'&&typeof r.na==='string'&&typeof r.bod==='string')wijz[r.k]={...r,pt:r.pt||'',tekst:r.tekst||'',hfst:r.hfst||''}});if(form||vf){wacht=true;bouw();return}bouw();teken();linkopen()},()=>meld('De keuzes konden niet laden.'))}catch{}};
 window.claude?.hot?.ready?window.claude.hot.ready(begin):begin(window.claude?.hot?.data);
 }
