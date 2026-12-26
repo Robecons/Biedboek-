@@ -1,6 +1,8 @@
-# Interactief biedboek
+# Ons Biedboek
 
-Een web-app met ons bridge-biedsysteem: opzoeken, het bieden volgen en oefenen. Werkt ook zonder internet.
+Vijfkaart hoog met Multi
+
+Een web-app met ons bridge-biedsysteem: de afspraken bekijken, het bieden volgen en oefenen. Werkt ook zonder internet.
 
 ## Op GitHub Pages zetten
 
