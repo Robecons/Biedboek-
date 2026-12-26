@@ -2,8 +2,8 @@
 import re
 BESLUITEN=[
 ('Na 1SA',['Invite met 8 goede of 9 pt. zonder 4 krt. hoog: 2♣ en daarna 2SA. 1SA - 2SA is alleen de transfer voor ♦.','1SA - 2♣ - 2♥ - 2♠ is 8-9 pt. met 4 krt. ♠. Openaar: pas of 4♠ met 4 krt. ♠, 2SA of 3SA zonder.','10+ pt. met een 4 krt. hoog: altijd 3♣. 2♣ is hooguit 9 pt.','1SA - 3SA is 10-14 pt.']),
-('Openingen en herbiedingen',['Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.','Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.','Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.','1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.','Antwoorden op Checkback na 2SA vastgelegd.','1♦ - 3♦ belooft 4+ krt. ♦.']),
-('Na 2SA, 2♣ en Multi',['2SA - 3♠ is zwak met lange ♣/♦.','2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.','2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.','2♦ - 2♠ met ♥: 3♥ met 9-10 pt., 4♥ met 11 pt.']),
+('Openingen en herbiedingen',['Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.','Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.','Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.','1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.','Antwoorden op Checkback na 2SA vastgelegd.','1♦ - 3♦ belooft 4+ krt. ♦.','7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠.']),
+('Na 2SA, 2♣ en Multi',['2SA - 3♠ is zwak met lange ♣/♦.','2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.','2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.','2♦ - 2♠ met ♥: 3♥ met 9-10 pt., 4♥ vanaf 11 pt., na herwaardering. Een singleton telt 2 pt. en een renonce 3 pt.; de zesde kaart telt niet mee.']),
 ('Zij bieden tussen',['1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.','1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.','Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.','1♣ - 1♦ - (1♥): 4 krt. ♠ is 1♠. Doublet heeft geen betekenis.']),
 ('Zij openen',['(1♥) - doublet - (2♥) - doublet: 8+ pt., partner kiest een kleur.','Informatiedoublet is 11-15 pt.','(1♥) - 2♥ blijft 6-10 pt. en (1♠) - 2♠ blijft 8-11 pt.','Muiderberg: precies 5 krt. hoog en minstens 4 krt. laag.','Tegen Multi: 3♥/3♠ is een 6 krt. met 12-15 pt.']),
 ('Correcties in de tekst',['2♠ - 2SA - 3SA: "geen 3 krt. ♠" is "geen 3 krt. ♥" geworden.','2♥/♠ - 2SA - 4♥/♠ is vervallen: die hand opent 2♦.','Two-way checkback: de 13+ pt. hoort bij partner, niet bij openaar.','Two-way checkback: 2♣ is altijd 11-12 pt., ook met een 5-5. Eerder stond hier ten onrechte "t/m 12".','Na 1SA van openaar: met 6-10 pt. en een 5 krt. bied je gewoon 2 in je kleur, om te spelen.'])]
@@ -64,7 +64,7 @@ def besluit(rows):
   z('2SA','3♠',None,'5+ krt. ♣/♦, om in die kleur te spelen. Geen sleminteresse.')
   z('2SA','3SA',None,'5 krt. ♠ en 4 krt. ♥. Openaar past. Met een gewone vlakke hand ga je via 3♣.')
   weg('2♣ > 2SA',''); z('2♣ > 2SA','3SA','9-10')
-  z('2♦ > 2♠','3♥','9-10','Zwak met 6 krt. ♥.'); nieuw('2♦ > 2♠','4♥','11','Maximum met 6 krt. ♥.')
+  z('2♦ > 2♠','3♥','9-10','Minimum met 6 krt. ♥, na herwaardering: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee.'); nieuw('2♦ > 2♠','4♥','11+','Maximum met 6 krt. ♥, na herwaardering: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee.')
   g('2♦ > 2SA','')['vraag']='Later bespreken: wat antwoordt openaar met 9 slagen? Voorstel: zijn kleur op 4-niveau.'
   z('2♠ > 2SA','3SA',None,'Geen 3 krt. ♥.')
   for M in '♥♠': weg(f'2{M} > 2SA','4'+M)

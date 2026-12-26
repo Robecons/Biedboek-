@@ -195,12 +195,14 @@ for m in '♣♦':
     if M=='♥': pos(c,q,('3♥',lambda h:h.H==3,'3 krt. ♥: laten zien.'),('3♦',lambda h:h.H<3,'Geen 3 krt. ♥: 3♦.'))
     else: pos(c,q,('3♠',lambda h:h.S==3,'3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij.'),('3♥',lambda h:h.S<3 and h.H==4,'Geen 3 krt. ♠, wel 4 krt. ♥.'),('3♦',lambda h:h.S<3 and h.H<4,'Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦.'))
 # ---------- openen
-ZEVEN=False   # pas aan bij het nakijken na het trekken, zie nakijken()
+NAKIJK=False   # wordt aan gezet na het trekken van de handen, zie nakijken()
 def opening(h,kw):
   p,S,H,D,C=h.p,h.S,h.H,h.D,h.C
-  if ZEVEN and max(S,H)>=7:   # Multi is een 6 krt.; 3♥/3♠ is zwak met 7+ krt.
-    if max(S,H)==7 and min(S,H)<4 and max(D,C)<5 and 9<=p<=11 and not h.r20 and not kw: return '3♠' if S>H else '3♥'
-    return None   # kwetsbaar (2-regel) of sterk genoeg volgens de regel van 20: niet als oefenvraag
+  if NAKIJK and max(S,H)>=7:   # Multi is een 6 krt.; 3♥/3♠ is zwak met 7+ krt.
+    if max(S,H)==7 and min(S,H)<4 and max(D,C)<5 and 9<=p<=11:
+      if h.r20: return '1♠' if S>H else '1♥'
+      if not kw: return '3♠' if S>H else '3♥'
+    return None   # kwetsbaar geldt voor 3♥/3♠ de 2-regel: niet als oefenvraag
   if 6<=p<=10 and S>=4 and H>=4 and S+H<=9: return '2♣'
   if max(S,H)>=6 and min(S,H)<4 and 9<=p<=11 and max(D,C)<5: return '2♦'
   if max(h.l)>=7 or p>22 or p in(18,19): return None
@@ -239,7 +241,13 @@ pos('2♣ > 2SA',z2,('3♣',lambda h:h.p<=8 and h.S+h.H==9,'6-8 pt. met 5/4 hoog
 mu=lambda h:max(h.S,h.H)==6 and min(h.S,h.H)<4 and 9<=h.p<=11 and max(h.D,h.C)<5
 pos('2♦',lambda h:max(h.S,h.H)<5 and max(h.l)<6,('2♥',lambda h:h.p<=9,'Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is.'),('2♥',lambda h:10<=h.p<=13 and h.H<3,'Geen steun in ♥ en geen 14+ pt.: gewoon 2♥ als vraag.'),('2♠',lambda h:11<=h.p<=13 and h.H>=3 and h.S<3,'Steun in ♥ en kracht: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen.'),('2SA',lambda h:15<=h.p<=19,'14+ pt.: vragen naar kleur en kracht.'))
 pos('2♦ > 2♥',mu,('pas',lambda h:h.H==6,'♥ is je kleur: passen.'),('2♠',lambda h:h.S==6,'♠ is je kleur: corrigeren.'))
-pos('2♦ > 2♠',mu,('pas',lambda h:h.S==6,'♠ is je kleur: passen.'),('3♥',lambda h:h.H==6 and h.p<=10,'♥ is je kleur, met 9-10 pt.: 3♥.'),('4♥',lambda h:h.H==6 and h.p==11,'♥ is je kleur, met 11 pt.: 4♥.'))
+# 2♦ - 2♠ met ♥: herwaarderen voor een singleton (2) of renonce (3), niet voor de zesde kaart (besloten op 26 december 2026)
+kort=lambda h:sum({1:2,0:3}.get(x,0) for x in h.l)
+hwm=lambda h:h.p+(kort(h) if NAKIJK else 0)
+def hwt(h):
+  n=h.p+kort(h);t=f'Je telt {h.p} pt. plus {kort(h)} voor je {"renonce" if 0 in h.l else "singleton"}, dus {n} pt.' if kort(h) else f'Je hebt geen singleton of renonce, dus het blijft {n} pt.'
+  return f'♥ is je kleur. {t} '+('Met 9-10 pt. na herwaardering bied je 3♥.' if n<=10 else 'Vanaf 11 pt. na herwaardering bied je 4♥.')
+pos('2♦ > 2♠',mu,('pas',lambda h:h.S==6,'♠ is je kleur: passen.'),('3♥',lambda h:h.H==6 and hwm(h)<=10,hwt),('4♥',lambda h:h.H==6 and hwm(h)>=11,hwt))
 pos('2♦ > 2SA',mu,('3♣',lambda h:h.H==6 and h.p<=10,'6 krt. ♥ met 9-10 pt.'),('3♦',lambda h:h.S==6 and h.p<=10,'6 krt. ♠ met 9-10 pt.'),('3♥',lambda h:h.S==6 and h.p==11,'6 krt. ♠ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt.'),('3♠',lambda h:h.H==6 and h.p==11,'6 krt. ♥ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt.'))
 for M in '♥♠':
   o=O[M]
@@ -368,7 +376,7 @@ def anders(na,h,bod):
       for n in RK:
         if n in h.h[s] or HP.get(n,0)==HP.get(k,0): continue
         g=[list(x) for x in h.h];g[s][i]=n;x=Hd([''.join(sorted(y,key=RK.index)) for y in g]);b=een(na,x)
-        if b and b!=bod: best.append((abs(x.p-h.p),random.random(),b,f'Had je {LB(s,n)} in plaats van {LB(s,k)}, dus {x.p} pt., dan was het {b}.'))
+        if b and b!=bod: best.append((abs(x.p-h.p),random.random(),b,f'Had je {LB(s,n)} in plaats van {LB(s,k)}, dus {hwm(x)} pt. na herwaardering, dan was het {b}.' if na=='2♦ > 2♠' and hwm(x)!=x.p else f'Had je {LB(s,n)} in plaats van {LB(s,k)}, dus {x.p} pt., dan was het {b}.'))
     kl=[k for k in h.h[s] if k not in HP]
     if kl:
       for t in range(4):
@@ -429,23 +437,38 @@ def bank(plan,n=50):
 def nakijken(U):
   # Multi belooft een 6 krt., maar bij het trekken telde een 7 krt. ook mee. De regel daar aanpassen verandert
   # alle volgende handen en dus hun sleutels. Daarom worden alleen de foute vragen hier achteraf verbeterd.
-  global ZEVEN
-  ZEVEN=True
+  global NAKIJK
+  NAKIJK=True
   P['#0'][1].extend((b,lambda h,b=b:opening(h,0)==b,'') for b in('3♥','3♠'))
   for k,l in U.items():
     for q in l[:]:
       if q['na'] or q.get('kop') or 'h' not in q: continue
       kw=int(q['bij']=='Je bent kwetsbaar.');h=Hd(q['h']);b=opening(h,kw)
-      if b is None: print('niet als vraag, 7 krt.:',k,q['h'],q['bij']);l.remove(q);continue
+      assert b,(k,q)
       if b!=q['bod']:
-        assert b[0]=='3',(k,q)
         print('verbeterd:',k,q['h'],q['bod'],'wordt',b)
-        q['o'][q['o'].index('1♣')]=b;q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
-        q.update(bod=b,waarom=f'7 krt. {b[1]} en een zwakke hand: 3{b[1]}. Multi 2♦ belooft een 6 krt.')
+        if b not in q['o']: q['o'][q['o'].index('1♣')]=b
+        q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
+        q.update(bod=b,waarom=(f'7 krt. {b[1]} en een zwakke hand: {b}.' if b[0]=='3' else f'7 krt. {b[1]} en de regel van 20 klopt: {h.p} pt. plus {h.q[0]} en {h.q[1]} kaarten is {h.p+h.q[0]+h.q[1]}. Dan open je {b}.')+' Multi 2♦ belooft een 6 krt.')
         q.pop('anders',None)
       elif not re.search(r'verdeling (7-|\d-7-)',q.get('anders',{}).get('t','')): continue
       q.pop('anders',None);z=anders(f'#{kw}',h,b)
       if z and z['bod'] in q['o']: q['anders']=z
+  # 2♦ - 2♠ met ♥: sinds het herwaarderen telt een singleton of renonce mee
+  na='2♦ > 2♠';tel={};zien=set()
+  for k,l in U.items():
+    for q in l:
+      if q['na']!=na: continue
+      h=Hd(q['h']);b=een(na,h);assert b in q['o'],(k,q);tel[b]=tel.get(b,0)+1;zien.add(tuple(q['h']))
+      if b=='pas': continue
+      if b!=q['bod']: print('verbeterd:',k,q['h'],q['bod'],'wordt',b)
+      zelfde=b==q['bod'] and not kort(h)
+      q.update(bod=b,waarom=hwt(h))
+      if zelfde: continue
+      q.pop('anders',None);z=anders(na,h,b)
+      if z: q['anders']=z
+  for i,r in enumerate(P[na][1]):
+    while tel.get(r[0],0)<4: U['_sit'].append(maak(na,i,zien));tel[r[0]]=tel.get(r[0],0)+1
 def both(f): return [x for M in '♥♠' for x in f(M)]
 PLAN={
 'stayman':[('1SA',['2♣'],14),('1SA',['3♣','2♦','2♥','pas','3SA'],6),('1SA > 2♣',None,12),('1SA > 2♣ > 2♦',None,4),('1SA > 2♣ > 2♥',None,8),('1SA > 2♣ > 2♠',None,3),('1SA > 2♣ > 2♥ > 2♠',None,3)],
@@ -592,7 +615,7 @@ if __name__=='__main__':
   C=[c['id'] for c in json.load(open('conventies.json'))];fout=0
   assert set(C)==set(U)-{'_1sa','_sit'},(set(C)^set(U))
   for k,l in U.items():
-    assert k=='_sit' or len(l)==(100 if k[0]=='_' else 49 if k in('multi','tweeklaver') else 50),(k,len(l))
+    assert k=='_sit' or len(l)==(100 if k[0]=='_' else 50),(k,len(l))
     for q in l:
       assert q['bod'] in q['o'] and len(set(q['o']))==len(q['o'])>=2,(k,q)
       if 'h' in q:
@@ -600,7 +623,7 @@ if __name__=='__main__':
         p=sum(HP.get(x,0) for s in q['h'] for x in s)
         r=REC.get((q['na'],q['bod']))
         if q['na'] and not r and q['bod']!='pas' and '(dbl)' not in q['na'] : print('GEEN AFSPRAAK',k,q['na'],q['bod']);fout+=1
-        if r and not q.get('kop') and k!='major' and q['na'] not in('1♥ > 2♥','1♠ > 2♠'):
+        if r and not q.get('kop') and k!='major' and q['na'] not in('1♥ > 2♥','1♠ > 2♠','2♦ > 2♠'):
           m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'])
           if m and not int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])): print('BUITEN',k,q['na'],q['bod'],p,r['pt'],q['h']);fout+=1
           if r.get('vraag') or r.get('voorstel'): print('OPEN',k,q['na'],q['bod']);fout+=1
