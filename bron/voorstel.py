@@ -28,7 +28,8 @@ def regel(r):
   if t.startswith('Reverse'): return x(R1,'',None,NAT)
   if 'ancheforcing' in t and 'óf' not in t and 'niet' not in t.lower(): return x(MF,'',None,K if b=='cuebid' else NAT,'15+')
   if t.startswith(('Support',)): return x(R1,'Toont 3 krt. steun; partner kiest het contract.',None,K,'Elke kracht')
-  if 'Inverted minors gelden hier niet' in t: return x(NF,f'Begrensd op {pt.split("-")[-1]} pt.; openaar mag passen.',None,NAT)
+  if tb==[1] and ('Inverted minors gelden hier niet' in t or b=='1SA' and 'hoeft niet' in t): return x(NF,f'Begrensd op {pt.split("-")[-1]} pt.; openaar mag passen.',None,NAT)
+  if re.fullmatch(r'1[♣♦] > 1[♥♠] > \(dbl\)',na) and b!='rdbl': return x(NF,f'Begrensd op {pt.split("-")[-1]} pt.; partner mag passen.',None,NAT)
   # wij openen, zonder tussenbod
   if not zijo and not tb:
     if o=='1♥' and d==1 or o=='1♠' and d==1:
@@ -373,13 +374,13 @@ def punten2(rows,OPEN):
     if x['k'] in(q+' > 4♥',q+' > 4SA'):
       for a in('vsw','doel','aan'): V[x['k']].pop(a,None)
       V[x['k']].update(x['set'])
-  for b in('5♣','5♦','5♥','5♠'):   # antwoorden op RKC: net als bij 4SA (troef) geen forcing of soort bod
-    r=V[q+' > 4SA > '+b];r.pop('vsw',None);r.pop('aan',None);r.pop('aard',None);r.update(forcing=None,pas=None,basis='biedboek')
+  for b in('5♣','5♦','5♥','5♠'):   # antwoorden op RKC: alleen op 5♣, de troefkleur, kan partner passen
+    r=V[q+' > 4SA > '+b];r.pop('vsw',None);r.pop('doel',None);r.update(forcing=NF if b=='5♣' else R1,pas='Ja' if b=='5♣' else 'Nee',aard=K)
   p=[N('2♣ > 2♥ > pas','Zwakke hand.','6-10'),N('2♣ > 2♠ > pas','Zwakke hand.','6-10')]
   OPEN.append(dict(id='c2kl',soort='Ontbreekt',titel='2♣ – 2♦: welke hoge kleur biedt openaar?',na='2♣ > 2♦',raakt=['2♣ > 2♦'],vast='2♦ zegt: geen voorkeur voor ♥ of ♠. Openaar heeft meestal 6-10 pt. met beide hoge kleuren.',onduidelijk='Het Word-biedboek noemt niet wat openaar met de zwakke hand doet.',hand=['HV84','AB963','72','84'],
     keuzes=[{'t':'Zijn langste hoge kleur; met 4-4 biedt hij 2♥.','sets':p+[N('2♣ > 2♦ > 2♥','Zwak: ♥ is het langst, of 4-4.','6-10'),N('2♣ > 2♦ > 2♠','Zwak: ♠ is het langst.','6-10')]},{'t':'Zijn langste hoge kleur; met 4-4 biedt hij de beste.','sets':p+[N('2♣ > 2♦ > 2♥','Zwak: ♥ is het langst, of 4-4 met de beste ♥.','6-10'),N('2♣ > 2♦ > 2♠','Zwak: ♠ is het langst, of 4-4 met de beste ♠.','6-10')]}],advies=0,reden='Een vaste regel is het makkelijkst te onthouden. De voorbeeldhand biedt 2♥.'))
   for x in OPEN[-1]['keuzes'][0]['sets']: V[x['k']].update(x['set'])   # staan in de basis, zodat er oefenvragen over kunnen zijn
-  st=[k for k,r in V.items() if r['tekst'].startswith('Steun: 4 krt.') and r['pt']=='12-14' and not k.startswith('1♥')]
+  st=[k for k,r in V.items() if r['tekst'].startswith('Steun: 4 krt.') and r['pt']=='12-14' and not k.startswith('1♥') and '(' not in k]
   OPEN.append(dict(id='c4steun',soort='Onduidelijk',titel='Hoeveel steun voor partners hoge kleur?',na='1♣ > 1♥',raakt=st,vast='Steun is 12-14, 15-17 of 18-19 pt., afhankelijk van de hoogte.',onduidelijk='Belooft 2♥ of 2♠ altijd een 4 krt.? Dat staat niet in het Word-biedboek.',
     keuzes=[{'t':'Meestal 4 krt., maar 2♥ of 2♠ mag met 3 krt. en een singleton of renonce. 3 en 4 in de kleur beloven altijd 4 krt.','sets':[S(k,tekst=f'Steun: 4 krt. {k[-1]}, of 3 krt. met een singleton of renonce.',blijf=True) for k in st]},{'t':'Ja, altijd 4 krt.','sets':[S(k,bev4=True) for k in st]}],advies=0,reden='Met 5-4-3-1 is er anders geen passend bod.'))
   t=[k for k in V if re.match(r'\(1[♣♦♠]\) > dbl > \(2.\) > dbl$',k)];assert len(t)==3

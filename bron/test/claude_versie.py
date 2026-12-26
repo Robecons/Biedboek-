@@ -15,7 +15,8 @@ with P() as p:
   g.click('#meer');g.click('#tab3');print(g.inner_text('.tel').replace('\n',' '));pass;W('open')
   for k,n in(('1SA > 2♣',1),('1♥ > 2♣',2),('(1♣) > dbl',3)): G(k);pass;W(k)
   bad=0
-  for k in list(K)[::3]:
+  weg={s['k'] for x in live for s in x['data'].get('sets') or [] if s.get('set',{}).get('weg')}   # vervallen biedingen hebben geen eigen scherm
+  for k in [k for k in K if not any(k==w or k.startswith(w+' > ') for w in weg)][::3]:
     G(k);t=g.inner_text('main')
     if 'undefined' in t or 'Nog niet vastgesteld' in t or not g.locator('.kern').count(): bad+=1;print('MIS',k) if bad<6 else 0
     W(k)

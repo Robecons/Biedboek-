@@ -47,7 +47,8 @@ BUNDELS=[
  ('strict','Strict 5 M+','strict',of(r('','2'+M),r(f'2{M}( > .*)?'))),
  ('gewoonopen','Geen 2-opening: 1♥, 1♠, 3♥ of pas',None,r('','[13][♥♠]|pas'))]),
 ('tussen','Zij bieden tussen','Wij openen en de tegenpartij mengt zich erin.',[
- ('negatief','Negatief doublet of een eigen kleur','negatief',lambda v:r(rf'1{L} > \((1{K}|2♣)\)')(v) and not steunlaag(v)),
+ ('negatief','Negatief doublet of een eigen kleur','negatief',lambda v:r(rf'1{L} > \((1{K}|2♣)\)')(v) and not steunlaag(v) and v['bod']!='1SA'),
+ ('sa1volg','1SA na een volgbod',None,r(rf'1{L} > \(1{K}\)','1SA')),
  ('steunlaag','Steun voor onze lage kleur','inverted',lambda v:steunlaag(v)),
  ('support','Supportdoublet of een ander bod','support',r(rf'1{L} > 1{M} > \(.*\)')),
  ('leb1sa','Lebensohl na 1SA','leb1sa',r(r'1SA > \(.*\)( > .*)?')),

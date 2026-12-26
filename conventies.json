@@ -1096,7 +1096,7 @@
   "groep": "Zij bieden tussen",
   "naam": "Supportdoublet",
   "kort": "Openaar toont precies een driekaart steun.",
-  "uitleg": "Partner heeft 1♥ of 1♠ geboden en de tegenpartij komt ertussen. Met doublet vertel je dat je 3 kaarten in zijn kleur hebt. Na een doublet doe je dat met redoublet.",
+  "uitleg": "Partner heeft 1♥ of 1♠ geboden en de tegenpartij komt ertussen. Met doublet vertel je dat je 3 kaarten in zijn kleur hebt. Na een doublet doe je dat met redoublet. Heb je 4 kaarten, dan steun je gewoon: enkel met 12-14 pt., met een sprong met 15-17 pt.",
   "stap": [
    {
     "na": "1♣ > 1♥ > (1♠)"
