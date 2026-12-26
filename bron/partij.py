@@ -78,6 +78,7 @@ def openen(h,kw):
     if h.bal and h.p==19 and h.D<4 and max(h.S,h.H)<5: return '2SA'
     if max(h.S,h.H)>=5: return None if h.S==h.H else '1♠' if h.S>h.H else '1♥'
     return '1♦' if h.D>h.C and h.D>=4 else '1♣' if h.C>h.D else None
+  if besloten.vlak12(h): return '1♣'
   return opening(h,kw)
 def bod(na,h,kw):
   if not na: b=openen(h,kw);return (b,('19 pt., evenwichtig, zonder 4 krt. ♦ en zonder 5 krt. hoog: 2SA.' if b=='2SA' and h.p==19 else owhy(b,kw)(h))) if b else None

@@ -37,12 +37,30 @@ pos('1♥ > 1♠',lambda h:h.p>=12 and 5<=h.H<=6 and h.H>h.S and h.H>=max(h.l) a
  ('4♠',lambda h:h.S==4 and 18<=h.p<=19,'4 krt. ♠ en 18-19 pt.: direct de manche.'),
  *[('2'+m,lambda h,m=m:tk(h,m) and h.p<=17,f'5+ krt. ♥ en 4+ krt. {m} met 12-17 pt.: je tweede kleur.') for m in '♣♦'],
  *[('3'+m,lambda h,m=m:tk(h,m) and 18<=h.p<=19,f'5+ krt. ♥ en 4+ krt. {m} met 18-19 pt.: je tweede kleur met een sprong, mancheforcing.') for m in '♣♦'])
+# ---------- 1♣/1♦ - 1♥/1♠ - 2♥/2♠: allebei herwaarderen met 4+ krt. in de kleur. Geldt alleen in dit biedverloop
+STEUN=[(m,M,f'1{m} > 1{M} > 2{M}') for m in '♣♦' for M in '♥♠']
+hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)
+def hwdt(h,w):
+  n=[(sum(x==k for x in h.l),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
+  t=' en '.join({1:a,2:a.replace('een ','twee ')+'s'}[c] for c,a in n if c)
+  return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
+vlak12=lambda h:h.D==h.C==3 and max(h.S,h.H)==4 and 12<=h.p<=13   # 4-3-3-3: 1♦ belooft 4 krt., dus 1♣
+for m,M,s in STEUN:
+  bank.HERW[s]=bank.HERW[f'{s} > 3{M}']=hwd
+  pos(s,lambda h,m=m,M=M:h.n(M)>=4 and hwd(h)<=16 and bank.een('1'+m,h)=='1'+M,
+   ('pas',lambda h:hwd(h)<=10,lambda h:hwdt(h,'T/m 10 pt. pas je.')),
+   ('3'+M,lambda h:11<=hwd(h)<=12,lambda h,M=M:hwdt(h,f'Met 11-12 pt. nodig je uit met 3{M}.')),
+   ('4'+M,lambda h:hwd(h)>=13,lambda h,M=M:hwdt(h,f'Vanaf 13 pt. bied je 4{M}.')))
+  pos(f'{s} > 3{M}',lambda h,m=m,M=M:h.n(M)==4 and 12<=h.p<=14 and (bank.opening(h,False)=='1'+m or m=='♣' and vlak12(h)),
+   ('pas',lambda h:hwd(h)==12,lambda h:hwdt(h,'Met 12 pt. heb je een minimum en pas je.')),
+   ('4'+M,lambda h:hwd(h)>=13,lambda h,M=M:hwdt(h,f'Vanaf 13 pt. neem je de uitnodiging aan met 4{M}.')))
 # (biedverloop, bod, aantal, alleen handen die hieraan voldoen, conventie waar de vraag bij meetelt)
 PLAN=[*[('2SA',b,5,None,'sa2') for b in('4♣','4♦','4♥')],('1SA','2♣',8,h54,'stayman'),('1SA','3♦',5,None,None),('1SA','3♥',5,None,None),('1SA','3SA',4,lambda h:h.p==15,None),('1SA','4SA',5,None,None),('1SA','6SA',5,None,None),
  *[('1SA > 2♣ > 2♦',b,4,h54,'stayman') for b in('2♥','2♠','3♥','3♠')],
  *[(f'1SA > {t} > 3{M}','3SA',4,None,None) for t,M in(('3♦','♥'),('3♥','♠'))],
  ('1SA > 4SA','pas',5,None,None),('1SA > 4SA','6SA',5,None,None),
- *[('1♥ > 1♠',b,n,None,None) for b,n in(('1SA',6),('2♠',8),('3♠',5),('4♠',5),('2♣',5),('2♦',5),('3♣',4),('3♦',4))]]
+ *[('1♥ > 1♠',b,n,None,None) for b,n in(('1SA',6),('2♠',8),('3♠',5),('4♠',5),('2♣',5),('2♦',5),('3♣',4),('3♦',4))],
+ *[(s,b,3,None,None) for _,M,s in STEUN for b in('pas','3'+M,'4'+M)],*[(f'{s} > 3{M}',b,2,None,None) for m,M,s in STEUN for b in('pas','4'+M) if b!='pas' or m=='♣']]   # na 1♦ heeft openaar altijd een doubleton, dus nooit 12
 if __name__=='__main__':
   from keuzes import stelsel
   bank.NAKIJK=True;S=stelsel();U=json.load(open('vragen.json'));U.pop('_bes',None)
@@ -65,7 +83,7 @@ if __name__=='__main__':
           for i in range(len(q['o'])):
             if q['o'][i]!=b: q['o'][i]=z['bod'];break
           q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
-      r=S[na+' > '+b];m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'] or '');p=h.p
+      r=S[na+' > '+b];m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'] or '');p=hwd(h) if bank.HERW.get(na)is hwd else h.p
       assert not r.get('voorstel') and not r.get('vraag') and not (r.get('vs') or {}).get('pt'),('open',na,b)
       assert not m or int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])),('buiten',na,b,p,r['pt'])
       assert b in q['o'] and len(set(q['o']))==len(q['o'])>=2,q

@@ -29,6 +29,7 @@ BUNDELS=[
  ('walsh','Walsh','walsh',r('1♣',f'1[♦♥♠]')),
  ('inverted','Inverted minors','inverted',of(r('1♣','[23]♣'),r('1♦','[23]♦'))),
  ('invertedna','Vervolg na inverted minors','inverted',r('1♣ > 2♣|1♦ > 2♦')),
+ ('nasteun','Herwaarderen na steun van de openaar',None,r('1[♣♦] > (1♥ > 2♥|1♠ > 2♠)( > .*)?')),
  ('gewoonlaag','Gewoon antwoord op 1♣ of 1♦',None,of(r('1[♣♦]','[123]SA'),r('1♣','2[♦♥♠]'),r('1♦',f'1{M}|2[♣♥♠]|3♣')))]),
 ('hoog','Na onze opening in een hoge kleur','Met of zonder fit na 1♥ en 1♠: hoe sterk ben je en wat vertel je?',[
  ('major','Major-verhogingen','major',of(r('1♥','[234]♥'),r('1♠','[234]♠'))),
