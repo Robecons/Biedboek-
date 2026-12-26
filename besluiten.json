@@ -7,6 +7,7 @@
     "Invite met 8 goede of 9 pt. zonder 4 krt. hoog: 2♣ en daarna 2SA. 1SA - 2SA is alleen de transfer voor ♦.",
     "1SA - 2♣ - 2♥ - 2♠ is 8-9 pt. met 4 krt. ♠. Openaar: pas of 4♠ met 4 krt. ♠, 2SA of 3SA zonder.",
     "10+ pt. met een 4 krt. hoog: altijd 3♣. 2♣ is hooguit 9 pt.",
+    "1SA - 3♦ of 3♥ kan met een 5-5 vanaf 9 pt. Met 5-4 in ♥ en ♠ is het 10+ pt.",
     "1SA - 3SA is 10-14 pt."
    ]
   },
@@ -22,7 +23,8 @@
     "1♦ - 3♦ belooft 4+ krt. ♦.",
     "1♠ na 1♥ is 6-9 pt. en 2♠ is 10+ pt.",
     "1♥ - 1♠ is één ronde forcing: openaar biedt altijd nog een keer.",
-    "1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.",
+    "1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, ook met een tweede kleur. 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.",
+    "1♥ - 1♠, met 6 krt. ♥ en zonder steun in ♠: 2♥ is 11-14 pt. en 3♥ is 15-17 pt. Partner mag passen.",
     "1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.",
     "7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠."
    ]
@@ -30,7 +32,9 @@
   {
    "groep": "Na 2SA, 2♣ en Multi",
    "punten": [
-    "2SA - 3♠ is zwak met lange ♣/♦.",
+    "2SA - 3♠ is zwak met lange ♣/♦, of een 6 krt. ♣ met sleminteresse.",
+    "2SA - 3♠ - 4♣ - 4♥ is een 6 krt. ♣ vanaf 8 pt. 4SA is daar RKC 0314 met ♣ als troef.",
+    "Na 2SA gaat met een 6 krt. en 8+ pt. de transfer op 4-niveau altijd voor 3♦ of 3♥.",
     "2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.",
     "2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.",
     "2♦ - 2♠ met ♥: 3♥ met 9-10 pt., 4♥ vanaf 11 pt., na herwaardering. Een singleton telt 2 pt. en een renonce 3 pt.; de zesde kaart telt niet mee."
@@ -202,6 +206,16 @@
    "k": "1♠ > 2♦ > #",
    "was": "Mogelijke handen van partner:\n• 4 krt. ♦ en 4 krt. ♥, 11+ pt.\n• 3 krt. ♠, 11-12 pt.: later 3♠\n• 3+ krt. ♠, 16-19 pt.: later 4♠\n• hooguit 2 krt. ♠, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♦, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.",
    "nu": "Mogelijke handen van partner:\n• 4 krt. ♦ en 4 krt. ♥, 11+ pt.\n• 3 krt. ♠, 11-12 pt.: later 3♠\n• 3+ krt. ♠, 16-19 pt.: later 4♠\n• hooguit 2 krt. ♠, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♦, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.\nHerbiedingen van openaar: common sense."
+  },
+  {
+   "k": "1♥ > 1♠ > 2♣",
+   "was": "12-17 pt. Minstens 5-4. Niet forcing.",
+   "nu": "12-17 pt. Minstens 5-4. Niet forcing. Met 12-14 pt. en 3 of 4 krt. ♠ gaat 2♠ voor."
+  },
+  {
+   "k": "1♥ > 1♠ > 2♦",
+   "was": "12-17 pt. Minstens 5-4. Niet forcing.",
+   "nu": "12-17 pt. Minstens 5-4. Niet forcing. Met 12-14 pt. en 3 of 4 krt. ♠ gaat 2♠ voor."
   },
   {
    "k": "1SA > 2♣",
@@ -474,9 +488,14 @@
    "nu": "12-13 pt. Evenwichtig met 5 krt. ♥, hooguit 2 krt. ♠ en geen tweede kleur. Niet forcing."
   },
   {
+   "k": "1♥ > 1♠ > 2♥",
+   "was": "",
+   "nu": "11-14 pt. 6 krt. ♥ zonder steun in ♠. Niet forcing."
+  },
+  {
    "k": "1♥ > 1♠ > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 3 of 4 krt. ♠. Niet forcing."
+   "nu": "12-14 pt. Steun: 3 of 4 krt. ♠, ook met een tweede kleur. Niet forcing."
   },
   {
    "k": "1SA > 2♣ > 2♥ > 2♠",
@@ -592,6 +611,41 @@
    "k": "1SA > 4SA > 6SA",
    "was": "",
    "nu": "16-17 pt. Maximum."
+  },
+  {
+   "k": "1♥ > 1♠ > 3♥",
+   "was": "",
+   "nu": "15-17 pt. 6 krt. ♥ zonder steun in ♠. Niet forcing."
+  },
+  {
+   "k": "2SA > 3♠ > 4♣ > 4♥",
+   "was": "",
+   "nu": "8+ pt. 6 krt. ♣ met sleminteresse. Zegt niets over ♥."
+  },
+  {
+   "k": "2SA > 3♠ > 4♣ > 4SA",
+   "was": "",
+   "nu": "Lange ♣: wil naar slem. RKC 0314 met ♣ als troef."
+  },
+  {
+   "k": "2SA > 3♠ > 4♣ > 4SA > 5♣",
+   "was": "",
+   "nu": "0 of 3 keycards. De vier azen en ♣H tellen mee."
+  },
+  {
+   "k": "2SA > 3♠ > 4♣ > 4SA > 5♦",
+   "was": "",
+   "nu": "1 of 4 keycards. De vier azen en ♣H tellen mee."
+  },
+  {
+   "k": "2SA > 3♠ > 4♣ > 4SA > 5♥",
+   "was": "",
+   "nu": "2 keycards zonder ♣V. De vier azen en ♣H tellen mee."
+  },
+  {
+   "k": "2SA > 3♠ > 4♣ > 4SA > 5♠",
+   "was": "",
+   "nu": "2 keycards met ♣V. De vier azen en ♣H tellen mee."
   },
   {
    "k": "1♥ > 1♠ > 3♠",

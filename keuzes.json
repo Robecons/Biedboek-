@@ -726,13 +726,13 @@
     {
      "k": "1SA > 3♦",
      "bij": {
-      "vw": "Met 5-4 in ♥ en ♠: vanaf 10 pt."
+      "vw": "Met 5-5 vanaf 9 pt., met 5-4 in ♥ en ♠ vanaf 10 pt."
      }
     },
     {
      "k": "1SA > 3♥",
      "bij": {
-      "vw": "Met 5-4 in ♥ en ♠: vanaf 10 pt."
+      "vw": "Met 5-5 vanaf 9 pt., met 5-4 in ♥ en ♠ vanaf 10 pt."
      }
     },
     {
@@ -1492,7 +1492,7 @@
      "k": "2SA > 3♠ > 4♣ > 4♥",
      "set": {
       "tekst": "6 krt. ♣ met sleminteresse. Zegt niets over ♥.",
-      "pt": "",
+      "pt": "8+",
       "forcing": "Eén ronde forcing",
       "pas": "Nee",
       "aard": "Kunstmatig",
@@ -1543,7 +1543,7 @@
     {
      "k": "2SA > 3♠ > 4♣ > 4SA",
      "set": {
-      "tekst": "Lange ♣: wil naar slem en vraagt azen.",
+      "tekst": "Lange ♣: wil naar slem. RKC 0314 met ♣ als troef.",
       "pt": "",
       "forcing": "Eén ronde forcing",
       "pas": "Nee",

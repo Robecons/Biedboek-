@@ -46,13 +46,13 @@
      {
       "k": "1SA > 3♦",
       "bij": {
-       "vw": "Met 5-4 in ♥ en ♠: vanaf 10 pt."
+       "vw": "Met 5-5 vanaf 9 pt., met 5-4 in ♥ en ♠ vanaf 10 pt."
       }
      },
      {
       "k": "1SA > 3♥",
       "bij": {
-       "vw": "Met 5-4 in ♥ en ♠: vanaf 10 pt."
+       "vw": "Met 5-5 vanaf 9 pt., met 5-4 in ♥ en ♠ vanaf 10 pt."
       }
      },
      {
@@ -3086,7 +3086,7 @@
   "onduidelijk": "Het Word-biedboek zegt twee dingen: in het overzicht zijn 3♠ t/m 4♥ transfers, in het hoofdstuk over 2SA bied je je eigen 6 krt. Wat geldt?",
   "keuzes": [
    {
-    "t": "Transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ bied je 3♠, en na 4♣ dan 4♥ (sleminteresse) of 4SA (vraagt azen).",
+    "t": "Transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ bied je 3♠, en na 4♣ dan 4♥ (sleminteresse) of 4SA (RKC 0314 met ♣ als troef).",
     "sets": [
      {
       "k": "2SA > 4♣",
@@ -3147,7 +3147,7 @@
       "k": "2SA > 3♠ > 4♣ > 4♥",
       "set": {
        "tekst": "6 krt. ♣ met sleminteresse. Zegt niets over ♥.",
-       "pt": "",
+       "pt": "8+",
        "forcing": "Eén ronde forcing",
        "pas": "Nee",
        "aard": "Kunstmatig",
@@ -3198,7 +3198,7 @@
      {
       "k": "2SA > 3♠ > 4♣ > 4SA",
       "set": {
-       "tekst": "Lange ♣: wil naar slem en vraagt azen.",
+       "tekst": "Lange ♣: wil naar slem. RKC 0314 met ♣ als troef.",
        "pt": "",
        "forcing": "Eén ronde forcing",
        "pas": "Nee",

@@ -252,8 +252,8 @@ for o1 in ('1SA','2SA'):
 @2SA
 pas | 0-4 | 
 3♣ |  | Niemeijer: vraagt naar hoge kleuren.
-3♦ | 0+ | Jacoby: 5+ krt. ♥ (0-3 zwak, of 4+ pt.).
-3♥ | 0+ | Jacoby: 5+ krt. ♠ (0-3 zwak, of 4+ pt.).
+3♦ | 0+ | Jacoby: 5+ krt. ♥ (0-3 zwak, of 4+ pt.). Met een 6 krt. ♥ en 8+ pt. bied je altijd 4♦.
+3♥ | 0+ | Jacoby: 5+ krt. ♠ (0-3 zwak, of 4+ pt.). Met een 6 krt. ♠ en 8+ pt. bied je altijd 4♥.
 3♠ | zwak | 5+ krt. ♣/♦. | Het overzicht noemt 3♠ t/m 4♥ "transfer met sleminteresse", het hoofdstuk zegt 3♠ = zwak met ♣/♦. Wat geldt?
 3SA | 5-9 | 5 krt. ♠ en 4 krt. ♥. Openaar past. | Het overzicht noemt 3SA een eindbod, het hoofdstuk zegt 5 krt. ♠ en 4 krt. ♥. Hoe bied je een gewone vlakke hand met 5-9 pt.?
 4♣ |  | 6 krt. ♣, sleminvite. Vervolg common sense.
@@ -269,7 +269,7 @@ pas | 0-4 |
 @2SA > 3♠
 4♣ |  | Verplicht. Partner past of biedt 4♦.
 @2SA > 3♠ > 4♣
-pas |  | Speelt ♣.
+pas | 0-7 | Speelt ♣.
 4♦ |  | Speelt ♦.
 ''')
   D(f'''@{o1} > 3♣

@@ -3,11 +3,11 @@
 # Voor elke verdeling ligt vast wat partner biedt, ook als de speler een ander bod kiest dan het biedboek.
 import json,random,re,sys
 import bank
-from besloten import openen   # vult de regels in bank.py aan met wat later is besloten
+from besloten import openen,derde   # vult de regels in bank.py aan met wat later is besloten
 from keuzes import stelsel
 from bank import P,REC,ANY,O,SU,RK,DECK,Hd,openhand,opening,owhy,no4,z2
 assert bank.NAKIJK is False;bank.NAKIJK=True   # openen met een 7 krt. en herwaarderen na 2♦ - 2♠ zoals besloten
-random.seed(20261226)
+random.seed(20261226);derde()
 # ---------- wat er geboden kan worden: het biedsysteem met de genomen keuzes
 SYS=stelsel()
 BOD=re.compile(r'([1-7](♣|♦|♥|♠|SA)|pas)$');wij=lambda k:all(BOD.match(b) for b in k.split(' > '))
@@ -50,7 +50,7 @@ for o in('1SA','2SA'):
   zet(n+' > 3♦ > 4♦',*[(f'4{M}',lambda h,M=M:h.n(M)==4,f'Partner heeft allebei de hoge kleuren en jij 4 krt. {M}: 4{M}.') for M in '♥♠'])
   for M in '♥♠': pas(f'{n} > 3♦ > 4♦ > 4{M}','De fit is gevonden en de manche bereikt: passen.')
 zet('2SA > 3♥',('4♠',lambda h:h.S==4 and h.p==22,'4 krt. ♠ en 22 pt.: sprong.'),('3♠',lambda h:not(h.S==4 and h.p==22),'Gewoon de transfer aannemen.'),pre=Q['2SA > 3♦'][0])
-zet('2SA > 3♠',('4♣',ANY,'Verplicht: partner past of biedt 4♦.'))
+zet('2SA > 3♠',('4♣',ANY,'Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft.'))
 for M in '♥♠': zet(f'2♣ > 2{M}',('pas',z2,f'Partner heeft voorkeur voor {M} en jij bent zwak: passen.'))
 for M in '♥♠': zet(f'2♣ > 2♦ > 2{M}',('pas',lambda h:h.p<=9,'Partner is zwak en jij hebt niet genoeg voor de manche: passen.'))
 zet('2♦ > 2♥ > 2♠',('pas',lambda h:h.p<=9,'Partner is zwak met 6 krt. ♠ en jij hebt niet genoeg voor de manche: passen.'))
