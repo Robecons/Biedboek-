@@ -1196,7 +1196,7 @@
   "groep": "Zij bieden tussen",
   "naam": "Lebensohl na 1 in een kleur",
   "kort": "Dezelfde gedachte na een zwak volgbod op 2-niveau.",
-  "uitleg": "Kun je je kleur nog op 2-niveau bieden, dan is dat 6-11 pt. Lukt dat niet, dan gaat de zwakke hand via 2SA. Direct op 3-niveau is altijd 12+ en mancheforcing.",
+  "uitleg": "Kun je je kleur nog op 2-niveau bieden, dan is dat 6-11 pt. Lukt dat niet, dan gaat de zwakke hand via 2SA. Direct op 3-niveau is altijd 12+ en mancheforcing. Dat geldt ook voor steun: na 1♥ - (2♠) is 3♥ sterk, terwijl 3♥ na een gewoon volgbod zoals 1♥ - (2♣) zwak is (0-5 pt.).",
   "stap": [
    {
     "na": "1♣ > (2♥)"

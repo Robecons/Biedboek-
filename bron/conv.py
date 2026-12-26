@@ -123,7 +123,7 @@ c('leb1sa',G,'Lebensohl na 1SA','Zwakke en sterke handen uit elkaar houden.','De
  ('1SA > (2♥)','A54 HB4 V975 H83','3SA',13,'3343','Manchekracht mét ♥-stop: direct 3SA.'),
  ('1SA > (2♠)','84 AV5 HV73 B962','2SA',12,'2344','Manchekracht zonder ♠-stop: begin met 2SA.'),
  ('1SA > (2♠) > 2SA > 3♣','84 AV5 HV73 B962','3SA',12,'2344','Nu toont 3SA dat je géén stop hebt.')])
-c('leb1k',G,'Lebensohl na 1 in een kleur','Dezelfde gedachte na een zwak volgbod op 2-niveau.','Kun je je kleur nog op 2-niveau bieden, dan is dat 6-11 pt. Lukt dat niet, dan gaat de zwakke hand via 2SA. Direct op 3-niveau is altijd 12+ en mancheforcing.',
+c('leb1k',G,'Lebensohl na 1 in een kleur','Dezelfde gedachte na een zwak volgbod op 2-niveau.','Kun je je kleur nog op 2-niveau bieden, dan is dat 6-11 pt. Lukt dat niet, dan gaat de zwakke hand via 2SA. Direct op 3-niveau is altijd 12+ en mancheforcing. Dat geldt ook voor steun: na 1♥ - (2♠) is 3♥ sterk, terwijl 3♥ na een gewoon volgbod zoals 1♥ - (2♣) zwak is (0-5 pt.).',
  ['1♣ > (2♥)','1♣ > (2♥) > 2SA > 3♣'],[
  ('1♣ > (2♥)','HVT64 85 B73 952','2♠',6,'5233','5 krt. ♠ kan nog op 2-niveau: 6-11 pt., niet forcing.'),
  ('1♦ > (2♠)','84 AB9732 85 HT6','2SA',8,'2623','♥ kan niet meer op 2-niveau: via 2SA en daarna 3♥.'),

@@ -356,9 +356,24 @@
    "nu": "6+ pt. 5+ krt. ♠."
   },
   {
+   "k": "1♥ > (1♠) > #",
+   "was": "Met fit gelden de gewone antwoorden.",
+   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♥ is hier zwak (0-5 pt.). Na hun zwakke sprong, 1♥ - (2♠), is 3♥ juist sterk: 12+ pt. en mancheforcing."
+  },
+  {
+   "k": "1♥ > (2♣) > #",
+   "was": "Met fit gelden de gewone antwoorden.",
+   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♥ is hier zwak (0-5 pt.). Na hun zwakke sprong, 1♥ - (2♠), is 3♥ juist sterk: 12+ pt. en mancheforcing."
+  },
+  {
    "k": "1♥ > (2♣) > 2SA",
    "was": "11-12 pt. Met dekking.",
    "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
+  },
+  {
+   "k": "1♥ > (2♦) > #",
+   "was": "Met fit gelden de gewone antwoorden.",
+   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♥ is hier zwak (0-5 pt.). Na hun zwakke sprong, 1♥ - (2♠), is 3♥ juist sterk: 12+ pt. en mancheforcing."
   },
   {
    "k": "1♥ > (2♦) > 2SA",
@@ -366,14 +381,29 @@
    "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
   },
   {
+   "k": "1♠ > (2♣) > #",
+   "was": "Met fit gelden de gewone antwoorden.",
+   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (2♥) en 1♠ - (3♣) is 3♠ 8-11 pt."
+  },
+  {
    "k": "1♠ > (2♣) > 2SA",
    "was": "11-12 pt. Met dekking.",
    "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
   },
   {
+   "k": "1♠ > (2♦) > #",
+   "was": "Met fit gelden de gewone antwoorden.",
+   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (2♥) en 1♠ - (3♣) is 3♠ 8-11 pt."
+  },
+  {
    "k": "1♠ > (2♦) > 2SA",
    "was": "11-12 pt. Met dekking.",
    "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
+  },
+  {
+   "k": "1♠ > (2♥) > #",
+   "was": "Met fit gelden de gewone antwoorden. Bij een fit op 3-niveau is 3♠ 8-11 pt.",
+   "nu": "Met fit gelden de gewone antwoorden. Bij een fit op 3-niveau is 3♠ 8-11 pt. Let op: na 1♠ - (2♣) en 1♠ - (2♦) is 3♠ juist zwak (0-5 pt.)."
   },
   {
    "k": "1♠ > (2♥) > 2SA",
@@ -436,9 +466,19 @@
    "nu": "12-15 pt. Goede 6 krt. ♠."
   },
   {
+   "k": "1♥ > (2♠) > #",
+   "was": "Direct op 3-niveau is altijd 12+ pt. en mancheforcing; steun via 2SA is 6-11 pt. Direct 3SA is mét stopper, via 2SA - 3♣ - 3SA zonder stopper.",
+   "nu": "Direct op 3-niveau is altijd 12+ pt. en mancheforcing; steun via 2SA is 6-11 pt. Direct 3SA is mét stopper, via 2SA - 3♣ - 3SA zonder stopper. Let op: 3♥ is hier dus sterk. Na een gewoon volgbod, zoals 1♥ - (2♣), is 3♥ juist zwak (0-5 pt.) en 2♥ 6-10 pt."
+  },
+  {
    "k": "4SA (in SA) > #",
    "was": "Bij SA gebruik je geen controlebiedingen. Het slemonderzoek rust op punten, azen, stoppers, slagenbronnen en handkwaliteit.",
    "nu": "Bij SA gebruik je geen controlebiedingen. Het slemonderzoek rust op punten, azen, stoppers, slagenbronnen en handkwaliteit. Uitzondering: direct na onze 1SA vraagt 4SA geen azen, maar nodigt het uit voor 6SA (16-17 pt.)."
+  },
+  {
+   "k": "1♠ > (3♣) > 3♠",
+   "was": "8-11 pt. Fit in ♠. Bij een fit op 3-niveau geldt 8-11 pt.",
+   "nu": "8-11 pt. Fit in ♠. Bij een fit op 3-niveau geldt 8-11 pt. Na 1♠ - (2♣) en 1♠ - (2♦) is 3♠ juist zwak (0-5 pt.)."
   },
   {
    "k": "Doublet > teruggekaatst",
@@ -544,6 +584,61 @@
    "k": "1♦ > (1♠) > 2♦",
    "was": "",
    "nu": "6-10 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet."
+  },
+  {
+   "k": "1♥ > (1♠) > 2♥",
+   "was": "",
+   "nu": "6-10 pt. 3+ krt. ♥."
+  },
+  {
+   "k": "1♥ > (1♠) > 3♥",
+   "was": "",
+   "nu": "0-5 pt. 4+ krt. ♥."
+  },
+  {
+   "k": "1♥ > (2♣) > 2♥",
+   "was": "",
+   "nu": "6-10 pt. 3+ krt. ♥."
+  },
+  {
+   "k": "1♥ > (2♣) > 3♥",
+   "was": "",
+   "nu": "0-5 pt. 4+ krt. ♥."
+  },
+  {
+   "k": "1♥ > (2♦) > 2♥",
+   "was": "",
+   "nu": "6-10 pt. 3+ krt. ♥."
+  },
+  {
+   "k": "1♥ > (2♦) > 3♥",
+   "was": "",
+   "nu": "0-5 pt. 4+ krt. ♥."
+  },
+  {
+   "k": "1♠ > (2♣) > 2♠",
+   "was": "",
+   "nu": "6-10 pt. 3+ krt. ♠."
+  },
+  {
+   "k": "1♠ > (2♣) > 3♠",
+   "was": "",
+   "nu": "0-5 pt. 4+ krt. ♠."
+  },
+  {
+   "k": "1♠ > (2♦) > 2♠",
+   "was": "",
+   "nu": "6-10 pt. 3+ krt. ♠."
+  },
+  {
+   "k": "1♠ > (2♦) > 3♠",
+   "was": "",
+   "nu": "0-5 pt. 4+ krt. ♠."
+  },
+  {
+   "k": "1♠ > (2♥) > 2♠",
+   "was": "",
+   "nu": "6-10 pt. 3+ krt. ♠."
   },
   {
    "k": "1♣ > 1♦ > 1SA",
@@ -844,6 +939,36 @@
    "k": "2♦ > 2♠ > 4♥",
    "was": "",
    "nu": "11+ pt. Maximum met 6 krt. ♥, na herwaardering: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee."
+  },
+  {
+   "k": "1♥ > (1♠) > 4♥",
+   "was": "",
+   "nu": "13-15 pt. 3+ krt. ♥; of 11-12 pt. met 4+ krt. ♥."
+  },
+  {
+   "k": "1♥ > (2♣) > 4♥",
+   "was": "",
+   "nu": "13-15 pt. 3+ krt. ♥; of 11-12 pt. met 4+ krt. ♥."
+  },
+  {
+   "k": "1♥ > (2♦) > 4♥",
+   "was": "",
+   "nu": "13-15 pt. 3+ krt. ♥; of 11-12 pt. met 4+ krt. ♥."
+  },
+  {
+   "k": "1♠ > (2♣) > 4♠",
+   "was": "",
+   "nu": "13-15 pt. 3+ krt. ♠; of 11-12 pt. met 4+ krt. ♠."
+  },
+  {
+   "k": "1♠ > (2♦) > 4♠",
+   "was": "",
+   "nu": "13-15 pt. 3+ krt. ♠; of 11-12 pt. met 4+ krt. ♠."
+  },
+  {
+   "k": "1♠ > (2♥) > 4♠",
+   "was": "",
+   "nu": "13-15 pt. 3+ krt. ♠; of 11-12 pt. met 4+ krt. ♠."
   },
   {
    "k": "1♣ > 1♥ > (dbl) > 2♥",

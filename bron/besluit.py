@@ -91,6 +91,19 @@ def besluit(rows):
   z('1♣ > (1♦)','dbl','6+','4 krt. ♥ en/of ♠.')
   for M in '♥♠': z('1♣ > (1♦)','1'+M,None,f'5+ krt. {M}.')
   z('1♥ > (2♠)','3♥')
+  # met fit gelden na een gewoon volgbod op 1♥/1♠ de gewone antwoorden: hier uitgeschreven, zodat ze bij het volgbod zelf staan
+  for M,vs in (('♥',('1♠','2♣','2♦')),('♠',('2♣','2♦','2♥'))):
+    for v in vs:
+      na=f'1{M} > ({v})'
+      for n in '234':
+        if (M,v,n)==('♠','2♥','3'): continue   # daar is 3♠ 8-11 pt.
+        b=g('1'+M,n+M);nieuw(na,n+M,b['pt'],b['tekst'])
+      r=g(na,'')
+      if M=='♥': r['tekst']+=' Let op: 3♥ is hier zwak (0-5 pt.). Na hun zwakke sprong, 1♥ - (2♠), is 3♥ juist sterk: 12+ pt. en mancheforcing.'
+      elif v!='2♥': r['tekst']+=' Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (2♥) en 1♠ - (3♣) is 3♠ 8-11 pt.'
+      else: r['tekst']+=' Let op: na 1♠ - (2♣) en 1♠ - (2♦) is 3♠ juist zwak (0-5 pt.).'
+  g('1♥ > (2♠)','')['tekst']+=' Let op: 3♥ is hier dus sterk. Na een gewoon volgbod, zoals 1♥ - (2♣), is 3♥ juist zwak (0-5 pt.) en 2♥ 6-10 pt.'
+  g('1♠ > (3♣)','3♠')['tekst']+=' Na 1♠ - (2♣) en 1♠ - (2♦) is 3♠ juist zwak (0-5 pt.).'
   # vierkaart steun na hun doublet op het bijbod (besloten op 26 december 2026)
   for m in '♣♦':
     for M in '♥♠': nieuw(f'1{m} > 1{M} > (dbl)','2'+M,'12-14',f'Steun: 4 krt. {M}.');nieuw(f'1{m} > 1{M} > (dbl)','3'+M,'15-17',f'Steun: 4 krt. {M}.')
