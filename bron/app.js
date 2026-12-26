@@ -158,7 +158,7 @@ const poel=id=>{const b=[...(VR?.[id]||[]),...[...(VR?._tb||[]),...(VR?._bes||[]
 const stand50=id=>{const o=vlees(),p=poel(id);return{n:p.length,goed:p.filter(v=>o[vkey(v)]===1).length,fout:p.filter(v=>o[vkey(v)]===0).length}};
 const tegel=c=>`<button class="tegel" data-a="conv" data-k="${c.id}"><b>${kl(c.naam)}</b><span>${kl(c.kort)}</span></button>`;
 function convlijst(){const z=q.trim(),g=[...new Set(C.map(c=>c.groep))],f=z?convzoek(z):null;
- return `<p class="dim">Zoek een afspraak op naam, in gewone taal of op biedverloop.</p><input id="zoek" type="search" autocomplete="off" placeholder="Zoek naam, onderwerp of 1SA 2K" aria-label="Zoek een conventie, onderwerp of biedverloop" value="${esc(q)}">`
+ return `<p class="dim">Zoek een afspraak op naam, in gewone taal of op biedverloop.</p><input id="zoek" type="search" autocomplete="off" placeholder="Zoek naam, onderwerp of 1SA 2K" aria-label="Zoek een conventie, onderwerp of biedverloop" value="${esc(q)}">${q.trim()?'':`<p class="pdf"><a class="knop" href="${PDF}" target="_blank" rel="noopener">Alle afspraken als pdf</a></p>`}`
  +(f?(f.c.length?`<h3>Onderwerpen</h3><div class="tegels">${f.c.map(tegel).join('')}</div>`:'')+[G[0],TB,G[1],G[2],G[3]].map(g=>{const x=f.r.filter(r=>sit(sl(r))===g);return x.length?`<h3>${g===G[3]?'Spelen wij niet':g} <span class="dim">${x.length}</span></h3>`+x.slice(0,15).map(r=>vlak(r)).join('')+(x.length>15?`<p class="dim">Nog ${x.length-15} andere. Zoek specifieker om ze te zien.</p>`:''):''}).join('')+(f.c.length||f.r.length?'':'<p>Niets gevonden. Probeer een ander woord, of een biedverloop zoals 1SA 2K.</p>')
  :g.map(x=>`<h3>${x}</h3><div class="tegels">${C.filter(c=>c.groep===x).map(tegel).join('')}</div>`).join(''))}
 function convpagina(c){const l=vbs(c),k=bij('c:'+c.id).length,O=['Afspraak','Voorbeelden','Oefenen'];
@@ -252,7 +252,7 @@ const meldform=k=>mld?.k!==k?'':`<form class="uit" id="mf"><b>Meld wat er niet k
 
 // Vergelijken via een link: versie.bijnaam.vragen.antwoorden[.bijnaam.antwoorden].e, alles achter het hekje, dus niets gaat naar een server.
 // Een vraag is een code van 5 tekens uit vkey, een antwoord een code van 2 tekens uit de tekst van de keuze.
-const WEBAPP='https://robecons.github.io/Biedboek-/',B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',MAXDEEL=60;
+const WEBAPP='https://robecons.github.io/Biedboek-/',PDF=WEBAPP+'biedsysteem.pdf',B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',MAXDEEL=60;
 const code=(t,n)=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;x=(x^x>>>15)>>>0;let u='';for(;n--;x=Math.floor(x/64))u+=B64[x%64];return u};
 const tekst64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),van64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const naamnet=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,20);
@@ -329,7 +329,7 @@ const vlak=(r,x='',s=status(r))=>`<button class="rij" style="grid-template-colum
 function teken(){
  const f=document.activeElement,fk=f?.dataset?.k,fa=f?.dataset?.a,fid=f?.id,sel=fid==='zoek'||fid==='mt'?f.selectionStart:0,V=vragen();
  $('tabs').innerHTML=T.slice(0,3).map((t,i)=>`<button class="chip" id="tab${i}" data-a="tab" data-k="${i}" aria-pressed="${t===tab}">${t}</button>`).join('');
- $('menu').innerHTML=`<button class="chip" id="meer" data-a="menu" data-k="" aria-expanded="${menu}">Meer${OPo().length+V.length?` (${OPo().length+V.length})`:''}</button>${menu?`<div class="lijstje"><button id="tab3" data-a="tab" data-k="3">Open punten (${OPo().length+V.length})</button><button id="tab4" data-a="tab" data-k="4">Wijzigingen</button></div>`:''}`;
+ $('menu').innerHTML=`<button class="chip" id="meer" data-a="menu" data-k="" aria-expanded="${menu}">Meer${OPo().length+V.length?` (${OPo().length+V.length})`:''}</button>${menu?`<div class="lijstje"><button id="tab3" data-a="tab" data-k="3">Open punten (${OPo().length+V.length})</button><button id="tab4" data-a="tab" data-k="4">Wijzigingen</button><a href="${PDF}" target="_blank" rel="noopener">Biedboek als pdf</a></div>`:''}`;
  let h='';
  if(tab===T[0])h=conv?convpagina(C.find(c=>c.id===conv)):convlijst();
  else if(tab===T[1])h=kies&&op.has(kies)?stand(kies):begin0();

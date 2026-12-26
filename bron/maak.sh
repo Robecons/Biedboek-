@@ -10,4 +10,5 @@ python3 tussen.py   # extra oefenvragen met een tussenbod van de tegenpartij
 python3 besloten.py # oefenvragen bij de keuzes van 26 december 2026
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 partij.py   # verdelingen om een hele bieding met partner te spelen
+python3 pdf.py      # biedsysteem.pdf met alle afspraken; alleen opnieuw als de inhoud is veranderd
 python3 web.py      # zet alles in de hoofdmap en vernieuwt sw.js
