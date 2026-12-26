@@ -9,6 +9,8 @@ with P() as p:
   b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844},accept_downloads=True);g=c.new_page();g.on('pageerror',lambda e:print('ERR',e));g.on('requestfailed',lambda r:print('FAAL',r.url)) 
   g.on('request',lambda r:None if r.url.startswith(('http://localhost','blob')) else print('EXTERN',r.url))
   g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(1200);open_(g);print(T(g))
+  if not g.locator('[data-a=kies]').count():   # alles is besloten: draai eerst een keuze terug
+    g.click('#meer');g.click('#tab4');g.locator('[data-a=terugb]').first.click();g.wait_for_timeout(100);open_(g);print('na terugdraaien',T(g))
   g.locator('[data-a=kies]').first.click();g.wait_for_timeout(100);print('na keuze',T(g));g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);open_(g);print('na herladen',T(g))
   g.click('#meer');g.click('#tab4');pass
   with g.expect_download() as d: g.click('[data-w=stuur]')

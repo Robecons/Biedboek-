@@ -393,7 +393,7 @@
   "groep": "Na onze opening van 1 in een kleur",
   "naam": "Inverted minors",
   "kort": "Steun in ♣ of ♦: laag is sterk, hoog is zwak.",
-  "uitleg": "Na 1♣ of 1♦ is de enkele verhoging 11-12 pt. en de sprong naar 3 juist 0-5 pt. Beide ontkennen een vierkaart hoog. Na een doublet blijft dit gelden, na een ander tussenbod niet.",
+  "uitleg": "Na 1♣ of 1♦ is de enkele verhoging 11-12 pt. en de sprong naar 3 juist 0-5 pt. Beide ontkennen een vierkaart hoog. Na een doublet blijft dit gelden, na een ander tussenbod niet. Volgen zij op 1-niveau, dan is de enkele verhoging gewoon 6-10 pt. en de sprong 11-12 pt.",
   "stap": [
    {
     "na": "1♣",

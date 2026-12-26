@@ -140,7 +140,7 @@ for M in '♥♠':
   D(f'''
 # Opening 1♥/♠ (Major conventie)
 @1{M}
-{'1♠ | 6-10 | 4+ krt. ♠, geen fit.' if M=='♥' else ''}
+{'1♠ | 6-9 | 4+ krt. ♠, geen fit.' if M=='♥' else ''}
 1SA | 6-10 | Geen fit.
 2♣ | 10+ | Relay, vraagt in de basis naar 4 krt. {o}. Tik voor de mogelijke handen.
 2♦ | 10+ | Relay, vraagt in de basis naar 4 krt. {o}. Tik voor de mogelijke handen.

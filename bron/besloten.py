@@ -82,7 +82,9 @@ PLAN=[*[('2SA',b,5,None,'sa2') for b in('4♣','4♦','4♥')],('1SA','2♣',8,h
  *[('1♣ > 1♦',b,5,None,'walsh') for b in('1♥','1♠','1SA','2♣','3♣','3SA')],*[('1♦ > 2♣',b,4,None,None) for b in('2♦','2♥','2♠','2SA','3♦','3SA')],
  ('2♣ > 2♦','2♥',6,None,'tweeklaver'),('2♣ > 2♦','2♠',4,None,'tweeklaver'),
  *[(f'1{m} > 1{M}',b,3,None,None) for m in '♣♦' for M in '♥♠' for b in dict.fromkeys(r[0] for r in P[f'1{m} > 1{M}'][1])],
- *[(f'1{m} > 1{M}','2'+M,3,lambda h,M=M:h.n(M)==3,None) for m,M in(('♣','♥'),('♣','♠'),('♦','♠'))]]   # na 1♦ - 1♥ past met 3 krt. ♥ altijd ook 2♣ of 2♦
+ # na 1♦ - 1♥ past met 3 krt. ♥ altijd ook 2♣ of 2♦
+ *[(f'1{m} > 1{M}','2'+M,3,lambda h,M=M:h.n(M)==3,None) for m,M in(('♣','♥'),('♣','♠'),('♦','♠'))],
+ ('1♥','2♠',5,lambda h:h.p==10,None)]
 if __name__=='__main__':
   from keuzes import stelsel
   bank.NAKIJK=True;S=stelsel();U=json.load(open('vragen.json'));U.pop('_bes',None)

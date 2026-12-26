@@ -1587,8 +1587,8 @@
    "punt": "gslem",
    "keuze": 0
   },
-  "bids/besluit-1798316530352": {
-   "k": "besluit:1798316530352",
+  "bids/besluit-1798316827899": {
+   "k": "besluit:1798316827899",
    "na": "",
    "bod": "",
    "titel": "Herbieding van openaar na 1♣ – 1♦",
@@ -1639,12 +1639,12 @@
      }
     }
    ],
-   "op": 1798316530352,
+   "op": 1798316827899,
    "punt": "d1",
    "keuze": 0
   },
-  "bids/besluit-1798316530353": {
-   "k": "besluit:1798316530353",
+  "bids/besluit-1798316827900": {
+   "k": "besluit:1798316827900",
    "na": "",
    "bod": "",
    "titel": "Herbieding van openaar na 1♦ – 2♣",
@@ -1680,12 +1680,12 @@
      }
     }
    ],
-   "op": 1798316530353,
+   "op": 1798316827900,
    "punt": "d2",
    "keuze": 0
   },
-  "bids/besluit-1798316530354": {
-   "k": "besluit:1798316530354",
+  "bids/besluit-1798316827901": {
+   "k": "besluit:1798316827901",
    "na": "",
    "bod": "",
    "titel": "1♦ – 1♥ – 2♠",
@@ -1697,12 +1697,12 @@
      }
     }
    ],
-   "op": 1798316530354,
+   "op": 1798316827901,
    "punt": "d3",
    "keuze": 0
   },
-  "bids/besluit-1798316530355": {
-   "k": "besluit:1798316530355",
+  "bids/besluit-1798316827902": {
+   "k": "besluit:1798316827902",
    "na": "",
    "bod": "",
    "titel": "2♣ – 2♦: welke hoge kleur biedt openaar?",
@@ -1756,12 +1756,12 @@
      }
     }
    ],
-   "op": 1798316530355,
+   "op": 1798316827902,
    "punt": "c2kl",
    "keuze": 0
   },
-  "bids/besluit-1798316530356": {
-   "k": "besluit:1798316530356",
+  "bids/besluit-1798316827903": {
+   "k": "besluit:1798316827903",
    "na": "",
    "bod": "",
    "titel": "Hoeveel steun voor partners hoge kleur?",
@@ -1795,12 +1795,12 @@
      }
     }
    ],
-   "op": 1798316530356,
+   "op": 1798316827903,
    "punt": "c4steun",
    "keuze": 0
   },
-  "bids/besluit-1798316530357": {
-   "k": "besluit:1798316530357",
+  "bids/besluit-1798316827904": {
+   "k": "besluit:1798316827904",
    "na": "",
    "bod": "",
    "titel": "Teruggekaatst doublet na andere openingen",
@@ -1824,7 +1824,7 @@
      }
     }
    ],
-   "op": 1798316530357,
+   "op": 1798316827904,
    "punt": "cterug",
    "keuze": 0
   }

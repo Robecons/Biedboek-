@@ -28,6 +28,7 @@ def regel(r):
   if t.startswith('Reverse'): return x(R1,'',None,NAT)
   if 'ancheforcing' in t and 'óf' not in t and 'niet' not in t.lower(): return x(MF,'',None,K if b=='cuebid' else NAT,'15+')
   if t.startswith(('Support',)): return x(R1,'Toont 3 krt. steun; partner kiest het contract.',None,K,'Elke kracht')
+  if 'Inverted minors gelden hier niet' in t: return x(NF,f'Begrensd op {pt.split("-")[-1]} pt.; openaar mag passen.',None,NAT)
   # wij openen, zonder tussenbod
   if not zijo and not tb:
     if o=='1♥' and d==1 or o=='1♠' and d==1:
@@ -286,7 +287,7 @@ def bundel(rows,OPEN):
     G.append(o)
   g('g2sa','Openaar toont 18-19 punten','1♣ > 1♥ > 2SA',ks(lambda k,r:r['pt']=='18-19' and r['vs']['forcing']==MF and len(k.split(' > ')) in(3,4) and k.split(' > ')[1] in('1♥','1♠') and r['bod'] in('2SA','2♠')),'2SA is 18-19 pt. en evenwichtig. 2♠ na 1♥ is 18-19 pt. met 4 krt. ♠; na hun 1♠ is het 18-19 pt. zonder dekking.','Mag partner passen met een minimale 1♥ of 1♠?',('Nee, dit is mancheforcing.',MF),('Ja, partner mag passen met 6 pt.',NF),'18-19 plus minstens 6 pt. is samen minstens 24.')
   g('g10','Antwoord met 10+ punten op 1♥ of 1♠','1♥ > 2♣',['1♥ > 2♣','1♥ > 2♦','1♥ > 2♠','1♠ > 2♣','1♠ > 2♦','1♠ > 2♥'],'Deze biedingen beloven 10+ pt.','Hoe ver is dit forcing?',('Eén ronde forcing: met 10-11 pt. mag je onder de manche stoppen.',R1),('Mancheforcing.',MF),'10-11 tegenover een minimale opening is vaak te weinig voor de manche.')
-  g('g1s','1♠ na 1♥','1♥ > 1♠',['1♥ > 1♠'],'1♠ is 6-10 pt. met 4+ krt. ♠ en geen fit.','Moet openaar altijd bieden, ook al is 1♠ begrensd op 10 pt.?',('Ja, één ronde forcing.',R1),('Nee, openaar mag passen met een minimum.',NF),'Openaar kan nog 18-19 pt. hebben, en zo hoef je nooit te twijfelen.')
+  g('g1s','1♠ na 1♥','1♥ > 1♠',['1♥ > 1♠'],'1♠ is 6-9 pt. met 4+ krt. ♠ en geen fit.','Moet openaar altijd bieden, ook al is 1♠ begrensd op 9 pt.?',('Ja, één ronde forcing.',R1),('Nee, openaar mag passen met een minimum.',NF),'Openaar kan nog 18-19 pt. hebben, en zo hoef je nooit te twijfelen.')
   g('ginv','Inverted minor: 1♣ – 2♣ en 1♦ – 2♦','1♣ > 2♣',['1♣ > 2♣','1♦ > 2♦'],'Het bod is 11-12 pt. met steun en zonder 4 krt. hoog.','Mag openaar passen?',('Nee, één ronde forcing.',R1),('Ja, met een minimum.',NF),'Openaar kan dan eerst zijn stops tonen, zoals het biedboek beschrijft.')
   g('g8','Sterke hand met 8 of 9 slagen','2♣ > 2♦ > 3♥',ks(lambda k,r:r['tekst'].startswith(('Semi-manche forcing, 8','Semiforcing, 9'))),'Het biedboek noemt dit "semi-manche forcing" of "semiforcing".','Wat betekent dat voor partner?',('Partner mag passen, maar alleen als hij geen slag kan bijdragen.',NF),('Partner moet nog één keer bieden.',R1),'Met 8 slagen is een partner zonder een enkele slag niet genoeg voor de manche.')
   g('g23','2SA met 23-24 punten','2♣ > 2♦ > 2SA',ks(lambda k,r:k.startswith('2♣ > 2') and r['bod']=='2SA' and r['pt']=='23-24'),'Openaar toont 23-24 pt. en een evenwichtige hand.','Mag partner passen?',('Ja, met 0-1 pt.',NF),('Nee, mancheforcing.',MF),'Met 0-1 pt. zijn er samen vaak maar 24. Vanaf 2 pt. bied je gewoon door.')
