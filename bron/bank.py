@@ -195,8 +195,12 @@ for m in '♣♦':
     if M=='♥': pos(c,q,('3♥',lambda h:h.H==3,'3 krt. ♥: laten zien.'),('3♦',lambda h:h.H<3,'Geen 3 krt. ♥: 3♦.'))
     else: pos(c,q,('3♠',lambda h:h.S==3,'3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij.'),('3♥',lambda h:h.S<3 and h.H==4,'Geen 3 krt. ♠, wel 4 krt. ♥.'),('3♦',lambda h:h.S<3 and h.H<4,'Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦.'))
 # ---------- openen
+ZEVEN=False   # pas aan bij het nakijken na het trekken, zie nakijken()
 def opening(h,kw):
   p,S,H,D,C=h.p,h.S,h.H,h.D,h.C
+  if ZEVEN and max(S,H)>=7:   # Multi is een 6 krt.; 3♥/3♠ is zwak met 7+ krt.
+    if max(S,H)==7 and min(S,H)<4 and max(D,C)<5 and 9<=p<=11 and not h.r20 and not kw: return '3♠' if S>H else '3♥'
+    return None   # kwetsbaar (2-regel) of sterk genoeg volgens de regel van 20: niet als oefenvraag
   if 6<=p<=10 and S>=4 and H>=4 and S+H<=9: return '2♣'
   if max(S,H)>=6 and min(S,H)<4 and 9<=p<=11 and max(D,C)<5: return '2♦'
   if max(h.l)>=7 or p>22 or p in(18,19): return None
@@ -226,6 +230,7 @@ def owhy(b,kw):
   return w
 for kw in(0,1):
   pos(f'#{kw}',None,*[(b,lambda h,b=b,kw=kw:opening(h,kw)==b,owhy(b,kw)) for b in('2♣','2♦','1SA','2SA','1♠','1♥','1♦','1♣','2♥','2♠','pas')])
+  P[f'#{kw}']=(P[f'#{kw}'][0],list(P[f'#{kw}'][1]))
 pos('2♣',lambda h:sum(x>=5 for x in h.l)<=1 and h.p<=19,
  ('2SA',lambda h:h.p>=15,'15+ pt.: vragen naar verdeling en kracht.'),('2♥',lambda h:h.p<=13 and h.H>=3 and h.H>h.S,'Voorkeur voor ♥, met minstens 3 kaarten.'),('2♠',lambda h:h.p<=13 and h.S>=3 and h.S>h.H,'Voorkeur voor ♠, met minstens 3 kaarten.'),
  ('2♦',lambda h:h.p<=13 and h.S==h.H and max(h.D,h.C)<6,'Geen voorkeur tussen ♥ en ♠: laat openaar kiezen.'),('3♣',lambda h:h.p<=13 and h.C>=6 and max(h.S,h.H)<3,'6 krt. ♣ en geen steun: om te spelen.'),('3♦',lambda h:h.p<=13 and h.D>=6 and max(h.S,h.H)<3,'6 krt. ♦ en geen steun: om te spelen.'))
@@ -421,6 +426,26 @@ def bank(plan,n=50):
     else: ix.pop(k%len(ix))
     if not ix: dood.add(j)
   random.shuffle(out);return out
+def nakijken(U):
+  # Multi belooft een 6 krt., maar bij het trekken telde een 7 krt. ook mee. De regel daar aanpassen verandert
+  # alle volgende handen en dus hun sleutels. Daarom worden alleen de foute vragen hier achteraf verbeterd.
+  global ZEVEN
+  ZEVEN=True
+  P['#0'][1].extend((b,lambda h,b=b:opening(h,0)==b,'') for b in('3♥','3♠'))
+  for k,l in U.items():
+    for q in l[:]:
+      if q['na'] or q.get('kop') or 'h' not in q: continue
+      kw=int(q['bij']=='Je bent kwetsbaar.');h=Hd(q['h']);b=opening(h,kw)
+      if b is None: print('niet als vraag, 7 krt.:',k,q['h'],q['bij']);l.remove(q);continue
+      if b!=q['bod']:
+        assert b[0]=='3',(k,q)
+        print('verbeterd:',k,q['h'],q['bod'],'wordt',b)
+        q['o'][q['o'].index('1♣')]=b;q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
+        q.update(bod=b,waarom=f'7 krt. {b[1]} en een zwakke hand: 3{b[1]}. Multi 2♦ belooft een 6 krt.')
+        q.pop('anders',None)
+      elif not re.search(r'verdeling (7-|\d-7-)',q.get('anders',{}).get('t','')): continue
+      q.pop('anders',None);z=anders(f'#{kw}',h,b)
+      if z and z['bod'] in q['o']: q['anders']=z
 def both(f): return [x for M in '♥♠' for x in f(M)]
 PLAN={
 'stayman':[('1SA',['2♣'],14),('1SA',['3♣','2♦','2♥','pas','3SA'],6),('1SA > 2♣',None,12),('1SA > 2♣ > 2♦',None,4),('1SA > 2♣ > 2♥',None,8),('1SA > 2♣ > 2♠',None,3),('1SA > 2♣ > 2♥ > 2♠',None,3)],
@@ -562,11 +587,12 @@ if __name__=='__main__':
         else: ix.pop(k%len(ix))
       if not tel.get((na,b)): leeg.append((na,b))
   U['_sit']=X;print(len(X),'aangevuld per situatie; zonder vraag:',leeg)
+  nakijken(U)
   # controle
   C=[c['id'] for c in json.load(open('conventies.json'))];fout=0
   assert set(C)==set(U)-{'_1sa','_sit'},(set(C)^set(U))
   for k,l in U.items():
-    assert k=='_sit' or len(l)==(100 if k[0]=='_' else 50),(k,len(l))
+    assert k=='_sit' or len(l)==(100 if k[0]=='_' else 49 if k in('multi','tweeklaver') else 50),(k,len(l))
     for q in l:
       assert q['bod'] in q['o'] and len(set(q['o']))==len(q['o'])>=2,(k,q)
       if 'h' in q:

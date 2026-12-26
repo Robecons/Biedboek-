@@ -38,7 +38,7 @@ BUNDELS=[
  ('tweeklaver','2♣: zwak hoog of sterk','tweeklaver',of(r('','2♣'),r('2♣( > .*)?'))),
  ('multi','2♦ Multi','multi',of(r('','2♦'),r('2♦( > .*)?'))),
  ('strict','Strict 5 M+','strict',of(r('','2'+M),r(f'2{M}( > .*)?'))),
- ('gewoonopen','Geen 2-opening: 1♥, 1♠ of pas',None,r('','1[♥♠]|pas'))]),
+ ('gewoonopen','Geen 2-opening: 1♥, 1♠, 3♥ of pas',None,r('','[13][♥♠]|pas'))]),
 ('tussen','Zij bieden tussen','Wij openen en de tegenpartij mengt zich erin.',[
  ('negatief','Negatief doublet of een eigen kleur','negatief',r(rf'1{L} > \((1{K}|2♣)\)')),
  ('support','Supportdoublet of een ander bod','support',r(rf'1{L} > 1{M} > \(.*\)')),
