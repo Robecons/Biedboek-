@@ -1,8 +1,8 @@
-// Eigen toegang voor twee partners, alleen in de web-app. Zolang STEL leeg is, doet dit bestand niets.
+// Eigen toegang voor twee partners, alleen in de web-app. De web-sleutel in STEL is openbaar en geen wachtwoord; zonder geheime link geeft Firestore niets vrij.
 // Persoonlijke link: #ik=1.<1 of 2>.<geheim>.<bijnaam 1>.<bijnaam 2>.e. Het geheim gaat nooit naar de server.
 // Per persoon staat er één versleuteld document online (Firestore, via REST): de voortgang per vraag. Zie LEESMIJ.md.
 {
-const STEL={project:'',sleutel:''},SL='biedboek-toegang',RX=/#ik=1\.([12])\.([\w-]{43})\.([\w-]+)\.([\w-]+)\.e/;
+const STEL={project:'ons-biedboek',sleutel:'AIzaSyDcLzOnsfQwbA1Wewc2aD_tsbmy_IgyC0I'},SL='biedboek-toegang',RX=/#ik=1\.([12])\.([\w-]{43})\.([\w-]+)\.([\w-]+)\.e/;
 const S=window.TOEGANG_STEL||STEL,enc=new TextEncoder(),dec=new TextDecoder();
 if(S.project&&window.crypto?.subtle){
 const naar64=b=>{let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)},van64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));

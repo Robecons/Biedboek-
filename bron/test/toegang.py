@@ -42,8 +42,8 @@ A={x:int(i<9) for i,x in enumerate(ow['sa/stayman'][:10])};K={x:int(i<3) for i,x
 try:
  with P() as p:
   b=p.chromium.launch()
-  # zonder instelling merkt niemand iets
-  g=toestel(b,False);g.wait_for_selector('.tegel');t=over(g);eis('persoonlijke link' not in t and not g.locator('[data-a=wie]').count(),'uit zonder instelling')
+  # zonder persoonlijke link gaat er niets naar buiten
+  g=toestel(b,False);net=[];g.on('request',lambda r:net.append(r.url));g.reload();g.wait_for_selector('.tegel');t=over(g);eis('persoonlijke link' in t and not g.locator('[data-a=wie]').count(),'zonder link alleen de plek om te plakken');eis(all(x.startswith(U) for x in net),('zonder link geen verkeer',net[-3:]))
   # ieder een eigen toestel; bestaande voortgang gaat mee
   a=toestel(b);zet(a,A);naar(a,link(1));eis('#' not in a.url,'link uit de adresbalk');eis(tel(a)==[] and lees(a)==A,'voortgang blijft')
   k=toestel(b);zet(k,K);naar(k,link(2));t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('[data-a=vb]').count(),('ander',t[:200]))
