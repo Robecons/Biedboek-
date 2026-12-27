@@ -1,6 +1,11 @@
 # Draai vanuit de map bron, na maak.sh: controleert de trainer op niveau
 import json,subprocess,time,re,sys,collections
 from playwright.sync_api import sync_playwright as P
+def rij_(g,i):   # rijtje bij Zelf oefenen openklappen, als het nog dicht is
+  b=g.locator(f'[data-a=od][data-k="{i}"]')
+  if b.get_attribute('aria-expanded')=='false': b.click()
+def keuze_(g,a,k):   # uitklapbare keuze van de trainer
+  g.locator(f'details.keuze:has([data-a={a}]) summary').click();g.click(f'[data-a={a}][data-k="{k}"]')
 NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8147/';srv=subprocess.Popen(['python3','-m','http.server','8147','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 B=json.load(open('bundels.json'))['bundels'];OW={b['id']+'/'+o['id']:o for b in B for o in b['ow']};fout=[]
@@ -17,7 +22,7 @@ try:
   ls=lambda k:json.loads(g.evaluate("k=>localStorage.getItem(k)||'{}'",k))
   def begin(x={}):
     g.goto(U);g.evaluate("x=>{localStorage.clear();for(const k in x)localStorage.setItem(k,JSON.stringify(x[k]))}",x);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2')
-  smal=lambda w:eis(g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),('smal',w))
+  smal=lambda w:eis(g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].filter(b=>b.checkVisibility({contentVisibilityAuto:true})).every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),('smal',w))
   start=lambda k:(g.click('[data-a=vb][data-k="t:"]'),smal('startkeuze'),g.click(f'[data-a=tstart][data-k="{k}"]'))
   def ronde(goed):
     """goed(i, id) bepaalt of het antwoord klopt. Geeft per vraag (onderwerp, moeilijkheid, sleutel)."""
@@ -62,7 +67,7 @@ try:
   eis(all(len(x[0])!=1 or x[1]==int(max(OW[x[0][0]]['n'])) for x in r),'ervaren krijgt het hoogste niveau');eis({OW[o]['trap'] for x in r for o in x[0]}=={1,2,3},'alle trappen')
   # eerdere voortgang telt mee bij het begin, en fouten in een andere oefening ook
   w=OW['sa/stayman'];begin({'biedboek-vragen':{x:1 for x in w['v'][:12]},'biedboek-trainer':{'s':1,'o':{}}})
-  g.click('[data-a=od][data-k="1"]');g.click('[data-a=oefc][data-k=stayman]');g.click('[data-a=vb][data-k=stayman]')
+  rij_(g,1);g.click('[data-a=vb][data-k=stayman]')
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')
   eis('sa/stayman' in st()['o'],'andere oefening telt mee')
   # beheerst na vijf keer goed op het hoogste niveau; onderwerp met één fout komt eerst terug
@@ -79,35 +84,35 @@ try:
     eis(max(collections.Counter(x[0][0].split('/')[0] for x in r).values())<=3,'te veel uit een thema')
   eis(dub<=6,('zelfde biedverloop',dub))
   # uitkomen en signaleren: nergens te oefenen, wel bij Afspraken
-  eis(not any('uitkomst'==b['id'] for b in B),'bundel uitkomst');g.click('[data-a=klaar]');g.click('[data-a=od][data-k="1"]');eis(not g.locator('[data-a=oefc][data-k=uitkomst]').count() and g.locator('[data-a=oefc]').count()>20,'conventie uitkomst')
+  eis(not any('uitkomst'==b['id'] for b in B),'bundel uitkomst');g.click('[data-a=klaar]');rij_(g,1);eis(not g.locator('[data-a=vb][data-k=uitkomst]').count() and g.locator('.zelfin [data-a=vb]').count()>20,'conventie uitkomst')
   g.click('#tab0');g.click('[data-a=conv][data-k=uitkomst]');eis(g.locator('.deel [data-a=cd]').count()==2  and g.locator('main .rij').count()>3,'uitleg blijft')
-  # indeling van Oefenen: trainer en overzicht eerst, dan zelf kiezen, met door elkaar vooraan
-  begin();k=g.locator('main h2').all_inner_texts();eis([x[:12] for x in k]==[x[:12] for x in('Wie opent, en wie biedt tussen?','Trainer op jouw niveau','Zelf kiezen wat je oefent','Hele bieding met partner','Vergelijk met je partner')],('volgorde',k))
-  eis(g.locator('[data-a=od]').all_inner_texts()==['Door elkaar','Per thema','Per conventie','Per biedverloop'] and g.locator('[data-a=vb][data-k=""]').count()==1,'door elkaar vooraan')
-  g.click('[data-a=od][data-k="2"]');g.click('main [data-a=tab][data-k="1"]');eis(g.locator('#tab1[aria-pressed=true]').count()==1,'naar biedverloop')
+  # indeling van Oefenen: trainer met uitklapbare keuzes eerst, dan zelf oefenen, met door elkaar vooraan en alles ingeklapt
+  begin();k=g.locator('main h2').all_inner_texts();eis([x[:12] for x in k]==[x[:12] for x in('Trainen op jouw niveau','Zelf oefenen')],('volgorde',k))
+  eis(g.locator('.zelf>button b').all_inner_texts()==['Door elkaar','Per thema','Per conventie','Per biedverloop','Hele bieding met partner'] and not g.locator('.zelfin,details[open]').count() and g.locator('[data-a=vb][data-k=""]').count()==1,'door elkaar vooraan')
+  rij_(g,2);g.click('main [data-a=tab][data-k="1"]');eis(g.locator('#tab1[aria-pressed=true]').count()==1,'naar biedverloop')
   # aantal vragen: geldt overal, blijft bewaard, en ook met weinig onderwerpen niet twee keer achter elkaar hetzelfde
   begin()
   for n in(5,20,30):
     g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2')
-    g.click(f'[data-a=aantal][data-k="{n}"]');g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2');eis(g.locator('[data-a=aantal][aria-pressed=true]').inner_text()==str(n),('onthouden',n))
-    for tb,klik in(('',['[data-a=vb][data-k="t:"]']),('zij',['[data-a=vb][data-k="t:"]']),('',['[data-a=od][data-k="3"]','[data-a=vb][data-k=""]']),('',['[data-a=od][data-k="0"]','[data-a=vb][data-k="b:sa"]']),('',['[data-a=od][data-k="1"]','[data-a=oefc][data-k=stayman]','[data-a=vb][data-k=stayman]'])):
+    keuze_(g,'aantal',n);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2');eis(g.locator('[data-a=aantal][aria-pressed=true]').text_content()==str(n),('onthouden',n))
+    for tb,klik in(('',['[data-a=vb][data-k="t:"]']),('zij',['[data-a=vb][data-k="t:"]']),('',['[data-a=vb][data-k=""]']),('',['[data-a=od][data-k="0"]','[data-a=vb][data-k="b:sa"]']),('',['[data-a=od][data-k="1"]','[data-a=vb][data-k=stayman]'])):
       if not g.locator('[data-a=tkeus]').count(): g.click('#tab2')
       if not g.locator('[data-a=tkeus]').count(): g.click('#tab2')
-      g.click(f'[data-a=tkeus][data-k="{tb}"]');smal('oefenen')
-      for x in klik: g.locator(x).first.click()
+      keuze_(g,'tkeus',tb);smal('oefenen')
+      for x in klik: rij_(g,x[-3]) if 'a=od' in x else g.locator(x).first.click()
       if g.locator('[data-a=tstart]').count(): g.locator('[data-a=tstart]').first.click()
       m=0;ks=[];ow=[]
       while g.locator('[data-a=keus]').count():
         v=ls('biedboek-vragen');g.locator('[data-a=keus]').first.click();na=ls('biedboek-vragen');ks+=[x for x in na if x not in v];ow.append(g.locator('.onderw').inner_text() if g.locator('.onderw').count() else str(m));g.click('[data-a=volg]');m+=1
-      eis(m==n,('aantal',n,tb,klik,m));eis('t:' not in klik[0] or sum(a==b for a,b in zip(ow,ow[1:]))<=1,('achter elkaar',n,tb,ow));eis(g.locator('main h2').first.inner_text().endswith(f'van de {n} goed'),'score')
+      eis(g.locator('[data-a=deel]').count()==1,('delen na de ronde',klik));eis(m==n,('aantal',n,tb,klik,m));eis('t:' not in klik[0] or sum(a==b for a,b in zip(ow,ow[1:]))<=1,('achter elkaar',n,tb,ow));eis(g.locator('main h2').first.inner_text().endswith(f'van de {n} goed'),'score')
   # stoppen halverwege: de gemaakte vragen tellen mee
   begin({'biedboek-trainer':{'s':1,'o':{}}});g.click('[data-a=vb][data-k="t:"]')
   for i in range(3): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]') if i<2 else None
   g.click('[data-a=klaar]');eis(len(ls('biedboek-vragen'))==3 and st()['o'],'stoppen telt mee')
   # door elkaar, thema, conventie en biedverloop tellen mee voor de trainer
-  for naam,klik in(('door elkaar',['[data-a=od][data-k="3"]','[data-a=vb][data-k=""]']),('thema',['[data-a=od][data-k="0"]','[data-a=vb][data-k="b:hoog"]']),('conventie',['[data-a=od][data-k="1"]','[data-a=oefc][data-k=walsh]','[data-a=vb][data-k=walsh]']),('biedverloop',['[data-a=od][data-k="2"]','[data-a=oefsit][data-n="1sa"]'])):
+  for naam,klik in(('door elkaar',['[data-a=vb][data-k=""]']),('thema',['[data-a=od][data-k="0"]','[data-a=vb][data-k="b:hoog"]']),('conventie',['[data-a=od][data-k="1"]','[data-a=vb][data-k=walsh]']),('biedverloop',['[data-a=od][data-k="2"]','[data-a=oefsit][data-k="1SA"]'])):
     begin({'biedboek-trainer':{'s':1,'o':{}}})
-    for x in klik: g.locator(x).first.click()
+    for x in klik: rij_(g,x[-3]) if 'a=od' in x else g.locator(x).first.click()
     while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')
     eis(st()['o'],(naam,'telt niet mee'))
   # instelling tussenbiedingen, uitleg en terug, wissen
