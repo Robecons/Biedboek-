@@ -348,6 +348,7 @@ let bijnaam='',plak='',linkin='';try{bijnaam=naamnet(localStorage.getItem(ls('bi
 let naamvraag=false;
 const naamscherm=()=>`<form class="uit" id="naamf"><h2 style="margin-top:0">${bijnaam?'Wijzig je naam':'Hoe heet je?'}</h2><label for="naam">Je naam</label><input id="naam" maxlength="20" autocomplete="given-name" value="${esc(bijnaam)}"><p class="dim">Je naam blijft op dit apparaat. Hij gaat alleen mee als je zelf een melding verstuurt of een link met oefeningen deelt.</p><div class="act"><button class="knop vol">${bijnaam?'Bewaar':'Verder'}</button>${bijnaam?'<button type="button" class="knop" data-a="naamstop">Annuleer</button>':''}</div></form>`;
 function naambewaar(){const n=naamnet($('naam').value);if(!n){meld('Vul eerst je naam in.');$('naam').focus();return}
+ if(TG?.vanpartner(n)){meld('Zo heet je partner al. Kies een andere naam.');$('naam').focus();return}
  bijnaam=n;naamvraag=false;if(sessie)sessie.link='';try{localStorage.setItem(ls('biedboek-bijnaam'),n)}catch{}teken();scrollTo(0,0)}
 const maaklink=(l,p)=>(window.BIEDWEB&&/^http/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):WEBAPP)+'#v='+['1',tekst64(p[0].naam),l.map(v=>code(vkey(v),5)).join(''),p[0].a.map(x=>code(x,2)).join(''),...p.slice(1).flatMap(x=>[tekst64(x.naam),x.a.map(y=>code(y,2)).join('')]),'e'].join('.');
 function leeslink(t){const m=String(t).match(/#v=1\.([\w-]*)\.((?:[\w-]{5})+)\.((?:[\w-]{2})+)(?:\.([\w-]*)\.((?:[\w-]{2})+))?\.e/);if(!m||!VR)return null;

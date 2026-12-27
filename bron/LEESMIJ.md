@@ -113,7 +113,7 @@ Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op h
 - Van elke vraag wint het nieuwste antwoord, ook tussen twee toestellen van dezelfde persoon. "Opnieuw beginnen" geldt voor alle toestellen van die persoon.
 - De niveaus van de trainer gaan mee: per onderwerp wint de nieuwste stand (`t`), en een nieuw gekozen startniveau (`st`) wist oudere standen. Kaartjes en de telling van hele biedingen blijven per toestel.
 - Wie het eerst een link opent op een toestel, houdt de voortgang die er al stond. De ander krijgt daar een eigen plek (`-1` of `-2` achter de sleutel).
-- De naam uit de link vult `biedboek-bijnaam` in als die nog leeg is. Je eigen naam komt daarna uit `biedboek-bijnaam`, die van je partner uit de link. Namen gaan niet naar Firestore.
+- Bij het openen van een persoonlijke link komt de naam uit de link in `biedboek-bijnaam`, ook als er al een naam stond. Wijzigen kan daarna via Meer, maar niet in de naam van je partner. Je eigen naam komt daarna uit `biedboek-bijnaam`, die van je partner uit de link. Namen gaan niet naar Firestore.
 - Opnieuw inrichten: Firebase-project met Firestore, projectnaam en web-sleutel in `STEL`, de regels plakken met de code van het paar.
 - `test/toegang.py` controleert dit, met `FIRESTORE_URL` ook tegen de Firestore-emulator.
 

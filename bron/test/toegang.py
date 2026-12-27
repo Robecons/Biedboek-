@@ -80,6 +80,11 @@ try:
   over(q);q.click('summary:text("Jouw toegang")');q.click('[data-a=toegangstop]');q.click('[data-a=toegangstop]');q.wait_for_timeout(700);over(q);eis(not q.locator('[data-a=wie]').count() and lees(q)==K,'gestopt, voortgang blijft')
   # een nieuw toestel zonder naam neemt de naam uit de link; een naam die er al is, blijft
   z=toestel(b,naam=False);naar(z,link(2));eis(not z.locator('#naamf').count() and z.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Klaver','naam uit de link')
-  eis(q.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Test','eigen naam blijft')
+  nm=lambda g:g.evaluate("localStorage.getItem('biedboek-bijnaam')");eis(nm(q)=='Klaver','link vervangt een oude naam')
+  over(z);eis(z.locator('[data-a=wie]').all_inner_texts()==['Klaver','Ruit','Samen'],'namen in het overzicht')
+  # wijzigen mag, maar niet in de naam van de partner; stond die er al, dan herstelt de app dat
+  def naam(g,n): g.click('#meer');g.click('[data-a=naam]');g.fill('#naam',n);g.click('#naamf .vol')
+  naam(z,' ruit');eis('Zo heet je partner al' in z.inner_text('#meld') and nm(z)=='Klaver','niet de naam van de partner');z.fill('#naam','Klaas');z.click('#naamf .vol');eis(nm(z)=='Klaas','wijzigen');naar(z,U);eis(nm(z)=='Klaas','wijziging blijft')
+  z.evaluate("localStorage.setItem('biedboek-bijnaam','Ruit')");naar(z,U);eis(nm(z)=='Klaver','gelijke naam hersteld')
 finally: srv.kill()
 print('klaar, fouten:',len(fout));sys.exit(bool(fout))
