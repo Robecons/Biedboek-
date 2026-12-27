@@ -880,7 +880,7 @@
   "groep": "Onze zwakke en sterke openingen",
   "naam": "2♦ Multi",
   "kort": "Zwakke zeskaart hoog, of een sterke hand.",
-  "uitleg": "Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een singleton telt 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.\n\nWat bied je op 2♦?\n• 2♥: t/m 11 pt., of t/m 14 pt. zonder steun in ♥\n• 2♠: 12-14 pt. met minstens 3 krt. ♥\n• 2SA: vanaf 15 pt.",
+  "uitleg": "Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.\n\nWat bied je op 2♦?\n• 2♥: t/m 11 pt., of t/m 14 pt. zonder steun in ♥\n• 2♠: 12-14 pt. met minstens 3 krt. ♥\n• 2SA: vanaf 15 pt.",
   "stap": [
    {
     "na": "",
@@ -905,13 +905,13 @@
    {
     "na": "2♦ > 2♠",
     "h": [
-     "85",
-     "HVT963",
-     "A74",
-     "92"
+     "97",
+     "AHBT42",
+     "T63",
+     "V9"
     ],
-    "bod": "3♥",
-    "waarom": "Jij bent openaar met ♥ en 9-10 pt., zonder singleton of renonce: 3♥."
+    "bod": "4♥",
+    "waarom": "Jij bent openaar met ♥. 10 pt. plus 2 voor je twee doubletons is 12 pt. Vanaf 11 pt. bied je 4♥."
    },
    {
     "na": "2♦ > 2♠",
