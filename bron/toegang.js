@@ -29,8 +29,14 @@ const tk=()=>sleutel('biedboek-tijd'),tijden=()=>{try{return JSON.parse(localSto
 const sleutel=k=>T&&eerste()&&T.ik!==eerste()?k+'-'+T.ik:k;
 // De naam uit de link vult de naam van de gebruiker in als die nog leeg is. Zo vraagt de app er geen tweede keer om.
 if(T)try{const k=sleutel('biedboek-bijnaam');if(!localStorage.getItem(k))localStorage.setItem(k,T.namen[T.ik-1])}catch{}
+const tijd=()=>Math.floor(Date.now()/1e3);
 const nieuwst=(a,b)=>!b||a&&a[1]>=b[1]?a:b;
 const wk=()=>sleutel('biedboek-gewist'),gewist=()=>{try{return +localStorage.getItem(wk())||0}catch{return 0}};
+// Trainer: het laatst gekozen startniveau telt, en per onderwerp de nieuwste stand van daarna.
+const trainer=(a,b,w)=>{const l=[a,b].filter(x=>x&&x.o&&(!w||(x.st||0)>w));if(!l.length)return null;const st=Math.max(...l.map(x=>x.st||0)),o={};
+ for(const x of l)for(const[k,y]of Object.entries(x.o))if((y.t||0)>=st&&(!o[k]||(y.t||0)>(o[k].t||0)))o[k]=y;
+ return{s:l.find(x=>(x.st||0)===st).s,o,...(st?{st}:{})}};
+const zelfde=(a,b)=>{const f=x=>x&&JSON.stringify([x.s,x.st||0,Object.entries(x.o).sort(([p],[q])=>p<q?-1:1).map(([k,y])=>[k,y.n,y.r,y.b||0,y.t||0])]);return f(a)===f(b)};
 async function gelijk(){
  try{const ver=await haal(T.ik),v=ver.v||{},w=Math.max(gewist(),ver.w||0),telt=x=>x&&(!w||x[1]>w),t=tijden(),hier=Object.fromEntries(Object.entries(app.lees()).map(([k,g])=>[k,[g,t[k]||0]])),uit={};
   for(const k of new Set([...Object.keys(v),...Object.keys(hier)])){const x=nieuwst(telt(hier[k])?hier[k]:null,telt(v[k])?v[k]:null);if(x)uit[k]=x}
@@ -38,16 +44,17 @@ async function gelijk(){
   const bij={};for(const k of new Set([...Object.keys(uit),...Object.keys(hier)]))if(uit[k]!==hier[k]){bij[k]=uit[k]?.[0]??null;if(uit[k])t[k]=uit[k][1];else delete t[k]}
   if(w>gewist())try{localStorage.setItem(wk(),w)}catch{}
   if(Object.keys(bij).length){zettijd(t);app.schrijf(bij)}
-  if(w!==(ver.w||0)||Object.keys(v).length!==Object.keys(uit).length||Object.entries(uit).some(([k,x])=>!v[k]||v[k][0]!==x[0]||v[k][1]!==x[1]))await stuur({w,v:uit});
+  const th=app.trlees(),tn=trainer(th,ver.tr,w);if(!zelfde(th,tn))app.trzet(tn);
+  if(w!==(ver.w||0)||!zelfde(tn,ver.tr||null)||Object.keys(v).length!==Object.keys(uit).length||Object.entries(uit).some(([k,x])=>!v[k]||v[k][0]!==x[0]||v[k][1]!==x[1]))await stuur({w,v:uit,...(tn?{tr:tn}:{})});
   ander=Object.fromEntries(Object.entries((await haal(3-T.ik)).v||{}).map(([k,x])=>[k,x[0]]));stand='goed';vers=Date.now()}
  catch(e){stand=e.name==='OperationError'?'geheim':'fout'}
  app.klaar()}
 const nu=()=>{clearTimeout(klok);klok=0;return bezig??=gelijk().finally(()=>{bezig=null})};
 const straks=ms=>{clearTimeout(klok);klok=setTimeout(()=>bezig?straks(2000):nu(),ms)};
-window.TOEGANG={sleutel,neem,ik:T?.ik||0,namen:T?.namen||[],ander:()=>ander,stand:()=>stand,
+window.TOEGANG={sleutel,neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,stand:()=>stand,
  start(a){if(!T)return;app=a;nu();document.addEventListener('visibilitychange',()=>{if(document.hidden?klok:Date.now()-vers>6e4)nu()});addEventListener('online',()=>nu())},
- antwoord(k){if(!T)return;const t=tijden();t[k]=Math.floor(Date.now()/1e3);zettijd(t);straks(4000)},
+ antwoord(k){if(!T)return;const t=tijden();t[k]=tijd();zettijd(t);straks(4000)},
  ververs(){if(T&&app&&Date.now()-vers>1e4)nu()},
- wis(){if(!T)return;try{localStorage.setItem(wk(),Math.floor(Date.now()/1e3));localStorage.removeItem(tk())}catch{}straks(300)},
+ wis(){if(!T)return;try{localStorage.setItem(wk(),tijd());localStorage.removeItem(tk())}catch{}straks(300)},
  stop(){localStorage.removeItem(SL);location.reload()}};
 }}

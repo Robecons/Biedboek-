@@ -77,6 +77,28 @@ BUNDELS=[
  ('uitsa','Uitkomen tegen SA','uitkomst',kop('Met welke kaart kom je uit?','tegen 3SA')),
  ('uittroef','Uitkomen tegen een troefcontract','uitkomst',kop('Met welke kaart kom je uit?','tegen een troefcontract')),
  ('signaal','Signaleren','uitkomst',kop('Hoe signaleer je?'))])]
+# Trainer: in welke volgorde de onderwerpen aan bod komen. 1 = eerst, 3 = laatst. Elk onderwerp moet hier precies één keer staan.
+LEERPAD={1:'stayman jacoby gewoon1sa walsh gewoonlaag naopen major gewoonhoog na1s tweeklaver multi strict gewoonopen infodbl gewoonvolg uitsa uittroef',
+ 2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support raptor tweekleuren landy zwak2 rkc azen signaal',
+ 3:'tweehoog checkback2 leb1sa leb1k na1hoog na1sa heropen tegenmulti controles slemzone dopi'}
+TRAP={i:t for t,l in LEERPAD.items() for i in l.split()}
+# Trainer: hoe moeilijk is een vraag binnen zijn onderwerp? Telt hoe ver de bieding al is, of zij tussenbieden, en of een kleine
+# verandering in de hand tot een ander bod leidt. Daarna in drie groepen; een te kleine groep gaat bij de buren.
+def stappen(v): return v['na'].count(' > ')+bool(v['na'])
+def tussenin(v): return not v['na'].startswith('(') and any(b.startswith(('(','pas-pas')) for b in v['na'].split(' > '))
+def grens(v):
+  t=v.get('anders',{}).get('t','')
+  a=re.match(r'Had je .(\S+) in plaats van .(\S+?),',t)
+  return 0 if not t else 2 if a and abs(HP.get(a[1],0)-HP.get(a[2],0))==1 else 1
+KLEIN=6
+def niveaus(q):
+  kort=min(map(stappen,q));al=all(map(tussenin,q))
+  p=[2*(stappen(v)-kort)+(tussenin(v) and not al)+grens(v) for v in q];g=[[],[],[]];n=0
+  for x in sorted(set(p)): g[int(3*(n+p.count(x)/2)/len(q))].append(x);n+=p.count(x)
+  g=[x for x in g if x];tel=lambda x:sum(y in x for y in p)
+  while len(g)>1 and min(map(tel,g))<KLEIN:
+    i=min(range(len(g)),key=lambda i:tel(g[i]));j=i-1 if i else 1;g[min(i,j)]=g[min(i,j)]+g[max(i,j)];del g[max(i,j)]
+  return ''.join(str(1+next(i for i,x in enumerate(g) if y in x)) for y in p)
 # Teksten die vooraf het antwoord of de conventie verraden, met de neutrale tekst in een themaronde
 NEUTRAAL={'kop':{'Wat antwoord je op de vierde kleur?':'Wat bied je?','Hoeveel punten beloof je met de vierde kleur?':'Hoeveel punten beloof je met je laatste bod?','Welke controle bied je?':'Wat bied je?'},
  'bij':{'Jullie spelen SA. Partner vraagt met 4SA azen.':'Jullie spelen SA. Partner vraagt met 4SA.'}}
@@ -89,6 +111,7 @@ def buiten(v):
   if not a and v['bod']!='pas': return 'Dit bod staat niet als afspraak in het biedboek'
   if a and re.search('Let op kwetsbaarheid|Kwetsbaarheid en speelsterkte',a['tekst']) and pt(v)<8: return KW
 if __name__=='__main__':
+  assert sorted(TRAP)==sorted(o[0] for b in BUNDELS for o in b[3]) and len(TRAP)==sum(len(l.split()) for l in LEERPAD.values()),'LEERPAD klopt niet'
   alle=[(c,v) for c,l in V.items() for v in l];ids=[vid(v) for _,v in alle];assert len(set(ids))==len(ids),'dubbele vraag-id'
   weg={};uit=[];zit={}
   for _,v in alle:
@@ -98,9 +121,9 @@ if __name__=='__main__':
   for b,titel,kort,ows in BUNDELS:
     print(titel);o=[]
     for i,naam,conv,f in ows:
-      l=[vid(v) for _,v in alle if f(v) and vid(v) not in af];assert l,(b,i)
+      q=[v for _,v in alle if f(v) and vid(v) not in af];l=[vid(v) for v in q];assert l,(b,i);nv=niveaus(q)
       for x in l: zit.setdefault(x,set()).add(b)
-      print(f'  {len(l):4} {naam}');o.append({'id':i,'naam':naam,'conv':conv,'v':l})
+      print(f'  {len(l):4} {naam} (trap {TRAP[i]}, per niveau {[nv.count(x) for x in sorted(set(nv))]})');o.append({'id':i,'naam':naam,'conv':conv,'trap':TRAP[i],'n':nv,'v':l})
     uit.append({'id':b,'titel':titel,'kort':kort,'ow':o})
   rest=[(c,v['na'],v['bod']) for c,v in alle if vid(v) not in zit and vid(v) not in af];assert not rest,('zonder bundel',rest[:9])
   assert all(len(b)==1 for b in zit.values())

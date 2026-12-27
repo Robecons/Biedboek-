@@ -109,10 +109,21 @@ Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op h
 - Ieder krijgt een persoonlijke link: `#ik=1.<1 of 2>.<geheim van 43 tekens>.<bijnaam 1>.<bijnaam 2>.e` (bijnamen in base64url). Geheim en bijnamen staan alleen in de link en op het toestel. Zet ze nooit in de repository.
 - Per persoon staat één document in Firestore (`paren/<code>/deel/1` en `/2`), versleuteld met AES-GCM. De code is sha256 van `biedboek-paar|<geheim>`. `firestore.rules` laat alleen die code toe.
 - Van elke vraag wint het nieuwste antwoord, ook tussen twee toestellen van dezelfde persoon. "Opnieuw beginnen" geldt voor alle toestellen van die persoon.
+- De niveaus van de trainer gaan mee: per onderwerp wint de nieuwste stand (`t`), en een nieuw gekozen startniveau (`st`) wist oudere standen. Kaartjes en de telling van hele biedingen blijven per toestel.
 - Wie het eerst een link opent op een toestel, houdt de voortgang die er al stond. De ander krijgt daar een eigen plek (`-1` of `-2` achter de sleutel).
 - De naam uit de link vult `biedboek-bijnaam` in als die nog leeg is. Je eigen naam komt daarna uit `biedboek-bijnaam`, die van je partner uit de link. Namen gaan niet naar Firestore.
 - Aanzetten: Firebase-project met Firestore, projectnaam en web-sleutel in `STEL`, de regels plakken met de code van het paar.
 - `test/toegang.py` controleert dit, met `FIRESTORE_URL` ook tegen de Firestore-emulator.
+
+## Trainer op niveau
+
+Bij Oefenen, "Trainer op jouw niveau". Kiest tien bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.
+
+- `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
+- Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
+- Een ronde heeft vier onderwerpen die elk twee keer terugkomen, en twee herhalingen. De volgende vraag wordt pas na het antwoord gekozen.
+- Antwoorden uit andere oefenvormen tellen mee zodra iemand de trainer is begonnen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
+- `test/trainer.py` controleert dit.
 
 ## Met of zonder tussenbiedingen
 
