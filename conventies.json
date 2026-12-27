@@ -527,7 +527,7 @@
   "groep": "Na onze opening van 1 in een kleur",
   "naam": "Major-verhogingen en trial bids",
   "kort": "Steun in ♥ of ♠ en onderzoek naar de manche.",
-  "uitleg": "De enkele verhoging is 6-10 pt. Openaar met 15-17 pt. vraagt met een trial bid of partner aan de goede kant zit. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.",
+  "uitleg": "De enkele verhoging is 6-10 pt. Openaar met 15-17 pt. vraagt met een trial bid of partner aan de goede kant zit. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met 11-12 pt. en precies 3 krt. steun bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.",
   "stap": [
    {
     "na": "1♥",
