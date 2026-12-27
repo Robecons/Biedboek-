@@ -365,7 +365,7 @@ const meldhier=k=>(l=>l.length?`<div class="punten"><b>${l.length===1?'Hierover 
 
 // Vergelijken via een link: versie.bijnaam.vragen.antwoorden[.bijnaam.antwoorden].e, alles achter het hekje, dus niets gaat naar een server.
 // Een vraag is een code van 5 tekens uit vkey, een antwoord een code van 2 tekens uit de tekst van de keuze.
-const WEBAPP='https://robecons.github.io/Biedboek-/',PDF=WEBAPP+'biedsysteem.pdf',WORD=WEBAPP+'biedsysteem.docx',KAARTPDF=WEBAPP+'#kaart=pdf',KAARTWORD=WEBAPP+'#kaart=word',B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',MAXDEEL=60;
+const WEBAPP='https://robecons.github.io/Biedboek-/',PDF=WEBAPP+'#boek=pdf',WORD=WEBAPP+'#boek=word',KAARTPDF=WEBAPP+'#kaart=pdf',KAARTWORD=WEBAPP+'#kaart=word',B64='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',MAXDEEL=60;
 const code=(t,n)=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;x=(x^x>>>15)>>>0;let u='';for(;n--;x=Math.floor(x/64))u+=B64[x%64];return u};
 const tekst64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),van64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const naamnet=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,20);
@@ -387,7 +387,9 @@ function leeslink(t){const m=String(t).match(/#v=1\.([\w-]*)\.((?:[\w-]{5})+)\.(
 function openlink(t){const d=leeslink(t);if(!d)return meld('Deze link is niet compleet. Vraag om een nieuwe.');if(!d.l.length)return meld('De handen uit deze link staan niet meer in jouw biedboek.');
  sessie={soort:d.p.length>1?'verg':'uitn',k:'',i:0,goed:0,keus:'',n:10,l:d.l,p:d.p,mis:d.mis};van=null;conv='';form=null;vf=null;plak='';tab=T[2];teken();scrollTo(0,0)}
 function uithash(){if(location.hash.startsWith('#v=')){linkin=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch{}}}
-const uitkaart=()=>{if(!/^#kaart/.test(location.hash))return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}tab=T[0];conv='';q='';form=null;vf=null;teken();scrollTo(0,0)};
+// Een knop in de Claude-versie opent de web-app met #boek of #kaart erachter: die geeft dan meteen het bestand
+const uitkaart=()=>{const m=location.hash.match(/^#(boek|kaart)(?:=(pdf|word))?/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}tab=T[0];conv='';q='';form=null;vf=null;teken();scrollTo(0,0);
+ if(window.BIEDWEB&&m[2]){const a=document.createElement('a');a.href=(m[1]==='boek'?'biedsysteem.':'systeemkaart.')+(m[2]==='pdf'?'pdf':'docx');document.body.append(a);a.click();a.remove()}};
 const linkopen=()=>{if(linkin&&VR){const t=linkin;linkin='';openlink(t)}};
 const goedbod=(v,x)=>[].concat(v.bod).includes(x);
 const mistekst=n=>n?`<p class="dim">${n===1?'Eén hand is':n+' handen zijn'} weggelaten, omdat de afspraak in jouw biedboek anders is of de vraag niet meer bestaat.</p>`:'';

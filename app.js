@@ -387,7 +387,9 @@ function leeslink(t){const m=String(t).match(/#v=1\.([\w-]*)\.((?:[\w-]{5})+)\.(
 function openlink(t){const d=leeslink(t);if(!d)return meld('Deze link is niet compleet. Vraag om een nieuwe.');if(!d.l.length)return meld('De handen uit deze link staan niet meer in jouw biedboek.');
  sessie={soort:d.p.length>1?'verg':'uitn',k:'',i:0,goed:0,keus:'',n:10,l:d.l,p:d.p,mis:d.mis};van=null;conv='';form=null;vf=null;plak='';tab=T[2];teken();scrollTo(0,0)}
 function uithash(){if(location.hash.startsWith('#v=')){linkin=location.hash;try{history.replaceState(null,'',location.pathname+location.search)}catch{}}}
-const uitkaart=()=>{if(!/^#kaart/.test(location.hash))return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}tab=T[0];conv='';q='';form=null;vf=null;teken();scrollTo(0,0)};
+// Een knop in de Claude-versie opent de web-app met #boek of #kaart erachter: die geeft dan meteen het bestand
+const uitkaart=()=>{const m=location.hash.match(/^#(boek|kaart)(?:=(pdf|word))?/);if(!m)return;try{history.replaceState(null,'',location.pathname+location.search)}catch{}tab=T[0];conv='';q='';form=null;vf=null;teken();scrollTo(0,0);
+ if(window.BIEDWEB&&m[2]){const a=document.createElement('a');a.href=(m[1]==='boek'?'biedsysteem.':'systeemkaart.')+(m[2]==='pdf'?'pdf':'docx');document.body.append(a);a.click();a.remove()}};
 const linkopen=()=>{if(linkin&&VR){const t=linkin;linkin='';openlink(t)}};
 const goedbod=(v,x)=>[].concat(v.bod).includes(x);
 const mistekst=n=>n?`<p class="dim">${n===1?'Eén hand is':n+' handen zijn'} weggelaten, omdat de afspraak in jouw biedboek anders is of de vraag niet meer bestaat.</p>`:'';
