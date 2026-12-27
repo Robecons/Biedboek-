@@ -47,7 +47,7 @@ try:
   o=st()['o'];eis(all(x['r']>=0 for x in o.values()) and max(x['n'] for x in o.values())>1,'omhoog');print('gemiddelde moeilijkheid',som,'onderwerpen',len(o));eis(sum(som)/len(som)>1.4,'wordt moeilijker')  # de eerste ronde is 1,0; daarna schommelt het, want nieuwe onderwerpen beginnen op Basis
   eis(all(1<=x['n']<=int(max(OW[k]['n'])) for k,x in o.items()),'binnen de grenzen')
   # alles fout: terug
-  voor=st()['o'];g.click('[data-a=weer]');ronde(lambda i:False);eis('Even terug' in g.inner_text('main') or all(x['n']==1 for x in voor.values()),'terug zichtbaar')
+  voor=st()['o'];g.click('[data-a=weer]');ronde(lambda i:False);nu=st()['o'];c=lambda x:4 if x.get('b') else x['n'];eis(('Even terug' in g.inner_text('main'))==any(c(nu[k])<c(voor[k]) for k in voor),'terug zichtbaar')
   for i in range(3): g.click('[data-a=weer]');ronde(lambda i:False)
   na=st()['o'];eis(sum(x['n'] for k,x in na.items() if k in voor)<sum(x['n'] for x in voor.values()),'niveaus omlaag');print('na fouten',sum(x['n'] for x in voor.values()),'->',sum(x['n'] for k,x in na.items() if k in voor))
   g.screenshot(path='/tmp/tr-eind.png',full_page=True)
