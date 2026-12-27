@@ -52,7 +52,7 @@ try:
   if not FS:
     x=toestel(b);naar(x,link(1,'x'*43));over(x,'ander');eis(tel(x)[:2]==[0,0],'andere code ziet niets')
   # tweede toestel van dezelfde persoon neemt de stand over en werkt terug
-  a2=toestel(b);naar(a2,link(1));eis(lees(a2)==A,('tweede toestel',len(lees(a2))));n=antwoord(a2,'sa/niemeijer');eis(n==10,'ronde');a2.wait_for_timeout(5200);na=lees(a2);eis(len(na)==20,'20 antwoorden');naar(a,U);eis(lees(a)==na,'terug op het eerste toestel');eis(lees(a2,'biedboek-gemengd')==A==lees(a,'biedboek-gemengd'),'door elkaar gaat mee, gericht komt er niet bij')
+  a2=toestel(b);naar(a2,link(1));eis(lees(a2)==A,('tweede toestel',len(lees(a2))));n=antwoord(a2,'sa/niemeijer');eis(n==10,'ronde');a2.wait_for_timeout(5200);na=lees(a2);eis(len(na)==20,'20 antwoorden');naar(a,U);eis(lees(a)==na,'terug op het eerste toestel');ga=lees(a,'biedboek-gemengd');eis(lees(a2,'biedboek-gemengd')==ga and {k:v for k,v in ga.items() if v<4}==A and len(ga)==20,'manier van oefenen gaat mee')
   # biedingen uit hele spellen gaan mee naar het tweede toestel, en de ander ziet ze
   naar(a,U);a.click('#tab2');a.evaluate("serie('',1)");PB='biedboek-biedingen';n=0
   while not lees(a,PB) and n<12:
@@ -60,6 +60,12 @@ try:
     while not a.locator('[data-a=partij]').count(): a.locator('[data-a=bied][data-k=pas]').click()
     a.click('[data-a=partij]');a.click('[data-a=nogeens]')
   a.wait_for_timeout(5200);eis(lees(a,PB)!={},'bod bewaard');naar(a2,U);eis(lees(a2,PB)==lees(a,PB),('biedingen tweede toestel',lees(a2,PB)));naar(k,U);over(k,'ander');eis('in hele biedingen' in k.locator('main').text_content(),'ander ziet biedingen');eis(lees(k,PB)=={},'niet gemengd met de ander')
+  # elke manier van oefenen komt met de juiste weging op het tweede toestel en bij de ander
+  for id_,ok in(('',{0,1}),('t:',{0,1}),('b:sa',{2,3}),('s:1SA',{2,3}),('stayman',{4,5}),('b:sa/jacoby',{4,5})):
+    naar(a,U);voor=lees(a,'biedboek-gemengd');a.click('#tab2');a.evaluate("([k])=>{if(k==='t:'&&!localStorage.getItem('biedboek-trainer'))localStorage.setItem('biedboek-trainer','{\"s\":1,\"o\":{},\"st\":1}');startvb(k)}",[id_]);nn=0
+    while a.locator('[data-a=keus]').count(): a.locator('[data-a=keus]').first.click();a.click('[data-a=volg]');nn+=1
+    a.wait_for_timeout(5200);na_=lees(a,'biedboek-gemengd');nw={k:v for k,v in na_.items() if voor.get(k)!=v};print('manier',id_ or 'door elkaar',nn,sorted(nw.values()));eis(nn==10 and ok&set(nw.values()) and set(nw.values())<=ok|{4,5},('manier',id_,nw));naar(a2,U);eis(lees(a2,'biedboek-gemengd')==na_,('manier op tweede toestel',id_))
+  naar(k,U);over(k,'ander');tx=k.locator('main').text_content();eis(all(x in tx for x in('door elkaar','per thema of biedverloop','goed gericht')),'ander ziet alle manieren');na=lees(a)
   # twee personen op een toestel lopen niet door elkaar
   naar(a,link(2));eis(lees(a)==na and lees(a,'biedboek-vragen-2')==K,('gescheiden op een toestel',len(lees(a,'biedboek-vragen-2'))));eis('3 van 12 goed' in over(a),'oordeel tweede persoon');naar(a,link(1));eis(lees(a)==na,'terug naar de eerste')
   # geen verbinding: gewoon door oefenen, later bijwerken
