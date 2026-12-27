@@ -1,13 +1,14 @@
 # Draai vanuit de map bron, na maak.sh: controleert het overzicht van wat goed gaat, aandacht vraagt en te weinig geoefend is
 import json,subprocess,time,sys
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8142/';srv=subprocess.Popen(['python3','-m','http.server','8142','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 B=json.load(open('bundels.json'))['bundels'];ow={b['id']+'/'+o['id']:o for b in B for o in b['ow']};fout=[]
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
 try:
  with P() as p:
-  br=p.chromium.launch();c=br.new_context(viewport={'width':320,'height':780},service_workers='block');g=c.new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
+  br=p.chromium.launch();c=br.new_context(viewport={'width':320,'height':780},service_workers='block');g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
   def begin(st=None,extra={}):
     g.goto(U);g.evaluate("([s,x])=>{localStorage.clear();if(s)localStorage.setItem('biedboek-vragen',JSON.stringify(s));for(const k in x)localStorage.setItem(k,x[k])}",[st,extra]);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.click('[data-a=oordeel]')
   tel=lambda:[int(x) for x in g.locator('.tel b').all_inner_texts()]

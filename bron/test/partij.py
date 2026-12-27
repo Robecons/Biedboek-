@@ -3,6 +3,7 @@ import json,subprocess,time,random,sys
 sys.path.insert(0,'.')
 import partij as R
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8141/';random.seed(3)
 srv=subprocess.Popen(['python3','-m','http.server','8141','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 fout=[];SU='♠♥♦♣'
@@ -10,7 +11,7 @@ def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
 try:
   with P() as p:
-    b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844},service_workers='block');g=c.new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
+    b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844},service_workers='block');g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
     LEES="s=>[...document.querySelectorAll(s)].map(H=>[...H.children].map(x=>x.innerText.slice(1).replace(/[ –]/g,'').replace(/10/g,'T')))"
     KEUS="[...document.querySelectorAll('[data-a=bied]')].map(x=>x.dataset.k)"
     def begin(): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.wait_for_selector('#spelform')

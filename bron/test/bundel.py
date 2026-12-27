@@ -1,6 +1,7 @@
 # Draai vanuit de map bron, na maak.sh: controleert de oefenbundels per thema
 import json,subprocess,time,re,collections,sys
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8125/';SL='biedboek-vragen'
 srv=subprocess.Popen(['python3','-m','http.server','8125','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 B=json.load(open('bundels.json'))['bundels'];V=json.load(open('vragen.json'))
@@ -11,7 +12,7 @@ fout=[]
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
 def pagina(b,w=390,**k):
-  c=b.new_context(viewport={'width':w,'height':780},service_workers='block',**k);g=c.new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)));return g
+  c=b.new_context(viewport={'width':w,'height':780},service_workers='block',**k);g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)));return g
 def begin(g,sel='[data-a=vb]'): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(250);g.click('#tab2');g.wait_for_selector(sel)
 stand=lambda g:g.evaluate(f"JSON.parse(localStorage.getItem('{SL}')||'{{}}')")
 def ronde(g,b,goed=True):

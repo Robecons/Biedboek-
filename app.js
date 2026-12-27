@@ -312,10 +312,10 @@ function meldplek(m){const s=m[0],k=m.slice(2),S=sessie;
  if(s==='v')return['Oefenvraag',...vraagtekst(S.l[S.i],S.keus)];
  const d=S.d,t=S.na?S.na.split(' > '):[];
  return['Hele bieding met partner','Geboden: '+(toon(S.na)||'niets')+(t.length?` (${d.jij?'partner':'ik'} begon)`:''),'Volgens het biedboek: '+toon(d.l),...['Ik','Links','Partner','Rechts'].map((n,i)=>n+': '+handtekst(d.h[i])),d.kw?'Wij zijn kwetsbaar.':'Wij zijn niet kwetsbaar.','Code: '+pcode(d)]}
-const meldwaar=()=>[...meldplek(mld.k),'Gemeld vanuit: '+(window.BIEDWEB?'web-app':'Claude-versie')].filter(Boolean).join('\n');
+const meldwaar=()=>['Naam: '+bijnaam,...meldplek(mld.k),'Gemeld vanuit: '+(window.BIEDWEB?'web-app':'Claude-versie')].filter(Boolean).join('\n');
 const FORM='https://form.jotform.com/263601322679054',meldlink=()=>FORM+'?q3_textarea1='+encodeURIComponent(mld.t.trim())+'&q4_textarea2='+encodeURIComponent(meldwaar());
 const meldknop=(k,t='Klopt er iets niet?')=>mld?.k===k?'':`<button class="knop" data-a="fout" data-k="${esc(k)}">${t}</button>`;
-const meldform=k=>mld?.k!==k?'':`<form class="uit" id="mf"><b>Meld wat er niet klopt</b><label for="mt">Wat klopt er niet?</label><textarea id="mt" maxlength="600">${esc(mld.t)}</textarea><p class="dim">Er opent een formulier waarin alles al is ingevuld. Tik daar op Verstuur melding. Je melding komt na controle bij Open punten te staan, zichtbaar voor iedereen. Zet er dus geen namen in.</p><div class="act"><a class="knop vol" id="mlink" data-a="foutstuur" href="${esc(meldlink())}" target="_blank" rel="noopener">Naar het formulier</a><button type="button" class="knop" data-a="foutstop">Sluit</button></div><details><summary>Dit gaat er automatisch bij</summary><p id="mb" class="lees">${kl(meldwaar())}</p></details></form>`;
+const meldform=k=>mld?.k!==k?'':`<form class="uit" id="mf"><b>Meld wat er niet klopt</b><label for="mt">Wat klopt er niet?</label><textarea id="mt" maxlength="600">${esc(mld.t)}</textarea><p class="dim">Er opent een formulier waarin alles al is ingevuld. Tik daar op Verstuur melding. Je melding komt na controle bij Open punten te staan, zichtbaar voor iedereen, maar zonder je naam. Alleen de beheerder ziet wie iets meldt. Zet in de melding zelf ook geen namen.</p><div class="act"><a class="knop vol" id="mlink" data-a="foutstuur" href="${esc(meldlink())}" target="_blank" rel="noopener">Naar het formulier</a><button type="button" class="knop" data-a="foutstop">Sluit</button></div><details><summary>Dit gaat er automatisch bij</summary><p id="mb" class="lees">${kl(meldwaar())}</p></details></form>`;
 let MEL=[];
 const meldopen=()=>MEL.filter(m=>!m.besluit);
 const meldkaart=m=>`<article class="uit punt"><span class="lb open">Gemeld op ${dag2(m.datum)}</span><h3 style="margin-top:8px">${kl(m.waar)}</h3><p>${kl(m.tekst)}</p>${m.bij?`<details><summary>Meer gegevens</summary><p class="lees">${kl(m.bij)}</p></details>`:''}${m.besluit?`<p><b>Besluit.</b> ${kl(m.besluit)}</p>`:''}${op.has(m.k)?`<div class="act"><button class="knop" data-a="ga" data-k="${esc(m.k)}">Naar het biedverloop</button></div>`:C.some(c=>c.id===m.c)?`<div class="act"><button class="knop" data-a="conv" data-k="${esc(m.c)}">Naar het onderwerp</button></div>`:''}</article>`;
@@ -328,6 +328,11 @@ const code=(t,n)=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.c
 const tekst64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),van64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const naamnet=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,20);
 let bijnaam='',plak='',linkin='';try{bijnaam=naamnet(localStorage.getItem('biedboek-bijnaam'))}catch{}
+// Eén naam per toestel, gevraagd bij het eerste gebruik. Hij gaat mee met een melding en een gedeelde link en staat verder alleen op het toestel.
+let naamvraag=false;
+const naamscherm=()=>`<form class="uit" id="naamf"><h2 style="margin-top:0">${bijnaam?'Wijzig je naam':'Hoe heet je?'}</h2><label for="naam">Je naam</label><input id="naam" maxlength="20" autocomplete="given-name" value="${esc(bijnaam)}"><p class="dim">Je naam blijft op dit apparaat. Hij gaat alleen mee als je zelf een melding verstuurt of een link met oefeningen deelt.</p><div class="act"><button class="knop vol">${bijnaam?'Bewaar':'Verder'}</button>${bijnaam?'<button type="button" class="knop" data-a="naamstop">Annuleer</button>':''}</div></form>`;
+function naambewaar(){const n=naamnet($('naam').value);if(!n){meld('Vul eerst je naam in.');$('naam').focus();return}
+ bijnaam=n;naamvraag=false;if(sessie)sessie.link='';try{localStorage.setItem('biedboek-bijnaam',n)}catch{}teken();scrollTo(0,0)}
 const maaklink=(l,p)=>(window.BIEDWEB&&/^http/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):WEBAPP)+'#v='+['1',tekst64(p[0].naam),l.map(v=>code(vkey(v),5)).join(''),p[0].a.map(x=>code(x,2)).join(''),...p.slice(1).flatMap(x=>[tekst64(x.naam),x.a.map(y=>code(y,2)).join('')]),'e'].join('.');
 function leeslink(t){const m=String(t).match(/#v=1\.([\w-]*)\.((?:[\w-]{5})+)\.((?:[\w-]{2})+)(?:\.([\w-]*)\.((?:[\w-]{2})+))?\.e/);if(!m||!VR)return null;
  try{const ids=m[2].match(/.{5}/g),p=[[m[1],m[3]],...(m[5]?[[m[4],m[5]]]:[])].map(([n,a],i)=>({naam:naamnet(van64(n))||'Speler '+(i+1),a:a.match(/../g)}));
@@ -348,10 +353,8 @@ function vergelijk(l,p){const kaartje=(v,i)=>`<div class="uit vb">${v.kop?`<b>${
  ${A.length?`<h3>Hier boden jullie verschillend (${A.length})</h3><div class="vbs">${A.join('')}</div>`:'<p>Jullie boden overal hetzelfde.</p>'}${E.length?`<details><summary>Hier boden jullie hetzelfde (${E.length})</summary><div class="vbs">${E.join('')}</div></details>`:''}`}
 const deelbaar=S=>S.l.map((v,i)=>[v,S.a?.[i]]).filter(([v,a])=>a&&!v.eigen);
 function deelblok(S){const n=deelbaar(S).length;if(!VR||!n||n>MAXDEEL)return'';
- return `<div class="punten"><b>${S.tegen?'Stuur de vergelijking terug':'Vergelijk met je partner'}</b><p>${S.tegen?`Dan ziet ${esc(S.tegen.naam)} ook wat jij bood.`:`Je partner krijgt ${n===1?'dezelfde hand':`dezelfde ${n} handen`} en ziet pas na afloop wat jij bood.`}${n<S.l.length?' Je eigen voorbeeldhanden gaan niet mee.':''}</p><label for="bijnaam">Jouw bijnaam (staat in de link)</label><input id="bijnaam" maxlength="20" autocomplete="off" value="${esc(bijnaam)}"><div class="act"><button class="vol" data-a="deel">${S.tegen?'Stuur terug':'Deel deze handen'}</button></div>${S.link?`<label for="deellink">Of kopieer de link zelf</label><input id="deellink" readonly value="${esc(S.link)}">`:''}</div>`}
-async function deel(S){const n=naamnet(bijnaam);if(!n){meld('Vul eerst een bijnaam in.');$('bijnaam')?.focus();return}
- bijnaam=n;try{localStorage.setItem('biedboek-bijnaam',n)}catch{}
- const d=deelbaar(S),l=d.map(x=>x[0]),ik={naam:n,a:d.map(x=>x[1])};S.link=maaklink(l,S.tegen?[S.tegen,ik]:[ik]);teken();
+ return `<div class="punten"><b>${S.tegen?'Stuur de vergelijking terug':'Vergelijk met je partner'}</b><p>${S.tegen?`Dan ziet ${esc(S.tegen.naam)} ook wat jij bood.`:`Je partner krijgt ${n===1?'dezelfde hand':`dezelfde ${n} handen`} en ziet pas na afloop wat jij bood.`}${n<S.l.length?' Je eigen voorbeeldhanden gaan niet mee.':''}</p><p>In de link staat jouw naam: <b>${esc(bijnaam)}</b>. <button class="link" data-a="naam">Wijzig</button></p><div class="act"><button class="vol" data-a="deel">${S.tegen?'Stuur terug':'Deel deze handen'}</button></div>${S.link?`<label for="deellink">Of kopieer de link zelf</label><input id="deellink" readonly value="${esc(S.link)}">`:''}</div>`}
+async function deel(S){const n=bijnaam,d=deelbaar(S),l=d.map(x=>x[0]),ik={naam:n,a:d.map(x=>x[1])};S.link=maaklink(l,S.tegen?[S.tegen,ik]:[ik]);teken();
  const t=S.tegen?'Zo hebben wij geboden:':`Wat bied jij met deze ${l.length===1?'hand':l.length+' handen'}?`;
  if(window.BIEDWEB&&navigator.share)try{await navigator.share({text:t+'\n'+S.link});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t+'\n'+S.link);meld('De link is gekopieerd. Plak hem in een bericht aan je partner.')}catch{$('deellink')?.select();meld('Kopieer de link hieronder en stuur hem naar je partner.')}}
@@ -414,8 +417,9 @@ function partijscherm(S){if(S.eind)return serieklaar(S);const d=S.d,tel_=S.n>1?`
 const vlak=(r,x='',s=status(r))=>`<button class="rij" style="grid-template-columns:minmax(0,1fr)" data-a="ga" data-k="${esc(r.bod?sl(r):r.na)}"><span><b>${kl(toon(r.bod?sl(r):r.na))}</b>${x} ${s[0]!=='Afgesproken'?`<span class="lb ${s[1]}">${s[0]}</span>`:r.vs?'<span class="lb open">Open vraag</span>':''}<br>${r.pt?`<span class="pt">${kl(r.pt)}${/[\d+]$/.test(r.pt)&&gr(sl(r))!==G[2]?' pt.':''}</span> `:''}${kl(r.tekst)}</span></button>`;
 function teken(){
  const f=document.activeElement,fk=f?.dataset?.k,fa=f?.dataset?.a,fid=f?.id,sel=fid==='zoek'||fid==='mt'?f.selectionStart:0,V=vragen();
+ if(!bijnaam||naamvraag){if(!$('naamf')){$('tabs').innerHTML=$('menu').innerHTML='';app.innerHTML=naamscherm()}return}
  $('tabs').innerHTML=T.slice(0,3).map((t,i)=>`<button class="chip" id="tab${i}" data-a="tab" data-k="${i}" aria-pressed="${t===tab}">${t}</button>`).join('');
- $('menu').innerHTML=`<button class="chip" id="meer" data-a="menu" data-k="" aria-expanded="${menu}">Meer${OPo().length+V.length?` (${OPo().length+V.length})`:''}</button>${menu?`<div class="lijstje"><button id="tab3" data-a="tab" data-k="3">Open punten (${OPo().length+V.length})</button><button id="tab4" data-a="tab" data-k="4">Wijzigingen</button><a href="${PDF}" target="_blank" rel="noopener">Biedboek als pdf</a><a href="${WORD}" target="_blank" rel="noopener">Biedboek in Word</a></div>`:''}`;
+ const nop=OPo().length+V.length+meldopen().length;$('menu').innerHTML=`<button class="chip" id="meer" data-a="menu" data-k="" aria-expanded="${menu}">Meer${nop?` (${nop})`:''}</button>${menu?`<div class="lijstje"><button id="tab3" data-a="tab" data-k="3">Open punten (${nop})</button><button id="tab4" data-a="tab" data-k="4">Wijzigingen</button><a href="${PDF}" target="_blank" rel="noopener">Biedboek als pdf</a><a href="${WORD}" target="_blank" rel="noopener">Biedboek in Word</a><button data-a="naam">Naam: ${esc(bijnaam)}</button></div>`:''}`;
  let h='';
  if(tab===T[0])h=conv?convpagina(C.find(c=>c.id===conv)):convlijst();
  else if(tab===T[1])h=kies&&op.has(kies)?stand(kies):begin0();
@@ -474,6 +478,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='toon'){S.toon=true;teken()}
  else if(a==='keus'){S.keus=k;(S.a??=[])[S.i]=k;const g=[].concat(S.l[S.i].bod).includes(k);if(g)S.goed++;if(S.soort==='vb'){trainbij(S,S.l[S.i],g);vzet(S.l[S.i],g)}teken()}
  else if(a==='deel')deel(S);
+ else if(a==='naam'){naamvraag=true;teken();scrollTo(0,0);$('naam').focus()}
+ else if(a==='naamstop'){naamvraag=false;teken()}
  else if(a==='partij'){if(volgend(S)){teken();scrollTo(0,0)}}
  else if(a==='nogeens')serie(S.wat,S.n);
  else if(a==='fout'){mld={k,t:''};teken();$('mt')?.focus()}
@@ -483,9 +489,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='speelmee'){sessie={soort:'vb',k:'',i:0,goed:0,keus:'',n:10,l:S.l,a:[],tegen:S.p[0]};teken();scrollTo(0,0)}
  else if(a==='volg'){S.i++;S.keus='';if(S.k==='t:'&&S.i<S.n&&!S.l[S.i])volgtrain(S);teken()}
  else if(a==='wist'||a==='nietwist'){const o=lees(),c=S.l[S.i],n=a==='wist'?Math.min((o[c]?.n||0)+1,4):0;o[c]={n,d:dag()+[1,3,7,21,60][n]};bewaar(o);if(n)S.goed++;S.i++;S.toon=false;teken()}});
-document.addEventListener('input',e=>{if(e.target.id==='mt'){mld.t=e.target.value;$('mlink').href=meldlink()}else if(e.target.id==='bijnaam')bijnaam=e.target.value;else if(e.target.id==='plak')plak=e.target.value;else if(e.target.id==='zoek'){q=e.target.value;teken()}else if(vf&&e.target.closest('#vf')){(vf.w??={})[e.target.id]=e.target.value}else if(form){(form.v??={})[e.target.id]=e.target.value}});
+document.addEventListener('input',e=>{if(e.target.id==='mt'){mld.t=e.target.value;$('mlink').href=meldlink()}else if(e.target.id==='plak')plak=e.target.value;else if(e.target.id==='zoek'){q=e.target.value;teken()}else if(vf&&e.target.closest('#vf')){(vf.w??={})[e.target.id]=e.target.value}else if(form){(form.v??={})[e.target.id]=e.target.value}});
 document.addEventListener('change',e=>{if(e.target.id==='spelwat')spel.wat=e.target.value;else if(e.target.id==='spelaantal'&&+e.target.value)spel.n=+e.target.value});
-document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='spelform')return startspel();
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='naamf')return naambewaar();if(e.target.id==='spelform')return startspel();
  if(e.target.id==='plakf')return openlink(plak);
  if(e.target.id==='vf'){const h=[0,1,2,3].map(i=>$('v'+i).value.toUpperCase().replace(/10/g,'T').replace(/K/g,'H').replace(/Q/g,'V').replace(/J/g,'B').replace(/[\s,-]/g,'')),n=h.join('').length;
   if(h.some(s=>/[^AHVBT2-9]/.test(s)||new Set(s).size!==s.length))return meld('Gebruik A, H, V, B, 10 en 9 t/m 2, elke kaart één keer per kleur.');

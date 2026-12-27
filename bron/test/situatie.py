@@ -1,10 +1,11 @@
 # Draai vanuit de map bron: controleert dat oefenen per situatie afwisselt
 import json,subprocess,time
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 srv=subprocess.Popen(['python3','-m','http.server','8124','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 K=[(r['na']+' > ' if r['na'] else '')+r['bod'] for r in json.load(open('../biedsysteem.json')) if r['bod']]
 with P() as p:
-  b=p.chromium.launch();g=b.new_page(viewport={'width':390,'height':844},service_workers='block');g.on('pageerror',lambda e:print('ERR',e))
+  b=p.chromium.launch();g=b.new_page(viewport={'width':390,'height':844},service_workers='block');g.add_init_script(NAAM);g.on('pageerror',lambda e:print('ERR',e))
   G=lambda k:g.evaluate("k=>{const x=document.createElement('button');x.dataset.a='ga';x.dataset.k=k;document.body.append(x);x.click();x.remove()}",k)
   g.goto('http://localhost:8124/');g.wait_for_selector('.tegel');g.wait_for_timeout(400);n=met=0
   def ronde(sel):

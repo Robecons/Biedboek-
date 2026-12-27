@@ -1,6 +1,7 @@
 # Draai vanuit de map bron, na maak.sh: controleert de trainer op niveau
 import json,subprocess,time,re,sys,collections
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8147/';srv=subprocess.Popen(['python3','-m','http.server','8147','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 B=json.load(open('bundels.json'))['bundels'];OW={b['id']+'/'+o['id']:o for b in B for o in b['ow']};fout=[]
 V=json.load(open('vragen.json'));vid=lambda v:v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or []);Q={vid(v):v for l in V.values() for v in l}
@@ -12,7 +13,7 @@ for i,o in OW.items():
   c=collections.Counter(o['n']);eis(len(o['n'])==len(o['v']) and sorted(c)==[str(x+1) for x in range(len(c))] and min(c.values())>=6,('niveaus',i,c));eis(o['n']==niveaus([Q[x] for x in o['v']]),('zelfde uitkomst',i))
 try:
  with P() as p:
-  br=p.chromium.launch();g=br.new_context(viewport={'width':320,'height':780},service_workers='block').new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
+  br=p.chromium.launch();g=br.new_context(viewport={'width':320,'height':780},service_workers='block').new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
   ls=lambda k:json.loads(g.evaluate("k=>localStorage.getItem(k)||'{}'",k))
   def begin(x={}):
     g.goto(U);g.evaluate("x=>{localStorage.clear();for(const k in x)localStorage.setItem(k,JSON.stringify(x[k]))}",x);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2')
@@ -30,8 +31,11 @@ try:
       juist={v['bod'] for v in kand};i=len(uit)
       wil=goed(i);k=next((x for x in ks if (x in juist)==wil),ks[0]);b.nth(ks.index(k)).click()
       na=ls('biedboek-vragen');d=[x for x in na if voor.get(x)!=na[x]];ok=g.locator('.keus .goed').get_attribute('data-k')==k
-      eis(ok==wil,('antwoord',i,wil,S[:80]));eis(len(kand)<2 or len(juist)==1,'dubbelzinnig')
-      v=(d or [None])[0] or vid(kand[0]);n=g.locator('main p.dim').first.inner_text();lab={'Basis':1,'Gevorderd':2,'Expert':3}[re.match(r'Niveau (\w+) · ',n)[1]]
+      # een vraag zonder hand, met alleen een biedschema, is vooraf niet op te zoeken
+      eis(ok==wil or not kand,('antwoord',i,wil,S[:80]));eis(len(kand)<2 or len(juist)==1,'dubbelzinnig')
+      v=(d or [None])[0] or (vid(kand[0]) if kand else None)
+      if not v: uit.append(([],0,i));g.click('[data-a=volg]');continue
+      n=g.locator('main p.dim').first.inner_text();lab={'Basis':1,'Gevorderd':2,'Expert':3}[re.match(r'Niveau (\w+) · ',n)[1]]
       ids=[o for o,x in OW.items() if v in x['v']];eis(any(int(OW[o]['n'][OW[o]['v'].index(v)])==lab for o in ids),('niveau klopt',v,lab))
       uit.append((ids,lab,v));smal('vraag');g.click('[data-a=volg]')
     eis(len(uit)==10,('tien',len(uit)));eis(len({x[2] for x in uit})==10,'dubbele vraag');eis(all(set(a[0]).isdisjoint(b[0]) or len(a[0])+len(b[0])>2 for a,b in zip(uit,uit[1:])),'twee keer achter elkaar hetzelfde onderwerp');smal('einde');return uit
@@ -55,7 +59,7 @@ try:
   for i in range(4):
     if i: g.click('[data-a=weer]')
     r+=ronde(lambda i:True)
-  eis(all(x[1]==max(int(max(OW[o]['n'])) for o in x[0]) or len(x[0])>1 for x in r),'ervaren krijgt het hoogste niveau');eis({OW[o]['trap'] for x in r for o in x[0]}=={1,2,3},'alle trappen')
+  eis(all(len(x[0])!=1 or x[1]==int(max(OW[x[0][0]]['n'])) for x in r),'ervaren krijgt het hoogste niveau');eis({OW[o]['trap'] for x in r for o in x[0]}=={1,2,3},'alle trappen')
   # eerdere voortgang telt mee bij het begin, en fouten in een andere oefening ook
   w=OW['sa/stayman'];begin({'biedboek-vragen':{x:1 for x in w['v'][:12]},'biedboek-trainer':{'s':1,'o':{}}})
   g.click('[data-a=od][data-k="1"]');g.click('[data-a=oefc][data-k=stayman]');g.click('[data-a=vb][data-k=stayman]')
