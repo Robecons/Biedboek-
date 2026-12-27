@@ -20,7 +20,7 @@ def toestel(b,stel=True,naam=True,**k):
   if stel: c.add_init_script('window.TOEGANG_STEL='+json.dumps({'project':'demo-bied','sleutel':'x','url':FS or 'https://opslag.test'}));
   if stel and not FS: c.route('https://opslag.test/**',opslag)
   g.goto(U);return g
-def zet(g,st): g.evaluate("s=>localStorage.setItem('biedboek-vragen',JSON.stringify(s))",st)
+def zet(g,st): g.evaluate("s=>['biedboek-vragen','biedboek-gemengd'].forEach(k=>localStorage.setItem(k,JSON.stringify(s)))",st)
 def lees(g,k='biedboek-vragen'): return g.evaluate("k=>JSON.parse(localStorage.getItem(k)||'{}')",k)
 def naar(g,u): g.goto('about:blank');g.goto(u);g.wait_for_selector('.tegel');g.wait_for_timeout(700)
 def over(g,w=''):
@@ -43,7 +43,7 @@ try:
   # ieder een eigen toestel; bestaande voortgang gaat mee
   a=toestel(b);zet(a,A);naar(a,link(1));eis('#' not in a.url,'link uit de adresbalk');eis(tel(a)==[] and lees(a)==A,'voortgang blijft')
   k=toestel(b);zet(k,K);naar(k,link(2));t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('[data-a=vb]').count(),('ander',t[:200]))
-  t=over(k,'samen');eis('Jij: 3 van 12 goed' in t and 'Ruit: 9 van 10 goed' in t,('samen',t[:300]))
+  t=over(k,'samen');eis('Jij: 3 van 12 goed door elkaar' in t and 'Ruit: 9 van 10 goed' in t,('samen',t[:300]))
   eis(k.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),'smal scherm');k.screenshot(path='/tmp/samen.png')
   naar(a,U);eis('3 van 12 goed' in over(a,'ander') and 'Klaver' in a.inner_text('main'),'andersom')
   if not FS:
@@ -52,14 +52,14 @@ try:
   if not FS:
     x=toestel(b);naar(x,link(1,'x'*43));over(x,'ander');eis(tel(x)[:2]==[0,0],'andere code ziet niets')
   # tweede toestel van dezelfde persoon neemt de stand over en werkt terug
-  a2=toestel(b);naar(a2,link(1));eis(lees(a2)==A,('tweede toestel',len(lees(a2))));n=antwoord(a2,'sa/niemeijer');eis(n==10,'ronde');a2.wait_for_timeout(5200);na=lees(a2);eis(len(na)==20,'20 antwoorden');naar(a,U);eis(lees(a)==na,'terug op het eerste toestel')
+  a2=toestel(b);naar(a2,link(1));eis(lees(a2)==A,('tweede toestel',len(lees(a2))));n=antwoord(a2,'sa/niemeijer');eis(n==10,'ronde');a2.wait_for_timeout(5200);na=lees(a2);eis(len(na)==20,'20 antwoorden');naar(a,U);eis(lees(a)==na,'terug op het eerste toestel');eis(lees(a2,'biedboek-gemengd')==A==lees(a,'biedboek-gemengd'),'door elkaar gaat mee, gericht komt er niet bij')
   # twee personen op een toestel lopen niet door elkaar
   naar(a,link(2));eis(lees(a)==na and lees(a,'biedboek-vragen-2')==K,('gescheiden op een toestel',len(lees(a,'biedboek-vragen-2'))));eis('3 van 12 goed' in over(a),'oordeel tweede persoon');naar(a,link(1));eis(lees(a)==na,'terug naar de eerste')
   # geen verbinding: gewoon door oefenen, later bijwerken
   if not FS:
     weg=True;naar(k,U);t=over(k);eis('geen verbinding' in t and '3 van 12' in t,'zonder verbinding');weg=False
   # opnieuw beginnen geldt voor alle toestellen van die persoon en niet voor de ander
-  naar(a,U);over(a);a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1500);eis(lees(a)=={},'gewist');naar(a2,U);eis(lees(a2)=={},('ook tweede toestel',len(lees(a2))));naar(a,U);eis(lees(a)=={},'komt niet terug');naar(k,U);eis(lees(k)==K,'ander houdt alles');over(k,'ander');eis(tel(k)[:2]==[0,0],'ander ziet leeg')
+  naar(a,U);over(a);a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1500);eis(lees(a)=={}==lees(a,'biedboek-gemengd'),'gewist');naar(a2,U);eis(lees(a2)=={}==lees(a2,'biedboek-gemengd'),('ook tweede toestel',len(lees(a2))));naar(a,U);eis(lees(a)=={},'komt niet terug');naar(k,U);eis(lees(k)==K,'ander houdt alles');over(k,'ander');eis(tel(k)[:2]==[0,0],'ander ziet leeg')
   a.wait_for_timeout(1100);antwoord(a,'sa/minor');a.wait_for_timeout(5200);naar(a2,U);eis(len(lees(a2))==10,('na wissen weer oefenen',len(lees(a2))))
   # niveaus van de trainer lopen gelijk op beide toestellen, ook na een nieuw startniveau en na opnieuw beginnen
   tr=lambda g:lees(g,'biedboek-trainer')
@@ -68,7 +68,7 @@ try:
     if g.locator('[data-a=tstart]').count(): g.click('[data-a=tstart][data-k="2"]')
     while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
     g.wait_for_timeout(5200);return n
-  eis(train(a)==10,'trainerronde');eis(len(tr(a)['o'])>3,'standen');naar(a2,U);eis(tr(a2)==tr(a),('trainer op tweede toestel',tr(a2)));train(a2);naar(a,U);eis(tr(a)==tr(a2),'trainer terug')
+  eis(train(a)==10,'trainerronde');eis(len(tr(a)['o'])>3,'standen');naar(a2,U);eis(len(lees(a,'biedboek-gemengd'))>5 and lees(a2,'biedboek-gemengd')==lees(a,'biedboek-gemengd'),'gemengd op tweede toestel');eis(tr(a2)==tr(a),('trainer op tweede toestel',tr(a2)));train(a2);naar(a,U);eis(tr(a)==tr(a2),'trainer terug')
   naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');a.click('[data-a=tstart][data-k="3"]');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']=={},('nieuw startniveau',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
   naar(a,U);over(a);a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1500);naar(a2,U);eis(tr(a2)=={} and tr(a)=={},'trainer gewist');naar(a,U);eis(tr(a)=={},'trainer komt niet terug')
   # link plakken in de geinstalleerde app, en stoppen

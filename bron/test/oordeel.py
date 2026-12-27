@@ -9,7 +9,8 @@ def eis(ok,t):
 try:
  with P() as p:
   br=p.chromium.launch();c=br.new_context(viewport={'width':320,'height':780},service_workers='block');g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
-  def begin(st=None,extra={}):
+  def begin(st=None,extra={},mix=None):   # zonder mix is alles door elkaar geoefend
+    if st: extra={'biedboek-gemengd':st if mix is None else mix,**extra}
     g.goto(U);g.evaluate("([s,x])=>{localStorage.clear();if(s)localStorage.setItem('biedboek-vragen',JSON.stringify(s));for(const k in x)localStorage.setItem(k,x[k])}",[st,{k:v if isinstance(v,str) else json.dumps(v) for k,v in extra.items()}]);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab5')
   tel=lambda:[int(x) for x in g.locator('.tel b').all_inner_texts()]
   blok=lambda t:g.locator(f'main>h3:text-is("{t}") + .bdls .bdl')
@@ -38,6 +39,27 @@ try:
   for w in(320,360,390,1100):
     g.set_viewport_size({'width':w,'height':780});eis(g.evaluate("(()=>{const b=[...document.querySelectorAll('#tabs button')],r=b.map(x=>x.getBoundingClientRect());return b.length===4&&r.every(x=>x.top===r[0].top&&x.height>=44&&x.right<=innerWidth-15)&&b.every(x=>x.scrollWidth<=x.clientWidth)&&document.documentElement.scrollWidth<=innerWidth})()"),('menu past niet',w));g.screenshot(path=f'/tmp/beheer{w}.png')
   begin(S2,{'biedboek-trainer':{'s':1,'o':{}}});g.click('#tab2');eis('Hoe goed beheers' not in g.inner_text('main'),'van Oefenen af');g.click('[data-a=vb][data-k="t:"]');t=g.inner_text('main');g.click('#tab5');g.click('#tab5');eis(g.locator('.tel').count()==1,'Beheersing');g.click('[data-a=terugoef]');eis(g.inner_text('main')==t,'lopende oefening blijft')
+  # weging: gericht telt voor een kwart, door elkaar gaat voor, en gericht verandert dat niet
+  N=ow['sa/niemeijer']['v'];rij=lambda:g.locator('.bdl:has([data-k="b:sa/niemeijer"])').inner_text()
+  begin({x:1 for x in N[:39]},mix={});eis(tel()==[0,0,len(ow)] and '39 van 39 goed gericht' in rij() and 'Voorlopig: gaat goed' in rij(),('39 gericht',rij()))
+  begin({x:1 for x in N[:40]},mix={});eis(tel()==[0,1,len(ow)-1],('40 gericht',tel()))
+  begin({x:1 for x in N[:30]},mix={x:0 for x in N[:5]});eis(tel()==[1,0,len(ow)-1] and '0 van 5 goed door elkaar' in rij() and '25 van 25 goed gericht' in rij(),('samen geteld',rij()));g.screenshot(path='/tmp/weging.png',full_page=True)
+  L=lambda k:g.evaluate("k=>JSON.parse(localStorage.getItem(k)||'{}')",k)
+  def ronde():
+    n=0
+    while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
+    return n
+  begin();g.click('.weinig summary') if not g.locator('.weinig[open]').count() else None;g.click('[data-k="b:sa/niemeijer"]');ronde();eis(len(L('biedboek-vragen'))==10 and L('biedboek-gemengd')=={},'gericht komt niet bij door elkaar')
+  begin();g.click('main [data-a=vb][data-k=""]');ronde();eis(len(L('biedboek-gemengd'))>=8 and L('biedboek-gemengd').items()<=L('biedboek-vragen').items(),('door elkaar',len(L('biedboek-gemengd'))))
+  inb={x for o in ow.values() for x in o['v']};print('door elkaar in een onderwerp:',len(set(L('biedboek-gemengd'))&inb),'van',len(L('biedboek-gemengd')))
+  begin();g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"0\"]').click()");g.click('[data-a=vb][data-k="b:sa"]');ronde();m=L('biedboek-gemengd');eis(5<=len(m)<=10 and set(m.values())<={2,3},('thema',m))
+  begin();g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"2\"]').click()");g.click('[data-a=oefsit][data-k="1SA"]');ronde();m=L('biedboek-gemengd');eis(3<=len(m)<=10 and set(m.values())<={2,3},('biedverloop',m))
+  # twintig per thema is genoeg; een thema verandert een antwoord door elkaar niet
+  begin({x:1 for x in N[:19]},mix={x:3 for x in N[:19]});eis(tel()==[0,0,len(ow)] and '19 van 19 goed per thema of biedverloop' in rij(),('19 thema',rij()))
+  begin({x:1 for x in N[:20]},mix={x:3 for x in N[:20]});eis(tel()==[0,1,len(ow)-1],('20 thema',tel()))
+  sa={x:1 for k,o in ow.items() if k.startswith('sa/') for x in o['v']};begin(sa);g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"0\"]').click()");g.click('[data-a=vb][data-k="b:sa"]');ronde();eis(L('biedboek-gemengd')==sa,'thema laat door elkaar staan')
+  # wat alleen gericht goed ging, komt door elkaar weer aan de beurt
+  alle={x:1 for o in ow.values() for x in o['v']};ST={'biedboek-trainer':{'s':1,'o':{}}};begin(alle,ST,mix={});g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');n=ronde();eis(n==10 and len(L('biedboek-gemengd'))>=5,('trainer na gericht',n,len(L('biedboek-gemengd'))))
   # opnieuw beginnen: pas na bevestiging, en alleen de voortgang
   X={'biedboek-kaarten':'{"1SA":{"n":1,"d":1}}','biedboek-gespeeld':'{"n":3,"goed":2}','biedboek-partijen':'{"a":1}','biedboek-tussenbod':'met','biedboek-bijnaam':'Test','biedboek-keuzes':'{}'}
   begin();eis(not g.locator('[data-a=wis]').count(),'niets te wissen');begin(st,X);alles=lambda:g.evaluate('({...localStorage})');voor=alles()
