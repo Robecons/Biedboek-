@@ -30,5 +30,12 @@ try:
   g.click('[data-a=klaar]');eis(g.locator('[data-a=oordeel]').count()==1,'terug naar Oefenen')
   # de instelling voor tussenbiedingen verandert het overzicht niet
   begin(st,{'biedboek-tussenbod':'zonder'});eis(tel()==[2,1,len(ow)-3],('tussenbod',tel()));g.click('.weinig summary');g.click('[data-k="b:tussen/leb1sa"]');eis(g.locator('[data-a=keus]').count()>1,'tussenbod oefenen')
+  # opnieuw beginnen: pas na bevestiging, en alleen de voortgang
+  X={'biedboek-kaarten':'{"1SA":{"n":1,"d":1}}','biedboek-gespeeld':'{"n":3,"goed":2}','biedboek-partijen':'{"a":1}','biedboek-tussenbod':'met','biedboek-bijnaam':'Test','biedboek-keuzes':'{}'}
+  begin();eis(not g.locator('[data-a=wis]').count(),'niets te wissen');begin(st,X);alles=lambda:g.evaluate('({...localStorage})');voor=alles()
+  g.set_viewport_size({'width':320,'height':780});g.click('[data-a=wis]');eis(alles()==voor,'vraagt eerst');eis(g.evaluate("[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth"),'wisknoppen smal');g.locator('#wis').screenshot(path='/tmp/wis.png')
+  g.click('[data-a=wisnee]');eis(alles()==voor and g.locator('[data-a=wis]').count()==1,'nee bewaart alles')
+  g.click('[data-a=wis]');g.click('[data-a=wisja]');eis(alles()=={k:v for k,v in voor.items() if k in('biedboek-tussenbod','biedboek-bijnaam','biedboek-keuzes')},('gewist',alles()));eis(tel()==[0,0,len(ow)] and 'spellen' not in g.inner_text('main'),'leeg na wissen')
+  g.reload();g.wait_for_selector('.tegel');g.click('#tab2');g.click('[data-a=oordeel]');eis(tel()==[0,0,len(ow)],'leeg na herladen')
 finally: srv.kill()
 print('klaar, fouten:',len(fout));sys.exit(bool(fout))
