@@ -41,6 +41,6 @@ w=open(W+'web.js').read();assert w.count('@VERSIE@')==1;open(W+'web.js','w').wri
 open(W+'sw.js','w').write(f"// Eerst het netwerk (max. 3 seconden), anders de bewaarde versie. Zo werkt het biedboek ook zonder internet.\nconst N='biedboek-{v}',F={json.dumps(['./']+fs)};\n"+'''self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('biedboek-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- e.respondWith((async()=>{const c=await caches.open(N);const net=fetch(r,{cache:'no-cache'}).then(a=>{if(a.ok)c.put(r,a.clone());return a});net.catch(()=>{});
+ e.respondWith((async()=>{if(/\\/systeemkaart\\.(pdf|docx)$/.test(new URL(r.url).pathname)){const k=await caches.match(r.url,{cacheName:'kaart-eigen',ignoreSearch:true});if(k)return k}const c=await caches.open(N);const net=fetch(r,{cache:'no-cache'}).then(a=>{if(a.ok)c.put(r,a.clone());return a});net.catch(()=>{});
   try{return await Promise.race([net,new Promise((_,x)=>setTimeout(x,3000))])}catch{return await c.match(r,{ignoreSearch:true})||(r.mode==='navigate'&&await c.match('./'))||net}})())});
 ''')

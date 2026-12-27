@@ -49,7 +49,10 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
 - De tekst is met de hand ingekort en staat in `VAK` in `kaart.py`. Bij elk vak staat op welke biedingen het rust. `kaart.json` bewaart hoe die luidden bij de laatste controle.
 - Verandert zo'n afspraak, dan stopt `maak.sh` en noemt het vak met de oude en de nieuwe tekst. Pas het vak zo nodig aan, bevestig met `python3 kaart.py -ok` en bouw opnieuw. Bevestig nooit zonder te kijken.
 - `eigen` in `VAK`: wat alleen op de oude kaart stond en niet in het biedboek. Ook psychs, Lavinthal en verdeling later komen van die kaart.
-- De openbare kaart heeft lege regels voor de spelers. Een ingevulde kaart voor eigen gebruik: `SPELERS=lijst.txt UIT=map python3 kaart.py`. Zet lijst en kaart nooit in de repository.
+- Er is één kaart. Wie de app met een persoonlijke link heeft geopend, krijgt achter dezelfde knoppen de kaart met namen en lidnummers; anderen krijgen lege regels. Knoppen in de Claude-versie gaan naar de web-app en volgen dus de browser waarin ze opengaan.
+- De ingevulde kaart staat als `systeemkaart.pdf.slot` en `systeemkaart.docx.slot` in de hoofdmap, versleuteld met AES-GCM (sleutel: sha256 van `biedboek-kaart|<geheim>`). `toegang.js` ontsleutelt hem naar de cache `kaart-eigen`, `sw.js` geeft die voor.
+- `kaart.py` heeft het geheim en de spelerslijst nodig, uit de projectbestanden (`toegang/geheim.txt`, `systeemkaart/spelers.txt`) of via `GEHEIM` en `SPELERS`. Ontbreken ze terwijl de kaart verandert, dan stopt het bouwen. Zet ze nooit in de repository. Ook nodig: `cryptography`.
+- `test/kaartnamen.py` controleert wie welke kaart krijgt.
 - `test/kaart.py` controleert of elk aantal punten op de kaart ook in de onderliggende biedingen staat, en of er twee kanten zijn.
 
 ## Afspraken over de inhoud
