@@ -162,6 +162,7 @@ def regel(r):
       if b=='dbl':
         if t.startswith('Straf'): return x(NF,'Voor straf: partner past.',None,NAT)
         return x(R1,'Negatief doublet: openaar moet bieden.',None,K)
+      if t.startswith('Hun kleur: '): return x(R1,'Hun kleur bieden is kunstmatig: openaar moet kiezen.','Inviterend',K)
       if b=='2SA' and 'Lebensohl: ' in t: return x(R1,'',None,K,'0-11, of 12+ zonder stopper')
       if b=='2SA': return x(NF,'11-12 pt. nodigt uit; openaar past met een minimum.','Inviterend',NAT)
       if b=='3SA': return x(NF,'Om te spelen.','Eindbod',NAT)

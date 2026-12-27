@@ -31,7 +31,7 @@ for o,X in(('♥','♠'),('♥','♣'),('♥','♦'),('♠','♣'),('♠','♦')
   if lv=='1': L.append(('1SA',lambda h,geen=geen:geen(h) and 6<=h.p<=10,'6-10 pt. en geen fit. Dekking in ♠ hoeft niet.'))
   L+=[('2SA',lambda h,geen=geen,X=X:geen(h) and h.bal and h.st(X) and 11<=h.p<=12,f'11-12 pt., geen fit en dekking in {X}.'),
       ('3SA',lambda h,geen=geen,X=X:geen(h) and h.bal and h.st(X) and 13<=h.p<=15,f'13-15 pt., geen fit en dekking in {X}.')]
-  for r in [r for (n,b),r in REC.items() if n==na and re.fullmatch('[23][♣♦♥♠]',b) and b[1]!=o]:
+  for r in [r for (n,b),r in REC.items() if n==na and re.fullmatch('[23][♣♦♥♠]',b) and b[1] not in(o,X)]:
     s=r['bod'][1];a,b=(8,11) if r['pt']=='8-11' else (10,15);assert r['pt'] in('8-11','10+'),r
     L.append((r['bod'],lambda h,s=s,o=o,u=u,a=a,b=b,los5=los5:h.n(o)<3 and los5(h)==[s] and h.n(s)==5 and (not u or s==u or h.n(u)<4) and a<=h.p<=b,f'5 krt. {s} en {r["pt"]} pt., geen fit in {o}.'))
   # met fit de gewone antwoorden; 3♠ na (2♥) is anders omschreven, dus daar geen steunvragen
@@ -149,6 +149,16 @@ def sazonder():
     w=lambda h,X=X:f'6-10 pt., geen fit en geen vierkaart hoog om te bieden: 1SA. '+(f'Je hebt geen dekking in {X}, maar dat hoeft ook niet.' if h.nost(X) else f'Dekking in {X} hoeft niet.')
     P[na]=(lambda h,oud=oud,f=f:oud(h) or f(h),tuple(rs)+(('1SA',lambda h,f=f,X=X:f(h) and h.nost(X),w),('1SA',lambda h,f=f,X=X:f(h) and not h.nost(X),w)));NIEUW.append(na);doel[na]=('1SA',)
   return maaklijst(8,doel)
+# hun kleur bieden: 11-12 pt. met precies 3 krt. steun voor 1♥/1♠. Na 1♠ - (2♥) overlapt dat met 3♠ (8-11 pt.), dus daar geen vragen
+def huncue():
+  global NIEUW
+  random.seed(20261229);NIEUW=[];doel={}
+  for o,X in(('♥','♠'),('♥','♣'),('♥','♦'),('♠','♣'),('♠','♦')):
+    na=f'1{o} > ({"1" if X=="♠" else "2"}{X})';b=f'{"2" if X=="♠" else "3"}{X}';oud,rs=P[na][0],P[na][1];an=[s for s in '♣♦♥♠' if s not in(o,X)]
+    f=lambda h,o=o,X=X,an=an:h.n(o)==3 and 11<=h.p<=12 and h.n(X)<=4 and all(h.n(s)<(4 if s in '♥♠' else 5) for s in an)
+    P[na]=(lambda h,oud=oud,f=f:oud(h) or f(h),tuple(rs)+((b,f,f'3 krt. {o} en 11-12 pt.: hun kleur bieden is de uitnodiging. 3{o} zou zwak zijn, 0-5 pt.'),))
+    CV[na]={b:'major'};NIEUW.append(na);doel[na]=(b,)
+  return maaklijst(6,doel)
 # RKC met een tussenbod: DOPI en ROPI. Alleen handen met 0, 1, 3 of 4 keycards; daarboven gelden de gewone stappen
 def dopi():
   L=[];seen=set();doel=['dbl','pas','rdbl','pas']*5
@@ -162,5 +172,5 @@ def dopi():
   return L
 if __name__=='__main__':
   U=json.load(open('vragen.json'));U.pop('_tb',None);sl=lambda q:q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or []);had={sl(q) for l in U.values() for q in l}
-  U['_tb']=[q for q in maaklijst()+dopi()+steunlaag()+sazonder() if sl(q) not in had]
+  U['_tb']=[q for q in maaklijst()+dopi()+steunlaag()+sazonder()+huncue() if sl(q) not in had]
   json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'))
