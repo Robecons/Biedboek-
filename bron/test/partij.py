@@ -18,14 +18,15 @@ try:
     klik=lambda k:g.evaluate("k=>[...document.querySelectorAll('[data-a=bied]')].find(x=>x.dataset.k===k).click()",k)
     def start(wat,n): g.select_option('#spelwat',wat);g.fill('#spelaantal',str(n));g.click('#spelform button')
     begin();W=g.evaluate("[...document.querySelectorAll('#spelwat option')].map(x=>x.value)");print(W)
-    eis(W[0]=='' and {'t:sa','t:laag','t:hoog','t:zonderfit','t:twee','c:stayman','c:inverted','c:relay'}<=set(W),'keuzes');eis(not {'t:tussen','c:negatief','c:checkback2'}&set(W),'geen onderwerp met tegenbod')
+    eis(W[0]=='' and {'t:sa','t:laag','t:hoog','t:zonderfit','t:twee','c:stayman','c:inverted','c:relay'}<=set(W),'keuzes');eis({'w','z','t:tegen1','t:tegenbijz','c:landy','c:infodbl','c:raptor','c:zwak2'}<=set(W),'keuzes als zij openen');eis(not {'t:tussen','c:negatief','c:checkback2','c:tweekleuren','c:tegenmulti'}&set(W),'geen onderwerp zonder vervolg')
     import re
     plek=json.loads(re.search(r'const plek=(.*?),stop=',open('regels.js').read())[1])
-    lijnen=set();handen=set();stil=0
+    lijnen=set();handen=set();stil=0;zijn=[]
     def gang():   # het biedverloop op het scherm, zoals de speler het ziet
       s=g.locator('.schema').first
       if not s.count(): return []
-      return [x.split(' ',1)[1] for x in s.get_attribute('aria-label').split(': ',1)[1].split(', ') if x.split(' ')[0].lower() in('jij','partner')]
+      l=[x.split(' ',1) for x in s.get_attribute('aria-label').split(': ',1)[1].split(', ')]
+      return ([f'({l[0][1]})'] if l[0][0] in('Links','Rechts') else [])+[b for w,b in l if w in('Jij','Partner')]
     def speel(goed,wat,nr,n):
       global stil
       t=g.inner_text('main');eis(n==1 or f'Spel {nr} van {n}' in t,('teller',nr,n));h=R.Hd(g.evaluate(LEES,'.hand:not(.klein)')[0]);kw=int('Jullie zijn kwetsbaar' in t)
@@ -33,31 +34,34 @@ try:
       while g.locator('[data-a=bied]').count():
         na=' > '.join(gang());w=R.bod(na,h,kw);keus=g.evaluate(KEUS)
         if goed: eis(w and w[0] in keus,('geen boekbod',na,h.h));k=w[0]
-        else: k=random.choice([x for x in keus if x=='pas' or (na+' > ' if na else '')+x in R.SYS] or ['pas'])
+        else: k=random.choice([x for x in keus if x=='pas' or (na+' > ' if na else '')+x in R.SYS or R.afs((na+' > ' if na else '')+x) in R.SYS] or ['pas'])
         klik(k)
       t=g.inner_text('main');eis('undefined' not in t and 'null' not in t,('tekst',na));H=g.evaluate(LEES,'.tafel .hand');eis(len(H)==4,'vier handen')
       eis(g.evaluate('document.documentElement.scrollWidth')<=390,'breed');eis(sorted(k+s for x in H for s,y in zip(SU,x) for k in y)==sorted(k+s for s in SU for k in R.RK),'52 kaarten')
-      T,L_,Z=R.Hd(H[0]),R.Hd(H[1]),R.Hd(H[2]);eis(R.stil(L_) and R.stil(Z),'tegenstanders passen terecht')
-      na=' > '.join(gang());p_=na.split(' > ');st=[' > '.join(p_[:i+1]) for i in range(len(p_))];handen.add(str(H))
+      T,L_,Z=R.Hd(H[0]),R.Hd(H[1]),R.Hd(H[2]);na=' > '.join(gang());z=na.split(' > ')[0] if na[:1]=='(' else '';zijn.append(z)
+      if z: op,mt=(Z,L_) if g.locator('.schema').first.get_attribute('aria-label').split(': ',1)[1].startswith('Rechts') else (L_,Z);eis(R.OPENT[z](op) and R.zstil(mt,z),('hun handen',na))
+      else: eis(R.stil(L_) and R.stil(Z),'tegenstanders passen terecht')
+      eis(wat!='w' or not z,'wij openen');eis(wat!='z' or z,'zij openen');p_=na.split(' > ');st=[' > '.join(p_[:i+1]) for i in range(len(p_))];handen.add(str(H))
       if goed:
         # partner bood zelf ook volgens de regels
         jij=int(next(x for x in g.locator('.schema').first.get_attribute('aria-label').split(': ',1)[1].split(', ') if x.split(' ')[0].lower() in('jij','partner')).lower().startswith('partner'))   # wie begon
-        if R.lijn([T,h] if jij else [h,T],kw)!=na: jij=None
+        if R.lijn([T,h] if jij else [h,T],kw,None,z)!=na: jij=None
         half='Hier stopt het biedboek' in t
         if half: stil+=1;eis('Tot hier ging alles volgens het biedboek' in t,('half',na))
         else:
           eis(jij is not None and 'De hele bieding ging volgens het biedboek' in t,('lijn',na))
-          t_=[x for x in p_ if x!='pas'];wie=[x[1:] for x in p_].index(t_[-1][1:])%2==jij;eis(f"Het contract is {t_[-1]}, gespeeld door {'jou' if wie else 'partner'}" in t,('leider',na))
+          q_=p_[1:] if z else p_;t_=[x for x in q_ if x not in('pas','dbl')];wie=[x[1:] for x in q_].index(t_[-1][1:])%2==jij;eis(f"Het contract is {t_[-1]}, gespeeld door {'jou' if wie else 'partner'}" in t,('leider',na))
         lijnen.add(na)
-        if wat: eis(any(wat in('t:'+x[0],'c:'+x[2]) for k in st for x in plek.get(k,[])),('hoort niet bij',wat,na))
+        if wat not in('','w','z'): eis(any(wat in('t:'+x[0],'c:'+x[2]) for k in st for x in plek.get(k,[])),('hoort niet bij',wat,na))
       return na
     def serie(goed,wat,n):
       r=[]
       for i in range(n): r.append(speel(goed,wat,i+1,n));g.click('[data-a=partij]')
       t=g.inner_text('main');eis(g.locator('.stapje').count()==n and f'van de {n} ' in t,('uitslag',wat));goed and eis(f'{n} van de {n}' in t,('alles goed',wat,t[:60]));return r
     start('',40);r=serie(True,'',40);print('willekeurig:',len(set(r)),'verschillend van 40')
-    g.click('[data-a=nogeens]');serie(False,'',40);g.click('[data-a=klaar]')
+    eis(4<=sum(map(bool,zijn))<=26,('verdeling wij en zij',sum(map(bool,zijn))));g.click('[data-a=nogeens]');serie(False,'',40);g.click('[data-a=klaar]')
     for w in W[1:]: start(w,5);r=serie(True,w,5);print(w,r[:3]);g.click('[data-a=klaar]')
+    start('z',30);r=serie(True,'z',30);print('zij openen:',len(set(r)),'verschillend van 30',r[:8]);g.click('[data-a=nogeens]');serie(False,'z',30);g.click('[data-a=klaar]')
     start('t:hoog',25);serie(False,'t:hoog',25);g.click('[data-a=klaar]')
     print(len(handen),'spellen gespeeld,',len(lijnen),'verschillende goede biedingen, waarvan',stil,'keer gestopt waar het biedboek ophoudt')
     eis('spellen gespeeld' in g.inner_text('main') and g.input_value('#spelwat')=='t:hoog' and g.input_value('#spelaantal')=='25','keuze en voortgang bewaard')
@@ -68,7 +72,7 @@ try:
     g.click('[data-a=klaar]')
     # een gewijzigde afspraak komt niet meer voor
     g.context.route('**/keuzes.json',lambda r:r.fulfill(json={'docs':{'bids/x':{'k':'1SA','na':'','bod':'1SA','pt':'15-17','tekst':'Anders.','groep':'Wij openen','op':1}}}));begin()
-    start('',30)
+    start('w',30)
     for _ in range(30):
       while g.locator('[data-a=bied]').count(): klik('pas')
       eis(not gang()[0].startswith('1SA'),'1SA is gewijzigd en doet niet mee');g.click('[data-a=partij]')

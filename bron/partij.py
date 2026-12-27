@@ -4,6 +4,7 @@ import json,random,re,sys
 import bank
 from besloten import openen as openen_,vlak12,derde   # vult de regels in bank.py aan met wat later is besloten
 from keuzes import stelsel
+from zij import ZQ,ALIAS,OPENT,zstil
 from bank import P,REC,ANY,O,SU,RK,DECK,Hd,openhand,opening,owhy,no4,z2
 assert bank.NAKIJK is False;bank.NAKIJK=True   # openen met een 7 krt. en herwaarderen na 2♦ - 2♠ zoals besloten
 random.seed(20261226);derde()
@@ -63,6 +64,12 @@ for na,(pre,rs,ex) in Q.items():
   v,_,b=na.rpartition(' > ')
   assert na in SYS or any(r[0]==b for r in Q[v][1]),na
   for r in rs: assert r[0]=='pas' or r[0] in KIND.get(na,[]) or '3♣ > 3♦ > ' in na,(na,r[0])   # na Niemeijer kiest openaar de manche
+# ---------- zij openen, wij bieden tussen (zij.py). afs: de sleutel van de afspraak bij een echt bod
+Q.update(ZQ);afs=lambda k:ALIAS.get(k,k)
+for k in ALIAS: assert afs(k) in SYS,k
+for k,r in SYS.items():
+  if k[0]=='(' and not r['bod'][0]=='(' and BOD.match(r['bod']): KIND.setdefault(r['na'],[]).append(r['bod'])
+for na in ZQ: assert na in SYS or na in ALIAS or any(r[0]==na.rpartition(' > ')[2] for r in Q[na.rpartition(' > ')[0]][1]),na
 # ---------- het bod van het biedboek, of None als er geen (eenduidige) afspraak is
 vast=lambda r:not(r.get('vraag') or r.get('voorstel') or (r.get('vs') or {}).get('pt'))
 def bod(na,h,kw):
@@ -71,7 +78,7 @@ def bod(na,h,kw):
   if not e or not e[0](h) or openhand(na,h): return None
   g=[r for r in e[1] if r[1](h)]
   if len({r[0] for r in g})!=1: return None
-  k=na+' > '+g[0][0]
+  k=afs(na+' > '+g[0][0])
   if k in SYS and not vast(SYS[k]): return None
   w=g[0][2];w=w(h) if callable(w) else w
   return g[0][0],(w+' '+e[2](h).replace('Neem aan: na','Na') if e[2] else w)
@@ -82,17 +89,17 @@ def hand(c):
   return Hd([''.join(sorted(x,key=RK.index)) for x in h])
 # Tegenstanders krijgen handen waarmee passen geloofwaardig is
 stil=lambda h:h.p<=11 and not h.r20 and max(h.l)<=(5 if h.p>=6 else 6) and not(h.p>=9 and max(h.S,h.H)>=5)
-def lijn(H,kw,langs=None):   # langs: verzamelt elk bod dat voorkomt, ook als de bieding later vastloopt
-  na=''
+def lijn(H,kw,langs=None,start=''):   # langs: verzamelt elk bod dat voorkomt, ook als de bieding later vastloopt. start: de opening van de tegenpartij
+  na=start
   for i in range(14):
     r=bod(na,H[i%2],kw)
-    if not r or not na and r[0]=='pas': return None
+    if not r or na==start and r[0]=='pas': return None
     na=(na+' > ' if na else '')+r[0]
     if langs is not None: langs.add(na)
     if r[0]=='pas': return na
 # Zelfde code als code() in app.js. De app deelt geen spel met een afspraak die sinds het bouwen is veranderd.
 def merk(k):
-  r=SYS.get(k)
+  r=SYS.get(afs(k))
   if not r: return ''
   x=2166136261
   for c in f"{r['pt']}|{r['tekst']}|{r.get('verd') or ''}": x=((x^ord(c))*16777619)&0xffffffff
@@ -105,7 +112,15 @@ def proef(n):   # willekeurige spellen: hoe vaak opent onze kant, en hoe vaak ka
     c=random.sample(DECK,26);H=[hand(c[:13]),hand(c[13:])];b=bod('',H[0],0);open_+=bool(b and b[0]!='pas');l=lijn(H,0,langs)
     if l: L[l]=L.get(l,0)+1
   return L,open_,langs
+def proefzij(n):   # hetzelfde als zij openen, met evenveel spellen per opening
+  L={};langs=set()
+  for z in OPENT:
+    for _ in range(n//len(OPENT)):
+      c=random.sample(DECK,26);l=lijn([hand(c[:13]),hand(c[13:])],0,langs,z)
+      if l: L[l]=L.get(l,0)+1
+  return L,langs
 if __name__=='__main__':
   n=next((int(a) for a in sys.argv[1:] if a.isdigit()),60000);L,o,_=proef(n)
   print(f'{n} willekeurige spellen: onze kant opent {o} keer, het biedboek maakt {sum(L.values())} biedingen af, {len(L)} verschillende')
-  if '-v' in sys.argv: print('\n'.join(f'{k} {l}' for l,k in sorted(L.items(),key=lambda x:-x[1])))
+  Z,_=proefzij(n);print(f'zij openen, {n} spellen: het biedboek maakt {sum(Z.values())} biedingen af, {len(Z)} verschillende')
+  if '-v' in sys.argv: print('\n'.join(f'{k} {l}' for l,k in sorted([*L.items(),*Z.items()],key=lambda x:-x[1])))
