@@ -22,7 +22,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
 
 ## Twee versies
 
@@ -66,7 +66,7 @@ Bij elke wijziging in de afspraken gaan de pdf en het Word-bestand mee: `sh maak
 
 ## Vergelijken via een link
 
-Na een serie handen kan iemand een link delen. Alles zit achter het hekje van die link: bijnaam, handen en antwoorden. Er wordt niets online bewaard.
+Na een serie handen kan iemand een link delen. Alles zit achter het hekje van die link: naam, handen en antwoorden. Er wordt niets online bewaard.
 
 - Een hand wordt herkend aan `vkey`, een antwoord aan de tekst van de keuze. Verandert een vraag in `bank.py`, dan valt die hand weg uit oude links; de app meldt dat.
 - Links gaan altijd naar de web-app, ook vanuit de Claude-versie, omdat claude.ai geen gegevens achter het hekje doorgeeft. Een link plakken kan in beide versies.
@@ -81,6 +81,12 @@ Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag 
 - Voor alleen een nieuwe melding hoef je niet opnieuw te bouwen: pas `meldingen.json` aan.
 - `Code` in een melding: bij een oefenvraag `code(vkey(v),5)`, bij een hele bieding `pcode(d)`. Met de eerste vind je de vraag terug in `vragen.json`. Een spel is ter plekke gedeeld en staat nergens; daarom staan alle handen in de melding.
 
+## Naam van de gebruiker
+
+De app vraagt bij het eerste gebruik één keer een naam (`naamscherm` in `app.js`) en bewaart die op het toestel als `biedboek-bijnaam`. Wijzigen kan via Meer. Er is één naam: gebruik deze ook voor nieuwe onderdelen.
+
+- De naam gaat alleen mee in een melding (regel `Naam:`) en in een gedeelde link. Zet hem nooit in `meldingen.json`, de repo of een pull request; noem de melder alleen aan de beheerder.
+
 ## Wie mag wijzigen
 
 - Bewerkknoppen (Bewerk, Neem over, Draai terug, eigen voorbeelden) staan alleen in de Claude-versie, voor wie daar mag bewerken: `mag` in `app.js`, via `canEdit()`. De databaseregels voor `bids` en `voorbeelden` (schrijven vanaf `admin`) houden anderen ook echt tegen.
@@ -93,7 +99,7 @@ Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op h
 
 - Per onderwerp uit `bundels.json` telt van elke vraag het laatste antwoord. Vanaf 10 beantwoorde vragen volgt een oordeel: vanaf 80% gaat het goed, daaronder vraagt het aandacht (`GENOEG` en `GOEDDEEL` in `app.js`).
 - De vragen die in geen bundel zitten, tellen niet mee. De instelling voor tussenbiedingen verandert het overzicht niet.
-- "Opnieuw beginnen" onder het overzicht wist na bevestiging de oefenvoortgang op het toestel (`VOORTGANG` in `app.js`). Afspraken, eigen keuzes, bijnaam en instellingen blijven staan. Komt er een nieuwe opslag voor voortgang bij, zet die dan ook in dat lijstje.
+- "Opnieuw beginnen" onder het overzicht wist na bevestiging de oefenvoortgang op het toestel (`VOORTGANG` in `app.js`). Afspraken, eigen keuzes, naam en instellingen blijven staan. Komt er een nieuwe opslag voor voortgang bij, zet die dan ook in dat lijstje.
 - `test/oordeel.py` controleert dit.
 
 ## Met of zonder tussenbiedingen

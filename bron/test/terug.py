@@ -1,6 +1,7 @@
 # Draai vanuit de map bron, na maak.sh: van de uitleg terug naar dezelfde oefenvraag, in elke oefenvorm
 import subprocess,time
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8127/'
 srv=subprocess.Popen(['python3','-m','http.server','8127','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 KNOP='[data-a=terugoef]'
@@ -8,7 +9,7 @@ try:
  with P() as p:
   b=p.chromium.launch();E=[];tel={}
   def speler(u=U):
-    g=b.new_context(viewport={'width':320,'height':640},service_workers='block').new_page();g.on('pageerror',lambda e:E.append(str(e)));g.goto(u);g.wait_for_selector('.tegel, main h2');g.wait_for_timeout(500);return g
+    g=b.new_context(viewport={'width':320,'height':640},service_workers='block').new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:E.append(str(e)));g.goto(u);g.wait_for_selector('.tegel, main h2');g.wait_for_timeout(500);return g
   def klik(g,a,k): g.evaluate("([a,k])=>{const x=document.createElement('button');x.dataset.a=a;x.dataset.k=k;document.body.append(x);x.click();x.remove()}",[a,k])
   M=lambda g:g.inner_text('main');Y=lambda g:g.evaluate('scrollY')
   def heen_en_weer(g,link,naam,dwaal=False):
@@ -32,7 +33,7 @@ try:
   for k,naam in(('','door elkaar'),('stayman','conventie'),('uitkomst','uitkomen'),('b:sa','thema sa'),('b:laag','thema laag'),('b:slem','thema slem')):
     klik(g,'vb',k);assert ronde(g,naam)==10
     if k=='': 
-      g.fill('#bijnaam','A');g.click('[data-a=deel]');g.wait_for_selector('#deellink');link=g.input_value('#deellink')
+      g.click('[data-a=deel]');g.wait_for_selector('#deellink');link=g.input_value('#deellink')
     g.click('[data-a=klaar]');assert not g.locator(KNOP).count()
   # situatie vanuit het biedverloop: na de uitleg brengt Stoppen je nog steeds naar dat biedverloop
   klik(g,'ga','1SA');g.locator('[data-a=oefsit]').first.click();g.locator('[data-a=keus]').first.click();t=M(g)
@@ -44,7 +45,7 @@ try:
   # gedeelde serie, uitslag en vergelijking
   h=speler(link);h.click('[data-a=speelmee]');assert ronde(h,'gedeelde serie')==10
   d=h.locator('details');d.count() and d.first.locator('summary').click();heen_en_weer(h,h.locator('main [data-a=conv]').last,'vergelijking na afloop')
-  h.fill('#bijnaam','B');h.click('[data-a=deel]');h.wait_for_function("document.querySelector('#deellink')");l2=h.input_value('#deellink')
+  h.click('[data-a=deel]');h.wait_for_function("document.querySelector('#deellink')");l2=h.input_value('#deellink')
   i=speler(l2);x=i.locator('details summary');x.count() and x.first.click();heen_en_weer(i,i.locator('main [data-a=conv]').last,'ontvangen vergelijking')
   assert not E,E;print('goed, aantal keer heen en terug:',tel)
 finally: srv.kill()

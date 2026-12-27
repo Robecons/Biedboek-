@@ -1,13 +1,14 @@
 # Draai vanuit de map bron, met: python3 -m http.server 8123 &
 import json
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 MOCK='''(()=>{const m=new Map(),L={};const fire=()=>Object.entries(L).forEach(([c,f])=>f({docs:[...m].filter(([k])=>k.startsWith(c+'/')).map(([k,d])=>({id:k.split('/')[1],data:()=>d}))}));
 window.claude={use:async()=>({doc:p=>({set:async d=>{m.set(p,JSON.parse(JSON.stringify(d)));fire()},delete:async()=>{m.delete(p);fire()}}),collection:c=>({onSnapshot:f=>{L[c]=f;fire()}})})}})()'''
 O=json.load(open('open.json'));B=json.load(open('biedsysteem.json'));K={(r['na']+' > ' if r['na'] else '')+r['bod']:r for r in B if r['bod']}
 live=[{'id':k.split('/')[1],'data':v} for k,v in json.load(open('../keuzes.json'))['docs'].items()]
 print('eigen keuzes',len(live))
 with P() as p:
-  b=p.chromium.launch();g=b.new_page(viewport={'width':390,'height':844});g.on('pageerror',lambda e:print('ERR',e));g.add_init_script(MOCK+";window.LIVE="+json.dumps([(x['id'],x['data']) for x in live]))
+  b=p.chromium.launch();g=b.new_page(viewport={'width':390,'height':844});g.add_init_script(NAAM);g.on('pageerror',lambda e:print('ERR',e));g.add_init_script(MOCK+";window.LIVE="+json.dumps([(x['id'],x['data']) for x in live]))
   G=lambda k:g.evaluate("k=>{const x=document.createElement('button');x.dataset.a='ga';x.dataset.k=k;document.body.append(x);x.click();x.remove()}",k)
   W=lambda n:(g.evaluate('document.documentElement.scrollWidth')>390) and print('BREED',n)
   g.goto('http://localhost:8123/');g.wait_for_selector('.tegel');g.wait_for_timeout(300)
