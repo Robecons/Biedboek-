@@ -50,7 +50,7 @@ try:
     while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
     return n
   begin();g.click('.weinig summary') if not g.locator('.weinig[open]').count() else None;g.click('[data-k="b:sa/niemeijer"]');ronde();eis(len(L('biedboek-vragen'))==10 and L('biedboek-gemengd')=={},'gericht komt niet bij door elkaar')
-  begin();g.click('main [data-a=vb][data-k=""]');ronde();eis(len(L('biedboek-gemengd'))>=8 and L('biedboek-gemengd').items()<=L('biedboek-vragen').items(),('door elkaar',len(L('biedboek-gemengd'))))
+  begin();eis(not g.locator('main [data-a=vb][data-k=""]').count(),'door elkaar staat alleen bij Oefenen');g.click('#tab2');g.click('main [data-a=vb][data-k=""]');ronde();eis(len(L('biedboek-gemengd'))>=8 and L('biedboek-gemengd').items()<=L('biedboek-vragen').items(),('door elkaar',len(L('biedboek-gemengd'))))
   inb={x for o in ow.values() for x in o['v']};print('door elkaar in een onderwerp:',len(set(L('biedboek-gemengd'))&inb),'van',len(L('biedboek-gemengd')))
   begin();g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"0\"]').click()");g.click('[data-a=vb][data-k="b:sa"]');ronde();m=L('biedboek-gemengd');eis(5<=len(m)<=10 and set(m.values())<={2,3},('thema',m))
   begin();g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"2\"]').click()");g.click('[data-a=oefsit][data-k="1SA"]');ronde();m=L('biedboek-gemengd');eis(3<=len(m)<=10 and set(m.values())<={2,3},('biedverloop',m))
