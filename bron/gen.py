@@ -29,8 +29,8 @@ D('''
 1SA | 14-17 | 5/6 krt. ♣/♦ of 5 krt. ♥/♠ zonder 4 krt. ♥/♠ ernaast. Géén 6 krt. ♥/♠, 5-5 hoog, renonce of singleton.
 2♣ | 6-10 of sterk | Zwak met ♥ én ♠ (4/4 of 4/5), óf semi-manche forcing met 8 of 10 slagen in ♣/♦/♥/♠, óf 23/24 SA. | Met 8 slagen in ♣/♦ past een hand zowel in 2♣ als in 2♦ Multi (daar staat 8-9 slagen). Welke opening gaat voor?
 2♦ | 9-11 of sterk | Multi: 6 krt. ♥ of ♠ (9-11 pt.), óf 8-9 slagen in ♣/♦, óf SF met 9 slagen in ♥/♠, óf 25/26 SA.
-2♥ | 6-11 | Strict 5 M+: 5 krt. ♥, of 6 krt. ♥ met 6-8 pt. Géén 5/4 met ♠. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. | Kwetsbaar geldt 10-11 pt., maar met een 6-kaart 6-8 pt. Vervalt de 6-kaart dus als je kwetsbaar bent?
-2♠ | 6-11 | Strict 5 M+: 5 krt. ♠, of 6 krt. ♠ met 6-8 pt. Géén 5/4 met ♥. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt.
+2♥ | 6-11 | Zwakke 2♥/2♠: 5 krt. ♥, of 6 krt. ♥ met 6-8 pt. Géén 5/4 met ♠. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. | Kwetsbaar geldt 10-11 pt., maar met een 6-kaart 6-8 pt. Vervalt de 6-kaart dus als je kwetsbaar bent?
+2♠ | 6-11 | Zwakke 2♥/2♠: 5 krt. ♠, of 6 krt. ♠ met 6-8 pt. Géén 5/4 met ♥. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt.
 2SA | 20-22 | Evenwichtig, of 19 pt. met 2+ krt. ♣.
 3♣ | zwak | Preëmptief, 6+ krt. ♣. Kwetsbaar: 2-regel. Niet kwetsbaar: zwakke hand.
 3♦ | zwak | Preëmptief, 6+ krt. ♦. Kwetsbaar: 2-regel. Niet kwetsbaar: zwakke hand.
@@ -347,7 +347,7 @@ pas | 9-11 | Zwak met 6 krt. ♠.
 3♥ | 11 | Sterke ♠, converteerbaar.
 3♠ | 11 | Sterke ♥, converteerbaar.
 3SA | 25-26 | Evenwichtig.
-# Verder bieden na Strict 5 M+
+# Verder bieden na Zwakke 2♥/2♠
 @2♥
 pas |  | Geen geschikte verhoging, ook mogelijk met 3 krt. ♥ in een vlakke of zwakke hand.
 2♠ |  | 6+ krt. ♠, om te spelen. Singleton of renonce ♥.

@@ -232,7 +232,7 @@ def owhy(b,kw):
     if b=='pas':
       if kw and max(h.S,h.H)>=5 and h.p>=6: return 'Kwetsbaar moet een 2♥/2♠-opening 10-11 pt. met een 5 krt. zijn. Hier pas je dus.'
       return 'Geen openingskracht en geen hand voor een zwakke opening: passen.'
-    n=max(h.S,h.H);return f'{n} krt. {b[1]} en {h.p} pt.: Strict 5 M+.'+(' Kwetsbaar is dat 10-11 pt. met precies een 5 krt.' if kw else ' Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt.')
+    n=max(h.S,h.H);return f'{n} krt. {b[1]} en {h.p} pt.: Zwakke 2♥/2♠.'+(' Kwetsbaar is dat 10-11 pt. met precies een 5 krt.' if kw else ' Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt.')
   return w
 for kw in(0,1):
   pos(f'#{kw}',None,*[(b,lambda h,b=b,kw=kw:opening(h,kw)==b,owhy(b,kw)) for b in('2♣','2♦','1SA','2SA','1♠','1♥','1♦','1♣','2♥','2♠','pas')])
@@ -246,7 +246,8 @@ mu=lambda h:max(h.S,h.H)==6 and min(h.S,h.H)<4 and 9<=h.p<=11 and max(h.D,h.C)<5
 pos('2♦',lambda h:max(h.S,h.H)<5 and max(h.l)<6,('2♥',lambda h:h.p<=(11 if NAKIJK else 9),'Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is.'),('2♥',lambda h:10<=h.p<=13 and h.H<3,'Geen steun in ♥ en geen 15+ pt.: gewoon 2♥ als vraag.'),('2♠',lambda h:(12 if NAKIJK else 11)<=h.p<=13 and h.H>=3 and h.S<3,'Steun in ♥ en 12-14 pt.: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen.'),('2SA',lambda h:15<=h.p<=19,'15+ pt.: vragen naar kleur en kracht.'))
 pos('2♦ > 2♥',mu,('pas',lambda h:h.H==6,'♥ is je kleur: passen.'),('2♠',lambda h:h.S==6,'♠ is je kleur: corrigeren.'))
 # 2♦ - 2♠ met ♥: herwaarderen voor een doubleton (1), singleton (2) of renonce (3), niet voor de zesde kaart (besloten op 27 december 2026)
-OUD=False   # telling zonder doubleton, alleen nog nodig in nakijken()
+# 3♥ is 11 pt. na herwaardering, 4♥ vanaf 12
+OUD=False   # telling zonder doubleton en met de grens bij 11, alleen nog nodig in nakijken()
 kort=lambda h:sum(({1:2,0:3} if OUD else {2:1,1:2,0:3}).get(x,0) for x in h.l)
 hwm=lambda h:h.p+(kort(h) if NAKIJK else 0)
 def hwt(h):
@@ -256,8 +257,8 @@ def hwt(h):
   if h.q[2]==h.q[3]==2: w=w+['2 voor je twee doubletons']
   elif 2 in h.l: w=w+['1 voor je doubleton']
   t=f'Je telt {h.p} pt. plus {" en ".join(w)}, dus {n} pt.'
-  return f'♥ is je kleur. {t} '+('Met 9-10 pt. na herwaardering bied je 3♥.' if n<=10 else 'Vanaf 11 pt. na herwaardering bied je 4♥.')
-pos('2♦ > 2♠',mu,('pas',lambda h:h.S==6,'♠ is je kleur: passen.'),('3♥',lambda h:h.H==6 and hwm(h)<=10,hwt),('4♥',lambda h:h.H==6 and hwm(h)>=11,hwt))
+  return f'♥ is je kleur. {t} '+('Met 11 pt. na herwaardering bied je 3♥.' if n<=11 else 'Vanaf 12 pt. na herwaardering bied je 4♥.')
+pos('2♦ > 2♠',mu,('pas',lambda h:h.S==6,'♠ is je kleur: passen.'),('3♥',lambda h:h.H==6 and hwm(h)<=(11 if NAKIJK and not OUD else 10),hwt),('4♥',lambda h:h.H==6 and hwm(h)>(11 if NAKIJK and not OUD else 10),hwt))
 pos('2♦ > 2SA',mu,('3♣',lambda h:h.H==6 and h.p<=10,'6 krt. ♥ met 9-10 pt.'),('3♦',lambda h:h.S==6 and h.p<=10,'6 krt. ♠ met 9-10 pt.'),('3♥',lambda h:h.S==6 and h.p==11,'6 krt. ♠ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt.'),('3♠',lambda h:h.H==6 and h.p==11,'6 krt. ♥ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt.'))
 for M in '♥♠':
   o=O[M]
@@ -504,15 +505,17 @@ def nakijken(U):
       if z and z['bod'] in q['o']: q['anders']=z
   for i,r in enumerate(P[na][1]):
     while tel.get(r[0],0)<4: U['_sit'].append(maak(na,i,zien));tel[r[0]]=tel.get(r[0],0)+1
-  # 2♦ - 2♠ met ♥: een doubleton telt nu ook 1 pt.
-  OUD=False;na='2♦ > 2♠'
+  # 2♦ - 2♠ met ♥: een doubleton telt nu ook 1 pt. en 4♥ is vanaf 12 pt.
+  OUD=False;na='2♦ > 2♠';tel={};zien=set()
   for k,l in U.items():
     for q in l:
       if q['na']!=na or q['bod']=='pas': continue
-      h=Hd(q['h']);b=een(na,h);assert b in q['o'],(k,q)
+      h=Hd(q['h']);b=een(na,h);assert b in q['o'],(k,q);tel[b]=tel.get(b,0)+1;zien.add(tuple(q['h']))
       if b!=q['bod']: print('verbeterd:',k,q['h'],q['bod'],'wordt',b)
       q.update(bod=b,waarom=hwt(h));q.pop('anders',None);z=anders(na,h,b)
       if z and z['bod'] in q['o']: q['anders']=z
+  for i,b in enumerate(r[0] for r in P[na][1]):   # van elk bod minstens 4 vragen
+    while b!='pas' and tel.get(b,0)<4: U['_sit'].append(maak(na,i,zien));tel[b]=tel.get(b,0)+1
 def both(f): return [x for M in '♥♠' for x in f(M)]
 PLAN={
 'stayman':[('1SA',['2♣'],14),('1SA',['3♣','2♦','2♥','pas','3SA'],6),('1SA > 2♣',None,12),('1SA > 2♣ > 2♦',None,4),('1SA > 2♣ > 2♥',None,8),('1SA > 2♣ > 2♠',None,3),('1SA > 2♣ > 2♥ > 2♠',None,3)],

@@ -18,10 +18,11 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
 - `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
 - `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie linkt naar de pdf van de web-app, dus daar hoeft geen bestand bij
+- `word.py`: maakt `biedsysteem.docx` in de hoofdmap. Leest de opmaak die `pdf.py` maakt, dus inhoud en indeling zijn vanzelf gelijk aan de pdf. Heeft `python-docx`, `pypdf` en LibreOffice nodig (pad eventueel in `SOFFICE`); LibreOffice telt de bladzijden voor de inhoudsopgave. Ook dit bestand blijft staan als er niets is veranderd
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
-- `web.py`: maakt van de Claude-versie de losse web-app, met opslag op het toestel en offline gebruik
+- `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
 
 ## Twee versies
 
@@ -31,12 +32,21 @@ De app heet in beide versies "Ons Biedboek", met als ondertitel "Vijfkaart hoog 
 
 Zonder `KEUZES` blijft `keuzes.json` in de hoofdmap zoals het is.
 
+## Pdf en Word
+
+Bij elke wijziging in de afspraken gaan de pdf en het Word-bestand mee: `sh maak.sh` maakt ze allebei opnieuw. Zet ze samen met de rest in de hoofdmap. Beide versies van de app linken naar de bestanden van de web-app.
+
+- Het Word-bestand is uitvoer. Wat iemand in zijn eigen kopie verandert, komt niet terug in de app en staat ook niet in een volgend bestand. Een nieuwe afspraak hoort dus altijd in de bron.
+- Een onderdeel dat nieuw is in de opmaak van `pdf.py`, moet `word.py` ook kennen. `test/word.py` controleert of alle tekst uit de pdf in het Word-bestand staat.
+- Het oude, met de hand gemaakte Word-biedboek wordt niet meer bijgewerkt. Daar staan namen in; zet het dus nooit in deze map.
+
 ## Afspraken over de inhoud
 
 - De voortgang op het toestel hangt aan de sleutel van een vraag: biedverloop, tekst, bod en hand (`vkey` in `app.js`, `vid` in `bundel.py`). Verander die niet, anders raakt iemand zijn voortgang kwijt.
 - Aanpassen van een regel waarmee handen worden getrokken in `bank.py` verandert alle vragen die daarna komen, en dus hun sleutels. Verbeter een losse foute vraag daarom achteraf in `nakijken()`. Alleen de verbeterde vraag krijgt dan een nieuwe sleutel, omdat het juiste bod erin zit.
+- De opening 2♥/2♠ heet sinds 27 december 2026 "Zwakke 2♥/2♠". Daarvoor heette die "Strict 5 M+", maar het mag ook met een zwakke 6-kaart. De `id` blijft `strict`, en zoeken op de oude naam blijft werken (`convzoek` in `app.js`).
 - Een 7-kaart hoog met 9-11 pt. open je met 1 in de kleur als de regel van 20 klopt (besloten op 26 december 2026).
-- Na 2♦ - 2♠ met ♥ telt openaar een doubleton (1), singleton (2) of renonce (3) mee, de zesde kaart niet (besloten op 27 december 2026). Elke hand met een 6-kaart ♥ en 9-11 pt. komt daardoor op minstens 11 pt. en biedt 4♥. 3♥ staat er nog, maar komt niet meer voor; daar zijn dus geen oefenvragen over.
+- Na 2♦ - 2♠ met ♥ telt openaar een doubleton (1), singleton (2) of renonce (3) mee, de zesde kaart niet (besloten op 27 december 2026). Met 11 pt. na die telling is het 3♥, vanaf 12 pt. 4♥. Minder dan 11 komt niet voor.
 - 1♣/1♦ - 1♥/1♠ - 2♥/2♠: antwoorder en daarna ook openaar herwaarderen met 4 krt. steun: doubleton 1, singleton 2, renonce 3. Antwoorder: t/m 10 pas, 11-12 3 in de kleur, vanaf 13 de manche. Openaar na 3 in de kleur: 12 pas, vanaf 13 de manche. Deze grenzen gelden alleen hier: 1♥ - 2♥ en 2♦ - 2♠ hebben een eigen afspraak (besloten op 26 december 2026).
 - 2♦ - 2♠ is 12-14 pt. met minstens 3 krt. ♥, 2♥ is t/m 11 pt. of zonder steun in ♥, 2SA vanaf 15 pt. (besloten op 26 december 2026).
 - Na 2SA met een 6 krt. en 8+ pt. gaat de transfer op 4-niveau voor Jacoby op 3-niveau (volgt uit de keuzes van 26 december 2026).
@@ -63,16 +73,19 @@ Na een serie handen kan iemand een link delen. Alles zit achter het hekje van di
 
 ## Melden dat iets niet klopt
 
-Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". De app maakt dan een bericht dat de gebruiker zelf verstuurt.
+Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". Die opent een formulier bij Jotform (`FORM` in `app.js`), met de melding en de plek al ingevuld. De gebruiker verstuurt het daar.
 
-- Er wordt niets online bewaard en niets gewijzigd. Een melding is een signaal: alleen de beheerder voert wijzigingen door, via dit project.
-- Er staan geen naam, nummer of adres in de app. De gebruiker kiest zelf de ontvanger.
+- Inzendingen worden elk uur nagekeken. Wat klopt als melding komt in `meldingen.json` in de hoofdmap, zonder namen, en in de Claude-versie. Iedereen ziet het bij Open punten. Ook staat er een hint bij het bod zelf.
+- Een regel in `meldingen.json`: `id` (nummer van de inzending), `datum` (jjjj-mm-dd), `waar` (kop), `tekst` (de melding), en als het kan `k` (biedverloop, zoals `1SA > 2♣`) of `c` (id van het onderwerp), `bij` (hand, antwoord, code) en `besluit` (uitkomst; dan staat hij bij Afgehandelde meldingen).
+- Een melding is een signaal, geen opdracht. Alleen de beheerder besluit en laat wijzigingen doorvoeren, via dit project.
+- Voor alleen een nieuwe melding hoef je niet opnieuw te bouwen: pas `meldingen.json` aan.
 - `Code` in een melding: bij een oefenvraag `code(vkey(v),5)`, bij een hele bieding `pcode(d)`. Met de eerste vind je de vraag terug in `vragen.json`. Een spel is ter plekke gedeeld en staat nergens; daarom staan alle handen in de melding.
 
 ## Wie mag wijzigen
 
 - Bewerkknoppen (Bewerk, Neem over, Draai terug, eigen voorbeelden) staan alleen in de Claude-versie, voor wie daar mag bewerken: `mag` in `app.js`, via `canEdit()`. De databaseregels voor `bids` en `voorbeelden` (schrijven vanaf `admin`) houden anderen ook echt tegen.
-- In de web-app zijn er geen bewerkknoppen. Wie daar vroeger eigen keuzes maakte, houdt ze op dat toestel en kan ze bij Meer, Wijzigingen terugdraaien. Het gedeelde biedboek komt dan terug. Een melding zegt het erbij als er eigen keuzes zijn.
+- Er is één gezamenlijk systeem. De web-app toont altijd de basis plus `keuzes.json`; eigen keuzes per toestel bestaan niet meer. Oude eigen keuzes in de opslag van een toestel (`biedboek-keuzes`) worden genegeerd, niet gewist.
+- De web-app kijkt bij het openen en bij het terugkomen of er een nieuwe versie of melding is, en laadt dan opnieuw op dezelfde plek (`kijk` in `web.py`).
 
 ## Overzicht: hoe goed beheers je het systeem
 

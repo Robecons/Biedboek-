@@ -38,7 +38,7 @@
     "Na 2SA gaat met een 6 krt. en 8+ pt. de transfer op 4-niveau altijd voor 3♦ of 3♥.",
     "2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.",
     "2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.",
-    "2♦ - 2♠ met ♥: 3♥ met 9-10 pt., 4♥ vanaf 11 pt., na herwaardering. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.; de zesde kaart telt niet mee. Met 9-11 pt. kom je zo altijd op 4♥."
+    "2♦ - 2♠ met ♥: 3♥ met 11 pt., 4♥ vanaf 12 pt., na herwaardering. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.; de zesde kaart telt niet mee."
    ]
   },
   {
@@ -82,13 +82,13 @@
   },
   {
    "k": "2♥",
-   "was": "6-11 pt. Strict 5 M+: 5 krt. ♥, of 6 krt. ♥ met 6-8 pt. Géén 5/4 met ♠. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
-   "nu": "6-11 pt. Strict 5 M+, géén 5/4 met ♠.\n• Niet kwetsbaar: 5 krt. ♥ met 6-11 pt., of 6 krt. ♥ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♥ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
+   "was": "6-11 pt. Zwakke 2♥/2♠: 5 krt. ♥, of 6 krt. ♥ met 6-8 pt. Géén 5/4 met ♠. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
+   "nu": "6-11 pt. Zwakke 2♥/2♠, géén 5/4 met ♠.\n• Niet kwetsbaar: 5 krt. ♥ met 6-11 pt., of 6 krt. ♥ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♥ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
   },
   {
    "k": "2♠",
-   "was": "6-11 pt. Strict 5 M+: 5 krt. ♠, of 6 krt. ♠ met 6-8 pt. Géén 5/4 met ♥. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
-   "nu": "6-11 pt. Strict 5 M+, géén 5/4 met ♥.\n• Niet kwetsbaar: 5 krt. ♠ met 6-11 pt., of 6 krt. ♠ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♠ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
+   "was": "6-11 pt. Zwakke 2♥/2♠: 5 krt. ♠, of 6 krt. ♠ met 6-8 pt. Géén 5/4 met ♥. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
+   "nu": "6-11 pt. Zwakke 2♥/2♠, géén 5/4 met ♥.\n• Niet kwetsbaar: 5 krt. ♠ met 6-11 pt., of 6 krt. ♠ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♠ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
   },
   {
    "k": "1♣ > 1♥ > #",
@@ -323,7 +323,7 @@
   {
    "k": "2♦ > 2♠ > 3♥",
    "was": "9-11 pt. Zwak met 6 krt. ♥.",
-   "nu": "9-10 pt. Minimum met 6 krt. ♥, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee. Met 6 krt. ♥ en 9-11 pt. kom je zo altijd op minstens 11 pt., dus dit bod komt niet meer voor."
+   "nu": "11 pt. Minimum met 6 krt. ♥, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee."
   },
   {
    "k": "2♥ > 2SA > 4♥",
@@ -938,7 +938,7 @@
   {
    "k": "2♦ > 2♠ > 4♥",
    "was": "",
-   "nu": "11+ pt. De manche met 6 krt. ♥, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee."
+   "nu": "12+ pt. De manche met 6 krt. ♥, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee."
   },
   {
    "k": "1♥ > (1♠) > 4♥",
