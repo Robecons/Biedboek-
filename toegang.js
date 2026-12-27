@@ -12,7 +12,7 @@ let T=leesl(),app=null,klok=0,bezig=null,ander={},stand='',vers=0;
 const eerste=()=>{try{return +localStorage.getItem(SL+'-eerste')||0}catch{return 0}};
 const neem=t=>{const m=String(t).match(RX);if(!m)return false;
  try{const namen=[m[3],m[4]].map(x=>dec.decode(van64(x)).replace(/\s+/g,' ').trim().slice(0,20));if(namen.some(x=>!x))return false;
-  if(!eerste())localStorage.setItem(SL+'-eerste',m[1]);localStorage.setItem(SL,JSON.stringify({ik:+m[1],geheim:m[2],namen}));return true}catch{return false}};
+  if(!eerste())localStorage.setItem(SL+'-eerste',m[1]);localStorage.setItem(SL,JSON.stringify({ik:+m[1],geheim:m[2],namen,nieuw:1}));return true}catch{return false}};
 const uitlink=()=>{if(!location.hash.startsWith('#ik='))return false;const ok=neem(location.hash);try{history.replaceState(null,'',location.pathname+location.search)}catch{}return ok};
 if(uitlink())T=leesl();
 addEventListener('hashchange',()=>{if(uitlink())location.reload()});
@@ -27,8 +27,9 @@ const stuur=async d=>{const{id,aes}=await sleutels,iv=crypto.getRandomValues(new
 // w is het moment waarop iemand opnieuw begon: alles van daarvoor vervalt, ook op zijn andere toestellen.
 const tk=()=>sleutel('biedboek-tijd'),tijden=()=>{try{return JSON.parse(localStorage.getItem(tk()))||{}}catch{return{}}},zettijd=o=>{try{localStorage.setItem(tk(),JSON.stringify(o))}catch{}};
 const sleutel=k=>T&&eerste()&&T.ik!==eerste()?k+'-'+T.ik:k;
-// De naam uit de link vult de naam van de gebruiker in als die nog leeg is. Zo vraagt de app er geen tweede keer om.
-if(T)try{const k=sleutel('biedboek-bijnaam');if(!localStorage.getItem(k))localStorage.setItem(k,T.namen[T.ik-1])}catch{}
+// Een persoonlijke link zet de naam uit de link op het toestel. Daarna mag je hem wijzigen, maar nooit in die van je partner.
+const zelfdenaam=(a,b)=>String(a||'').trim().toLowerCase()===String(b||'').trim().toLowerCase();
+if(T)try{const k=sleutel('biedboek-bijnaam'),n=localStorage.getItem(k),[ik,p]=[T.namen[T.ik-1],T.namen[2-T.ik]];if(T.nieuw||!n||zelfdenaam(n,p)&&!zelfdenaam(ik,p))localStorage.setItem(k,ik);if(T.nieuw){delete T.nieuw;localStorage.setItem(SL,JSON.stringify(T))}}catch{}
 const tijd=()=>Math.floor(Date.now()/1e3);
 const nieuwst=(a,b)=>!b||a&&a[1]>=b[1]?a:b;
 const wk=()=>sleutel('biedboek-gewist'),gewist=()=>{try{return +localStorage.getItem(wk())||0}catch{return 0}};
@@ -51,7 +52,7 @@ async function gelijk(){
  app.klaar()}
 const nu=()=>{clearTimeout(klok);klok=0;return bezig??=gelijk().finally(()=>{bezig=null})};
 const straks=ms=>{clearTimeout(klok);klok=setTimeout(()=>bezig?straks(2000):nu(),ms)};
-window.TOEGANG={sleutel,neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,stand:()=>stand,
+window.TOEGANG={sleutel,vanpartner:n=>!!T&&zelfdenaam(n,T.namen[2-T.ik]),neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,stand:()=>stand,
  start(a){if(!T)return;app=a;nu();document.addEventListener('visibilitychange',()=>{if(document.hidden?klok:Date.now()-vers>6e4)nu()});addEventListener('online',()=>nu())},
  antwoord(k){if(!T)return;const t=tijden();t[k]=tijd();zettijd(t);straks(4000)},
  ververs(){if(T&&app&&Date.now()-vers>1e4)nu()},
