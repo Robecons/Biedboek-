@@ -35,6 +35,7 @@ Zonder `KEUZES` blijft `keuzes.json` in de hoofdmap zoals het is.
 
 - De voortgang op het toestel hangt aan de sleutel van een vraag: biedverloop, tekst, bod en hand (`vkey` in `app.js`, `vid` in `bundel.py`). Verander die niet, anders raakt iemand zijn voortgang kwijt.
 - Aanpassen van een regel waarmee handen worden getrokken in `bank.py` verandert alle vragen die daarna komen, en dus hun sleutels. Verbeter een losse foute vraag daarom achteraf in `nakijken()`. Alleen de verbeterde vraag krijgt dan een nieuwe sleutel, omdat het juiste bod erin zit.
+- De opening 2♥/2♠ heet sinds 27 december 2026 "Zwakke 2♥/2♠". Daarvoor heette die "Strict 5 M+", maar het mag ook met een zwakke 6-kaart. De `id` blijft `strict`, en zoeken op de oude naam blijft werken (`convzoek` in `app.js`).
 - Een 7-kaart hoog met 9-11 pt. open je met 1 in de kleur als de regel van 20 klopt (besloten op 26 december 2026).
 - Na 2♦ - 2♠ met ♥ telt openaar een doubleton (1), singleton (2) of renonce (3) mee, de zesde kaart niet (besloten op 27 december 2026). Met 11 pt. na die telling is het 3♥, vanaf 12 pt. 4♥. Minder dan 11 komt niet voor.
 - 1♣/1♦ - 1♥/1♠ - 2♥/2♠: antwoorder en daarna ook openaar herwaarderen met 4 krt. steun: doubleton 1, singleton 2, renonce 3. Antwoorder: t/m 10 pas, 11-12 3 in de kleur, vanaf 13 de manche. Openaar na 3 in de kleur: 12 pas, vanaf 13 de manche. Deze grenzen gelden alleen hier: 1♥ - 2♥ en 2♦ - 2♠ hebben een eigen afspraak (besloten op 26 december 2026).

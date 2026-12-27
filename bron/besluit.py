@@ -55,7 +55,7 @@ def besluit(rows):
   nieuw('1♥ > 1♠','3♠','15-17','Steun: 4 krt. ♠.');nieuw('1♥ > 1♠','4♠','18-19','Steun: 4 krt. ♠.')
   # openingen
   for M,o in ('♥♠','♠♥'):
-    z('','2'+M,'6-11',f'Strict 5 M+, géén 5/4 met {o}.\n• Niet kwetsbaar: 5 krt. {M} met 6-11 pt., of 6 krt. {M} met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. {M} met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. {M} en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.')
+    z('','2'+M,'6-11',f'Zwakke 2♥/2♠, géén 5/4 met {o}.\n• Niet kwetsbaar: 5 krt. {M} met 6-11 pt., of 6 krt. {M} met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. {M} met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. {M} en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.')
   r=g('','2♣'); r.pop('vraag'); 
   z('','2♦',None,'Multi: 6 krt. ♥ of ♠ (9-11 pt.), óf 9 slagen in ♣/♦, óf SF met 9 slagen in ♥/♠, óf 25/26 SA.')
   for m in '♣♦': z('2♦ > 2♥','3'+m,None,f'9 slagen in {m}.')

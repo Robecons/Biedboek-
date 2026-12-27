@@ -6,7 +6,7 @@ srv=subprocess.Popen(['python3','-m','http.server','8125','-d','..'],stdout=-3,s
 B=json.load(open('bundels.json'))['bundels'];V=json.load(open('vragen.json'))
 vid=lambda v:v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or [])
 Q={vid(v):v for l in V.values() for v in l}
-VERRAAD=re.compile(r'stayman|jacoby|transfer|niemeijer|walsh|inverted|trial|relay|checkback|vierde kleur|lebensohl|negatief|support|raptor|informatiedoublet|tweekleuren|landy|muiderberg|strict|rkc|blackwood|controle|azen|conventie',re.I)
+VERRAAD=re.compile(r'stayman|jacoby|transfer|niemeijer|walsh|inverted|trial|relay|checkback|vierde kleur|lebensohl|negatief|support|raptor|informatiedoublet|tweekleuren|landy|muiderberg|strict|zwakke 2♥/2♠|rkc|blackwood|controle|azen|conventie',re.I)
 fout=[]
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)

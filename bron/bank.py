@@ -232,7 +232,7 @@ def owhy(b,kw):
     if b=='pas':
       if kw and max(h.S,h.H)>=5 and h.p>=6: return 'Kwetsbaar moet een 2♥/2♠-opening 10-11 pt. met een 5 krt. zijn. Hier pas je dus.'
       return 'Geen openingskracht en geen hand voor een zwakke opening: passen.'
-    n=max(h.S,h.H);return f'{n} krt. {b[1]} en {h.p} pt.: Strict 5 M+.'+(' Kwetsbaar is dat 10-11 pt. met precies een 5 krt.' if kw else ' Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt.')
+    n=max(h.S,h.H);return f'{n} krt. {b[1]} en {h.p} pt.: Zwakke 2♥/2♠.'+(' Kwetsbaar is dat 10-11 pt. met precies een 5 krt.' if kw else ' Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt.')
   return w
 for kw in(0,1):
   pos(f'#{kw}',None,*[(b,lambda h,b=b,kw=kw:opening(h,kw)==b,owhy(b,kw)) for b in('2♣','2♦','1SA','2SA','1♠','1♥','1♦','1♣','2♥','2♠','pas')])

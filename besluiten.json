@@ -82,13 +82,13 @@
   },
   {
    "k": "2♥",
-   "was": "6-11 pt. Strict 5 M+: 5 krt. ♥, of 6 krt. ♥ met 6-8 pt. Géén 5/4 met ♠. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
-   "nu": "6-11 pt. Strict 5 M+, géén 5/4 met ♠.\n• Niet kwetsbaar: 5 krt. ♥ met 6-11 pt., of 6 krt. ♥ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♥ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
+   "was": "6-11 pt. Zwakke 2♥/2♠: 5 krt. ♥, of 6 krt. ♥ met 6-8 pt. Géén 5/4 met ♠. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
+   "nu": "6-11 pt. Zwakke 2♥/2♠, géén 5/4 met ♠.\n• Niet kwetsbaar: 5 krt. ♥ met 6-11 pt., of 6 krt. ♥ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♥ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
   },
   {
    "k": "2♠",
-   "was": "6-11 pt. Strict 5 M+: 5 krt. ♠, of 6 krt. ♠ met 6-8 pt. Géén 5/4 met ♥. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
-   "nu": "6-11 pt. Strict 5 M+, géén 5/4 met ♥.\n• Niet kwetsbaar: 5 krt. ♠ met 6-11 pt., of 6 krt. ♠ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♠ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
+   "was": "6-11 pt. Zwakke 2♥/2♠: 5 krt. ♠, of 6 krt. ♠ met 6-8 pt. Géén 5/4 met ♥. Niet kwetsbaar 6-11, kwetsbaar 10-11 pt. Met 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.",
+   "nu": "6-11 pt. Zwakke 2♥/2♠, géén 5/4 met ♥.\n• Niet kwetsbaar: 5 krt. ♠ met 6-11 pt., of 6 krt. ♠ met 6-8 pt.\n• Kwetsbaar: altijd 5 krt. ♠ met 10-11 pt. Met een zwakke 6 krt. pas je.\nMet 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣."
   },
   {
    "k": "1♣ > 1♥ > #",

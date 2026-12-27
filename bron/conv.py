@@ -102,7 +102,7 @@ c('multi',G,'2♦ Multi','Zwakke zeskaart hoog, of een sterke hand.','Openaar he
  ('2♦','A74 85 HV93 B762','2♥',10,'3244','Geen 3 krt. ♥ en minder dan 15 pt.: vraag welke hoge kleur het is.'),
  ('2♦','84 HV5 AB93 V1062'.replace('10','T'),'2♠',12,'2344','12 pt. met 3 krt. ♥: 2♠. Heeft partner ♥, dan is de manche kansrijk.'),
  ('2♦ > 2♥','HVT963 85 A74 92','2♠',9,'6232','Jij bent openaar: je kleur is ♠, dus je corrigeert.')])
-c('strict',G,'Strict 5 M+','2♥ of 2♠ met een vijfkaart en weinig punten.','Een preëmptieve opening met een 5-kaart hoog. Niet kwetsbaar mag het ook met een 6-kaart en 6-8 pt.; kwetsbaar is het altijd een 5-kaart met 10-11 pt. Verhogen is ook preëmptief. Alleen 2SA is een sterke vraag.',
+c('strict',G,'Zwakke 2♥/2♠','2♥ of 2♠ met weinig punten en meestal een vijfkaart.','Een preëmptieve opening met een 5-kaart hoog. Niet kwetsbaar mag het ook met een 6-kaart en 6-8 pt.; kwetsbaar is het altijd een 5-kaart met 10-11 pt. Verhogen is ook preëmptief. Alleen 2SA is een sterke vraag.',
  [' :: 2♥ 2♠','2♥','2♥ > 2SA'],[
  ('','V4 HB975 T863 72','2♥',6,'2542','Niet kwetsbaar: 5 krt. ♥ en 6-11 pt.'),
  ('2♥','A4 H83 AV95 HV92','2SA',18,'2344','15+ pt.: vraag naar kracht en verdeling.'),
