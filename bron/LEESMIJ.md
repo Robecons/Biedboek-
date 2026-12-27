@@ -19,9 +19,9 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
 - `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie linkt naar de pdf van de web-app, dus daar hoeft geen bestand bij
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
-- `web.py`: maakt van de Claude-versie de losse web-app, met opslag op het toestel en offline gebruik
+- `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
 
 ## Twee versies
 
@@ -74,7 +74,8 @@ Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag 
 ## Wie mag wijzigen
 
 - Bewerkknoppen (Bewerk, Neem over, Draai terug, eigen voorbeelden) staan alleen in de Claude-versie, voor wie daar mag bewerken: `mag` in `app.js`, via `canEdit()`. De databaseregels voor `bids` en `voorbeelden` (schrijven vanaf `admin`) houden anderen ook echt tegen.
-- In de web-app zijn er geen bewerkknoppen. Wie daar vroeger eigen keuzes maakte, houdt ze op dat toestel en kan ze bij Meer, Wijzigingen terugdraaien. Het gedeelde biedboek komt dan terug. Een melding zegt het erbij als er eigen keuzes zijn.
+- Er is één gezamenlijk systeem. De web-app toont altijd de basis plus `keuzes.json`; eigen keuzes per toestel bestaan niet meer. Oude eigen keuzes in de opslag van een toestel (`biedboek-keuzes`) worden genegeerd, niet gewist.
+- De web-app kijkt bij het openen en bij het terugkomen of er een nieuwe versie of melding is, en laadt dan opnieuw op dezelfde plek (`kijk` in `web.py`).
 
 ## Overzicht: hoe goed beheers je het systeem
 

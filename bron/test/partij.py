@@ -66,7 +66,7 @@ try:
     h=g.evaluate(LEES,'.hand');g.click('#tab0');g.click('[data-a=terugoef]');eis(g.evaluate(LEES,'.hand')==h,'terug naar dezelfde bieding')
     g.click('[data-a=klaar]')
     # een gewijzigde afspraak komt niet meer voor
-    g.evaluate("""()=>localStorage.setItem('biedboek-keuzes',JSON.stringify({'bids/x':{k:'1SA',na:'',bod:'1SA',pt:'15-17',tekst:'Anders.',groep:'Wij openen',op:Date.now()}}))""");begin()
+    g.context.route('**/keuzes.json',lambda r:r.fulfill(json={'docs':{'bids/x':{'k':'1SA','na':'','bod':'1SA','pt':'15-17','tekst':'Anders.','groep':'Wij openen','op':1}}}));begin()
     start('',30)
     for _ in range(30):
       while g.locator('[data-a=bied]').count(): klik('pas')

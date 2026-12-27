@@ -1,8 +1,6 @@
 import json,re,shutil,hashlib,os,glob
 W='../'  # de app staat in de hoofdmap
 src=open('app.js').read()
-x="+BHTML()+HIST}";assert src.count(x)==1
-src=src.replace(x,"+BHTML()+HIST;h=(window.BIEDWEB?.blok()||'')+h}")
 src=src.replace('Opslaan is niet gelukt. Alleen wie dit biedboek mag bewerken, kan voorstellen overnemen.','Opslaan is niet gelukt. Misschien blokkeert je browser de opslag, bijvoorbeeld in een privévenster.').replace('Opslaan is niet gelukt. Controleer of je bewerkrechten en verbinding hebt.','Opslaan is niet gelukt. Misschien blokkeert je browser de opslag, bijvoorbeeld in een privévenster.').replace('De gedeelde wijzigingen konden niet laden.','De keuzes konden niet laden.')
 x="PDF=WEBAPP+'biedsysteem.pdf'";assert src.count(x)==1
 src=src.replace(x,"PDF='biedsysteem.pdf'")
@@ -18,36 +16,27 @@ for f in 'biedsysteem conventies besluiten open vragen bundels'.split(): shutil.
 shutil.copy('regels.js',W)
 shutil.copy(W+'meldingen.json','.')  # staat in de hoofdmap, net als keuzes.json; de kopie is voor de Claude-versie
 json.dump({'name':'Ons Biedboek','short_name':'Ons Biedboek','description':'Vijfkaart hoog met Multi','lang':'nl','start_url':'./','scope':'./','display':'standalone','background_color':'#ffffff','theme_color':'#123f7a','icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/icon-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(W+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
-open(W+'web.js','w').write('''// Opslag voor de losse web-app. Gedeelde keuzes staan in keuzes.json. Nieuwe eigen keuzes maken kan hier niet meer; die van vroeger blijven op het toestel tot iemand ze terugdraait.
+open(W+'web.js','w').write('''// De losse web-app toont het gedeelde biedboek: basis plus de keuzes uit keuzes.json. Zelf kiezen kan hier niet, zodat iedereen hetzelfde ziet.
 {
-const SL='biedboek-keuzes';let basis={},eigen={};const L={};
-try{eigen=JSON.parse(localStorage.getItem(SL))||{}}catch{}
-const alles=()=>Object.fromEntries(Object.entries({...basis,...eigen}).filter(([,v])=>v));
-const vuur=()=>{const a=Object.entries(alles());for(const[c,f]of Object.entries(L))f({docs:a.filter(([k])=>k.startsWith(c+'/')).map(([k,d])=>({id:k.slice(c.length+1),data:()=>d}))})};
-const bewaar=n=>{localStorage.setItem(SL,JSON.stringify(n));eigen=n;vuur()};
-const klaar=fetch('keuzes.json').then(r=>r.ok?r.json():{}).then(d=>{basis=d.docs||{}}).catch(()=>{});
-const db={doc:p=>({set:async d=>bewaar({...eigen,[p]:JSON.parse(JSON.stringify(d))}),delete:async()=>{const n={...eigen};delete n[p];bewaar(n)}}),collection:c=>({onSnapshot:f=>{L[c]=f;vuur()}})};
-window.claude={use:async n=>{await klaar;return n==='db'?db:null}};
-const zeg=t=>{const m=document.getElementById('meld');m.textContent=t;setTimeout(()=>{if(m.textContent===t)m.textContent=''},6000)};
-const goed=d=>d&&d.soort==='biedboek-keuzes'&&d.docs&&typeof d.docs==='object'&&Object.entries(d.docs).every(([k,v])=>/^(bids|voorbeelden)\\/[\\w.-]+$/.test(k)&&v&&typeof v==='object'&&!Array.isArray(v));
-window.BIEDWEB={eigen:p=>p?!!eigen[p]:Object.keys(eigen).length>0,blok:()=>!Object.keys(eigen).length?'':`<h2>Eigen keuzes op dit toestel</h2><p>Op dit toestel staan nog keuzes die je zelf hebt gemaakt. Alleen jij ziet ze. Je kunt ze hieronder een voor een terugdraaien, of in één keer teruggaan naar het gedeelde biedboek.</p><div class="act"><button class="knop vol" data-w="stuur">Stuur mijn keuzes</button><button class="knop" data-w="lees">Lees keuzes in</button><button class="knop" data-w="wis">Terug naar de gedeelde keuzes</button></div><input type="file" id="wfile" accept=".json,application/json" hidden>`};
-document.addEventListener('click',async e=>{const b=e.target.closest('[data-w]');if(!b)return;const w=b.dataset.w;
- if(w==='stuur'){const f=new File([JSON.stringify({soort:'biedboek-keuzes',docs:alles()},null,1)],'keuzes.json',{type:'application/json'});
-  if(navigator.canShare?.({files:[f]})&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({files:[f],title:'Keuzes biedboek'});return}catch(x){if(x.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download='keuzes.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);zeg('Het bestand keuzes.json is gedownload.')}
- else if(w==='lees')document.getElementById('wfile').click();
- else if(w==='wis'){if(!b.dataset.zeker){b.dataset.zeker=1;b.textContent='Zeker? Je eigen keuzes verdwijnen';return}try{bewaar({});zeg('Je ziet weer de gedeelde keuzes.')}catch{zeg('Dit is niet gelukt.')}}});
-document.addEventListener('change',async e=>{if(e.target.id!=='wfile'||!e.target.files[0])return;let d;try{d=JSON.parse(await e.target.files[0].text())}catch{}
- e.target.value='';if(!goed(d))return zeg('Dit is geen bestand met keuzes uit het biedboek.');
- if(Object.keys(eigen).length&&!confirm('De keuzes uit het bestand vervangen je eigen keuzes op dit toestel. Doorgaan?'))return;
- const n={...d.docs};for(const k in basis)if(!(k in n))n[k]=null;
- for(const k in n)if(n[k]&&JSON.stringify(n[k])===JSON.stringify(basis[k]))delete n[k];
- try{bewaar(n);zeg('De keuzes zijn ingelezen.')}catch{zeg('Opslaan is niet gelukt.')}});
+const klaar=fetch('keuzes.json').then(r=>r.ok?r.json():{}).then(d=>d.docs||{}).catch(()=>({}));
+const nee=async()=>{throw new Error('Alleen lezen')};
+const db={doc:()=>({set:nee,delete:nee}),collection:c=>({onSnapshot:f=>klaar.then(a=>f({docs:Object.entries(a).filter(([k,d])=>d&&k.startsWith(c+'/')).map(([k,d])=>({id:k.slice(c.length+1),data:()=>d}))}))})};
+window.BIEDWEB=true;
+// Verversen: is er bij het openen of terugkomen een nieuwe versie of melding, dan laadt de app opnieuw op dezelfde plek.
+const VERSIE='@VERSIE@',PL='biedboek-staat',KLAAR='biedboek-ververst';let staat=null,plek,gemeld=null;
+try{plek=JSON.parse(sessionStorage.getItem(PL))||undefined;sessionStorage.removeItem(PL)}catch{}
+window.claude={use:async n=>{await klaar;return n==='db'?db:null},hot:{snapshot:f=>{staat=f},data:plek}};
+const haal=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});
+const kijk=async()=>{try{const[w,m]=await Promise.all([haal('sw.js'),haal('meldingen.json')]),v=w.match(/biedboek-(\\w+)/)[1],nieuw=v+'|'+m,anders=v!==VERSIE||gemeld!==null&&m!==gemeld;gemeld??=m;
+ if(!anders||!staat||sessionStorage.getItem(KLAAR)===nieuw)return;sessionStorage.setItem(KLAAR,nieuw);sessionStorage.setItem(PL,JSON.stringify(staat()));location.reload()}catch{}};
+addEventListener('load',()=>setTimeout(kijk,4000));
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')kijk()});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 ''')
 fs=sorted(os.path.relpath(p,W) for p in glob.glob(W+'**/*',recursive=True) if os.path.isfile(p) and not p.endswith(('sw.js','README.md','.zip')) and not p.startswith(W+'bron'))
 v=hashlib.sha1(b''.join(open(W+f,'rb').read() for f in fs)).hexdigest()[:10]
+w=open(W+'web.js').read();assert w.count('@VERSIE@')==1;open(W+'web.js','w').write(w.replace('@VERSIE@',v))
 open(W+'sw.js','w').write(f"// Eerst het netwerk (max. 3 seconden), anders de bewaarde versie. Zo werkt het biedboek ook zonder internet.\nconst N='biedboek-{v}',F={json.dumps(['./']+fs)};\n"+'''self.addEventListener('install',e=>e.waitUntil(caches.open(N).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('biedboek-')&&x!==N).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
