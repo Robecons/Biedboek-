@@ -114,7 +114,7 @@ De app vraagt bij het eerste gebruik één keer een naam (`naamscherm` in `app.j
 
 Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op het toestel (`biedboek-vragen`) en slaat zelf niets op.
 
-- Per onderwerp uit `bundels.json` telt van elke vraag het laatste antwoord. Vanaf 10 beantwoorde vragen volgt een oordeel: vanaf 80% gaat het goed, daaronder vraagt het aandacht (`GENOEG` en `GOEDDEEL` in `app.js`).
+- Per onderwerp uit `bundels.json` telt van elke vraag het laatste antwoord. Vanaf 10 beantwoorde vragen volgt een oordeel: vanaf 80% gaat het goed, daaronder vraagt het aandacht (`GENOEG` en `GOEDDEEL` in `app.js`). Bij 4 tot en met 9 antwoorden staat er een voorlopige indicatie (`VOORLOPIG`); die telt niet mee als oordeel. Op Oefenen zelf staan van beide groepen de eerste vijf onderwerpen (`oordeelblok`).
 - De vragen die in geen bundel zitten, tellen niet mee. De instelling voor tussenbiedingen verandert het overzicht niet.
 - "Opnieuw beginnen" onder het overzicht wist na bevestiging de oefenvoortgang op het toestel (`VOORTGANG` in `app.js`). Afspraken, eigen keuzes, naam en instellingen blijven staan. Komt er een nieuwe opslag voor voortgang bij, zet die dan ook in dat lijstje.
 - `test/oordeel.py` controleert dit.
