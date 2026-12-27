@@ -85,8 +85,11 @@ for m,M,s in STEUN:
   pos(f'{s} > 3{M}',lambda h,m=m,M=M:h.n(M)==4 and 12<=h.p<=14 and (bank.opening(h,False)=='1'+m or m=='♣' and vlak12(h)),
    ('pas',lambda h:hwd(h)==12,lambda h:hwdt(h,'Met 12 pt. heb je een minimum en pas je.')),
    ('4'+M,lambda h:hwd(h)>=13,lambda h,M=M:hwdt(h,f'Vanaf 13 pt. neem je de uitnodiging aan met 4{M}.')))
+DRIE='6 krt. ♦, een sterke 3 krt. ♠ en minstens 15 pt.: 2♠, rondeforcing. Heeft partner dekking in ♥, dan kan het nog 3SA worden.'
 # ---------- keuzes die pas na de eerdere vragen zijn genomen. Apart, zodat het trekken van die vragen gelijk blijft
 def derde():
+  # 1♦ - 2♣ - 2♠ mag sinds 27 december 2026 ook met een sterke 3 krt. ♠. Dan passen 2♠ en 3♦ of 3SA allebei: geen vraag en geen spel
+  e=P['1♦ > 2♣'];P['1♦ > 2♣']=(e[0],tuple(e[1])+(('2♠',lambda h:h.D==6 and h.S==3 and 15<=h.p<=19 and sum(k in h.k('♠') for k in 'AHVB')>=2 and h.H<4,DRIE),))+tuple(e[2:])
   # openaar na 1♥ - 1♠: met 12-14 pt. gaat steun voor een tweede kleur; 2♥ en 3♥ met een 6 krt.
   t3=lambda h,m:h.n(m)>=4 and h.n(m)>h.n('♦' if m=='♣' else '♣') and h.S<=3 and not(h.S==3 and(h.p<15 or h.p>17))
   een6=lambda h:h.H==6 and h.S<3 and max(h.D,h.C)<4
@@ -165,4 +168,6 @@ if __name__=='__main__':
       if cv: q['cv']=cv
       uit.append(q);tel+=1
     P[na]=(pre,)+tuple(P[na][1:])
+  # de hand uit de melding van 27 december 2026: 2♠ is nu goed. 3♦ past ook en staat daarom niet meer bij de keuzes
+  q,=[q for q in uit if q['na']=='1♦ > 2♣' and q['h']==['HB5','','AH9854','HBT6']];q.update(bod='2♠',waarom=DRIE,o=[b for b in q['o'] if b!='3♦'])
   U['_bes']=uit;json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'));print(len(uit),'vragen bij de keuzes van 26 december')

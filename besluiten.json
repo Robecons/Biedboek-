@@ -19,6 +19,7 @@
     "Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.",
     "1♣ - 1♦ - 1SA en 1♦ - 2♣ - 2SA zijn 12-13 pt., evenwichtig. Partner mag passen.",
     "1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.",
+    "1♦ - 2♣ - 2♠ mag ook met een sterke 3 krt. ♠ en 6 krt. ♦, vanaf 15 pt.",
     "1♣/♦ - 1♥/♠ - 2♥/♠: antwoorder herwaardeert. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. T/m 10 pt. pas, 11-12 pt. 3♥/♠, vanaf 13 pt. 4♥/♠. Na 3♥/♠ telt openaar net zo: met 12 pt. past hij, vanaf 13 pt. biedt hij de manche.",
     "Antwoorden op Checkback na 2SA vastgelegd.",
     "1♦ - 3♦ belooft 4+ krt. ♦.",
@@ -624,6 +625,11 @@
    "k": "4SA (in SA) > #",
    "was": "Bij SA gebruik je geen controlebiedingen. Het slemonderzoek rust op punten, azen, stoppers, slagenbronnen en handkwaliteit.",
    "nu": "Bij SA gebruik je geen controlebiedingen. Het slemonderzoek rust op punten, azen, stoppers, slagenbronnen en handkwaliteit. Uitzondering: direct na onze 1SA vraagt 4SA geen azen, maar nodigt het uit voor 6SA (16-17 pt.)."
+  },
+  {
+   "k": "1♦ > 2♣ > 2♠",
+   "was": "16-19 pt. Reverse, hogere kleur op 2-niveau. Rondeforcing.",
+   "nu": "15-19 pt. Reverse: 4 krt. ♠ en langere ♦ met 16-19 pt. Mag ook vanaf 15 pt. met 6 krt. ♦ en een sterke 3 krt. ♠, zoals HBx. Rondeforcing."
   },
   {
    "k": "1♠ > (3♣) > 3♠",
