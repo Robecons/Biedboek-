@@ -911,7 +911,18 @@
      "V9"
     ],
     "bod": "4♥",
-    "waarom": "Jij bent openaar met ♥. 10 pt. plus 2 voor je twee doubletons is 12 pt. Vanaf 11 pt. bied je 4♥."
+    "waarom": "Jij bent openaar met ♥. 10 pt. plus 2 voor je twee doubletons is 12 pt. Vanaf 12 pt. bied je 4♥."
+   },
+   {
+    "na": "2♦ > 2♠",
+    "h": [
+     "85",
+     "HVT963",
+     "A74",
+     "92"
+    ],
+    "bod": "3♥",
+    "waarom": "Jij bent openaar met ♥. 9 pt. plus 2 voor je twee doubletons is 11 pt.: 3♥."
    },
    {
     "na": "2♦ > 2♠",
@@ -922,7 +933,7 @@
      "V93"
     ],
     "bod": "4♥",
-    "waarom": "10 pt. plus 2 voor je singleton is 12 pt. Vanaf 11 pt. bied je 4♥."
+    "waarom": "10 pt. plus 2 voor je singleton is 12 pt. Vanaf 12 pt. bied je 4♥."
    },
    {
     "na": "",

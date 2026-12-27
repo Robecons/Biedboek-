@@ -95,8 +95,9 @@ c('tweeklaver',G,'2♣: zwak hoog of sterk','Zwak met beide hoge kleuren, of jui
  ('2♣','AH5 HV2 A974 V86','2SA',18,'3343','15+ pt.: vraag naar verdeling en kracht.')])
 c('multi',G,'2♦ Multi','Zwakke zeskaart hoog, of een sterke hand.','Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.\n\nWat bied je op 2♦?\n• 2♥: t/m 11 pt., of t/m 14 pt. zonder steun in ♥\n• 2♠: 12-14 pt. met minstens 3 krt. ♥\n• 2SA: vanaf 15 pt.',
  [' :: 2♦','2♦','2♦ > 2♥','2♦ > 2♠','2♦ > 2SA'],[
- ('2♦ > 2♠','97 AHBT42 T63 V9','4♥',10,'2632','Jij bent openaar met ♥. 10 pt. plus 2 voor je twee doubletons is 12 pt. Vanaf 11 pt. bied je 4♥.'),
- ('2♦ > 2♠','9 AHBT42 T63 V93','4♥',10,'1633','10 pt. plus 2 voor je singleton is 12 pt. Vanaf 11 pt. bied je 4♥.'),
+ ('2♦ > 2♠','97 AHBT42 T63 V9','4♥',10,'2632','Jij bent openaar met ♥. 10 pt. plus 2 voor je twee doubletons is 12 pt. Vanaf 12 pt. bied je 4♥.'),
+ ('2♦ > 2♠','85 HVT963 A74 92','3♥',9,'2632','Jij bent openaar met ♥. 9 pt. plus 2 voor je twee doubletons is 11 pt.: 3♥.'),
+ ('2♦ > 2♠','9 AHBT42 T63 V93','4♥',10,'1633','10 pt. plus 2 voor je singleton is 12 pt. Vanaf 12 pt. bied je 4♥.'),
  ('','HVT963 85 A74 92','2♦',9,'6232','6 krt. ♠ en 9-11 pt.: Multi.'),
  ('2♦','A74 85 HV93 B762','2♥',10,'3244','Geen 3 krt. ♥ en minder dan 15 pt.: vraag welke hoge kleur het is.'),
  ('2♦','84 HV5 AB93 V1062'.replace('10','T'),'2♠',12,'2344','12 pt. met 3 krt. ♥: 2♠. Heeft partner ♥, dan is de manche kansrijk.'),
