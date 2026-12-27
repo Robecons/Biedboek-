@@ -29,6 +29,7 @@
     "1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.",
     "1♥/♠ - 2♥/♠: daarna telt iedereen opnieuw. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.; een extra troef telt niet. De steun zelf geef je nog op gewone punten.",
     "1♥/♠ - 2♥/♠, openaar na herwaardering: pas met 13 pt., 3♥/♠ met 14 pt., een trial bid met 15-17 pt. en 4♥/♠ vanaf 18 pt.",
+    "1♥/♠ - 2♥/♠ en hulp nodig in meer kleuren: vraag het in je langste. Zijn ze even lang, dan neem je het laagste bod.",
     "1♥/♠ - 2♥/♠ en 2SA: partner biedt 3♥/♠ met 6-8 pt. en 4♥/♠ vanaf 9 pt., na herwaardering. Na een trial bid in een kleur geldt dat met twee verliezers in die kleur.",
     "7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠."
    ]
@@ -202,7 +203,7 @@
   {
    "k": "1♥ > 2♥ > 2♠",
    "was": "15-17 pt. Long suit trial in ♠: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♠: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+   "nu": "15-17 pt. Long suit trial in ♠: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
   },
   {
    "k": "1♥ > 2♥ > 2SA",
@@ -212,12 +213,12 @@
   {
    "k": "1♥ > 2♥ > 3♣",
    "was": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
   },
   {
    "k": "1♥ > 2♥ > 3♦",
    "was": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
   },
   {
    "k": "1♥ > 2♥ > 3♥",
@@ -287,17 +288,17 @@
   {
    "k": "1♠ > 2♠ > 3♣",
    "was": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♦",
    "was": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♥",
    "was": "15-17 pt. Long suit trial in ♥: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♥: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+   "nu": "15-17 pt. Long suit trial in ♥: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♠",
