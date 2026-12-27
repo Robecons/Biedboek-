@@ -138,15 +138,15 @@ Sinds 27 december 2026 worden uitkomen en signaleren niet meer geoefend (`NIETOE
 
 ## Indeling van Oefenen
 
-Sinds 27 december 2026: eerst de trainer met het overzicht, dan "Wie opent, en wie biedt tussen?" (geldt voor alles daaronder en voor de trainer), dan "Zelf kiezen wat je oefent" met door elkaar, per thema, per conventie en per biedverloop. Daaronder de hele bieding en het vergelijken. Wat iemand zelf kiest, telt mee voor de trainer; kaartjes en hele biedingen niet.
+Sinds 27 december 2026: eerst de basis: "Wie opent, en wie biedt tussen?" en het aantal vragen (`biedboek-aantal`: 5, 10, 20 of 30). Die gelden voor de trainer en voor wat iemand zelf kiest. Dan de trainer met het overzicht, dan "Zelf kiezen wat je oefent" met door elkaar, per thema, per conventie en per biedverloop. Daaronder de hele bieding en het vergelijken. Wat iemand zelf kiest, telt mee voor de trainer; kaartjes en hele biedingen niet.
 
 ## Trainer op niveau
 
-Bij Oefenen, "Trainer op jouw niveau". Kiest tien bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.
+Bij Oefenen, "Trainer op jouw niveau". Kiest bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.
 
 - `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
 - Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
-- Een ronde heeft liefst tien verschillende onderwerpen, niet die van de vorige ronde, hooguit twee uit hetzelfde thema en elk biedverloop één keer (♣ en ♦ tellen daarbij als gelijk, ♥ en ♠ ook: `soort` en `verloop` in `app.js`). Alleen na een fout komt drie vragen later een andere hand met dezelfde afspraak. De volgende vraag wordt pas na het antwoord gekozen. De laatste zestig trainervragen staan in `biedboek-recent`. Een goed beantwoorde vraag komt pas terug als de andere op zijn, ook bij Alles door elkaar.
+- Tien vragen achter elkaar hebben liefst tien verschillende onderwerpen, niet die van de vorige ronde, hooguit twee uit hetzelfde thema en elk biedverloop één keer (♣ en ♦ tellen daarbij als gelijk, ♥ en ♠ ook: `soort` en `verloop` in `app.js`). Alleen na een fout komt drie vragen later een andere hand met dezelfde afspraak. De volgende vraag wordt pas na het antwoord gekozen. De laatste zestig trainervragen staan in `biedboek-recent`. Een goed beantwoorde vraag komt pas terug als de andere op zijn, ook bij Alles door elkaar.
 - Antwoorden uit andere oefenvormen tellen mee zodra iemand de trainer is begonnen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
 - `test/trainer.py` controleert dit.
 

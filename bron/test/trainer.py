@@ -82,9 +82,28 @@ try:
   eis(not any('uitkomst'==b['id'] for b in B),'bundel uitkomst');g.click('[data-a=klaar]');g.click('[data-a=od][data-k="1"]');eis(not g.locator('[data-a=oefc][data-k=uitkomst]').count() and g.locator('[data-a=oefc]').count()>20,'conventie uitkomst')
   g.click('#tab0');g.click('[data-a=conv][data-k=uitkomst]');eis(g.locator('.deel [data-a=cd]').count()==2  and g.locator('main .rij').count()>3,'uitleg blijft')
   # indeling van Oefenen: trainer en overzicht eerst, dan zelf kiezen, met door elkaar vooraan
-  begin();k=g.locator('main h2').all_inner_texts();eis([x[:12] for x in k]==[x[:12] for x in('Trainer op jouw niveau','Wie opent, en wie biedt tussen?','Zelf kiezen wat je oefent','Hele bieding met partner','Vergelijk met je partner')],('volgorde',k))
+  begin();k=g.locator('main h2').all_inner_texts();eis([x[:12] for x in k]==[x[:12] for x in('Wie opent, en wie biedt tussen?','Trainer op jouw niveau','Zelf kiezen wat je oefent','Hele bieding met partner','Vergelijk met je partner')],('volgorde',k))
   eis(g.locator('[data-a=od]').all_inner_texts()==['Door elkaar','Per thema','Per conventie','Per biedverloop'] and g.locator('[data-a=vb][data-k=""]').count()==1,'door elkaar vooraan')
   g.click('[data-a=od][data-k="2"]');g.click('main [data-a=tab][data-k="1"]');eis(g.locator('#tab1[aria-pressed=true]').count()==1,'naar biedverloop')
+  # aantal vragen: geldt overal, blijft bewaard, en ook met weinig onderwerpen niet twee keer achter elkaar hetzelfde
+  begin()
+  for n in(5,20,30):
+    g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2')
+    g.click(f'[data-a=aantal][data-k="{n}"]');g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2');eis(g.locator('[data-a=aantal][aria-pressed=true]').inner_text()==str(n),('onthouden',n))
+    for tb,klik in(('',['[data-a=vb][data-k="t:"]']),('zij',['[data-a=vb][data-k="t:"]']),('',['[data-a=od][data-k="3"]','[data-a=vb][data-k=""]']),('',['[data-a=od][data-k="0"]','[data-a=vb][data-k="b:sa"]']),('',['[data-a=od][data-k="1"]','[data-a=oefc][data-k=stayman]','[data-a=vb][data-k=stayman]'])):
+      if not g.locator('[data-a=tkeus]').count(): g.click('#tab2')
+      if not g.locator('[data-a=tkeus]').count(): g.click('#tab2')
+      g.click(f'[data-a=tkeus][data-k="{tb}"]');smal('oefenen')
+      for x in klik: g.locator(x).first.click()
+      if g.locator('[data-a=tstart]').count(): g.locator('[data-a=tstart]').first.click()
+      m=0;ks=[];ow=[]
+      while g.locator('[data-a=keus]').count():
+        v=ls('biedboek-vragen');g.locator('[data-a=keus]').first.click();na=ls('biedboek-vragen');ks+=[x for x in na if x not in v];ow.append(g.locator('.onderw').inner_text() if g.locator('.onderw').count() else str(m));g.click('[data-a=volg]');m+=1
+      eis(m==n,('aantal',n,tb,klik,m));eis('t:' not in klik[0] or sum(a==b for a,b in zip(ow,ow[1:]))<=1,('achter elkaar',n,tb,ow));eis(g.locator('main h2').first.inner_text().endswith(f'van de {n} goed'),'score')
+  # stoppen halverwege: de gemaakte vragen tellen mee
+  begin({'biedboek-trainer':{'s':1,'o':{}}});g.click('[data-a=vb][data-k="t:"]')
+  for i in range(3): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]') if i<2 else None
+  g.click('[data-a=klaar]');eis(len(ls('biedboek-vragen'))==3 and st()['o'],'stoppen telt mee')
   # door elkaar, thema, conventie en biedverloop tellen mee voor de trainer
   for naam,klik in(('door elkaar',['[data-a=od][data-k="3"]','[data-a=vb][data-k=""]']),('thema',['[data-a=od][data-k="0"]','[data-a=vb][data-k="b:hoog"]']),('conventie',['[data-a=od][data-k="1"]','[data-a=oefc][data-k=walsh]','[data-a=vb][data-k=walsh]']),('biedverloop',['[data-a=od][data-k="2"]','[data-a=oefsit][data-n="1sa"]'])):
     begin({'biedboek-trainer':{'s':1,'o':{}}})
