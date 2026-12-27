@@ -527,7 +527,7 @@
   "groep": "Na onze opening van 1 in een kleur",
   "naam": "Major-verhogingen en trial bids",
   "kort": "Steun in ♥ of ♠ en onderzoek naar de manche.",
-  "uitleg": "De enkele verhoging is 6-10 pt. Openaar met 15-17 pt. vraagt met een trial bid of partner aan de goede kant zit. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met 11-12 pt. en precies 3 krt. steun bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.",
+  "uitleg": "De enkele verhoging is 6-10 pt. Daarna staat de fit vast en telt iedereen opnieuw: een doubleton 1 pt., een singleton 2 pt. en een renonce 3 pt. Een extra troef telt niet.\n\nOpenaar past met 13 pt. en biedt 3♥ met 14 pt. Met 15-17 pt. vraagt hij met een trial bid of partner aan de goede kant zit. Vanaf 18 pt. biedt hij meteen 4♥. Na 2SA biedt partner 3♥ met 6-8 pt. en 4♥ vanaf 9 pt. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nPartner kijkt dan naar zijn verliezers in die kleur. Met hooguit één verliezer biedt hij de manche. Met twee verliezers tellen zijn punten: vanaf 9 pt. biedt hij de manche, met 6-8 pt. niet.\n\nZo tel je verliezers in een kleur:\n• Drie kaarten of meer: kijk naar de hoogste drie. Elke aas, heer of vrouw die je mist, is een verliezer. HB2 heeft er twee, HV2 een.\n• Twee kaarten: alleen aas en heer tellen. H2 heeft een verliezer, 72 twee.\n• Singleton: een verliezer, behalve een kale aas.\n• Renonce: geen verliezer.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met 11-12 pt. en precies 3 krt. steun bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.",
   "stap": [
    {
     "na": "1♥",
@@ -591,6 +591,17 @@
     ],
     "bod": "4♥",
     "waarom": "Hooguit één verliezer in ♣: de manche."
+   },
+   {
+    "na": "1♠ > 2♠ > 3♥",
+    "h": [
+     "A763",
+     "HB2",
+     "92",
+     "T876"
+    ],
+    "bod": "4♠",
+    "waarom": "Twee verliezers in ♥, maar met de doubleton ♦ tel je 9 pt.: een maximum."
    }
   ]
  },
