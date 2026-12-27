@@ -115,9 +115,9 @@ De app vraagt bij het eerste gebruik één keer een naam (`naamscherm` in `app.j
 
 ## Overzicht: hoe goed beheers je het systeem
 
-Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op het toestel (`biedboek-vragen`) en slaat zelf niets op.
+Een eigen onderdeel in het menu bovenaan, "Beheersing" (`T[5]`, `oordeelscherm`). Het leest alleen de bestaande voortgang op het toestel (`biedboek-vragen`) en slaat zelf niets op.
 
-- Per onderwerp uit `bundels.json` telt van elke vraag het laatste antwoord. Vanaf 10 beantwoorde vragen volgt een oordeel: vanaf 80% gaat het goed, daaronder vraagt het aandacht (`GENOEG` en `GOEDDEEL` in `app.js`). Bij 4 tot en met 9 antwoorden staat er een voorlopige indicatie (`VOORLOPIG`); die telt niet mee als oordeel. Op Oefenen zelf staan van beide groepen de eerste vijf onderwerpen (`oordeelblok`).
+- Per onderwerp uit `bundels.json` telt van elke vraag het laatste antwoord. Vanaf 10 beantwoorde vragen volgt een oordeel: vanaf 80% gaat het goed, daaronder vraagt het aandacht (`GENOEG` en `GOEDDEEL` in `app.js`). Bij 4 tot en met 9 antwoorden staat er een voorlopige indicatie (`VOORLOPIG`); die telt niet mee als oordeel. Die onderwerpen staan onder "Voorlopig beeld".
 - De vragen die in geen bundel zitten, tellen niet mee. De instelling voor tussenbiedingen verandert het overzicht niet.
 - "Opnieuw beginnen" onder het overzicht wist na bevestiging de oefenvoortgang op het toestel (`VOORTGANG` in `app.js`). Afspraken, eigen keuzes, naam en instellingen blijven staan. Komt er een nieuwe opslag voor voortgang bij, zet die dan ook in dat lijstje.
 - `test/oordeel.py` controleert dit.
@@ -141,7 +141,7 @@ Sinds 27 december 2026 worden uitkomen en signaleren niet meer geoefend (`NIETOE
 
 ## Indeling van Oefenen
 
-Sinds 27 december 2026: eerst de basis: "Wie opent, en wie biedt tussen?" en het aantal vragen (`biedboek-aantal`: 5, 10, 20 of 30). Die gelden voor de trainer en voor wat iemand zelf kiest. Dan de trainer met het overzicht, dan "Zelf kiezen wat je oefent" met door elkaar, per thema, per conventie en per biedverloop. Daaronder de hele bieding en het vergelijken. Wat iemand zelf kiest, telt mee voor de trainer; kaartjes en hele biedingen niet.
+Sinds 27 december 2026: eerst de basis: "Wie opent, en wie biedt tussen?" en het aantal vragen (`biedboek-aantal`: 5, 10, 20 of 30). Die gelden voor de trainer en voor wat iemand zelf kiest. Dan de trainer, dan "Zelf kiezen wat je oefent" met door elkaar, per thema, per conventie en per biedverloop. Daaronder de hele bieding en het vergelijken. Wat iemand zelf kiest, telt mee voor de trainer; kaartjes en hele biedingen niet.
 
 ## Trainer op niveau
 

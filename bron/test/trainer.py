@@ -113,7 +113,7 @@ try:
   # instelling tussenbiedingen, uitleg en terug, wissen
   begin({'biedboek-trainer':{'s':1,'o':{}},'biedboek-tussenbod':'met'} );g.evaluate("localStorage.setItem('biedboek-tussenbod','met')");g.reload();g.wait_for_selector('.tegel');g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');eis('Met tussenbod' in g.inner_text('main'),'met tussenbod');r=ronde(lambda i:i%2==0);g.click('[data-a=weer]')
   g.locator('[data-a=keus]').first.click();t=g.inner_text('main');g.locator('main [data-a=conv],main [data-a=ga]').first.click();g.locator('.terug').first.click();eis(g.inner_text('main')==t,'terug naar dezelfde vraag');g.click('[data-a=volg]');g.click('[data-a=klaar]')
-  g.click('[data-a=oordeel]');g.click('[data-a=wis]');g.click('[data-a=wisja]');eis(st()=={},'wissen')
+  g.click('#tab5');g.click('[data-a=wis]');g.click('[data-a=wisja]');eis(st()=={},'wissen')
   # vormgeving op telefoon
   g.set_viewport_size({'width':390,'height':800});begin();g.screenshot(path='/tmp/tr-start.png',full_page=False);g.click('[data-a=vb][data-k="t:"]');g.screenshot(path='/tmp/tr-kies.png')
 finally: srv.kill()
