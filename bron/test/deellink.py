@@ -19,7 +19,7 @@ try:
   def deel(g,naam):
     g.click('main [data-a=naam]');g.fill('#naam',naam);g.click('#naamf .vol');assert naam in g.inner_text('main')
     g.click('[data-a=deel]');g.wait_for_selector('#deellink');g.wait_for_timeout(100);u=g.input_value('#deellink');assert u in g.evaluate('navigator.clipboard.readText()');return u
-  A=speler();start(A);A.click('#tab2');smal(A,'overzicht');A.locator('[data-a=vb]').first.click();ra=ronde(A,lambda n,i:0);smal(A,'einde');la=deel(A,'Zoë & <b>x</b>');print(len(la),'tekens',la)
+  A=speler();start(A);A.click('#tab2');smal(A,'overzicht');A.locator('[data-a=vb][data-k=""]').click();ra=ronde(A,lambda n,i:0);smal(A,'einde');la=deel(A,'Zoë & <b>x</b>');print(len(la),'tekens',la)
   B=speler();start(B,la);t=B.inner_text('main');assert 'Zoë & <b>x</b> wil met je vergelijken' in t,t;assert '#' not in B.url
   B.screenshot(path='/tmp/d1.png');B.click('[data-a=speelmee]')
   # zelfde handen en keuzes, en tijdens het spelen niets over de ander
@@ -36,7 +36,7 @@ try:
   # link openen terwijl de app al openstaat
   A.evaluate('u=>{location.hash=u.split("#")[1]}',la);A.wait_for_timeout(200);assert 'wil met je vergelijken' in A.inner_text('main')
   # alle onderwerpen: de link geeft precies dezelfde handen terug
-  C=speler();start(C);C.click('#tab2');ids=C.evaluate("[...document.querySelectorAll('[data-a=vb][data-k^=\"b:\"]')].map(x=>x.dataset.k)");C.click('[data-a=od][data-k="1"]');ids+=C.evaluate("[...document.querySelectorAll('[data-a=oefc]')].map(x=>x.dataset.k)")
+  C=speler();start(C);C.click('#tab2');C.click('[data-a=od][data-k="0"]');ids=C.evaluate("[...document.querySelectorAll('[data-a=vb][data-k^=\"b:\"]')].map(x=>x.dataset.k)");C.click('[data-a=od][data-k="1"]');ids+=C.evaluate("[...document.querySelectorAll('[data-a=oefc]')].map(x=>x.dataset.k)")
   D=speler();start(D)
   for i in ids:
     C.evaluate("k=>{const x=document.createElement('button');x.dataset.a='vb';x.dataset.k=k;document.body.append(x);x.click();x.remove()}",i);r=ronde(C,lambda n,j:j%n);C.click('[data-a=deel]');C.wait_for_selector('#deellink');u=C.input_value('#deellink')

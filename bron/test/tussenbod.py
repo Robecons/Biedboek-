@@ -31,6 +31,7 @@ try:
     g.evaluate("localStorage.removeItem('biedboek-vragen')");begin();g.click(f'[data-a=tkeus][data-k="{k}"]');begin()  # keuze blijft na herladen
     eis(g.locator('[data-a=tkeus][aria-pressed=true]').get_attribute('data-k')==k,'onthouden')
     for _ in range(3): n,s=ronde(k) if g.click('[data-a=vb][data-k=""]') is None else 0;eis(n==10,('door elkaar',k,n))
+    g.click('[data-a=od][data-k="0"]')
     aan=[x.get_attribute('data-k') for x in g.locator('.bdl button:enabled').all()];print(repr(k),'themas:',aan)
     for x in aan: g.click(f'[data-a=vb][data-k="{x}"]');n,s=ronde(k);eis(n==10,(x,k,n))
     g.click('[data-a=od][data-k="1"]');cs=[x.get_attribute('data-k') for x in g.locator('[data-a=oefc]').all()];print('  conventies:',len(cs))
