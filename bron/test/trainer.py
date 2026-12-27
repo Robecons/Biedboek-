@@ -71,10 +71,11 @@ try:
   begin();start(2);r=ronde(lambda i:i!=0);a,b=r[0],r[3];eis(not a[0] or not b[0] or set(a[0])&set(b[0]) and a[2]!=b[2] and [Q[a[2]][k] for k in('na','bod')]==[Q[b[2]][k] for k in('na','bod')],('na een fout',a,b))
   # afwisseling: zonder fouten elk onderwerp en elk soort biedverloop één keer, en niets uit de vorige ronde
   vouw=lambda t:re.sub('[♥♠]','M',re.sub('[♣♦]','L',t));vl=lambda x:vouw(Q[x[2]]['na'] or Q[x[2]].get('kop') or 'open')
-  begin();start(2);vorig=set();dub=0
+  begin();start(2);vorig=set();dub=0;goedv=set()
   for i in range(6):
-    if i: g.click('[data-a=weer]')
-    r=[x for x in ronde(lambda i:True) if x[0]];nu={x[0][0] for x in r};eis(len(nu)>=9,('verschillende onderwerpen',len(nu)));eis(len(nu&vorig)<=1,('uit de vorige ronde',nu&vorig));dub+=len(r)-len({vl(x) for x in r});vorig=nu
+    if i and i!=3: g.click('[data-a=weer]')
+    if i==3: g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.click('[data-a=vb][data-k="t:"]')
+    r=[x for x in ronde(lambda i:True) if x[0]];eis(not goedv&{x[2] for x in r},'goede vraag komt terug');goedv|={x[2] for x in r};nu={x[0][0] for x in r};eis(len(nu)>=9,('verschillende onderwerpen',len(nu)));eis(len(nu&vorig)<=1,('uit de vorige ronde',nu&vorig));dub+=len(r)-len({vl(x) for x in r});vorig=nu
     eis(max(collections.Counter(x[0][0].split('/')[0] for x in r).values())<=3,'te veel uit een thema')
   eis(dub<=6,('zelfde biedverloop',dub))
   # uitkomen en signaleren: nergens te oefenen, wel bij Afspraken

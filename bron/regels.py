@@ -2,7 +2,7 @@
 # De regels blijven in Python staan; hier wordt niets aan de afspraken toegevoegd. test/regels.py vergelijkt beide versies hand voor hand.
 import ast,json,types,sys
 import partij,bank
-from partij import Q,KIND,SYS,vast,merk,openen,openhand,owhy,stil
+from partij import Q,KIND,SYS,vast,merk,openen,openhand,owhy,stil,afs,ALIAS,OPENT,zstil
 BOMEN={}
 def boom(f):   # het stuk broncode dat bij een functie hoort
   c=f.__code__;fn=c.co_filename
@@ -19,6 +19,7 @@ def waarde(v):
   if v is None or isinstance(v,(bool,int,str)): return J(v)
   if isinstance(v,(tuple,list,set)): return '['+','.join(map(waarde,v))+']'
   if isinstance(v,dict): return '{'+','.join(f'{J(str(k))}:{waarde(x)}' for k,x in v.items())+'}'
+  if isinstance(v,types.BuiltinMethodType) and v.__name__=='index' and isinstance(v.__self__,str): return f'(x=>{J(v.__self__)}.indexOf(x))'
   raise TypeError(v)
 def functie(f):
   if id(f) in NAAM: return NAAM[id(f)][0]
@@ -122,38 +123,43 @@ const bod=(na,h,kw)=>{if(!na){const b=openen(h,kw);return b?[b,b==='2SA'&&h.p===
 const R=[];for(let s=0;s<4;s++)for(const k of RK)R.push([s,k]);
 const schud=c=>{for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]]}return c};
 const hand=c=>{const h=[[],[],[],[]];for(const[s,k]of c)h[s].push(k);return new Hd(h.map(x=>x.sort((a,b)=>RK.indexOf(a)-RK.indexOf(b)).join('')))};
-// mag(na): zolang dit waar is, gaat het uitbieden door. Geeft het hele biedverloop, of null. Met half mag het ook stoppen waar geen afspraak meer is
-const lijn=(H,kw,mag,half)=>{let na='';for(let i=0;i<14;i++){const r=bod(na,H[i%2],kw);if(!r)return half&&na?na:null;if(!na&&r[0]==='pas')return null;na=(na?na+' > ':'')+r[0];if(!mag(na))return null;if(r[0]==='pas')return na}return null};
-// Deelt tot het biedboek een spel helemaal kan uitbieden en goed(biedverloop) klopt; na ms milliseconden null
-const deel=(mag,goed,half=false,ms=4000)=>{const t=Date.now();let n=0;do{for(let j=0;j<200;j++){n++;const c=schud([...R]),H=[hand(c.slice(0,13)),hand(c.slice(13,26))],kw=Math.random()<.4?1:0,l=lijn(H,kw,mag,half);if(!l||!goed(l))continue;
- const r=c.slice(26);for(let i=0;i<60;i++){const T=[hand(r.slice(0,13)),hand(r.slice(13))];if(T.every(x=>waar(stil(x)))){const jij=Math.random()<.5?1:0;return{kw,jij,l,h:[H[jij].h,T[0].h,H[1-jij].h,T[1].h],n}}schud(r)}}}while(Date.now()-t<ms);return null};
-return{bod,deel,merk,plek,stop,hand:h=>new Hd(h)}})();
+// start: de opening van de tegenpartij, of niets als wij openen. mag(na): zolang dit waar is, gaat het uitbieden door. Geeft het hele biedverloop, of null. Met half mag het ook stoppen waar geen afspraak meer is
+const lijn=(H,kw,mag,half,start='')=>{let na=start;for(let i=0;i<14;i++){const r=bod(na,H[i%2],kw);if(!r)return half&&na!==start?na:null;if(na===start&&r[0]==='pas')return null;na=(na?na+' > ':'')+r[0];if(!mag(na))return null;if(r[0]==='pas')return na}return null};
+// Deelt tot het biedboek een spel helemaal kan uitbieden en goed(biedverloop) klopt; na ms milliseconden null.
+// Z: openingen van de tegenpartij om uit te kiezen ('' is: wij openen). Per keer staat er een vast, zodat zeldzame openingen ook aan bod komen
+const deel=(mag,goed,half=false,ms=4000,Z=[''])=>{const t=Date.now();let n=0,z=schud([...Z])[0],tz=t;do{if(Date.now()-tz>700){z=schud([...Z])[0];tz=Date.now()}for(let j=0;j<200;j++){n++;const c=schud([...R]),H=[hand(c.slice(0,13)),hand(c.slice(13,26))],kw=Math.random()<.4?1:0,l=lijn(H,kw,mag,half,z);if(!l||!goed(l))continue;
+ const r=c.slice(26);for(let i=0;i<(z?300:60);i++){const T=[hand(r.slice(0,13)),hand(r.slice(13))];if(z?waar(OPENT[z](T[0]))&&waar(zstil(T[1],z)):T.every(x=>waar(stil(x)))){const jij=Math.random()<.5?1:0;
+   // hun openaar zit rechts van wie van ons als eerste biedt
+   if(z&&!jij)T.reverse();return{kw,jij,l,z,h:[H[jij].h,T[0].h,H[1-jij].h,T[1].h],n}}schud(r)}}}while(Date.now()-t<ms);return null};
+return{bod,deel,merk,plek,stop,als,Z:Object.keys(OPENT),hand:h=>new Hd(h)}})();
 '''
 if __name__=='__main__':
   import bundel
   q='const Q={'+',\n'.join(f'{J(na)}:[{waarde(a)},[{",".join(f"[{J(b)},{waarde(w)},{waarde(u)}]" for b,w,u in rs)}],{waarde(ex)}]' for na,(a,rs,ex) in Q.items())+'};\n'
   pp='const P={'+',\n'.join(f'{J(na)}:{waarde(e)}' for na,e in bank.P.items() if e and na and na[0]!='#' and '(' not in na)+'};\n'
-  rest=f'const openen={waarde(openen)},owhy={waarde(owhy)},openhand={waarde(openhand)},stil={waarde(stil)};\n'
+  rest=f'const openen={waarde(openen)},owhy={waarde(owhy)},openhand={waarde(openhand)},stil={waarde(stil)},OPENT={waarde(OPENT)},zstil={waarde(zstil)},als={J(ALIAS)};\n'
   # alles wat in een hele bieding kan voorkomen, met de code van de afspraak; '!' is nog niet vastgesteld
   st=[('',b) for b in KIND['']]+[(na,r[0]) for na,(_,rs,_) in Q.items() for r in rs]
   k=lambda na,b:(na+' > ' if na else '')+b
-  alle=dict.fromkeys([k(na,b) for na,b in st]+[k(na,b) for na,l in KIND.items() for b in l])
-  M={x:merk(x) if vast(SYS[x]) else '!' for x in alle if x in SYS}
+  alle=dict.fromkeys([k(na,b) for na,b in st]+[k(na,b) for na,l in KIND.items() for b in l]+list(ALIAS))
+  M={x:merk(x) if vast(SYS[afs(x)]) else '!' for x in alle if afs(x) in SYS}
   # bij welk onderwerp uit de oefenbundels en bij welke conventie een bod hoort
   PL={}
   for na,b in dict.fromkeys(st):
-    v={'na':na,'bod':b,'tekst':'','h':None}
+    n_,_,b_=afs(k(na,b)).rpartition(' > ');v={'na':n_,'bod':b_,'tekst':'','h':None}
     for t,_,_,ows in bundel.BUNDELS:
       for i,_,c,f in ows:
         if f(v): PL.setdefault(k(na,b),[]).append([t,i,c or ''])
   # onderwerpen waarvan het biedboek (bijna) geen bieding helemaal afmaakt: daar mag een spel stoppen waar de afspraken ophouden
-  L,_,langs=partij.proef(60000);tel={}
+  L,_,langs=partij.proef(60000);Lz,lz=partij.proefzij(120000);L.update(Lz);langs|=lz;tel={}
   # een onderwerp dat geen enkel spel bereikt, doet niet mee
   leeft={(t,w) for x in langs for t,w,_ in PL.get(x,[])};dood=sorted({(t,w) for l in PL.values() for t,w,_ in l}-leeft);print('niet te spelen:',*dood)
   PL={x:m for x,l in PL.items() if (m:=[y for y in l if (y[0],y[1]) in leeft])}
   for l in L:
     p=l.split(' > ')
     for o in {o for i in range(len(p)) for t,w,c in PL.get(' > '.join(p[:i+1]),[]) for o in(f't:{t}/{w}',f'c:{c}')}: tel[o]=tel.get(o,0)+1
+  # openen zij en kent het biedboek alleen ons eerste bod, dan valt er samen niets te bieden
+  kort={(t,w) for k,l in PL.items() if k[0]=='(' for t,w,_ in l if tel.get(f't:{t}/{w}',0)<2};PL={x:m for x,l in PL.items() if (m:=[y for y in l if (y[0],y[1]) not in kort])};print('alleen een eerste bod:',*kort)
   stop=sorted({o for l in PL.values() for t,w,c in l for o in(f't:{t}/{w}',f'c:{c}') if o!='c:' and tel.get(o,0)<2})
   js=KOP+''.join(f'const {n}={t};\n' for t,n in UIT.items())+rest+pp+q+f'const merk={J(M)};\nconst plek={J(PL)},stop={J(stop)};\n'+STAART
   open('regels.js','w').write(js);print(len(UIT),'regels omgezet,',len(js)//1024,'kB;',len(PL),'biedingen bij een thema; stopt waar het biedboek ophoudt:',*stop)
