@@ -18,14 +18,22 @@ if(uitlink())T=leesl();
 addEventListener('hashchange',()=>{if(uitlink())location.reload()});
 const hash=async t=>new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(t)));
 const sleutels=T&&(async()=>({id:[...await hash('biedboek-paar|'+T.geheim)].map(x=>x.toString(16).padStart(2,'0')).join(''),aes:await crypto.subtle.importKey('raw',await hash('biedboek-slot|'+T.geheim),'AES-GCM',false,['encrypt','decrypt'])}))();
-// De systeemkaart met namen staat versleuteld naast de lege. Met een persoonlijke link komt hij ontsleuteld in een eigen cache; sw.js geeft die voor dezelfde knoppen.
+// De systeemkaart met namen staat versleuteld naast de lege. Met een persoonlijke link geeft de app zelf het ontsleutelde bestand.
+// Niet via het adres: Android haalt een download soms buiten sw.js om op en krijgt dan de lege kaart. De cache is er voor wie het adres toch rechtstreeks opent.
 const KAART='kaart-eigen',SOORT={pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
-const kaart=async()=>{if(!window.caches)return;if(!T)return caches.delete(KAART);
- const aes=await crypto.subtle.importKey('raw',await hash('biedboek-kaart|'+T.geheim),'AES-GCM',false,['decrypt']),c=await caches.open(KAART);
- for(const x in SOORT){const r=await fetch(`systeemkaart.${x}.slot`);if(!r.ok)continue;const b=new Uint8Array(await r.arrayBuffer());let d;
-  try{d=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode('kaart.'+x)},aes,b.slice(12))}catch{await caches.delete(KAART);return}
-  await c.put(new URL(`systeemkaart.${x}`,location.href).href,new Response(d,{headers:{'Content-Type':SOORT[x]}}))}};
-kaart().catch(()=>{});
+let kaarten={},kstand=T?'bezig':'',kbezig=null;
+const kzet=x=>{kstand=x;dispatchEvent(new Event('kaartstand'))},kweg=async()=>{try{await window.caches?.delete(KAART)}catch{}};
+const kaart=async()=>{if(!T)return kweg();kzet('bezig');
+ try{const aes=await crypto.subtle.importKey('raw',await hash('biedboek-kaart|'+T.geheim),'AES-GCM',false,['decrypt']),uit={};
+  for(const x in SOORT){const r=await fetch(`systeemkaart.${x}.slot`);if(!r.ok)throw Error(r.status);const b=new Uint8Array(await r.arrayBuffer());
+   uit[x]=new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode('kaart.'+x)},aes,b.slice(12))],{type:SOORT[x]})}
+  kaarten=uit;kzet('klaar');
+  try{const c=await caches.open(KAART);for(const x in uit)await c.put(new URL(`systeemkaart.${x}`,location.href).href,new Response(uit[x]))}catch{}}
+ catch(e){if(e.name==='OperationError'){await kweg();kzet('geheim')}else kzet('fout')}};
+const khaal=()=>kbezig??=kaart().finally(()=>{kbezig=null});khaal();
+const kgeef=x=>{const a=document.createElement('a'),u=URL.createObjectURL(kaarten[x]);a.href=u;a.download='Systeemkaart met namen.'+x;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4)};
+document.addEventListener('click',async e=>{const m=T&&e.target.closest?.('a[href]')?.getAttribute('href').match(/^systeemkaart\.(pdf|docx)$/);if(!m)return;e.preventDefault();
+ if(!kaarten[m[1]])await khaal();if(kaarten[m[1]])kgeef(m[1])});
 const url=(id,wie)=>`${S.url||'https://firestore.googleapis.com'}/v1/projects/${S.project}/databases/(default)/documents/paren/${id}/deel/${wie}?key=${S.sleutel}`;
 const haal=async wie=>{const{id,aes}=await sleutels,r=await fetch(url(id,wie),{cache:'no-store'});if(r.status===404)return{};if(!r.ok)throw Error(r.status);
  const b=van64((await r.json()).fields.d.stringValue);return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:enc.encode('deel'+wie)},aes,b.slice(12))))};
@@ -60,10 +68,10 @@ async function gelijk(){
  app.klaar()}
 const nu=()=>{clearTimeout(klok);klok=0;return bezig??=gelijk().finally(()=>{bezig=null})};
 const straks=ms=>{clearTimeout(klok);klok=setTimeout(()=>bezig?straks(2000):nu(),ms)};
-window.TOEGANG={sleutel,vanpartner:n=>!!T&&zelfdenaam(n,T.namen[2-T.ik]),neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,stand:()=>stand,
+window.TOEGANG={sleutel,vanpartner:n=>!!T&&zelfdenaam(n,T.namen[2-T.ik]),neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,stand:()=>stand,kaart:()=>kstand,
  start(a){if(!T)return;app=a;nu();document.addEventListener('visibilitychange',()=>{if(document.hidden?klok:Date.now()-vers>6e4)nu()});addEventListener('online',()=>nu())},
  antwoord(k){if(!T)return;const t=tijden();t[k]=tijd();zettijd(t);straks(4000)},
  ververs(){if(T&&app&&Date.now()-vers>1e4)nu()},
  wis(){if(!T)return;try{localStorage.setItem(wk(),tijd());localStorage.removeItem(tk())}catch{}straks(300)},
- stop(){localStorage.removeItem(SL);Promise.resolve(window.caches?.delete(KAART)).catch(()=>{}).then(()=>location.reload())}};
+ stop(){localStorage.removeItem(SL);kweg().then(()=>location.reload())}};
 }}

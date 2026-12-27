@@ -23,12 +23,19 @@ try:
   def nieuw():
     c=b.new_context(accept_downloads=True);c.add_init_script("try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{};window.TOEGANG_STEL={project:'demo',sleutel:'x',url:'https://opslag.test'}")
     c.route('https://opslag.test/**',lambda r:r.fulfill(status=404,body='{}',headers={'Access-Control-Allow-Origin':'*'}));return c.new_page()
-  g=nieuw();g.goto(U);kijk(g,False,'zonder link')
-  g=nieuw();g.goto(link('x'*43));kijk(g,False,'verkeerd geheim')
+  g=nieuw();g.goto(U);kijk(g,False,'zonder link');eis('leeg' in g.inner_text('#kaartst'),'regel zonder link')
+  g=nieuw();g.goto(link('x'*43));kijk(g,False,'verkeerd geheim');eis('gaat niet open' in g.inner_text('#kaartst'),'regel verkeerd geheim')
   g=nieuw();g.goto(link(G));kijk(g,True,'met link')
   dl=[];g.context.on('page',lambda q:q.on('download',lambda x:dl.append(x)));g.on('download',lambda x:dl.append(x))
-  g.locator('.pdf a[href$="systeemkaart.docx"]').click();g.wait_for_timeout(2000)   # echt tikken op de knop
-  eis(len(dl)==1 and dl[0].suggested_filename=='systeemkaart.docx' and 'Ruitenaas' in tekst('docx',open(dl[0].path(),'rb').read()),('knop Word',len(dl)))
+  eis('met jullie namen' in g.inner_text('#kaartst'),'regel onder de knoppen met link')
+  g.evaluate("caches.delete('kaart-eigen')")   # de knop moet het ook zonder sw.js en cache doen, zoals op Android
+  g.click('#meer')
+  for waar in('.pdf','.lijstje'):
+    for x in('pdf','docx'):
+      dl.clear();g.locator(f'{waar} a[href$="systeemkaart.{x}"]').click();g.wait_for_timeout(1500)   # echt tikken op de knop
+      eis(len(dl)==1 and dl[0].suggested_filename=='Systeemkaart met namen.'+x and 'Ruitenaas' in tekst(x,open(dl[0].path(),'rb').read()),('knop',waar,x,len(dl)))
+  g.reload();g.wait_for_timeout(1500)
+  g.click('#tab2');g.evaluate("location.hash='kaart=pdf'");g.wait_for_timeout(500);eis(g.locator('#kaartst').count()==1 and not g.evaluate('location.hash'),'#kaart opent de knoppen')
   g.context.set_offline(True);kijk(g,True,'zonder internet');g.context.set_offline(False)
   g.evaluate('TOEGANG.stop()');g.wait_for_timeout(1500);kijk(g,False,'na loskoppelen')
 finally: srv.kill();shutil.rmtree(d)
