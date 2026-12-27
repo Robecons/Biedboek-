@@ -1,6 +1,7 @@
 # Draai vanuit de map bron: web-app zonder bewerkknoppen, oude eigen keuzes tellen niet mee, offline
 import json,subprocess,time
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8124/'
 srv=subprocess.Popen(['python3','-m','http.server','8124','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 BEWERK=','.join(f'[data-a={a}]' for a in('bewerk','nieuw','kies','kf','ka','vbnieuw','vbweg','terugb','terug'))
@@ -13,7 +14,7 @@ try:
  with P() as p:
   b=p.chromium.launch();E=[]
   def speler(oud=None):
-    c=b.new_context(viewport={'width':390,'height':844});g=c.new_page();g.on('pageerror',lambda e:E.append(str(e)));g.on('request',lambda r:None if r.url.startswith(('http://localhost','blob')) else E.append('EXTERN '+r.url))
+    c=b.new_context(viewport={'width':390,'height':844});g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:E.append(str(e)));g.on('request',lambda r:None if r.url.startswith(('http://localhost','blob')) else E.append('EXTERN '+r.url))
     if oud:g.goto(U+'manifest.webmanifest');g.evaluate("o=>localStorage.setItem('biedboek-keuzes',JSON.stringify(o))",oud)
     g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(500);return g
   klik=lambda g,a,k:g.evaluate("([a,k])=>{const x=document.createElement('button');x.dataset.a=a;x.dataset.k=k;document.body.append(x);x.click();x.remove()}",[a,k])

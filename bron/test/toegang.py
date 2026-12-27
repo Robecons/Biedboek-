@@ -14,8 +14,9 @@ def opslag(r):
   if r.request.method=='PATCH': docs[k]=r.request.post_data;return r.fulfill(body=docs[k],content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
   if r.request.method=='OPTIONS': return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'*'})
   r.fulfill(status=200 if k in docs else 404,body=docs.get(k,'{}'),content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
-def toestel(b,stel=True,**k):
+def toestel(b,stel=True,naam=True,**k):
   c=b.new_context(viewport={'width':320,'height':780},service_workers='block',**k);g=c.new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
+  if naam: c.add_init_script("try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}")
   if stel: c.add_init_script('window.TOEGANG_STEL='+json.dumps({'project':'demo-bied','sleutel':'x','url':FS or 'https://opslag.test'}));
   if stel and not FS: c.route('https://opslag.test/**',opslag)
   g.goto(U);return g
@@ -67,5 +68,8 @@ try:
   # link plakken in de geinstalleerde app, en stoppen
   q=toestel(b);q.wait_for_selector('.tegel');q.wait_for_timeout(300);over(q);q.click('details:has(#toegangf) summary');q.fill('#tlink','kapot');q.click('#toegangf button');eis('niet compleet' in q.inner_text('#meld'),'kapotte link');q.fill('#tlink',link(2));q.click('#toegangf button');q.wait_for_timeout(1200);eis(lees(q)==K,'geplakt')
   over(q);q.click('summary:text("Jouw toegang")');q.click('[data-a=toegangstop]');q.click('[data-a=toegangstop]');q.wait_for_timeout(700);over(q);eis(not q.locator('[data-a=wie]').count() and lees(q)==K,'gestopt, voortgang blijft')
+  # een nieuw toestel zonder naam neemt de naam uit de link; een naam die er al is, blijft
+  z=toestel(b,naam=False);naar(z,link(2));eis(not z.locator('#naamf').count() and z.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Klaver','naam uit de link')
+  eis(q.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Test','eigen naam blijft')
 finally: srv.kill()
 print('klaar, fouten:',len(fout));sys.exit(bool(fout))

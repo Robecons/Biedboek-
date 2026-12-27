@@ -27,6 +27,8 @@ const stuur=async d=>{const{id,aes}=await sleutels,iv=crypto.getRandomValues(new
 // w is het moment waarop iemand opnieuw begon: alles van daarvoor vervalt, ook op zijn andere toestellen.
 const tk=()=>sleutel('biedboek-tijd'),tijden=()=>{try{return JSON.parse(localStorage.getItem(tk()))||{}}catch{return{}}},zettijd=o=>{try{localStorage.setItem(tk(),JSON.stringify(o))}catch{}};
 const sleutel=k=>T&&eerste()&&T.ik!==eerste()?k+'-'+T.ik:k;
+// De naam uit de link vult de naam van de gebruiker in als die nog leeg is. Zo vraagt de app er geen tweede keer om.
+if(T)try{const k=sleutel('biedboek-bijnaam');if(!localStorage.getItem(k))localStorage.setItem(k,T.namen[T.ik-1])}catch{}
 const nieuwst=(a,b)=>!b||a&&a[1]>=b[1]?a:b;
 const wk=()=>sleutel('biedboek-gewist'),gewist=()=>{try{return +localStorage.getItem(wk())||0}catch{return 0}};
 async function gelijk(){

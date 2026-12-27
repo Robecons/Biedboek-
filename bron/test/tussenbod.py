@@ -2,6 +2,7 @@
 # Sneller in delen naast elkaar: tussenbod.py zonder | met | allebei | situatie0 | situatie1
 import json,re,subprocess,time,sys
 from playwright.sync_api import sync_playwright as P
+NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 DEEL=['zonder','met','allebei','situatie0','situatie1'];deel=sys.argv[1:] or DEEL;PO=str(8130+DEEL.index(deel[0]))
 U=f'http://localhost:{PO}/';srv=subprocess.Popen(['python3','-m','http.server',PO,'-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 V=json.load(open('vragen.json'));vid=lambda v:v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or [])
@@ -13,7 +14,7 @@ def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
 try:
  with P() as p:
-  b=p.chromium.launch();c=b.new_context(viewport={'width':320,'height':700},service_workers='block');g=c.new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
+  b=p.chromium.launch();c=b.new_context(viewport={'width':320,'height':700},service_workers='block');g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
   def begin(): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.wait_for_selector('[data-a=tkeus]')
   stand=lambda:g.evaluate("JSON.parse(localStorage.getItem('biedboek-vragen')||'{}')")
   def ronde(soort):
