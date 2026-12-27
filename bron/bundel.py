@@ -73,14 +73,10 @@ BUNDELS=[
  ('slemzone','Slemzone: hoe ver ga je?','controles',kop('Hoe ver ga je?')),
  ('rkc','RKC Blackwood 0314','rkc',r(r'4SA \(troef\)( > .*)?')),
  ('dopi','RKC met een tussenbod','rkc',lambda v:v.get('cv')=='rkc'),
- ('azen','Azen vragen bij SA','azen',r(r'4SA \(in SA\)( > .*)?'))]),
-('uitkomst','Uitkomen en signaleren','Welke kaart speel je, tegen SA en tegen een troefcontract?',[
- ('uitsa','Uitkomen tegen SA','uitkomst',kop('Met welke kaart kom je uit?','tegen 3SA')),
- ('uittroef','Uitkomen tegen een troefcontract','uitkomst',kop('Met welke kaart kom je uit?','tegen een troefcontract')),
- ('signaal','Signaleren','uitkomst',kop('Hoe signaleer je?'))])]
+ ('azen','Azen vragen bij SA','azen',r(r'4SA \(in SA\)( > .*)?'))])]
 # Trainer: in welke volgorde de onderwerpen aan bod komen. 1 = eerst, 3 = laatst. Elk onderwerp moet hier precies één keer staan.
-LEERPAD={1:'stayman jacoby gewoon1sa walsh gewoonlaag naopen major gewoonhoog na1s tweeklaver multi strict gewoonopen infodbl gewoonvolg uitsa uittroef',
- 2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support navolg raptor tweekleuren landy zwak2 rkc azen signaal',
+LEERPAD={1:'stayman jacoby gewoon1sa walsh gewoonlaag naopen major gewoonhoog na1s tweeklaver multi strict gewoonopen infodbl gewoonvolg',
+ 2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support navolg raptor tweekleuren landy zwak2 rkc azen',
  3:'tweehoog checkback2 leb1sa leb1k na1hoog na1sa heropen tegenmulti controles slemzone dopi'}
 TRAP={i:t for t,l in LEERPAD.items() for i in l.split()}
 # Trainer: hoe moeilijk is een vraag binnen zijn onderwerp? Telt hoe ver de bieding al is, of zij tussenbieden, en of een kleine
@@ -106,6 +102,7 @@ NEUTRAAL={'kop':{'Wat antwoord je op de vierde kleur?':'Wat bied je?','Hoeveel p
 # Vragen die in geen bundel komen. Ze blijven gewoon in de losse oefeningen staan.
 KW='Kwetsbaarheid telt mee, maar staat niet bij de vraag'
 def buiten(v):
+  if v.get('kop') in('Met welke kaart kom je uit?','Hoe signaleer je?'): return 'Uitkomen en signaleren worden niet geoefend'
   if v.get('kop')=='Welk bod is hier de vierde kleur?': return 'De vraag noemt zelf de conventie'
   if v.get('kop'): return
   a=REC.get((plek(v),v['bod']))

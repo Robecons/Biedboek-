@@ -30,7 +30,7 @@ try:
       g.click('[data-a=volg]');n+=1
     return n
   g=speler();g.click('#tab2')
-  for k,naam in(('','door elkaar'),('stayman','conventie'),('uitkomst','uitkomen'),('b:sa','thema sa'),('b:laag','thema laag'),('b:slem','thema slem')):
+  for k,naam in(('','door elkaar'),('stayman','conventie'),('b:sa','thema sa'),('b:laag','thema laag'),('b:slem','thema slem')):
     klik(g,'vb',k);assert ronde(g,naam)==10
     if k=='': 
       g.click('[data-a=deel]');g.wait_for_selector('#deellink');link=g.input_value('#deellink')

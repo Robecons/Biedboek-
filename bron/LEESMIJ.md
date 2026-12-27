@@ -117,13 +117,17 @@ Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op h
 - Opnieuw inrichten: Firebase-project met Firestore, projectnaam en web-sleutel in `STEL`, de regels plakken met de code van het paar.
 - `test/toegang.py` controleert dit, met `FIRESTORE_URL` ook tegen de Firestore-emulator.
 
+## Uitkomen en signaleren niet oefenen
+
+Sinds 27 december 2026 worden uitkomen en signaleren niet meer geoefend (`NIETOEF` in `app.js`, `buiten` in `bundel.py`). De uitleg staat nog bij Afspraken. De vragen blijven in `vragen.json`, zodat oude deellinks blijven werken.
+
 ## Trainer op niveau
 
 Bij Oefenen, "Trainer op jouw niveau". Kiest tien bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.
 
 - `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
 - Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
-- Een ronde heeft vier onderwerpen die elk twee keer terugkomen, en twee herhalingen. De volgende vraag wordt pas na het antwoord gekozen.
+- Een ronde heeft liefst tien verschillende onderwerpen, niet die van de vorige ronde, hooguit twee uit hetzelfde thema en elk biedverloop één keer (♣ en ♦ tellen daarbij als gelijk, ♥ en ♠ ook: `soort` en `verloop` in `app.js`). Alleen na een fout komt drie vragen later een andere hand met dezelfde afspraak. De volgende vraag wordt pas na het antwoord gekozen. De laatste zestig trainervragen staan in `biedboek-recent`. Een goed beantwoorde vraag komt pas terug als de andere op zijn, ook bij Alles door elkaar.
 - Antwoorden uit andere oefenvormen tellen mee zodra iemand de trainer is begonnen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
 - `test/trainer.py` controleert dit.
 

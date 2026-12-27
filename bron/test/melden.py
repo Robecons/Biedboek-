@@ -36,7 +36,7 @@ try:
     klik('conv','stayman');melding('onderwerp',['Onderwerp: Stayman'])
     g.click('[data-a=cd][data-k="1"]');g.locator('details summary').first.click();g.locator('details [data-a=fout]').first.wait_for()
     g.locator('details [data-a=fout]').first.click();assert 'Voorbeeldhand bij: Stayman' in g.evaluate("document.querySelector('#mb').textContent");g.click('[data-a=foutstop]')
-    for k in('','uitkomst','b:slem'):
+    for k in('','controles','b:slem'):
       klik('vb',k);assert not g.locator('[data-a=fout]').count(),'niet voor het antwoord';a=g.locator('[data-a=keus]').first;kz=a.get_attribute('data-k');a.click()
       melding('vraag '+k,['Mijn antwoord: '+kz,'Volgens het biedboek: ','Code: '],f'/tmp/v{poort}.png' if not k else None)
     klik('start','1SA');g.click('[data-a=toon]');melding('kaartje',['Afspraak: 1SA'])
