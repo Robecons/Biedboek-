@@ -2,20 +2,22 @@
 De tekst hieronder is een korte versie van het biedboek. `bij` noemt per vak de biedingen waar die tekst op rust;
 kaart.json bewaart hoe die biedingen luidden toen het vak voor het laatst is nagekeken. Is er een veranderd, dan
 stopt het bouwen: pas het vak zo nodig aan en bevestig met python3 kaart.py -ok
-Met SPELERS=pad naar een lijst (per regel "lidnummer | naam", en "voor | club") en UIT=map komt er een ingevulde kaart
-in die map, voor eigen gebruik. Zet die nooit in de repository.
+De ingevulde kaart (systeemkaart.*.slot) is versleuteld. Lijst (per regel "lidnummer | naam", en "voor | club") en geheim
+staan in de projectbestanden, nooit in de repository; andere paden kunnen in SPELERS en GEHEIM.
 Is de inhoud niet veranderd, dan blijven de bestanden staan. Forceren: python3 kaart.py -f"""
-import hashlib,json,os,re,shutil,subprocess,sys,tempfile
+import hashlib,io,json,os,re,shutil,subprocess,sys,tempfile
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from docx import Document
 from docx.enum.section import WD_ORIENT,WD_SECTION
 from docx.enum.text import WD_BREAK
 from docx.oxml.ns import qn
 from docx.shared import Mm,Pt
+from pypdf import PdfReader
 from pdf import S,noot
 from word import el,Maker
-UIT='../systeemkaart';STAND='kaart.json'
+UIT='../systeemkaart';PRIVE='/mnt/project-files/';STAND='kaart.json'
 BLAUW,ORANJE,GRIJS,INKT,LICHT='00508F','C96A00','50607A','13233D','E4ECF5'
 
 # --- de inhoud. (tekst, bij, eigen): `eigen` noemt punten die alleen op de oude systeemkaart staan en niet in het biedboek
@@ -278,26 +280,43 @@ class Kaart:
     s.tabel(B,R)
     p=s.d.add_paragraph();p.paragraph_format.line_spacing=Pt(7);Maker.run(None,p._p,f'Ons Biedboek, vijfkaart hoog met Multi, stand van {datum}. Indeling naar de systeemkaart van de Nederlandse Bridge Bond.',kleur=GRIJS,pt=6)
 
-if __name__=='__main__':
-  nakijken()
-  merk=hashlib.sha256((repr(sorted(VAK.items()))+open('kaart.py').read()).encode()).hexdigest()[:16]
-  spelers,voor=[],''
-  if os.environ.get('SPELERS'):
-    UIT=os.path.join(os.environ['UIT'],'Systeemkaart');sys.argv.append('-f')
-    for l in open(os.environ['SPELERS']):
-      a,_,b=map(str.strip,l.partition('|'))
-      if a=='voor': voor=b
-      elif b: spelers.append((a,b))
-  if all(os.path.exists(UIT+x) for x in('.docx','.pdf')) and '-f' not in sys.argv and Document(UIT+'.docx').core_properties.identifier==merk: print('systeemkaart is nog gelijk');sys.exit()
+# --- de ingevulde kaart: versleuteld in de hoofdmap, alleen te openen met het geheim uit een persoonlijke link (toegang.js)
+def sleutel(geheim): return AESGCM(hashlib.sha256(('biedboek-kaart|'+geheim).encode()).digest())
+def op_slot(geheim,soort,inhoud): iv=os.urandom(12);return iv+sleutel(geheim).encrypt(iv,inhoud,('kaart.'+soort).encode())
+def van_slot(geheim,soort,b): return sleutel(geheim).decrypt(b[:12],b[12:],('kaart.'+soort).encode())
+def lees_spelers(pad):
+  l=[tuple(map(str.strip,r.split('|'))) for r in open(pad) if '|' in r]
+  return [r for r in l if r[0]!='voor'],next((r[1] for r in l if r[0]=='voor'),'')
+def merk(*extra): return hashlib.sha256((repr((sorted(VAK.items()),*extra))+open('kaart.py').read()).encode()).hexdigest()[:16]
+def maak(m,spelers=(),voor=''):
+  """geeft {'docx':inhoud,'pdf':inhoud}"""
   office=os.environ.get('SOFFICE') or shutil.which('soffice') or shutil.which('libreoffice')
   if not office: raise SystemExit('Geen LibreOffice gevonden. Zet het pad in de variabele SOFFICE.')
-  from pypdf import PdfReader
   nu=datetime.now(ZoneInfo('Europe/Amsterdam'));datum=f'{nu.day}-{nu.month}-{nu.year}'
   with tempfile.TemporaryDirectory() as d:
-    Kaart(datum,merk,spelers,voor).d.save(d+'/systeemkaart.docx')
-    subprocess.run([office,'-env:UserInstallation=file://'+d+'/u','--headless','--convert-to','pdf','--outdir',d,d+'/systeemkaart.docx'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=180)
-    n=len(PdfReader(d+'/systeemkaart.pdf').pages)
-    if os.environ.get('PROEF'): shutil.copy(d+'/systeemkaart.pdf',os.environ['PROEF'])
+    p=d+'/systeemkaart';Kaart(datum,m,spelers,voor).d.save(p+'.docx')
+    subprocess.run([office,'-env:UserInstallation=file://'+d+'/u','--headless','--convert-to','pdf','--outdir',d,p+'.docx'],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=180)
+    n=len(PdfReader(p+'.pdf').pages)
     if n!=2: raise SystemExit(f'de systeemkaart past niet meer op twee kanten ({n}); kort een vak in')
-    for x in('.docx','.pdf'): shutil.copy(d+'/systeemkaart'+x,UIT+x)
-  print(UIT+'.docx en .pdf, twee kanten')
+    return {x:open(f'{p}.{x}','rb').read() for x in('docx','pdf')}
+def gelijk(b,m): return Document(io.BytesIO(b)).core_properties.identifier==m
+
+if __name__=='__main__':
+  nakijken();forceer='-f' in sys.argv;m=merk()
+  if not forceer and all(os.path.exists(f'{UIT}.{x}') for x in('docx','pdf')) and gelijk(open(UIT+'.docx','rb').read(),m): print('systeemkaart is nog gelijk');nieuw=False
+  else:
+    leeg=maak(m);nieuw=True
+  # eerst de ingevulde kaart, zodat de twee nooit uit elkaar lopen
+  G,L=os.environ.get('GEHEIM',PRIVE+'toegang/geheim.txt'),os.environ.get('SPELERS',PRIVE+'systeemkaart/spelers.txt')
+  if os.path.exists(G) and os.path.exists(L):
+    geheim=open(G).read().strip();sp=lees_spelers(L);me=merk(sp)
+    try: vol=gelijk(van_slot(geheim,'docx',open(UIT+'.docx.slot','rb').read()),me)
+    except Exception: vol=False
+    if vol and not forceer: print('ingevulde systeemkaart is nog gelijk')
+    else:
+      for x,b in maak(me,*sp).items(): open(f'{UIT}.{x}.slot','wb').write(op_slot(geheim,x,b))
+      print('ingevulde systeemkaart op slot gezet')
+  elif nieuw: raise SystemExit('De systeemkaart is veranderd, maar het geheim of de spelerslijst ontbreekt. Zet de paden in GEHEIM en SPELERS; anders blijft de ingevulde kaart achter.')
+  if nieuw:
+    for x,b in leeg.items(): open(f'{UIT}.{x}','wb').write(b)
+    print('systeemkaart.docx en systeemkaart.pdf, twee kanten')
