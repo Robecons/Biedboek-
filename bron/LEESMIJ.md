@@ -83,6 +83,17 @@ Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op h
 - "Opnieuw beginnen" onder het overzicht wist na bevestiging de oefenvoortgang op het toestel (`VOORTGANG` in `app.js`). Afspraken, eigen keuzes, bijnaam en instellingen blijven staan. Komt er een nieuwe opslag voor voortgang bij, zet die dan ook in dat lijstje.
 - `test/oordeel.py` controleert dit.
 
+## Eigen toegang voor twee partners
+
+`toegang.js`, alleen in de web-app. Zolang `STEL` daarin leeg is, doet het niets en ziet niemand er iets van.
+
+- Ieder krijgt een persoonlijke link: `#ik=1.<1 of 2>.<geheim van 43 tekens>.<bijnaam 1>.<bijnaam 2>.e` (bijnamen in base64url). Geheim en bijnamen staan alleen in de link en op het toestel. Zet ze nooit in de repository.
+- Per persoon staat één document in Firestore (`paren/<code>/deel/1` en `/2`), versleuteld met AES-GCM. De code is sha256 van `biedboek-paar|<geheim>`. `firestore.rules` laat alleen die code toe.
+- Van elke vraag wint het nieuwste antwoord, ook tussen twee toestellen van dezelfde persoon. "Opnieuw beginnen" geldt voor alle toestellen van die persoon.
+- Wie het eerst een link opent op een toestel, houdt de voortgang die er al stond. De ander krijgt daar een eigen plek (`-1` of `-2` achter de sleutel).
+- Aanzetten: Firebase-project met Firestore, projectnaam en web-sleutel in `STEL`, de regels plakken met de code van het paar.
+- `test/toegang.py` controleert dit, met `FIRESTORE_URL` ook tegen de Firestore-emulator.
+
 ## Met of zonder tussenbiedingen
 
 De instelling bovenaan bij Oefenen (Allebei, Zonder, Met) staat op het toestel, onder `biedboek-tussenbod`. "Met" is: wij openen en de tegenpartij komt ertussen. Vragen waarbij zij openen, horen bij Zonder en Allebei. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.

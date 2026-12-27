@@ -1,0 +1,15 @@
+rules_version = '2';
+// Plak dit in de Firebase-console bij Firestore, Regels. Vul bij GROEP de code van jullie paar in.
+// Alleen wie de geheime link heeft, kent die code. De inhoud is bovendien versleuteld.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /paren/{id}/deel/{wie} {
+      function paar() { return id == 'GROEP' && wie in ['1', '2']; }
+      allow get: if paar();
+      allow create, update: if paar()
+        && request.resource.data.keys().hasOnly(['d'])
+        && request.resource.data.d is string
+        && request.resource.data.d.size() < 400000;
+    }
+  }
+}
