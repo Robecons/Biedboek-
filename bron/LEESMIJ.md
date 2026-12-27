@@ -61,7 +61,7 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
 - Na 2♦ - 2♠ met ♥ telt openaar een doubleton (1), singleton (2) of renonce (3) mee, de zesde kaart niet (besloten op 27 december 2026). Met 11 pt. na die telling is het 3♥, vanaf 12 pt. 4♥. Minder dan 11 komt niet voor.
 - 1♣/1♦ - 1♥/1♠ - 2♥/2♠: antwoorder en daarna ook openaar herwaarderen met 4 krt. steun: doubleton 1, singleton 2, renonce 3. Antwoorder: t/m 10 pas, 11-12 3 in de kleur, vanaf 13 de manche. Openaar na 3 in de kleur: 12 pas, vanaf 13 de manche. Deze grenzen gelden alleen hier: 1♥ - 2♥ en 2♦ - 2♠ hebben een eigen afspraak (besloten op 26 december 2026).
 - 2♦ - 2♠ is 12-14 pt. met minstens 3 krt. ♥, 2♥ is t/m 11 pt. of zonder steun in ♥, 2SA vanaf 15 pt. (besloten op 26 december 2026).
-- Na een gewoon volgbod op 1♥/1♠ gelden de gewone verhogingen; 3 in de kleur blijft dus zwak. Hun kleur bieden is 11-12 pt. met precies 3 krt. steun, omdat de relay 2♣/2♦ dan niet kan. Na hun zwakke sprong, 1♥ - (2♠), geldt dit niet (besloten op 27 december 2026).
+- Na een gewoon volgbod op 1♥/1♠ (ook 1♠ - (2♥)) gelden de gewone verhogingen; 3 in de kleur blijft dus zwak. Hun kleur bieden is 11-12 pt. met precies 3 krt. steun, omdat de relay 2♣/2♦ dan niet kan. Na hun zwakke sprong, 1♥ - (2♠), geldt dit niet (besloten op 27 december 2026).
 - Na 2SA met een 6 krt. en 8+ pt. gaat de transfer op 4-niveau voor Jacoby op 3-niveau (volgt uit de keuzes van 26 december 2026).
 - Verandert een keuze de tekst of punten van een bestaand bod, zet er dan `blijf=True` bij als de oefenvragen nog kloppen. Anders laat de app ze weg. Een nieuw bod waarover oefenvragen bestaan, moet ook in de basis staan (`besluit.py`).
 - Na 1♥ - 1♠ met 3 krt. ♠ én een tweede kleur passen 2♠ en 2♣/2♦ allebei. Daar is nog geen voorrang afgesproken, dus er zijn geen vragen over. Ook 15-19 pt. met 3 krt. ♠ en een 6 krt. ♥ zijn nog niet afgesproken.
@@ -156,7 +156,6 @@ Hier ontbreekt een afspraak, dus er zijn geen vragen over:
 - steun voor 1♦ na 1♦ - (2♣), nu inverted minors vervallen. Op 1-niveau is het besloten: 2 is 6-10 pt., 3 is 11-12 pt.
 - pas, 2SA en 3SA na 1♣/1♦ en een volgbod op 1-niveau. 1SA is besloten: 6-10 pt., dekking hoeft niet
 - 1SA - (dbl) met 8-9 pt.: redoublet voor straf, of de gewone antwoorden (system on)
-- 1♠ - (2♥) met fit: 2♠ is gewoon 6-10 pt. en 3♠ is 8-11 pt., en 3♥ (hun kleur) is 11-12 pt. met 3 krt. Die drie overlappen
 - openaar na hun kleur als uitnodiging, zoals 1♥ - (1♠) - 2♠: vanaf hoeveel punten neemt hij aan?
 - een tussenbod na 2SA, 2♦ Multi, 2♥ en 2♠
 - een tussenbod later in het bieden, bijvoorbeeld na Stayman, een transfer, een verhoging of checkback. Alleen support en 1♣ - 1♦ - (1♥/1♠) zijn vastgelegd.
