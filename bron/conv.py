@@ -65,7 +65,7 @@ c('walsh',G,'Walsh','Na 1♣ gaat een vierkaart hoog voor ruiten.','Met minder d
  ('1♣','B52 84 HV863 T72','1♦',6,'3253','Geen vierkaart hoog en minder dan 12 pt.'),
  ('1♣','AB74 8 AHV63 T72','1♦',14,'4153','Mancheforcing met 5 krt. ♦ en 4 krt. ♠: eerst 1♦, later ♠.'),
  ('1♣ > 1♦','AH74 8 V53 HT962','2♣',12,'4135','Jij bent openaar: 5 krt. ♣ met een singleton en 11-15 pt. 1♠ zou 16-19 pt. zijn.')])
-c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek naar de manche.','De enkele verhoging is 6-10 pt. Openaar met 15-17 pt. vraagt met een trial bid of partner aan de goede kant zit. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.',
+c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek naar de manche.','De enkele verhoging is 6-10 pt. Openaar met 15-17 pt. vraagt met een trial bid of partner aan de goede kant zit. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met 11-12 pt. en precies 3 krt. steun bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.',
  ['1♥ :: 2♥ 3♥ 4♥','1♥ > 2♥','1♥ > 2♥ > 3♣','1♥ > 2♥ > 2SA'],[
  ('1♥','84 H973 A852 964','2♥',7,'2443','Fit en 6-10 pt.'),
  ('1♠','V9752 8 B974 T63','3♠',3,'5143','0-5 pt. met 4+ krt. steun: preëmptief.'),

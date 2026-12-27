@@ -104,7 +104,7 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 2♥ = 11-14, 3♥ = 15-17 met 6 krt. ♥
 **Na 2♥/2♠:** trial bid = 15-17''',['1♥ > 1♠ > *','1♥ > 2♥ > *','1♠ > 2♠ > *'],[]),
 '1m-tb':('''**Na dbl:** system on
-**Na volgbod, met fit:** 2♥/2♠ = 6-10; 3♥/3♠ = 0-5; 4♥/4♠ = 13-15
+**Na volgbod, met fit:** 2♥/2♠ = 6-10; 3♥/3♠ = 0-5; hun kleur = 11-12 met 3 krt.; 4♥/4♠ = 13-15
 **1♠ - (2♥):** 3♠ = 8-11
 **1♥ - (2♠) zwak:** Lebensohl, Fast Shows Stop; 3♥ = 12+, MF''',['1♥ > (dbl) > #','1♠ > (dbl) > #']+[f'{a} > *' for a in('1♥ > (1♠)','1♥ > (2♣)','1♥ > (2♦)','1♥ > (2♠)','1♠ > (2♣)','1♠ > (2♦)','1♠ > (2♥)')],[]),
 '1sa-om':('Evenwichtig; 5 krt. ♥/♠ mag\nNiet: 6 krt. ♥/♠, 5-5 ♥/♠, singleton of renonce',['1SA'],[]),
@@ -180,7 +180,7 @@ def nakijken():
 # --- opmaak
 class Kaart:
   def __init__(s,datum,merk,spelers=(),voor=''):
-    s.spelers=[*spelers,*[('','')]*3][:max(3,len(spelers))];s.voor=voor;s.d=d=Document();d.settings.element.find(qn('w:zoom')).set(qn('w:percent'),'100')
+    s.spelers=list(spelers) or [('','')]*3;s.voor=voor;s.d=d=Document();d.settings.element.find(qn('w:zoom')).set(qn('w:percent'),'100')
     n=d.styles['Normal'];r=n.element.get_or_add_rPr()
     for o in r.findall(qn('w:rFonts')): r.remove(o)
     r.insert(0,el('rFonts',ascii='Arial',hAnsi='Arial',cs='Arial',eastAsia='Arial'));n.font.size=Pt(8)
