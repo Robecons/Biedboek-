@@ -27,6 +27,6 @@ try:
   assert len(json.loads(h.evaluate("localStorage.getItem('biedboek-keuzes')")))==3
   # offline
   g.goto(U);g.wait_for_timeout(500);assert g.evaluate('!!navigator.serviceWorker.controller')
-  srv.kill();srv.wait();g.reload();g.wait_for_selector('.tegel',timeout=15000);g.wait_for_timeout(300);g.click('#tab2');g.locator('[data-a=vb]').first.click();assert g.locator('[data-a=keus]').count()
+  srv.kill();srv.wait();g.reload();g.wait_for_selector('.tegel',timeout=15000);g.wait_for_timeout(300);g.click('#tab2');g.locator('[data-a=vb][data-k=""]').click();assert g.locator('[data-a=keus]').count()
   assert not E,E;print('goed')
 finally:srv.kill()

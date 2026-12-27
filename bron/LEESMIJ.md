@@ -133,6 +133,10 @@ Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op h
 
 Sinds 27 december 2026 worden uitkomen en signaleren niet meer geoefend (`NIETOEF` in `app.js`, `buiten` in `bundel.py`). De uitleg staat nog bij Afspraken. De vragen blijven in `vragen.json`, zodat oude deellinks blijven werken.
 
+## Indeling van Oefenen
+
+Sinds 27 december 2026: eerst de trainer met het overzicht, dan "Wie opent, en wie biedt tussen?" (geldt voor alles daaronder en voor de trainer), dan "Zelf kiezen wat je oefent" met door elkaar, per thema, per conventie en per biedverloop. Daaronder de hele bieding en het vergelijken. Wat iemand zelf kiest, telt mee voor de trainer; kaartjes en hele biedingen niet.
+
 ## Trainer op niveau
 
 Bij Oefenen, "Trainer op jouw niveau". Kiest tien bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.

@@ -13,7 +13,7 @@ def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
 def pagina(b,w=390,**k):
   c=b.new_context(viewport={'width':w,'height':780},service_workers='block',**k);g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)));return g
-def begin(g,sel='[data-a=vb]'): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(250);g.click('#tab2');g.wait_for_selector(sel)
+def begin(g,sel='[data-a=vb]'): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(250);g.click('#tab2');g.wait_for_selector(sel);g.click('[data-a=od][data-k="0"]')
 stand=lambda g:g.evaluate(f"JSON.parse(localStorage.getItem('{SL}')||'{{}}')")
 def ronde(g,b,goed=True):
   """Speelt een ronde uit; geeft de sleutels in volgorde en de getoonde onderwerpen terug."""
@@ -60,14 +60,14 @@ with P() as p:
   g.click('[data-a=klaar]')
   # dezelfde voortgang bij conventie en bundel; oude voortgang blijft
   x=vid(V['stayman'][0]);g.evaluate(f"s=>localStorage.setItem('{SL}',s)",json.dumps({x:1}))
-  g.reload();g.wait_for_selector('.tegel');g.click('#tab2');eis('1 van' in g.locator('.bdl').first.inner_text(),'bundel telt bestaande voortgang');g.click('[data-a=od][data-k="1"]');eis(f'1/{50+sum(v.get("cv")=="stayman" for v in V["_tb"]+V["_bes"])}' in g.locator('[data-a=oefc][data-k=stayman]').inner_text(),'conventie telt bestaande voortgang')
+  g.reload();g.wait_for_selector('.tegel');g.click('#tab2');g.click('[data-a=od][data-k="0"]');eis('1 van' in g.locator('.bdl').first.inner_text(),'bundel telt bestaande voortgang');g.click('[data-a=od][data-k="1"]');eis(f'1/{50+sum(v.get("cv")=="stayman" for v in V["_tb"]+V["_bes"])}' in g.locator('[data-a=oefc][data-k=stayman]').inner_text(),'conventie telt bestaande voortgang')
   # losse conventie, biedsituatie, kaartjes en alles door elkaar
   g.click('[data-a=oefc][data-k=stayman]');g.click('[data-a=vb][data-k=stayman]');n=0
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();eis(not g.locator('.onderw').count(),'los zonder onderwerp');g.click('[data-a=volg]');n+=1
   eis(n==10,'conventieronde');g.click('[data-a=klaar]');eis(g.locator('.deel [data-a=cd]').count()==3,'terug naar conventie')
   g.click('#tab2');g.click('[data-a=od][data-k="2"]');g.click('[data-a=oefsit]');eis(g.locator('[data-a=keus]').count()>1,'situatie');g.click('[data-a=klaar]')
   g.locator('[data-a=start]').first.click();eis(g.locator('[data-a=toon]').count()==1,'kaartjes');g.click('[data-a=klaar]')
-  g.click('[data-a=vb][data-k=""]');eis(g.locator('[data-a=keus]').count()>1,'alles');g.click('[data-a=klaar]');g.click('[data-a=od][data-k="0"]')
+  g.click('[data-a=od][data-k="3"]');g.click('[data-a=vb][data-k=""]');eis(g.locator('[data-a=keus]').count()>1,'alles');g.click('[data-a=klaar]');g.click('[data-a=od][data-k="0"]')
   # naar de afspraak en terug naar dezelfde vraag
   for _ in range(2):
     g.click('[data-a=vb][data-k="b:hoog"]');gezien=set()
@@ -77,7 +77,7 @@ with P() as p:
   # smal scherm
   for w in(320,360,390):
     g.set_viewport_size({'width':w,'height':780})
-    for i in(0,1,2):
+    for i in(0,1,2,3):
       g.click(f'[data-a=od][data-k="{i}"]');eis(g.evaluate('document.documentElement.scrollWidth<=innerWidth'),('breed',w,i));eis(g.evaluate("[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),('knop',w,i))
     g.click('[data-a=od][data-k="0"]')
   # minder dan tien vragen, en geen bundelbestand
@@ -86,5 +86,5 @@ with P() as p:
   h=pagina(br);h.route('**/bundels.json',lambda r:r.fulfill(json=d));begin(h);t=h.locator('.bdl').first.inner_text();h.locator('.bdl button').first.click();t2=h.inner_text('main');n=0
   while h.locator('[data-a=keus]').count(): h.locator('[data-a=keus]').first.click();h.click('[data-a=volg]');n+=1
   print('kort:',t.replace('\n',' | '),'->',n);eis(n==6 and 'Nu 6 vragen' in t and 'korter dan 10' in t2,'korte ronde')
-  h=pagina(br);h.route('**/bundels.json',lambda r:r.abort());begin(h);eis(h.locator('[data-a=oefc]').count()>20 and not h.locator('.bdl').count(),'zonder bundelbestand')
+  h=pagina(br);h.route('**/bundels.json',lambda r:r.abort());h.goto(U);h.wait_for_selector('.tegel');h.wait_for_timeout(250);h.click('#tab2');eis(not h.locator('[data-a=od][data-k="0"]').count(),'geen themas zonder bundelbestand');h.click('[data-a=od][data-k="1"]');eis(h.locator('[data-a=oefc]').count()>20 and not h.locator('.bdl').count(),'zonder bundelbestand')
 srv.kill();print('klaar, fouten:',len(fout));sys.exit(bool(fout))

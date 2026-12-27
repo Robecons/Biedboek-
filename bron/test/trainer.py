@@ -81,6 +81,16 @@ try:
   # uitkomen en signaleren: nergens te oefenen, wel bij Afspraken
   eis(not any('uitkomst'==b['id'] for b in B),'bundel uitkomst');g.click('[data-a=klaar]');g.click('[data-a=od][data-k="1"]');eis(not g.locator('[data-a=oefc][data-k=uitkomst]').count() and g.locator('[data-a=oefc]').count()>20,'conventie uitkomst')
   g.click('#tab0');g.click('[data-a=conv][data-k=uitkomst]');eis(g.locator('.deel [data-a=cd]').count()==2  and g.locator('main .rij').count()>3,'uitleg blijft')
+  # indeling van Oefenen: trainer en overzicht eerst, dan zelf kiezen, met door elkaar vooraan
+  begin();k=g.locator('main h2').all_inner_texts();eis([x[:12] for x in k]==[x[:12] for x in('Trainer op jouw niveau','Wie opent, en wie biedt tussen?','Zelf kiezen wat je oefent','Hele bieding met partner','Vergelijk met je partner')],('volgorde',k))
+  eis(g.locator('[data-a=od]').all_inner_texts()==['Door elkaar','Per thema','Per conventie','Per biedverloop'] and g.locator('[data-a=vb][data-k=""]').count()==1,'door elkaar vooraan')
+  g.click('[data-a=od][data-k="2"]');g.click('main [data-a=tab][data-k="1"]');eis(g.locator('#tab1[aria-pressed=true]').count()==1,'naar biedverloop')
+  # door elkaar, thema, conventie en biedverloop tellen mee voor de trainer
+  for naam,klik in(('door elkaar',['[data-a=od][data-k="3"]','[data-a=vb][data-k=""]']),('thema',['[data-a=od][data-k="0"]','[data-a=vb][data-k="b:hoog"]']),('conventie',['[data-a=od][data-k="1"]','[data-a=oefc][data-k=walsh]','[data-a=vb][data-k=walsh]']),('biedverloop',['[data-a=od][data-k="2"]','[data-a=oefsit][data-n="1sa"]'])):
+    begin({'biedboek-trainer':{'s':1,'o':{}}})
+    for x in klik: g.locator(x).first.click()
+    while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')
+    eis(st()['o'],(naam,'telt niet mee'))
   # instelling tussenbiedingen, uitleg en terug, wissen
   begin({'biedboek-trainer':{'s':1,'o':{}},'biedboek-tussenbod':'met'} );g.evaluate("localStorage.setItem('biedboek-tussenbod','met')");g.reload();g.wait_for_selector('.tegel');g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');eis('Met tussenbod' in g.inner_text('main'),'met tussenbod');r=ronde(lambda i:i%2==0);g.click('[data-a=weer]')
   g.locator('[data-a=keus]').first.click();t=g.inner_text('main');g.locator('main [data-a=conv],main [data-a=ga]').first.click();g.locator('.terug').first.click();eis(g.inner_text('main')==t,'terug naar dezelfde vraag');g.click('[data-a=volg]');g.click('[data-a=klaar]')
