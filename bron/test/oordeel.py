@@ -41,19 +41,20 @@ try:
   begin(S2,{'biedboek-trainer':{'s':1,'o':{}}});g.click('#tab2');eis('Hoe goed beheers' not in g.inner_text('main'),'van Oefenen af');g.click('[data-a=vb][data-k="t:"]');t=g.inner_text('main');g.click('#tab5');g.click('#tab5');eis(g.locator('.tel').count()==1,'Beheersing');g.click('[data-a=terugoef]');eis(g.inner_text('main')==t,'lopende oefening blijft')
   # weging: gericht telt voor een kwart, door elkaar gaat voor, en gericht verandert dat niet
   N=ow['sa/niemeijer']['v'];rij=lambda:g.locator('.bdl:has([data-k="b:sa/niemeijer"])').inner_text()
-  begin({x:1 for x in N[:39]},mix={});eis(tel()==[0,0,len(ow)] and '39 van 39 goed gericht' in rij() and 'Voorlopig: gaat goed' in rij(),('39 gericht',rij()))
+  begin({x:1 for x in N[:39]},mix={});eis(tel()==[0,0,len(ow)] and '39 van 39 goed in eerdere antwoorden' in rij() and 'Voorlopig: gaat goed' in rij(),('39 gericht',rij()))
   begin({x:1 for x in N[:40]},mix={});eis(tel()==[0,1,len(ow)-1],('40 gericht',tel()))
-  begin({x:1 for x in N[:30]},mix={x:0 for x in N[:5]});eis(tel()==[1,0,len(ow)-1] and '0 van 5 goed door elkaar' in rij() and '25 van 25 goed gericht' in rij(),('samen geteld',rij()));g.screenshot(path='/tmp/weging.png',full_page=True)
+  begin({x:1 for x in N[:30]},mix={x:0 for x in N[:5]});eis(tel()==[1,0,len(ow)-1] and '0 van 5 goed door elkaar' in rij() and '25 van 25 goed in eerdere antwoorden' in rij(),('samen geteld',rij()));g.screenshot(path='/tmp/weging.png',full_page=True)
   L=lambda k:g.evaluate("k=>JSON.parse(localStorage.getItem(k)||'{}')",k)
   def ronde():
     n=0
     while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
     return n
-  begin();g.click('.weinig summary') if not g.locator('.weinig[open]').count() else None;g.click('[data-k="b:sa/niemeijer"]');ronde();eis(len(L('biedboek-vragen'))==10 and L('biedboek-gemengd')=={},'gericht komt niet bij door elkaar')
+  begin();g.click('.weinig summary') if not g.locator('.weinig[open]').count() else None;g.click('[data-k="b:sa/niemeijer"]');ronde();eis(len(L('biedboek-vragen'))==10 and set(L('biedboek-gemengd').values())<={4,5} and len(L('biedboek-gemengd'))==10,'gericht staat als gericht')
+  begin({x:1 for x in N[:4]},mix={x:5 for x in N[:4]});eis('4 van 4 goed gericht' in rij() and 'eerdere' not in rij(),('nieuw gericht',rij()))
   begin();eis(not g.locator('main [data-a=vb][data-k=""]').count(),'door elkaar staat alleen bij Oefenen');g.click('#tab2');g.click('main [data-a=vb][data-k=""]');ronde();eis(len(L('biedboek-gemengd'))>=8 and L('biedboek-gemengd').items()<=L('biedboek-vragen').items(),('door elkaar',len(L('biedboek-gemengd'))))
   inb={x for o in ow.values() for x in o['v']};print('door elkaar in een onderwerp:',len(set(L('biedboek-gemengd'))&inb),'van',len(L('biedboek-gemengd')))
-  begin();g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"0\"]').click()");g.click('[data-a=vb][data-k="b:sa"]');ronde();m=L('biedboek-gemengd');eis(5<=len(m)<=10 and set(m.values())<={2,3},('thema',m))
-  begin();g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"2\"]').click()");g.click('[data-a=oefsit][data-k="1SA"]');ronde();m=L('biedboek-gemengd');eis(3<=len(m)<=10 and set(m.values())<={2,3},('biedverloop',m))
+  begin();g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"0\"]').click()");g.click('[data-a=vb][data-k="b:sa"]');ronde();m=L('biedboek-gemengd');eis(5<=len(m)<=10 and set(m.values())<={2,3,4,5} and sum(x<4 for x in m.values())>=4,('thema',m))
+  begin();g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"2\"]').click()");g.click('[data-a=oefsit][data-k="1SA"]');ronde();m=L('biedboek-gemengd');eis(3<=len(m)<=10 and set(m.values())<={2,3,4,5} and sum(x<4 for x in m.values())>=2,('biedverloop',m))
   # twintig per thema is genoeg; een thema verandert een antwoord door elkaar niet
   begin({x:1 for x in N[:19]},mix={x:3 for x in N[:19]});eis(tel()==[0,0,len(ow)] and '19 van 19 goed per thema of biedverloop' in rij(),('19 thema',rij()))
   begin({x:1 for x in N[:20]},mix={x:3 for x in N[:20]});eis(tel()==[0,1,len(ow)-1],('20 thema',tel()))
