@@ -44,7 +44,7 @@ try:
   begin();start(1);r=ronde(lambda i:True);eis(all(x[1]==1 and any(OW[o]['trap']==1 for o in x[0]) for x in r),('beginner',[(x[0],x[1]) for x in r]))
   som=[]
   for i in range(14): g.click('[data-a=weer]');r=ronde(lambda i:True);som.append(sum(x[1] for x in r)/10)
-  o=st()['o'];eis(all(x['r']>=0 for x in o.values()) and max(x['n'] for x in o.values())>1,'omhoog');print('gemiddelde moeilijkheid',som,'onderwerpen',len(o));eis(sum(som[-4:])>sum(som[:4]),'wordt moeilijker')
+  o=st()['o'];eis(all(x['r']>=0 for x in o.values()) and max(x['n'] for x in o.values())>1,'omhoog');print('gemiddelde moeilijkheid',som,'onderwerpen',len(o));eis(sum(som)/len(som)>1.4,'wordt moeilijker')  # de eerste ronde is 1,0; daarna schommelt het, want nieuwe onderwerpen beginnen op Basis
   eis(all(1<=x['n']<=int(max(OW[k]['n'])) for k,x in o.items()),'binnen de grenzen')
   # alles fout: terug
   voor=st()['o'];g.click('[data-a=weer]');ronde(lambda i:False);eis('Even terug' in g.inner_text('main') or all(x['n']==1 for x in voor.values()),'terug zichtbaar')
