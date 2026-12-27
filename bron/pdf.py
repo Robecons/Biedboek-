@@ -178,6 +178,21 @@ h3 small{font:400 8pt Inter,sans-serif;color:#50607a;margin-left:1mm}
 nav>a{display:flex;align-items:baseline;gap:2mm;text-decoration:none;font-size:11pt;padding:1.15mm 0}nav i{flex:1;border-bottom:.6pt dotted #8a97ad}.subs{font-size:9pt;padding:0 0 1.5mm 4mm;color:#50607a}.subs a{text-decoration:none;white-space:nowrap}'''
 PAG={}
 
+def tikbaar(w):
+  """Elke link wijst rechtstreeks naar een bladzijde en plek, want niet elke lezer op een telefoon volgt een naam. En het tikvlak wordt groter dan de tekst"""
+  from pypdf.generic import ArrayObject,FloatObject,NameObject
+  D=w._root_object['/Dests']
+  for i,p in enumerate(w.pages):
+    L=[a for a in(x.get_object() for x in p.get('/Annots') or []) if a['/Subtype']=='/Link'];B,H=map(float,p.mediabox[2:]);R=[[float(x) for x in a['/Rect']] for a in L]
+    kolom=lambda r:(r[0]+r[2])/2>B/2
+    for a,r in zip(L,R):
+      a[NameObject('/Dest')]=ArrayObject(D[a['/Dest']])   # een naam die niet bestaat, stopt het bouwen
+      x0,y0,x1,y1=r
+      if i and y0>H-40: y0-=4;y1=H                        # de balk: tot de bovenrand
+      elif i and sum(abs(q[1]-y0)<4 and kolom(q)==kolom(r) for q in R)==1:   # de enige link op de regel: de hele kolom
+        x0,x1=(B/2+6,B-39) if kolom(r) else (39,B/2-6);y0-=3;y1+=3
+      a[NameObject('/Rect')]=ArrayObject(map(FloatObject,(x0,y0,x1,y1)))
+
 if __name__=='__main__':
   from pypdf import PdfReader,PdfWriter
   merk=hashlib.sha256((document('')+open('pdf.py').read()+open('pdf.js').read()).encode()).hexdigest()[:16]
@@ -196,6 +211,6 @@ if __name__=='__main__':
       if n==PAG: break
       PAG.clear();PAG.update(n)
     else: raise SystemExit('bladzijdenummers komen niet tot rust')
-  w=PdfWriter(clone_from=R);w.metadata=None
+  w=PdfWriter(clone_from=R);tikbaar(w);w.metadata=None
   w.add_metadata({'/Title':'Ons Biedboek','/Subject':'Vijfkaart hoog met Multi','/Inhoud':merk});w.write(UIT)
   print('biedsysteem.pdf',len(R.pages),'bladzijden')

@@ -31,9 +31,11 @@ assert L and set(L)|set(V)<=doelen,('dode link in Word',(set(L)|set(V))-doelen)
 nummers=[''.join(t.text or '' for t in h.iter(qn('w:t'))) for h in b.iter(qn('w:hyperlink')) if h.find('.//'+qn('w:instrText')) is not None]
 assert not [t for t in nummers if not re.search(r'[1-9]\d*\.?$',t)],'bladzijdenummer ontbreekt in Word'
 # links in de pdf: elke bladzijde na de eerste heeft de balk bovenaan
-R=PdfReader('../biedsysteem.pdf');N={k.lstrip('/') for k in R.named_destinations};tel=0
+R=PdfReader('../biedsysteem.pdf');B={p.indirect_reference.idnum:i for i,p in enumerate(R.pages)};tel=0
 for i,p in enumerate(R.pages):
-  l=[x.get_object() for x in p.get('/Annots') or []];l=[str(x.get('/Dest') or x['/A']['/D']).lstrip('/') for x in l if x['/Subtype']=='/Link'];tel+=len(l)
-  assert set(l)<=N,('dode link in de pdf',i+1,set(l)-N);assert 'inhoud' in l or not i,('geen balk',i+1)
+  # elke link wijst rechtstreeks naar een bladzijde, niet naar een naam: niet elke telefoon volgt die
+  l=[x.get('/Dest') for x in(x.get_object() for x in p.get('/Annots') or []) if x['/Subtype']=='/Link'];tel+=len(l)
+  assert all(isinstance(d,list) and list.__getitem__(d,0).idnum in B for d in l),('dode link in de pdf',i+1)
+  assert not i or any(B[list.__getitem__(d,0).idnum]==0 for d in l),('geen balk',i+1)
 assert not re.search(r'blz\.\s*0',''.join(p.extract_text() for p in R.pages))
 print(n,'onderdelen gelijk aan de pdf,',len(D.tables),'tabellen,',len(L),'links in Word,',tel,'in de pdf')

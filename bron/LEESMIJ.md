@@ -41,6 +41,7 @@ Bij elke wijziging in de afspraken gaan de pdf en het Word-bestand mee: `sh maak
 - Het Word-bestand is uitvoer. Wat iemand in zijn eigen kopie verandert, komt niet terug in de app en staat ook niet in een volgend bestand. Een nieuwe afspraak hoort dus altijd in de bron.
 - Een onderdeel dat nieuw is in de opmaak van `pdf.py`, moet `word.py` ook kennen. `test/word.py` controleert of alle tekst uit de pdf in het Word-bestand staat.
 - Navigeren in de pdf: de balk boven elke bladzijde, de inhoud, "blz. N" achter een bod en de regel "Zij bieden tussen" onder een hoofdstuktitel zijn links. In Word staat onder elk blok een regel terug naar het hoofdstuk en de inhoud.
+- `tikbaar()` in `pdf.py` laat elke link rechtstreeks naar een bladzijde wijzen (niet elke lezer op een telefoon volgt een benoemde bestemming) en maakt de tikvlakken groter dan de tekst.
 - Bladzijden: een blok blijft heel als dat past. Een lang blok gaat verder met "vervolg" (pdf) of een herhaalde kopregel (Word). In Word begint elk hoofdstuk op een nieuwe bladzijde.
 - `test/word.py` controleert ook of alle links in beide bestanden ergens uitkomen.
 - Het oude, met de hand gemaakte Word-biedboek wordt niet meer bijgewerkt. Daar staan namen in; zet het dus nooit in deze map.
