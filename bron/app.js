@@ -433,8 +433,9 @@ function partijscherm(S){if(S.eind)return serieklaar(S);const d=S.d,tel_=S.n>1?`
 const vlak=(r,x='',s=status(r))=>`<button class="rij" style="grid-template-columns:minmax(0,1fr)" data-a="ga" data-k="${esc(r.bod?sl(r):r.na)}"><span><b>${kl(toon(r.bod?sl(r):r.na))}</b>${x} ${s[0]!=='Afgesproken'?`<span class="lb ${s[1]}">${s[0]}</span>`:r.vs?'<span class="lb open">Open vraag</span>':''}<br>${r.pt?`<span class="pt">${kl(r.pt)}${/[\d+]$/.test(r.pt)&&gr(sl(r))!==G[2]?' pt.':''}</span> `:''}${kl(r.tekst)}</span></button>`;
 function teken(){
  const f=document.activeElement,fk=f?.dataset?.k,fa=f?.dataset?.a,fid=f?.id,sel=fid==='zoek'||fid==='mt'?f.selectionStart:0,V=vragen();
- if(!bijnaam||naamvraag){if(!$('naamf')){$('tabs').innerHTML=$('menu').innerHTML='';app.innerHTML=naamscherm()}return}
+ if(!bijnaam||naamvraag){if(!$('naamf')){$('tabs').innerHTML=$('menu').innerHTML=$('gebruiker').innerHTML='';app.innerHTML=naamscherm()}return}
  $('tabs').innerHTML=T.slice(0,3).map((t,i)=>`<button class="chip" id="tab${i}" data-a="tab" data-k="${i}" aria-pressed="${t===tab}">${t}</button>`).join('');
+ $('gebruiker').innerHTML=`<button data-a="naam" aria-label="${esc(bijnaam)}, wijzig je naam"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-7.5 9-7.5s9 2.5 9 7.5z"/></svg><span>${esc(bijnaam)}</span></button>`;
  const nop=OPo().length+V.length+meldopen().length;$('menu').innerHTML=`<button class="chip" id="meer" data-a="menu" data-k="" aria-expanded="${menu}">Meer${nop?` (${nop})`:''}</button>${menu?`<div class="lijstje"><button id="tab3" data-a="tab" data-k="3">Open punten (${nop})</button><button id="tab4" data-a="tab" data-k="4">Wijzigingen</button><a href="${PDF}" target="_blank" rel="noopener">Biedboek als pdf</a><a href="${WORD}" target="_blank" rel="noopener">Biedboek in Word</a><button data-a="naam">Naam: ${esc(bijnaam)}</button></div>`:''}`;
  let h='';
  if(tab===T[0])h=conv?convpagina(C.find(c=>c.id===conv)):convlijst();
