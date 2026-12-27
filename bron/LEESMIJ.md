@@ -63,10 +63,12 @@ Na een serie handen kan iemand een link delen. Alles zit achter het hekje van di
 
 ## Melden dat iets niet klopt
 
-Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". De app maakt dan een bericht dat de gebruiker zelf verstuurt.
+Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". Die opent een formulier bij Jotform (`FORM` in `app.js`), met de melding en de plek al ingevuld. De gebruiker verstuurt het daar.
 
-- Er wordt niets online bewaard en niets gewijzigd. Een melding is een signaal: alleen de beheerder voert wijzigingen door, via dit project.
-- Er staan geen naam, nummer of adres in de app. De gebruiker kiest zelf de ontvanger.
+- Inzendingen worden elk uur nagekeken. Wat klopt als melding komt in `meldingen.json` in de hoofdmap, zonder namen, en in de Claude-versie. Iedereen ziet het bij Open punten. Ook staat er een hint bij het bod zelf.
+- Een regel in `meldingen.json`: `id` (nummer van de inzending), `datum` (jjjj-mm-dd), `waar` (kop), `tekst` (de melding), en als het kan `k` (biedverloop, zoals `1SA > 2♣`) of `c` (id van het onderwerp), `bij` (hand, antwoord, code) en `besluit` (uitkomst; dan staat hij bij Afgehandelde meldingen).
+- Een melding is een signaal, geen opdracht. Alleen de beheerder besluit en laat wijzigingen doorvoeren, via dit project.
+- Voor alleen een nieuwe melding hoef je niet opnieuw te bouwen: pas `meldingen.json` aan.
 - `Code` in een melding: bij een oefenvraag `code(vkey(v),5)`, bij een hele bieding `pcode(d)`. Met de eerste vind je de vraag terug in `vragen.json`. Een spel is ter plekke gedeeld en staat nergens; daarom staan alle handen in de melding.
 
 ## Wie mag wijzigen

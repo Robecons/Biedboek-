@@ -82,7 +82,7 @@ function stand(k){const l=kind.get(k)||[],r=op.get(k),slem=gr(k)===G[2],st=statu
  const n=l.filter(x=>!x.bod),wij=l.filter(x=>x.bod&&!(zij(x.bod)||x.bod.startsWith('pas-pas'))),ov=l.filter(x=>x.bod&&(zij(x.bod)||x.bod.startsWith('pas-pas')));
  const cv=C.filter(c=>c.stap.some(s=>s.bod?s.bod.some(b=>(s.na?s.na+' > ':'')+b===k):s.na===k));
  return strook(k)+(form&&!form.nieuw&&form.r===r?formulier():`<section class="kern"><div class="kernkop">${kaart(r.bod)}<div>${rolvan(k.split(' > '),k.split(' > ').length-1)?`<small class="dim">${rolvan(k.split(' > '),k.split(' > ').length-1)} biedt</small>`:''}<p>${kl(r.tekst||'Geen nadere omschrijving.')}</p></div></div><span class="lb ${st[1]}">${st[0]}</span>${r.vraag?`<p>${kl(r.vraag)}</p>`:''}${feiten(r)}</section>`)
- +puntblok(k)+n.filter(x=>x.tekst||x.vraag).map(toelicht).join('')+(form?.nieuw&&form.r.na===k?formulier():'')
+ +puntblok(k)+meldhier(k)+n.filter(x=>x.tekst||x.vraag).map(toelicht).join('')+(form?.nieuw&&form.r.na===k?formulier():'')
  +(wij.length?`<h3>${slem?'Antwoorden':`${beurt(k)[0].toUpperCase()+beurt(k).slice(1)} kan nu bieden`}</h3>`+wij.map(bodrij).join(''):ov.length?'':`<p class="dim">${r.doel==='Eindbod'||r.bod==='pas'?'Hier eindigt het bieden.':'Het vervolg is nog niet vastgesteld.'}</p>`)
  +(ov.length?`<h3>${slem?'Bij een tussenbod':'Als de tegenpartij ertussen komt'}</h3>`+ov.map(bodrij).join(''):'')
  +`<h3>Leren en oefenen</h3><div class="act">${oefknop(k)}${cv.map(c=>`<button class="knop" data-a="uitleg" data-n="0" data-k="${c.id}">Uitleg ${kl(c.naam)}</button><button class="knop" data-a="uitleg" data-n="1" data-k="${c.id}">Voorbeelden</button>`).join('')}${!slem&&/[Ff]it|[Ss]teun|slem/.test(r.tekst)&&!zij(r.bod)?`<button class="knop" data-a="slem" data-k="">Slemafspraken</button>`:''}</div>`
@@ -101,11 +101,13 @@ function begin0(){const l=(kind.get('')||[]).filter(r=>r.groep===groep),n=l.filt
  <h3>Overig</h3><div class="act"><button class="knop" data-a="groep" data-k="${G[2]}">Slem en overig</button><button class="knop" data-a="groep" data-k="${G[3]}">Spelen wij niet</button><button class="knop" data-a="tab" data-k="3">Open punten</button></div>`}
 const punt=o=>`<article class="uit punt" id="p-${o.id}"><span class="lb open">${esc(o.soort)}</span><h3 style="margin-top:8px">${kl(o.titel)}</h3>${o.na?gangvast(o.na).replace(/<p class="nubod">.*?<\/p>/,''):''}<p><b>Wat al vaststaat.</b> ${kl(o.vast)}</p><p><b>Wat onduidelijk is.</b> ${kl(o.onduidelijk)}</p>${o.raakt.length>1&&o.groep?`<details${o.toonbod?' open':''}><summary>Geldt voor ${o.raakt.length} biedingen</summary>${o.raakt.filter(k=>op.has(k)).map(k=>`<button class="link rl" data-a="ga" data-k="${esc(k)}"><b>${kl(toon(k))}</b>${o.toonbod?`: ${op.get(k).pt?kl(op.get(k).pt)+' pt. ':''}${kl(op.get(k).tekst)}`:''}</button>`).join('')}</details>`:''}${o.hand?`<p><b>Voorbeeldhand</b></p>${handje(o.hand,'klein')}`:''}${o.keuzes.map((z,i)=>`<div class="kz${i===o.advies?' adv':''}">${i===o.advies?'<b>Voorstel</b>':'<b>Andere keuze</b>'}<p>${kl(z.t)}</p>${i===o.advies&&o.reden?`<p class="dim">${kl(o.reden)}</p>`:''}${mag?`<button class="knop${i===o.advies?' vol':''}" data-a="kies" data-k="${o.id}" data-n="${i}">Neem over</button>`:''}</div>`).join('')}<div class="act"><button class="knop" data-a="ga" data-k="${esc(o.raakt[0])}">Naar het biedverloop</button></div></article>`;
 const SO=[['Keuzes in het systeem',o=>!['Forcing','Kracht','Nog bevestigen'].includes(o.soort)],['Hoe forcing is dit?',o=>o.soort==='Forcing'],['Hoeveel punten?',o=>o.soort==='Kracht'],['Nog bevestigen',o=>o.soort==='Nog bevestigen']];
-function openpunten(){const V=vragen().map(x=>x.r),P=OPo(),B=OP.filter(o=>!P.includes(o)),L=SO.map(([t,f])=>[t,P.filter(f)]).filter(x=>x[1].length);
- return `${terugbalk()}<h2 style="margin-top:12px">Open punten</h2><div class="tel">${[...L.map(([t,l])=>[t,l.length]),...(V.length?[['Eigen vragen',V.length]]:[]),['Besloten',B.length]].map(([t,n])=>`<div><b>${n}</b>${t}</div>`).join('')}</div>
- <p class="dim">${mag?'Tik op Neem over en het biedboek is meteen aangepast. Terugdraaien kan bij Wijzigingen.':'Alleen de beheerder neemt een keuze over. Klopt er iets niet? Meld het bij het bod.'}</p>
- ${L.map(([t,l])=>`<h2 class="ruim">${t}</h2>${l.map(punt).join('')}`).join('')||'<p>Alles is besloten.</p>'}
+function openpunten(){const V=vragen().map(x=>x.r),P=OPo(),B=OP.filter(o=>!P.includes(o)),L=SO.map(([t,f])=>[t,P.filter(f)]).filter(x=>x[1].length),MO=meldopen(),MB=MEL.filter(m=>m.besluit);
+ return `${terugbalk()}<h2 style="margin-top:12px">Open punten</h2><div class="tel">${[...L.map(([t,l])=>[t,l.length]),...(MO.length?[['Gemeld',MO.length]]:[]),...(V.length?[['Eigen vragen',V.length]]:[]),['Besloten',B.length]].map(([t,n])=>`<div><b>${n}</b>${t}</div>`).join('')}</div>
+ <p class="dim">${mag?'Tik op Neem over en het biedboek is meteen aangepast. Terugdraaien kan bij Wijzigingen.':'Klopt er iets niet? Meld het bij het bod of de oefenvraag. Je melding komt na controle hier te staan. Alleen de beheerder past het biedboek aan.'}</p>
+ ${MO.length?`<h2 class="ruim">Gemeld door gebruikers</h2>${MO.map(meldkaart).join('')}`:''}
+ ${L.map(([t,l])=>`<h2 class="ruim">${t}</h2>${l.map(punt).join('')}`).join('')||(MO.length?'':'<p>Alles is besloten.</p>')}
  ${V.length?'<h2 class="ruim">Eigen vragen</h2>'+V.map(r=>vlak(r)).join(''):''}
+ ${MB.length?`<h2 class="ruim">Afgehandelde meldingen</h2>${MB.map(meldkaart).join('')}`:''}
  ${B.length?`<h2 class="ruim">Besloten</h2>${B.map(o=>{const b=BSL.find(b=>b.punt===o.id);return `<div class="uit"><b>${kl(o.titel)}</b>\n${kl(o.keuzes[b.keuze]?.t||'')}</div>`}).join('')}`:''}`}
 
 // Conventies: uitleg uit conventies.json, betekenissen altijd live uit het systeem
@@ -253,7 +255,8 @@ function oefen(){
  const p=sl(r).split(' > ');
  return kop+`${gr(sl(r))===G[2]||p.some(b=>!/^\(?([1-7](♣|♦|♥|♠|SA)|pas|r?dbl)/.test(b)&&!b.startsWith('pas-pas'))?`<h2>Wat betekent dit?</h2><div class="reeks">${p.map((b,i)=>kaart(b,i===p.length-1?'nu':'')).join('')}</div>`:`<h2>Wat betekent partners laatste bod?</h2>${gang(sl(r),'partner')}`}${S.toon?`<div class="uit">${inh(r)}</div><div class="act"><button class="knop vol" data-a="wist">Wist ik</button><button class="knop" data-a="nietwist">Wist ik niet</button>${meldknop('a:'+sl(r))}${stop}</div>${meldform('a:'+sl(r))}`:`<div class="act"><button class="knop vol" data-a="toon">Toon antwoord</button>${stop}</div>`}`}
 
-// Melden dat iets niet klopt. De gebruiker stuurt het bericht zelf; er wordt niets bewaard of gewijzigd.
+// Melden dat iets niet klopt, via een formulier bij Jotform. De knop vult het formulier alvast in; de gebruiker verstuurt het daar zelf.
+// Nagekeken meldingen staan in meldingen.json en zijn voor iedereen te zien bij Open punten. Alleen de beheerder past ze aan.
 // Sleutel: a:biedverloop, c:onderwerp, h:voorbeeldhand, v:oefenvraag, p:hele bieding. Zo hoort een half ingevulde melding bij één plek.
 let mld=null;
 const handtekst=h=>h.map((s,i)=>'♠♥♦♣'[i]+' '+(s?s.replace(/T/g,'10'):'–')).join('  ');
@@ -266,10 +269,14 @@ function meldplek(m){const s=m[0],k=m.slice(2),S=sessie;
  if(s==='v')return['Oefenvraag',...vraagtekst(S.l[S.i],S.keus)];
  const d=S.d,t=S.na?S.na.split(' > '):[];
  return['Hele bieding met partner','Geboden: '+(toon(S.na)||'niets')+(t.length?` (${d.jij?'partner':'ik'} begon)`:''),'Volgens het biedboek: '+toon(d.l),...['Ik','Links','Partner','Rechts'].map((n,i)=>n+': '+handtekst(d.h[i])),d.kw?'Wij zijn kwetsbaar.':'Wij zijn niet kwetsbaar.','Code: '+pcode(d)]}
-const meldtekst=()=>['Melding Ons Biedboek','Wat klopt er niet: '+(mld.t||'').trim(),'',...meldplek(mld.k),'Gemeld vanuit: '+(window.BIEDWEB?'web-app':'Claude-versie'),window.BIEDWEB?.eigen()?'Op dit toestel staan eigen keuzes.':''].filter((x,i)=>x||i===2).join('\n');
-const walink=()=>'https://wa.me/?text='+encodeURIComponent(meldtekst());
+const meldwaar=()=>[...meldplek(mld.k),'Gemeld vanuit: '+(window.BIEDWEB?'web-app':'Claude-versie'),window.BIEDWEB?.eigen()?'Op dit toestel staan eigen keuzes.':''].filter(Boolean).join('\n');
+const FORM='https://form.jotform.com/263601322679054',meldlink=()=>FORM+'?q3_textarea1='+encodeURIComponent(mld.t.trim())+'&q4_textarea2='+encodeURIComponent(meldwaar());
 const meldknop=(k,t='Klopt er iets niet?')=>mld?.k===k?'':`<button class="knop" data-a="fout" data-k="${esc(k)}">${t}</button>`;
-const meldform=k=>mld?.k!==k?'':`<form class="uit" id="mf"><b>Meld wat er niet klopt</b><label for="mt">Wat klopt er niet?</label><textarea id="mt" maxlength="600">${esc(mld.t)}</textarea><p class="dim">Stuur het bericht naar degene van wie je dit biedboek kreeg. De plek gaat vanzelf mee. Het biedboek zelf verandert niet door je melding.</p><div class="act"><a class="knop vol" id="mwa" data-a="foutwa" href="${esc(walink())}" target="_blank" rel="noopener">Stuur via WhatsApp</a><button type="button" class="knop" data-a="foutkopie">Kopieer bericht</button>${window.BIEDWEB&&navigator.share?'<button type="button" class="knop" data-a="foutdeel">Anders delen</button>':''}<button type="button" class="knop" data-a="foutstop">Sluit</button></div><details id="md"><summary>Bekijk het bericht</summary><textarea id="mb" readonly aria-label="Het bericht">${esc(meldtekst())}</textarea></details></form>`;
+const meldform=k=>mld?.k!==k?'':`<form class="uit" id="mf"><b>Meld wat er niet klopt</b><label for="mt">Wat klopt er niet?</label><textarea id="mt" maxlength="600">${esc(mld.t)}</textarea><p class="dim">Er opent een formulier waarin alles al is ingevuld. Tik daar op Verstuur melding. Je melding komt na controle bij Open punten te staan, zichtbaar voor iedereen. Zet er dus geen namen in.</p><div class="act"><a class="knop vol" id="mlink" data-a="foutstuur" href="${esc(meldlink())}" target="_blank" rel="noopener">Naar het formulier</a><button type="button" class="knop" data-a="foutstop">Sluit</button></div><details><summary>Dit gaat er automatisch bij</summary><p id="mb" class="lees">${kl(meldwaar())}</p></details></form>`;
+let MEL=[];
+const meldopen=()=>MEL.filter(m=>!m.besluit);
+const meldkaart=m=>`<article class="uit punt"><span class="lb open">Gemeld op ${dag2(m.datum)}</span><h3 style="margin-top:8px">${kl(m.waar)}</h3><p>${kl(m.tekst)}</p>${m.bij?`<details><summary>Meer gegevens</summary><p class="lees">${kl(m.bij)}</p></details>`:''}${m.besluit?`<p><b>Besluit.</b> ${kl(m.besluit)}</p>`:''}${op.has(m.k)?`<div class="act"><button class="knop" data-a="ga" data-k="${esc(m.k)}">Naar het biedverloop</button></div>`:C.some(c=>c.id===m.c)?`<div class="act"><button class="knop" data-a="conv" data-k="${esc(m.c)}">Naar het onderwerp</button></div>`:''}</article>`;
+const meldhier=k=>(l=>l.length?`<div class="punten"><b>${l.length===1?'Hierover is een melding':'Hierover zijn '+l.length+' meldingen'}</b>${l.map(m=>`<p>${kl(m.tekst)}</p>`).join('')}<button data-a="tab" data-k="3">Bekijk bij Open punten ›</button></div>`:'')(meldopen().filter(m=>m.k===k));
 
 // Vergelijken via een link: versie.bijnaam.vragen.antwoorden[.bijnaam.antwoorden].e, alles achter het hekje, dus niets gaat naar een server.
 // Een vraag is een code van 5 tekens uit vkey, een antwoord een code van 2 tekens uit de tekst van de keuze.
@@ -425,14 +432,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='nogeens')serie(S.wat,S.n);
  else if(a==='fout'){mld={k,t:''};teken();$('mt')?.focus()}
  else if(a==='foutstop'){mld=null;teken()}
- else if(a==='foutwa'||a==='foutkopie'||a==='foutdeel'){if(!mld.t.trim()){e.preventDefault();meld('Schrijf eerst kort op wat er niet klopt.');$('mt').focus();return}
-  if(a==='foutdeel')try{await navigator.share({text:meldtekst()})}catch(x){if(x.name!=='AbortError')meld('Delen is niet gelukt. Kopieer het bericht.')}
-  if(a==='foutkopie')try{await navigator.clipboard.writeText(meldtekst());meld('Het bericht is gekopieerd. Plak het in een app naar keuze.')}catch{$('md').open=true;$('mb').select();meld('Kopieer het bericht hieronder.')}}
+ else if(a==='foutstuur'&&!mld.t.trim()){e.preventDefault();meld('Schrijf eerst kort op wat er niet klopt.');$('mt').focus()}
  else if(a==='bied')bied(S,k);
  else if(a==='speelmee'){sessie={soort:'vb',k:'',i:0,goed:0,keus:'',n:10,l:S.l,a:[],tegen:S.p[0]};teken();scrollTo(0,0)}
  else if(a==='volg'){S.i++;S.keus='';teken()}
  else if(a==='wist'||a==='nietwist'){const o=lees(),c=S.l[S.i],n=a==='wist'?Math.min((o[c]?.n||0)+1,4):0;o[c]={n,d:dag()+[1,3,7,21,60][n]};bewaar(o);if(n)S.goed++;S.i++;S.toon=false;teken()}});
-document.addEventListener('input',e=>{if(e.target.id==='mt'){mld.t=e.target.value;$('mwa').href=walink();$('mb').value=meldtekst()}else if(e.target.id==='bijnaam')bijnaam=e.target.value;else if(e.target.id==='plak')plak=e.target.value;else if(e.target.id==='zoek'){q=e.target.value;teken()}else if(vf&&e.target.closest('#vf')){(vf.w??={})[e.target.id]=e.target.value}else if(form){(form.v??={})[e.target.id]=e.target.value}});
+document.addEventListener('input',e=>{if(e.target.id==='mt'){mld.t=e.target.value;$('mlink').href=meldlink()}else if(e.target.id==='bijnaam')bijnaam=e.target.value;else if(e.target.id==='plak')plak=e.target.value;else if(e.target.id==='zoek'){q=e.target.value;teken()}else if(vf&&e.target.closest('#vf')){(vf.w??={})[e.target.id]=e.target.value}else if(form){(form.v??={})[e.target.id]=e.target.value}});
 document.addEventListener('change',e=>{if(e.target.id==='spelwat')spel.wat=e.target.value;else if(e.target.id==='spelaantal'&&+e.target.value)spel.n=+e.target.value});
 document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='spelform')return startspel();
  if(e.target.id==='plakf')return openlink(plak);
@@ -453,7 +458,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==
  if(await zet(sl(r)+(r.bod?'':'#'),r)){if(r.bod)kies=r.na||sl(r);sluit();meld('Opgeslagen.')}else knop.disabled=false});
 const staat=()=>({v:3,van,cd,tab,groep,kies,q,sessie,form,conv,vf,od,mld,terug:terug&&terug.s===sessie?{...terug,s:1}:null});
 window.claude?.hot?.snapshot?.(staat);
-const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw 0;basis=await r.json();const v=await fetch('conventies.json');if(!v.ok)throw 0;C=await v.json();try{BES=await(await fetch('besluiten.json')).json()}catch{}try{OP=await(await fetch('open.json')).json()}catch{}try{VR=await(await fetch('vragen.json')).json()}catch{}try{BU=await(await fetch('bundels.json')).json()}catch{}}catch{app.innerHTML='<p>De biedafspraken konden niet laden. Ververs de pagina.</p>';return}
+const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw 0;basis=await r.json();const v=await fetch('conventies.json');if(!v.ok)throw 0;C=await v.json();try{BES=await(await fetch('besluiten.json')).json()}catch{}try{OP=await(await fetch('open.json')).json()}catch{}try{VR=await(await fetch('vragen.json')).json()}catch{}try{BU=await(await fetch('bundels.json')).json()}catch{}try{const m=await(await fetch('meldingen.json')).json();if(Array.isArray(m))MEL=m.sort((x,y)=>x.datum<y.datum?1:-1)}catch{}}catch{app.innerHTML='<p>De biedafspraken konden niet laden. Ververs de pagina.</p>';return}
  bouw();if(d?.v===3){({tab,groep,kies,q,sessie}=d);conv=d.conv||'';vf=d.vf||null;cd=d.cd||0;van=d.van||null;od=d.od||0;mld=d.mld||null;terug=d.terug&&sessie?{...d.terug,s:sessie}:null;if(d.form){form=d.form;if(!form.nieuw)form.r=R.find(r=>r.na===form.r.na&&r.bod===form.r.bod)||null;if(!form.r)form=null}}teken();
  uithash();if(linkin)setTimeout(linkopen,3000);addEventListener('hashchange',()=>{uithash();linkopen()});
  // Zegt de pagina niets over de rechten, dan blijven de knoppen staan: de database weigert toch wie niet mag schrijven.
