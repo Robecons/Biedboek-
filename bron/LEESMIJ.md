@@ -70,6 +70,7 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
 - Na een gewoon volgbod op 1♥/1♠ (ook 1♠ - (2♥)) gelden de gewone verhogingen; 3 in de kleur blijft dus zwak. Hun kleur bieden is 11-12 pt. met precies 3 krt. steun, omdat de relay 2♣/2♦ dan niet kan. Na hun zwakke sprong, 1♥ - (2♠), geldt dit niet (besloten op 27 december 2026).
 - Na 2SA met een 6 krt. en 8+ pt. gaat de transfer op 4-niveau voor Jacoby op 3-niveau (volgt uit de keuzes van 26 december 2026).
 - Verandert een keuze de tekst of punten van een bestaand bod, zet er dan `blijf=True` bij als de oefenvragen nog kloppen. Anders laat de app ze weg. Een nieuw bod waarover oefenvragen bestaan, moet ook in de basis staan (`besluit.py`).
+- 1♦ - 2♣ - 2♠ mag ook met een sterke 3 krt. ♠ (zoals HBx), 6 krt. ♦ en minstens 15 pt. (besloten op 27 december 2026, na een melding). 3♦ en 3SA blijven bestaan, dus zulke handen worden niet getrokken; één oefenvraag laat 2♠ zien (`DRIE` in `besloten.py`). De grens voor "sterk" is niet afgesproken; de code laat voor de zekerheid elke 3 krt. ♠ met twee honneurs weg.
 - Na 1♥ - 1♠ met 3 krt. ♠ én een tweede kleur passen 2♠ en 2♣/2♦ allebei. Daar is nog geen voorrang afgesproken, dus er zijn geen vragen over. Ook 15-19 pt. met 3 krt. ♠ en een 6 krt. ♥ zijn nog niet afgesproken.
 - Vul niets stilzwijgend aan. Wat niet in het Word-biedboek staat en niet is besloten, krijgt "(aangevuld)" of wordt een open punt met een voorstel.
 - Een keuze in de database gaat voor op de basistekst. Verander de `id` van een open punt daarom niet.
