@@ -13,4 +13,5 @@ python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te bieden
 python3 pdf.py      # biedsysteem.pdf met alle afspraken; alleen opnieuw als de inhoud is veranderd
 python3 word.py     # biedsysteem.docx, dezelfde inhoud als de pdf maar te bewerken in Word
+python3 kaart.py    # systeemkaart.docx en systeemkaart.pdf; stopt als een afspraak op de kaart is veranderd
 python3 web.py      # zet alles in de hoofdmap en vernieuwt sw.js

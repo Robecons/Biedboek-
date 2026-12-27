@@ -2,7 +2,7 @@ import json,re,shutil,hashlib,os,glob
 W='../'  # de app staat in de hoofdmap
 src=open('app.js').read()
 src=src.replace('Opslaan is niet gelukt. Alleen wie dit biedboek mag bewerken, kan voorstellen overnemen.','Opslaan is niet gelukt. Misschien blokkeert je browser de opslag, bijvoorbeeld in een privévenster.').replace('Opslaan is niet gelukt. Controleer of je bewerkrechten en verbinding hebt.','Opslaan is niet gelukt. Misschien blokkeert je browser de opslag, bijvoorbeeld in een privévenster.').replace('De gedeelde wijzigingen konden niet laden.','De keuzes konden niet laden.')
-for x in("PDF=WEBAPP+'biedsysteem.pdf'","WORD=WEBAPP+'biedsysteem.docx'"):
+for x in("PDF=WEBAPP+'biedsysteem.pdf'","WORD=WEBAPP+'biedsysteem.docx'","KAARTPDF=WEBAPP+'systeemkaart.pdf'","KAARTWORD=WEBAPP+'systeemkaart.docx'"):
   assert src.count(x)==1;src=src.replace(x,x.replace('WEBAPP+',''))
 open(W+'app.js','w').write(src)
 h=open('index.html').read()

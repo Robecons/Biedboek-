@@ -20,6 +20,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
 - `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie linkt naar de pdf van de web-app, dus daar hoeft geen bestand bij
 - `word.py`: maakt `biedsysteem.docx` in de hoofdmap. Leest de opmaak die `pdf.py` maakt, dus inhoud en indeling zijn vanzelf gelijk aan de pdf. Heeft `python-docx`, `pypdf` en LibreOffice nodig (pad eventueel in `SOFFICE`); LibreOffice telt de bladzijden voor de inhoudsopgave. Ook dit bestand blijft staan als er niets is veranderd
+- `kaart.py`: maakt `systeemkaart.docx` en `systeemkaart.pdf` in de hoofdmap, zie Systeemkaart. Heeft hetzelfde nodig als `word.py`
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
@@ -40,6 +41,16 @@ Bij elke wijziging in de afspraken gaan de pdf en het Word-bestand mee: `sh maak
 - Het Word-bestand is uitvoer. Wat iemand in zijn eigen kopie verandert, komt niet terug in de app en staat ook niet in een volgend bestand. Een nieuwe afspraak hoort dus altijd in de bron.
 - Een onderdeel dat nieuw is in de opmaak van `pdf.py`, moet `word.py` ook kennen. `test/word.py` controleert of alle tekst uit de pdf in het Word-bestand staat.
 - Het oude, met de hand gemaakte Word-biedboek wordt niet meer bijgewerkt. Daar staan namen in; zet het dus nooit in deze map.
+
+## Systeemkaart
+
+Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaart van de NBB. De pdf komt uit het Word-bestand.
+
+- De tekst is met de hand ingekort en staat in `VAK` in `kaart.py`. Bij elk vak staat op welke biedingen het rust. `kaart.json` bewaart hoe die luidden bij de laatste controle.
+- Verandert zo'n afspraak, dan stopt `maak.sh` en noemt het vak met de oude en de nieuwe tekst. Pas het vak zo nodig aan, bevestig met `python3 kaart.py -ok` en bouw opnieuw. Bevestig nooit zonder te kijken.
+- `eigen` in `VAK`: wat alleen op de oude kaart stond en niet in het biedboek. Ook psychs, Lavinthal en verdeling later komen van die kaart.
+- De openbare kaart heeft lege regels voor de spelers. Een ingevulde kaart voor eigen gebruik: `SPELERS=lijst.txt UIT=map python3 kaart.py`. Zet lijst en kaart nooit in de repository.
+- `test/kaart.py` controleert of elk aantal punten op de kaart ook in de onderliggende biedingen staat, en of er twee kanten zijn.
 
 ## Afspraken over de inhoud
 
