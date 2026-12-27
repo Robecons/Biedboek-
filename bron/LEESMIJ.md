@@ -18,7 +18,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
 - `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
-- `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie linkt naar de pdf van de web-app, dus daar hoeft geen bestand bij
+- `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. `pdf.js` verdeelt de tekst daarbij over de bladzijden. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie linkt naar de pdf van de web-app, dus daar hoeft geen bestand bij
 - `word.py`: maakt `biedsysteem.docx` in de hoofdmap. Leest de opmaak die `pdf.py` maakt, dus inhoud en indeling zijn vanzelf gelijk aan de pdf. Heeft `python-docx`, `pypdf` en LibreOffice nodig (pad eventueel in `SOFFICE`); LibreOffice telt de bladzijden voor de inhoudsopgave. Ook dit bestand blijft staan als er niets is veranderd
 - `kaart.py`: maakt `systeemkaart.docx` en `systeemkaart.pdf` in de hoofdmap, zie Systeemkaart. Heeft hetzelfde nodig als `word.py`
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
@@ -40,6 +40,9 @@ Bij elke wijziging in de afspraken gaan de pdf en het Word-bestand mee: `sh maak
 
 - Het Word-bestand is uitvoer. Wat iemand in zijn eigen kopie verandert, komt niet terug in de app en staat ook niet in een volgend bestand. Een nieuwe afspraak hoort dus altijd in de bron.
 - Een onderdeel dat nieuw is in de opmaak van `pdf.py`, moet `word.py` ook kennen. `test/word.py` controleert of alle tekst uit de pdf in het Word-bestand staat.
+- Navigeren in de pdf: de balk boven elke bladzijde, de inhoud, "blz. N" achter een bod en de regel "Zij bieden tussen" onder een hoofdstuktitel zijn links. In Word staat onder elk blok een regel terug naar het hoofdstuk en de inhoud.
+- Bladzijden: een blok blijft heel als dat past. Een lang blok gaat verder met "vervolg" (pdf) of een herhaalde kopregel (Word). In Word begint elk hoofdstuk op een nieuwe bladzijde.
+- `test/word.py` controleert ook of alle links in beide bestanden ergens uitkomen.
 - Het oude, met de hand gemaakte Word-biedboek wordt niet meer bijgewerkt. Daar staan namen in; zet het dus nooit in deze map.
 
 ## Systeemkaart
