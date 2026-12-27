@@ -21,6 +21,12 @@ try:
     # wijzigen en annuleren brengen je terug op dezelfde plek
     t=g.inner_text('main');g.click('#meer');assert 'Naam: '+RAAR in g.inner_text('#menu') and smal(g);g.click('#menu [data-a=naam]');assert g.input_value('#naam')==RAAR;g.click('[data-a=naamstop]');assert g.inner_text('main')==t
     g.click('#meer');g.click('#menu [data-a=naam]');g.fill('#naam','Kaart');g.click('#naamf .vol');assert g.inner_text('main')==t and g.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Kaart'
+    # de naam staat op elk scherm in de kop, past op een smalle telefoon en is daar te wijzigen
+    kop=lambda:g.locator('#gebruiker').inner_text().strip()
+    for i in(0,1,2): g.click(f'#tab{i}');assert kop()=='Kaart'
+    klik(g,'tab','3');assert kop()=='Kaart'
+    g.click('#gebruiker button');assert kop()=='' and g.input_value('#naam')=='Kaart';g.fill('#naam','W'*20);g.click('#naamf .vol');assert kop()=='W'*20 and smal(g)
+    assert g.evaluate("(()=>{const k=document.querySelector('#gebruiker button').getBoundingClientRect(),m=document.querySelector('#meer').getBoundingClientRect(),t=document.querySelector('#tab0').getBoundingClientRect();return k.right<=304&&k.height>=44&&k.top>=m.bottom-8&&k.bottom<=t.top+1})()"),'kop past niet';g.screenshot(path=f'/tmp/lang{poort}.png');klik(g,'tab','0')
     # opnieuw beginnen met oefenen laat de naam staan; na een naamswijziging maakt de app een nieuwe link
     klik(g,'vb','')
     while g.locator('[data-a=keus]').count():g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')

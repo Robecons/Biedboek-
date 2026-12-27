@@ -85,7 +85,7 @@ Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag 
 
 ## Naam van de gebruiker
 
-De app vraagt bij het eerste gebruik één keer een naam (`naamscherm` in `app.js`) en bewaart die op het toestel als `biedboek-bijnaam`. Wijzigen kan via Meer. Er is één naam: gebruik deze ook voor nieuwe onderdelen.
+De app vraagt bij het eerste gebruik één keer een naam (`naamscherm` in `app.js`) en bewaart die op het toestel als `biedboek-bijnaam`. De naam staat bovenin de blauwe kop; daar en via Meer kun je hem wijzigen. Er is één naam: gebruik deze ook voor nieuwe onderdelen.
 
 - De naam gaat alleen mee in een melding (regel `Naam:`) en in een gedeelde link. Zet hem nooit in `meldingen.json`, de repo of een pull request; noem de melder alleen aan de beheerder.
 
