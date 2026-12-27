@@ -2,8 +2,8 @@ import json,re,shutil,hashlib,os,glob
 W='../'  # de app staat in de hoofdmap
 src=open('app.js').read()
 src=src.replace('Opslaan is niet gelukt. Alleen wie dit biedboek mag bewerken, kan voorstellen overnemen.','Opslaan is niet gelukt. Misschien blokkeert je browser de opslag, bijvoorbeeld in een privévenster.').replace('Opslaan is niet gelukt. Controleer of je bewerkrechten en verbinding hebt.','Opslaan is niet gelukt. Misschien blokkeert je browser de opslag, bijvoorbeeld in een privévenster.').replace('De gedeelde wijzigingen konden niet laden.','De keuzes konden niet laden.')
-for x in("PDF=WEBAPP+'biedsysteem.pdf'","WORD=WEBAPP+'biedsysteem.docx'","KAARTPDF=WEBAPP+'systeemkaart.pdf'","KAARTWORD=WEBAPP+'systeemkaart.docx'"):
-  assert src.count(x)==1;src=src.replace(x,x.replace('WEBAPP+',''))
+for x in("PDF=WEBAPP+'biedsysteem.pdf'","WORD=WEBAPP+'biedsysteem.docx'","KAARTPDF=WEBAPP+'#kaart=pdf'","KAARTWORD=WEBAPP+'#kaart=word'"):
+  assert src.count(x)==1;src=src.replace(x,x.replace('WEBAPP+','').replace('#kaart=pdf','systeemkaart.pdf').replace('#kaart=word','systeemkaart.docx'))
 open(W+'app.js','w').write(src)
 h=open('index.html').read()
 h=re.sub(r'<meta name="claude:search".*?>\n','<meta name="description" content="Ons Biedboek, vijfkaart hoog met Multi. Bridge-biedsysteem met uitleg, voorbeelden en oefenvragen."><meta name="robots" content="noindex">\n<meta name="theme-color" content="#123f7a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ons Biedboek">\n<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n',h,flags=re.S)
