@@ -8,6 +8,7 @@ python3 conv.py     # uitleg en voorbeeldhanden, getoetst aan de regels in bank.
 python3 bank.py     # oefenvragen
 python3 tussen.py   # extra oefenvragen met een tussenbod van de tegenpartij
 python3 besloten.py # oefenvragen bij de keuzes van 26 december 2026
+python3 zij.py      # extra oefenvragen waarbij zij openen en wij tussenbieden
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te bieden
 python3 pdf.py      # biedsysteem.pdf met alle afspraken; alleen opnieuw als de inhoud is veranderd

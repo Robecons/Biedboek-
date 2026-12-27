@@ -60,9 +60,10 @@ BUNDELS=[
  ('heropen','Zij heropenen met een doublet',None,r(rf'1{K} > pas-pas-\(dbl\)'))]),
 ('tegen1','Tegen hun kleuropening','Zij openen 1 in een kleur: doublet, volgbod of iets bijzonders?',[
  ('infodbl','Informatiedoublet','infodbl',of(r(rf'\(1{K}\)','dbl'),r(rf'\(1{K}\) > dbl( > .*)?'))),
- ('raptor','Raptor','raptor',r(rf'\(1{K}\)','1SA')),
+ ('raptor','Raptor','raptor',of(r(rf'\(1{K}\)','1SA'),r(rf'\(1{K}\) > 1SA( > .*)?'))),
  ('tweekleuren','Tweekleuren-volgbod','tweekleuren',of(r(rf'\(1{K}\)','2SA'),*[r(rf'\(1{k}\)','2'+k) for k in '♣♦♥♠'])),
- ('gewoonvolg','Gewoon volgbod',None,of(*[r(rf'\(1{k}\)',f'[12](?!{k}){K}') for k in '♣♦♥♠']))]),
+ ('gewoonvolg','Gewoon volgbod',None,of(*[r(rf'\(1{k}\)',f'[12](?!{k}){K}') for k in '♣♦♥♠'])),
+ ('navolg','Partner na ons volgbod',None,r(rf'\(1{K}\) > 1{K}( > .*)?'))]),
 ('tegenbijz','Tegen hun bijzondere openingen','Zij openen een sterke 1SA, een zwakke 2 of Multi 2♦.',[
  ('landy','Multi Landy','landy',r(r'\(1SA sterk\)( > .*)?')),
  ('zwak2','Tegen een zwakke 2','zwak2',r(r'\((2♥|2♠|2♦ zwak)\)( > .*)?')),
@@ -79,7 +80,7 @@ BUNDELS=[
  ('signaal','Signaleren','uitkomst',kop('Hoe signaleer je?'))])]
 # Trainer: in welke volgorde de onderwerpen aan bod komen. 1 = eerst, 3 = laatst. Elk onderwerp moet hier precies één keer staan.
 LEERPAD={1:'stayman jacoby gewoon1sa walsh gewoonlaag naopen major gewoonhoog na1s tweeklaver multi strict gewoonopen infodbl gewoonvolg uitsa uittroef',
- 2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support raptor tweekleuren landy zwak2 rkc azen signaal',
+ 2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support navolg raptor tweekleuren landy zwak2 rkc azen signaal',
  3:'tweehoog checkback2 leb1sa leb1k na1hoog na1sa heropen tegenmulti controles slemzone dopi'}
 TRAP={i:t for t,l in LEERPAD.items() for i in l.split()}
 # Trainer: hoe moeilijk is een vraag binnen zijn onderwerp? Telt hoe ver de bieding al is, of zij tussenbieden, en of een kleine

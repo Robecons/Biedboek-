@@ -11,7 +11,8 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `voorstel.py`: ingevulde voorstellen, de overige open punten en het merkteken "(aangevuld)"
 - `conv.py`: uitleg en voorbeeldhanden per conventie
 - `bank.py`: regels waarmee de oefenvragen worden gemaakt
-- `tussen.py`: extra oefenvragen met een tussenbod van de tegenpartij (lijst `_tb`), met eigen regels en een eigen startgetal. Zo blijven de vragen uit `bank.py` gelijk. `als` bij een vraag wijst naar het biedverloop zonder tussenbod waar de afspraak staat (system on, of steun met fit); `cv` naar de conventie waar de vraag bij meetelt
+- `tussen.py`: extra oefenvragen met een tussenbod van de tegenpartij (lijst `_tb`), met eigen regels en een eigen startgetal. Zo blijven de vragen uit `bank.py` gelijk. `als` bij een vraag wijst naar het biedverloop zonder tussenbod waar de afspraak staat (system on, of steun met fit); `cv` naar de conventie waar de vraag bij meetelt. `m` is een code van de tekst van een afspraak die pas door een keuze is ontstaan (`merk()` in `partij.py`); verandert die tekst, dan laat de app de vraag weg
+- `zij.py`: het vervolg nadat zij openen en wij tussenbieden: oefenvragen (lijst `_zij`, eigen startgetal) en de regels voor "Hele bieding met partner". `ALIAS` wijst van een echt bod (2♣) naar de omschrijving in het biedboek (zonder sprong)
 - `keuzes.py`: leest de genomen keuzes uit `keuzes.json` en geeft het biedsysteem met die keuzes erin (`stelsel()`)
 - `besloten.py`: regels en oefenvragen (lijst `_bes`) bij de keuzes van 26 december 2026, met een eigen startgetal. Verandert ook wat `partij.py` en de voorbeeldhanden in `conv.py` volgen
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
@@ -62,7 +63,8 @@ Bij elke wijziging in de afspraken gaan de pdf en het Word-bestand mee: `sh maak
 - De speler mag afwijken. Per verdeling staat daarom ook vast wat partner dan biedt. Is daar geen afspraak voor, dan stopt de bieding en meldt de app dat.
 - Zonder letterlijke tekst in het biedboek zijn alleen vanzelfsprekende slotbiedingen toegevoegd: passen als partner je uitnodiging afslaat of de manche is bereikt, en na Niemeijer de manche in de gevonden fit, anders 3SA.
 - `merk` bevat per bod een code van de tekst. Verandert iemand een afspraak, dan laat de app verdelingen met dat bod weg tot er opnieuw is gebouwd.
-- De tegenstanders passen altijd. Hun handen zijn zo gekozen dat dat geloofwaardig is.
+- Openen wij, dan passen de tegenstanders altijd. In ongeveer een op de drie willekeurige spellen openen zij, en passen ze daarna. Hun handen zijn zo gekozen dat dat geloofwaardig is.
+- Opent de tegenpartij en is het eerste bod van ons het enige waarover iets is afgesproken (tweekleuren-volgbod, tegen Multi), dan is er geen spel van te maken.
 
 ## Vergelijken via een link
 
@@ -127,7 +129,7 @@ Bij Oefenen, "Trainer op jouw niveau". Kiest tien bestaande vragen bij wat ieman
 
 ## Met of zonder tussenbiedingen
 
-De instelling bovenaan bij Oefenen (Allebei, Zonder, Met) staat op het toestel, onder `biedboek-tussenbod`. "Met" is: wij openen en de tegenpartij komt ertussen. Vragen waarbij zij openen, horen bij Zonder en Allebei. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
+De instelling bovenaan bij Oefenen staat op het toestel, onder `biedboek-tussenbod`: alles (leeg), wij openen zonder tussenbod (`zonder`), wij openen en zij bieden tussen (`met`), zij openen en wij bieden tussen (`zij`). Vragen over slem en uitkomen horen bij `zonder`. De trainer volgt de instelling. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
 
 Hier ontbreekt een afspraak, dus er zijn geen vragen over:
 
@@ -137,3 +139,18 @@ Hier ontbreekt een afspraak, dus er zijn geen vragen over:
 - 1♠ - (2♥) met fit: 2♠ is gewoon 6-10 pt. en 3♠ is 8-11 pt.
 - een tussenbod na 2SA, 2♦ Multi, 2♥ en 2♠
 - een tussenbod later in het bieden, bijvoorbeeld na Stayman, een transfer, een verhoging of checkback. Alleen support en 1♣ - 1♦ - (1♥/1♠) zijn vastgelegd.
+
+### Zij openen, wij bieden tussen
+
+Hier ontbreekt een afspraak. Er zijn geen oefenvragen over, en zo'n hand komt niet voor in een hele bieding:
+
+- wanneer de volgbieder een uitnodiging aanneemt: na steun, na doublet met een sprong, en na 3♥/3♠ op Landy 2♣
+- de volgbieder na een cuebid of een nieuwe kleur van partner
+- partner na een volgbod op 2-niveau op hun 1 in een kleur, en na een tweekleuren-volgbod
+- 1♥/1♠ of de sprong naar 2♥/2♠ met 6-10 pt. en een 5+ krt. na hun 1♣/1♦: allebei passen
+- 8-11 pt. na een volgbod op 1-niveau met een doubleton in partners kleur en geen steun
+- Raptor: hoeveel punten "sterk" is voor 2SA, en wat partner doet met 8+ pt.
+- Landy: de antwoorden op 2SA (na 2♦, 2♥ en 2♠), en 2♦ - 2♠ als de volgbieder ♥ heeft
+- het vervolg na 2SA op hun zwakke 2: de grenzen van de 2SA-opening passen niet bij 16-18 pt.
+- elk vervolg na ons eerste bod op Multi 2♦, een zwakke 1SA of een opening op 3-niveau
+- bieden in de uitpas
