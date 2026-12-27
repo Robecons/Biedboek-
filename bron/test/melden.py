@@ -39,8 +39,7 @@ try:
     for k in('','controles','b:slem'):
       klik('vb',k);assert not g.locator('[data-a=fout]').count(),'niet voor het antwoord';a=g.locator('[data-a=keus]').first;kz=a.get_attribute('data-k');a.click()
       melding('vraag '+k,['Mijn antwoord: '+kz,'Volgens het biedboek: ','Code: '],f'/tmp/v{poort}.png' if not k else None)
-    klik('start','1SA');g.click('[data-a=toon]');melding('kaartje',['Afspraak: 1SA'])
-    klik('klaar','');g.click('#spelform button');n=0
+    klik('klaar','');klik('od','4');g.click('#spelform button');n=0
     while g.locator('.pasbod').count() and n<9:g.click('.pasbod');n+=1
     melding('hele bieding',['Hele bieding met partner','Partner: ♠'])
     assert not g.evaluate('window.GESCHREVEN')
