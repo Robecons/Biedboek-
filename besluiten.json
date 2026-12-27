@@ -384,7 +384,7 @@
   {
    "k": "1♠ > (2♣) > #",
    "was": "Met fit gelden de gewone antwoorden.",
-   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (2♥) en 1♠ - (3♣) is 3♠ 8-11 pt."
+   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (3♣) is 3♠ 8-11 pt."
   },
   {
    "k": "1♠ > (2♣) > 2SA",
@@ -394,7 +394,7 @@
   {
    "k": "1♠ > (2♦) > #",
    "was": "Met fit gelden de gewone antwoorden.",
-   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (2♥) en 1♠ - (3♣) is 3♠ 8-11 pt."
+   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (3♣) is 3♠ 8-11 pt."
   },
   {
    "k": "1♠ > (2♦) > 2SA",
@@ -404,12 +404,17 @@
   {
    "k": "1♠ > (2♥) > #",
    "was": "Met fit gelden de gewone antwoorden. Bij een fit op 3-niveau is 3♠ 8-11 pt.",
-   "nu": "Met fit gelden de gewone antwoorden. Bij een fit op 3-niveau is 3♠ 8-11 pt. Let op: na 1♠ - (2♣) en 1♠ - (2♦) is 3♠ juist zwak (0-5 pt.)."
+   "nu": "Met fit gelden de gewone antwoorden. Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (3♣) is 3♠ 8-11 pt."
   },
   {
    "k": "1♠ > (2♥) > 2SA",
    "was": "11-12 pt. Met dekking.",
    "nu": "11-12 pt. Met dekking. Lebensohl geldt alleen na een zwak sprongvolgbod."
+  },
+  {
+   "k": "1♠ > (2♥) > 3♠",
+   "was": "8-11 pt. Fit in ♠.",
+   "nu": "0-5 pt. 4+ krt. ♠."
   },
   {
    "k": "1♣ > 1♦ > (1♥) > dbl",
@@ -479,7 +484,7 @@
   {
    "k": "1♠ > (3♣) > 3♠",
    "was": "8-11 pt. Fit in ♠. Bij een fit op 3-niveau geldt 8-11 pt.",
-   "nu": "8-11 pt. Fit in ♠. Bij een fit op 3-niveau geldt 8-11 pt. Na 1♠ - (2♣) en 1♠ - (2♦) is 3♠ juist zwak (0-5 pt.)."
+   "nu": "8-11 pt. Fit in ♠. Bij een fit op 3-niveau geldt 8-11 pt. Na 1♠ - (2♣), (2♦) en (2♥) is 3♠ juist zwak (0-5 pt.)."
   },
   {
    "k": "Doublet > teruggekaatst",

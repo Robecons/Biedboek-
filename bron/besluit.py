@@ -96,16 +96,16 @@ def besluit(rows):
     for v in vs:
       na=f'1{M} > ({v})'
       for n in '234':
-        if (M,v,n)==('♠','2♥','3'): continue   # daar is 3♠ 8-11 pt.
-        b=g('1'+M,n+M);nieuw(na,n+M,b['pt'],b['tekst'])
+        b=g('1'+M,n+M)
+        if (M,v,n)==('♠','2♥','3'): z(na,'3♠',b['pt'],b['tekst']);continue   # was 8-11 pt.; system on sinds 27 december 2026
+        nieuw(na,n+M,b['pt'],b['tekst'])
       # hun kleur bieden: de uitnodiging met een 3-kaart, want de relay 2♣/2♦ kan na een volgbod niet meer (besloten op 27 december 2026)
       nieuw(na,f'{2 if v=="1♠" else 3}{v[1]}','11-12',f'Hun kleur: uitnodiging voor de manche met precies 3 krt. {M}. Zonder volgbod ging deze hand via 2♣ of 2♦.')
       r=g(na,'')
       if M=='♥': r['tekst']+=' Let op: 3♥ is hier zwak (0-5 pt.). Na hun zwakke sprong, 1♥ - (2♠), is 3♥ juist sterk: 12+ pt. en mancheforcing.'
-      elif v!='2♥': r['tekst']+=' Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (2♥) en 1♠ - (3♣) is 3♠ 8-11 pt.'
-      else: r['tekst']+=' Let op: na 1♠ - (2♣) en 1♠ - (2♦) is 3♠ juist zwak (0-5 pt.).'
+      else: r['tekst']=r['tekst'].replace(' Bij een fit op 3-niveau is 3♠ 8-11 pt.','')+' Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (3♣) is 3♠ 8-11 pt.'
   g('1♥ > (2♠)','')['tekst']+=' Let op: 3♥ is hier dus sterk. Na een gewoon volgbod, zoals 1♥ - (2♣), is 3♥ juist zwak (0-5 pt.) en 2♥ 6-10 pt.'
-  g('1♠ > (3♣)','3♠')['tekst']+=' Na 1♠ - (2♣) en 1♠ - (2♦) is 3♠ juist zwak (0-5 pt.).'
+  g('1♠ > (3♣)','3♠')['tekst']+=' Na 1♠ - (2♣), (2♦) en (2♥) is 3♠ juist zwak (0-5 pt.).'
   # vierkaart steun na hun doublet op het bijbod (besloten op 26 december 2026)
   for m in '♣♦':
     for M in '♥♠': nieuw(f'1{m} > 1{M} > (dbl)','2'+M,'12-14',f'Steun: 4 krt. {M}.');nieuw(f'1{m} > 1{M} > (dbl)','3'+M,'15-17',f'Steun: 4 krt. {M}.')
