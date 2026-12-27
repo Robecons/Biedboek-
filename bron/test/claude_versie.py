@@ -34,7 +34,9 @@ with P() as p:
   g.click('#meer');g.click('#tab3');print(g.inner_text('.tel').replace('\n',' '))
   g.click('#tab0');ids=g.evaluate("[...document.querySelectorAll('.tegel')].map(x=>x.dataset.k)")
   for i in ids:
-    g.click(f'[data-a=conv][data-k="{i}"]');W(i);g.locator('[data-a=cd][data-k="2"]').click();g.locator('[data-a=vb]').first.click();n=0
+    g.click(f'[data-a=conv][data-k="{i}"]');W(i)
+    if i=='uitkomst': assert not g.locator('[data-a=cd][data-k="2"]').count();g.locator('[data-a=conv][data-k=""]').click();continue   # uitkomen en signaleren wordt niet geoefend
+    g.locator('[data-a=cd][data-k="2"]').click();g.locator('[data-a=vb]').first.click();n=0
     while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();n+=1;g.click('[data-a=volg]')
     if n!=10: print('AANTAL',i,n)
     g.locator('[data-a=klaar]').click();g.locator('[data-a=conv][data-k=""]').click()
