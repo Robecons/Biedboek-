@@ -102,6 +102,16 @@ Bij Oefenen, "Bekijk je overzicht". Het leest alleen de bestaande voortgang op h
 - "Opnieuw beginnen" onder het overzicht wist na bevestiging de oefenvoortgang op het toestel (`VOORTGANG` in `app.js`). Afspraken, eigen keuzes, naam en instellingen blijven staan. Komt er een nieuwe opslag voor voortgang bij, zet die dan ook in dat lijstje.
 - `test/oordeel.py` controleert dit.
 
+## Trainer op niveau
+
+Bij Oefenen, "Trainer op jouw niveau". Kiest tien bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.
+
+- `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
+- Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
+- Een ronde heeft vier onderwerpen die elk twee keer terugkomen, en twee herhalingen. De volgende vraag wordt pas na het antwoord gekozen.
+- Antwoorden uit andere oefenvormen tellen mee zodra iemand de trainer is begonnen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
+- `test/trainer.py` controleert dit.
+
 ## Met of zonder tussenbiedingen
 
 De instelling bovenaan bij Oefenen (Allebei, Zonder, Met) staat op het toestel, onder `biedboek-tussenbod`. "Met" is: wij openen en de tegenpartij komt ertussen. Vragen waarbij zij openen, horen bij Zonder en Allebei. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
