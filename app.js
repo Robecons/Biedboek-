@@ -205,14 +205,19 @@ function startbundel(id){const b=bundel(id),l=b?kiesbundel(b):[];if(!l.length)re
 const GENOEG=10,GOEDDEEL=.8,OORDEEL=[['let','Vraagt aandacht'],['goed','Gaat goed'],['weinig','Nog te weinig geoefend']];
 const oordeel=()=>{const o=vlees();return(BU?.bundels||[]).flatMap(b=>b.ow.map(w=>{const s=new Set((bundelpoel(bundel(b.id+'/'+w.id))[0]?.l||[]).map(vkey)),a=[...s].filter(k=>k in o),goed=a.filter(k=>o[k]===1).length;
  return{id:b.id+'/'+w.id,naam:w.naam,thema:b.titel,n:s.size,gedaan:a.length,goed,soort:a.length<Math.min(GENOEG,s.size)?'weinig':goed>=GOEDDEEL*a.length?'goed':'let'}})).filter(x=>x.n)};
+// Opnieuw beginnen: wist alle oefenvoortgang op dit toestel. Afspraken, eigen keuzes en instellingen blijven staan.
+const VOORTGANG=['biedboek-vragen','biedboek-kaarten','biedboek-gespeeld','biedboek-partijen'];
+const heeftvoortgang=()=>{try{return VOORTGANG.some(k=>!['{}',null].includes(localStorage.getItem(k)))}catch{return false}};
+const wisblok=()=>wisvraag?`<div class="punten" id="wis" role="group" aria-label="Opnieuw beginnen"><b>Weet je het zeker?</b><p>Al je antwoorden, kaartjes en gespeelde biedingen op dit apparaat verdwijnen, en dus ook alle oordelen. Terughalen kan niet. De afspraken in het biedboek blijven staan.</p><div class="act"><button class="vol" data-a="wisja">Ja, wis mijn voortgang</button><button data-a="wisnee">Nee, bewaar alles</button></div></div>`:heeftvoortgang()?'<div class="act"><button class="knop" data-a="wis">Opnieuw beginnen</button></div>':'';
+let wisvraag=false;
 function oordeelscherm(){const l=oordeel(),van_=s=>l.filter(x=>x.soort===s),let_=van_('let').sort((a,b)=>a.goed/a.gedaan-b.goed/b.gedaan),goed=van_('goed'),weinig=van_('weinig'),klaar=let_.length+goed.length,pn=uitslag();
  const rij=x=>`<section class="bdl"><h3>${kl(x.naam)}</h3><p>${kl(x.thema)}</p><small>${x.gedaan?`${x.goed} van ${x.gedaan} goed`:'Nog niet geoefend'}</small><button class="knop" data-a="vb" data-k="b:${x.id}" aria-label="Oefen ${esc(x.naam)}">Oefen</button></section>`,lijst=x=>`<div class="bdls">${x.map(rij).join('')}</div>`;
  return `<h2>Hoe goed beheers je het systeem?</h2><p>${klaar?`Over ${klaar} van de ${l.length} onderwerpen is iets te zeggen. ${goed.length===klaar?klaar===1?'Dat gaat goed.':'Die gaan allemaal goed.':`Daarvan ${goed.length===1?'gaat er 1':`gaan er ${goed.length}`} goed.`}`:'Je hebt nog te weinig geoefend voor een oordeel. Na tien vragen over een onderwerp zie je hier hoe het gaat.'}</p>
  <div class="tel">${OORDEEL.map(([s,t])=>`<div><b>${van_(s).length}</b>${t}</div>`).join('')}</div>
  ${let_.length?`<h3>Vraagt aandacht</h3>${lijst(let_)}`:''}${goed.length?`<h3>Gaat goed</h3>${lijst(goed)}`:''}${weinig.length?`<details class="weinig"${klaar?'':' open'}><summary>Nog te weinig geoefend (${weinig.length})</summary>${lijst(weinig)}</details>`:''}
  ${pn.n?`<h3>Hele bieding met partner</h3><p>${pn.goed} van ${pn.n} ${pn.n===1?'spel':'spellen'} helemaal volgens het biedboek.</p>`:''}
- <p class="dim" style="margin-top:20px">Een onderwerp gaat goed als minstens 80% van je antwoorden klopt. Van elke vraag telt je laatste antwoord. Bij minder dan tien beantwoorde vragen volgt geen oordeel. Dit gaat alleen over wat je op dit apparaat hebt geoefend.</p><div class="act"><button class="knop" data-a="klaar">Terug naar Oefenen</button></div>`}
-const oordeelopen=()=>{van=null;sessie={soort:'oordeel',k:'',i:0,l:[]};tab=T[2];teken();scrollTo(0,0)};
+ <p class="dim" style="margin-top:20px">Een onderwerp gaat goed als minstens 80% van je antwoorden klopt. Van elke vraag telt je laatste antwoord. Bij minder dan tien beantwoorde vragen volgt geen oordeel. Dit gaat alleen over wat je op dit apparaat hebt geoefend.</p><div class="act"><button class="knop" data-a="klaar">Terug naar Oefenen</button></div>${wisblok()}`}
+const oordeelopen=()=>{van=null;wisvraag=false;sessie={soort:'oordeel',k:'',i:0,l:[]};tab=T[2];teken();scrollTo(0,0)};
 
 // Flashcards: goed = 3, 7, 21, 60 dagen later terug; fout = morgen terug
 const lees=()=>{try{return JSON.parse(localStorage.getItem('biedboek-kaarten')||'{}')}catch{return{}}},bewaar=o=>{try{localStorage.setItem('biedboek-kaarten',JSON.stringify(o))}catch{}};
@@ -404,6 +409,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='oefen'||a==='start'){if(a==='oefen')van={kies,groep};start(k)}
  else if(a==='weer')S.soort==='vb'?startvb(S.k,S.n===10?10:S.n<0&&!S.l.some(v=>vlees()[vkey(v)]===0)?10:S.n):start(S.k);
  else if(a==='oordeel')oordeelopen();
+ else if(a==='wis'||a==='wisnee'){wisvraag=a==='wis';teken();if(wisvraag)$('wis').scrollIntoView({block:'nearest'})}
+ else if(a==='wisja'){try{VOORTGANG.forEach(x=>localStorage.removeItem(x));oordeelopen();meld('Je begint weer helemaal opnieuw.')}catch{meld('Wissen is niet gelukt.')}}
  else if(a==='klaar'&&S?.soort==='vb'&&/^b:.*\//.test(S.k)&&!van)oordeelopen();
  else if(a==='klaar'){const c=S.soort==='vb'?(/^[sb]:/.test(S.k)?'':S.k):S.k?.startsWith?.('c:')?S.k.slice(2):'';sessie=null;if(van){const v=van;van=null;kies=v.kies;groep=v.groep;tab=T[1]}else if(c){conv=c;cd=2;tab=T[0]}teken();scrollTo(0,0)}
  else if(a==='conv'){conv=k;cd=0;vf=null;tab=T[0];teken();scrollTo(0,0)}
