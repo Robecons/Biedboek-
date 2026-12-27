@@ -58,6 +58,12 @@ try:
       r=[]
       for i in range(n): r.append(speel(goed,wat,i+1,n));g.click('[data-a=partij]')
       t=g.inner_text('main');eis(g.locator('.stapje').count()==n and f'van de {n} ' in t,('uitslag',wat));goed and eis(f'{n} van de {n}' in t,('alles goed',wat,t[:60]));return r
+    # elk bod telt bij Beheersing: willekeurig 0 of 1, thema 2 of 3, conventie 4 of 5; lichter verandert zwaarder niet
+    PB=lambda:g.evaluate("JSON.parse(localStorage.getItem('biedboek-biedingen')||'{}')");wis=lambda:g.evaluate("localStorage.removeItem('biedboek-biedingen')")
+    wis();start('c:stayman',4);serie(True,'c:stayman',4);m=PB();eis(m and set(m.values())=={5},('conventie',m));g.click('[data-a=klaar]')
+    start('t:sa',4);serie(True,'t:sa',4);m2=PB();eis(3 in m2.values() and set(m)<=set(m2),('thema',m2));g.click('[data-a=klaar]')
+    wis();start('',12);serie(True,'',12);m=PB();eis(len(m)>3 and set(m.values())=={1},('willekeurig',m));g.click('[data-a=klaar]')
+    start('c:stayman',4);serie(True,'c:stayman',4);m2=PB();eis(all(m2[k]==1 for k in m),'lichter verandert zwaarder niet');g.click('[data-a=klaar]');wis();start('',12);serie(False,'',12);eis({x%2 for x in PB().values()}=={0,1} or 0 in PB().values(),('fout',PB()));g.click('[data-a=klaar]')
     start('',40);r=serie(True,'',40);print('willekeurig:',len(set(r)),'verschillend van 40')
     eis(4<=sum(map(bool,zijn))<=26,('verdeling wij en zij',sum(map(bool,zijn))));g.click('[data-a=nogeens]');serie(False,'',40);g.click('[data-a=klaar]')
     for w in W[1:]: start(w,5);r=serie(True,w,5);print(w,r[:3]);g.click('[data-a=klaar]')

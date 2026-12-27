@@ -58,6 +58,10 @@ try:
   begin({x:1 for x in N[:19]},mix={x:3 for x in N[:19]});eis(tel()==[0,0,len(ow)] and '19 van 19 goed per thema of biedverloop' in rij(),('19 thema',rij()))
   begin({x:1 for x in N[:20]},mix={x:3 for x in N[:20]});eis(tel()==[0,1,len(ow)-1],('20 thema',tel()))
   sa={x:1 for k,o in ow.items() if k.startswith('sa/') for x in o['v']};begin(sa);g.click('#tab2');g.evaluate("document.querySelector('[data-a=od][data-k=\"0\"]').click()");g.click('[data-a=vb][data-k="b:sa"]');ronde();eis(L('biedboek-gemengd')==sa,'thema laat door elkaar staan')
+  # biedingen in hele spellen tellen dubbel, per afspraak een keer; thema telt voor 1, conventie voor een half
+  g.wait_for_timeout(200);PK=g.evaluate("Object.entries(REGELS.plek).filter(([k,l])=>l.length===1&&l[0][0]+'/'+l[0][1]==='sa/niemeijer').map(x=>x[0])")
+  for soort,n,tl in((0,4,[0,0]),(0,5,[0,1]),(2,9,[0,0]),(2,10,[0,1]),(4,19,[0,0]),(4,20,[0,1])): begin(None,{'biedboek-biedingen':{k:soort+1 for k in PK[:n]}});eis(tel()[:2]==tl and f'{n} van {n} goed in hele biedingen' in rij(),('hele biedingen',soort,n,tel(),rij()))
+  begin(None,{'biedboek-biedingen':{**{k:0 for k in PK[:3]},**{k:1 for k in PK[3:5]}}});eis(tel()[:2]==[1,0] and '2 van 5 goed in hele biedingen' in rij(),'fout geboden');g.screenshot(path='/tmp/bieding.png')
   # wat alleen gericht goed ging, komt door elkaar weer aan de beurt
   alle={x:1 for o in ow.values() for x in o['v']};ST={'biedboek-trainer':{'s':1,'o':{}}};begin(alle,ST,mix={});g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');n=ronde();eis(n==10 and len(L('biedboek-gemengd'))>=5,('trainer na gericht',n,len(L('biedboek-gemengd'))))
   # opnieuw beginnen: pas na bevestiging, en alleen de voortgang
@@ -65,7 +69,7 @@ try:
   begin();eis(not g.locator('[data-a=wis]').count(),'niets te wissen');begin(st,X);alles=lambda:g.evaluate('({...localStorage})');voor=alles()
   g.set_viewport_size({'width':320,'height':780});g.click('[data-a=wis]');eis(alles()==voor,'vraagt eerst');eis(g.evaluate("[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)&&document.documentElement.scrollWidth<=innerWidth"),'wisknoppen smal');g.locator('#wis').screenshot(path='/tmp/wis.png')
   g.click('[data-a=wisnee]');eis(alles()==voor and g.locator('[data-a=wis]').count()==1,'nee bewaart alles')
-  g.click('[data-a=wis]');g.click('[data-a=wisja]');eis(alles()=={k:v for k,v in voor.items() if k in('biedboek-tussenbod','biedboek-bijnaam','biedboek-keuzes')},('gewist',alles()));eis(tel()==[0,0,len(ow)] and 'spellen' not in g.inner_text('main'),'leeg na wissen')
+  g.click('[data-a=wis]');g.click('[data-a=wisja]');eis(alles()=={k:v for k,v in voor.items() if k in('biedboek-tussenbod','biedboek-bijnaam','biedboek-keuzes')},('gewist',alles()));eis(tel()==[0,0,len(ow)] and 'spellen helemaal' not in g.inner_text('main'),'leeg na wissen')
   g.reload();g.wait_for_selector('.tegel');g.click('#tab5');eis(tel()==[0,0,len(ow)],'leeg na herladen')
 finally: srv.kill()
 print('klaar, fouten:',len(fout));sys.exit(bool(fout))
