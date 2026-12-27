@@ -94,7 +94,7 @@ Na een serie handen kan iemand een link delen. Alles zit achter het hekje van di
 
 ## Melden dat iets niet klopt
 
-Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". Die opent een formulier bij Jotform (`FORM` in `app.js`), met de melding en de plek al ingevuld. De gebruiker verstuurt het daar.
+Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". Die opent een formulier bij Jotform (`FORM` in `app.js`), met de naam en de plek al ingevuld. De gebruiker typt en verstuurt de melding daar. Dat de melding zonder naam bij Open punten komt, staat in het formulier zelf.
 
 - Inzendingen worden elk uur nagekeken. Wat klopt als melding komt in `meldingen.json` in de hoofdmap, zonder namen, en in de Claude-versie. Iedereen ziet het bij Open punten. Ook staat er een hint bij het bod zelf.
 - Een regel in `meldingen.json`: `id` (nummer van de inzending), `datum` (jjjj-mm-dd), `waar` (kop), `tekst` (de melding), en als het kan `k` (biedverloop, zoals `1SA > 2♣`) of `c` (id van het onderwerp), `bij` (hand, antwoord, code) en `besluit` (uitkomst; dan staat hij bij Afgehandelde meldingen).

@@ -16,8 +16,8 @@ try:
     g.fill('#naam','   ');g.click('#naamf .vol');assert 'Vul eerst je naam in' in g.inner_text('#meld') and g.locator('#naamf').count()
     g.fill('#naam','  '+RAAR+' ');g.keyboard.press('Enter');g.wait_for_selector('.tegel')
     g.reload();g.wait_for_selector('.tegel');assert not g.locator('#naamf').count(),'maar één keer vragen'
-    klik(g,'ga','1SA > 2♣');g.click('[data-a=fout]');u=urllib.parse.parse_qs(urllib.parse.urlsplit(g.get_attribute('#mlink','href')).query)
-    assert u['q4_textarea2'][0].startswith('Naam: '+RAAR+'\n'),u;g.click('[data-a=foutstop]')
+    klik(g,'ga','1SA > 2♣');u=urllib.parse.parse_qs(urllib.parse.urlsplit(g.get_attribute('[data-a=fout]','href')).query)
+    assert u['q4_textarea2'][0].startswith('Naam: '+RAAR+'\n'),u
     # wijzigen en annuleren brengen je terug op dezelfde plek
     t=g.inner_text('main');g.click('#meer');assert 'Naam: '+RAAR in g.inner_text('#menu') and smal(g);g.click('#menu [data-a=naam]');assert g.input_value('#naam')==RAAR;g.click('[data-a=naamstop]');assert g.inner_text('main')==t
     g.click('#meer');g.click('#menu [data-a=naam]');g.fill('#naam','Kaart');g.click('#naamf .vol');assert g.inner_text('main')==t and g.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Kaart'
