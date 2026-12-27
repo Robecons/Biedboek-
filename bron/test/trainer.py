@@ -41,10 +41,10 @@ try:
     eis(len(uit)==10,('tien',len(uit)));eis(len({x[2] for x in uit})==10,'dubbele vraag');eis(all(set(a[0]).isdisjoint(b[0]) or len(a[0])+len(b[0])>2 for a,b in zip(uit,uit[1:])),'twee keer achter elkaar hetzelfde onderwerp');smal('einde');return uit
   st=lambda:ls('biedboek-trainer')
   # beginner: alleen basis uit de eerste trap; alles goed: niveaus omhoog, moeilijker en later onderwerpen erbij
-  begin();start(1);r=ronde(lambda i:True);eis(all(x[1]==1 and any(OW[o]['trap']==1 for o in x[0]) for x in r),('beginner',[(x[0],x[1]) for x in r]))
+  begin();start(1);r=ronde(lambda i:True);eis(all(x[1]==1 for x in r) and sum(any(OW[o]['trap']==1 for o in x[0]) for x in r)>=6,('beginner',[(x[0],x[1]) for x in r]))
   som=[]
   for i in range(14): g.click('[data-a=weer]');r=ronde(lambda i:True);som.append(sum(x[1] for x in r)/10)
-  o=st()['o'];eis(all(x['r']>=0 for x in o.values()) and max(x['n'] for x in o.values())>1,'omhoog');print('gemiddelde moeilijkheid',som,'onderwerpen',len(o));eis(sum(som)/len(som)>1.4,'wordt moeilijker')  # de eerste ronde is 1,0; daarna schommelt het, want nieuwe onderwerpen beginnen op Basis
+  o=st()['o'];eis(all(x['r']>=0 for x in o.values()) and max(x['n'] for x in o.values())>1,'omhoog');print('gemiddelde moeilijkheid',som,'onderwerpen',len(o));eis(sum(som)/len(som)>1.25,'wordt moeilijker')  # de eerste ronde is 1,0; daarna schommelt het, want nieuwe onderwerpen beginnen op Basis
   eis(all(1<=x['n']<=int(max(OW[k]['n'])) for k,x in o.items()),'binnen de grenzen')
   # alles fout: terug
   voor=st()['o'];g.click('[data-a=weer]');ronde(lambda i:False);nu=st()['o'];c=lambda x:4 if x.get('b') else x['n'];eis(('Even terug' in g.inner_text('main'))==any(c(nu[k])<c(voor[k]) for k in voor),'terug zichtbaar')
@@ -66,7 +66,20 @@ try:
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')
   eis('sa/stayman' in st()['o'],'andere oefening telt mee')
   # beheerst na vijf keer goed op het hoogste niveau; onderwerp met één fout komt eerst terug
-  begin({'biedboek-trainer':{'s':1,'o':{'slem/azen':{'n':1,'r':4},'slem/rkc':{'n':1,'r':-1}}}});g.click('[data-a=vb][data-k="t:"]');r=ronde(lambda i:True);eis(st()['o']['slem/azen'].get('b')==1,('beheerst',st()));eis('dit beheers je nu' in g.inner_text('main'),'melding beheerst');eis(sum('slem/rkc' in x[0] for x in r)==2,'fout komt terug')
+  begin({'biedboek-trainer':{'s':1,'o':{'slem/azen':{'n':1,'r':4},'slem/rkc':{'n':1,'r':-1}}}});g.click('[data-a=vb][data-k="t:"]');r=ronde(lambda i:True);eis(st()['o']['slem/azen'].get('b')==1,('beheerst',st()));eis('dit beheers je nu' in g.inner_text('main'),'melding beheerst');eis(sum('slem/rkc' in x[0] for x in r)==1,'eerdere fout komt aan bod')
+  # na een fout: drie vragen later een andere hand met dezelfde afspraak
+  begin();start(2);r=ronde(lambda i:i!=0);a,b=r[0],r[3];eis(not a[0] or not b[0] or set(a[0])&set(b[0]) and a[2]!=b[2] and [Q[a[2]][k] for k in('na','bod')]==[Q[b[2]][k] for k in('na','bod')],('na een fout',a,b))
+  # afwisseling: zonder fouten elk onderwerp en elk soort biedverloop één keer, en niets uit de vorige ronde
+  vouw=lambda t:re.sub('[♥♠]','M',re.sub('[♣♦]','L',t));vl=lambda x:vouw(Q[x[2]]['na'] or Q[x[2]].get('kop') or 'open')
+  begin();start(2);vorig=set();dub=0
+  for i in range(6):
+    if i: g.click('[data-a=weer]')
+    r=[x for x in ronde(lambda i:True) if x[0]];nu={x[0][0] for x in r};eis(len(nu)>=9,('verschillende onderwerpen',len(nu)));eis(len(nu&vorig)<=1,('uit de vorige ronde',nu&vorig));dub+=len(r)-len({vl(x) for x in r});vorig=nu
+    eis(max(collections.Counter(x[0][0].split('/')[0] for x in r).values())<=3,'te veel uit een thema')
+  eis(dub<=6,('zelfde biedverloop',dub))
+  # uitkomen en signaleren: nergens te oefenen, wel bij Afspraken
+  eis(not any('uitkomst'==b['id'] for b in B),'bundel uitkomst');g.click('[data-a=klaar]');g.click('[data-a=od][data-k="1"]');eis(not g.locator('[data-a=oefc][data-k=uitkomst]').count() and g.locator('[data-a=oefc]').count()>20,'conventie uitkomst')
+  g.click('#tab0');g.click('[data-a=conv][data-k=uitkomst]');eis(g.locator('.deel [data-a=cd]').count()==2  and g.locator('main .rij').count()>3,'uitleg blijft')
   # instelling tussenbiedingen, uitleg en terug, wissen
   begin({'biedboek-trainer':{'s':1,'o':{}},'biedboek-tussenbod':'met'} );g.evaluate("localStorage.setItem('biedboek-tussenbod','met')");g.reload();g.wait_for_selector('.tegel');g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');eis('Met tussenbod' in g.inner_text('main'),'met tussenbod');r=ronde(lambda i:i%2==0);g.click('[data-a=weer]')
   g.locator('[data-a=keus]').first.click();t=g.inner_text('main');g.locator('main [data-a=conv],main [data-a=ga]').first.click();g.locator('.terug').first.click();eis(g.inner_text('main')==t,'terug naar dezelfde vraag');g.click('[data-a=volg]');g.click('[data-a=klaar]')

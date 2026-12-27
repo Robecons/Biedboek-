@@ -34,7 +34,7 @@ def ronde(g,b,goed=True):
   return ks,ows
 with P() as p:
   br=p.chromium.launch();g=pagina(br);begin(g)
-  eis(g.locator('.bdl').count()==10,'tien bundels')
+  eis(g.locator('.bdl').count()==len(B),'alle bundels')
   for b in B:
     ids={x for o in b['ow'] for x in o['v']};g.evaluate(f"localStorage.removeItem('{SL}')");tot=[]
     for i in range(3):
@@ -48,7 +48,7 @@ with P() as p:
         c=collections.Counter(o[0] for o in ows);n=[c[o['naam']] for o in b['ow']];eis(max(n)-min(n)<=1,(b['id'],'spreiding',n));eis(all(x!=y for x,y in zip(ows,ows[1:])),(b['id'],'twee keer achter elkaar hetzelfde onderwerp'))
       else: eis({y for o in ows for y in o}=={o['naam'] for o in b['ow']},'sa: elk onderwerp komt voor');n=dict(collections.Counter(y for o in ows for y in o))
       tot.append(n)
-    print(b['id'],tot);g.click('[data-a=klaar]');eis(g.locator('.bdl').count()==10,'terug naar overzicht')
+    print(b['id'],tot);g.click('[data-a=klaar]');eis(g.locator('.bdl').count()==len(B),'terug naar overzicht')
   # eerdere fouten: hooguit drie vooraan, daarna nieuwe vragen; goede vragen pas als laatste
   b=next(x for x in B if x['id']=='tussen');ids=[x for o in b['ow'] for x in o['v']];f=ids[::60];goedv=[x for x in ids if x not in f][::2]
   g.evaluate(f"s=>localStorage.setItem('{SL}',s)",json.dumps({**{x:0 for x in f},**{x:1 for x in goedv}}));g.click(f'[data-a=vb][data-k="b:tussen"]')
@@ -73,7 +73,7 @@ with P() as p:
     g.click('[data-a=vb][data-k="b:hoog"]');gezien=set()
     while g.locator('[data-a=keus]').count():
       g.locator('[data-a=keus]').first.click();t=g.inner_text('main');l=g.locator('main [data-a=conv],main [data-a=ga]').first;gezien.add(l.get_attribute('data-a'));l.click();g.locator('.terug').first.click();eis(g.inner_text('main')==t,'terug naar dezelfde vraag');g.click('[data-a=volg]')
-    eis(gezien=={'conv','ga'},'beide verwijzingen');g.click('[data-a=klaar]');eis(g.locator('.bdl').count()==10,'terug na afspraak')
+    eis(gezien=={'conv','ga'},'beide verwijzingen');g.click('[data-a=klaar]');eis(g.locator('.bdl').count()==len(B),'terug na afspraak')
   # smal scherm
   for w in(320,360,390):
     g.set_viewport_size({'width':w,'height':780})
