@@ -245,11 +245,17 @@ pos('2♣ > 2SA',z2,('3♣',lambda h:h.p<=8 and h.S+h.H==9,'6-8 pt. met 5/4 hoog
 mu=lambda h:max(h.S,h.H)==6 and min(h.S,h.H)<4 and 9<=h.p<=11 and max(h.D,h.C)<5
 pos('2♦',lambda h:max(h.S,h.H)<5 and max(h.l)<6,('2♥',lambda h:h.p<=(11 if NAKIJK else 9),'Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is.'),('2♥',lambda h:10<=h.p<=13 and h.H<3,'Geen steun in ♥ en geen 15+ pt.: gewoon 2♥ als vraag.'),('2♠',lambda h:(12 if NAKIJK else 11)<=h.p<=13 and h.H>=3 and h.S<3,'Steun in ♥ en 12-14 pt.: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen.'),('2SA',lambda h:15<=h.p<=19,'15+ pt.: vragen naar kleur en kracht.'))
 pos('2♦ > 2♥',mu,('pas',lambda h:h.H==6,'♥ is je kleur: passen.'),('2♠',lambda h:h.S==6,'♠ is je kleur: corrigeren.'))
-# 2♦ - 2♠ met ♥: herwaarderen voor een singleton (2) of renonce (3), niet voor de zesde kaart (besloten op 26 december 2026)
-kort=lambda h:sum({1:2,0:3}.get(x,0) for x in h.l)
+# 2♦ - 2♠ met ♥: herwaarderen voor een doubleton (1), singleton (2) of renonce (3), niet voor de zesde kaart (besloten op 27 december 2026)
+OUD=False   # telling zonder doubleton, alleen nog nodig in nakijken()
+kort=lambda h:sum(({1:2,0:3} if OUD else {2:1,1:2,0:3}).get(x,0) for x in h.l)
 hwm=lambda h:h.p+(kort(h) if NAKIJK else 0)
 def hwt(h):
-  n=h.p+kort(h);t=f'Je telt {h.p} pt. plus {kort(h)} voor je {"renonce" if 0 in h.l else "singleton"}, dus {n} pt.' if kort(h) else f'Je hebt geen singleton of renonce, dus het blijft {n} pt.'
+  n=h.p+kort(h);w=[]
+  if 0 in h.l: w=w+['3 voor je renonce']
+  if 1 in h.l: w=w+['2 voor je singleton']
+  if h.q[2]==h.q[3]==2: w=w+['2 voor je twee doubletons']
+  elif 2 in h.l: w=w+['1 voor je doubleton']
+  t=f'Je telt {h.p} pt. plus {" en ".join(w)}, dus {n} pt.'
   return f'♥ is je kleur. {t} '+('Met 9-10 pt. na herwaardering bied je 3♥.' if n<=10 else 'Vanaf 11 pt. na herwaardering bied je 4♥.')
 pos('2♦ > 2♠',mu,('pas',lambda h:h.S==6,'♠ is je kleur: passen.'),('3♥',lambda h:h.H==6 and hwm(h)<=10,hwt),('4♥',lambda h:h.H==6 and hwm(h)>=11,hwt))
 pos('2♦ > 2SA',mu,('3♣',lambda h:h.H==6 and h.p<=10,'6 krt. ♥ met 9-10 pt.'),('3♦',lambda h:h.S==6 and h.p<=10,'6 krt. ♠ met 9-10 pt.'),('3♥',lambda h:h.S==6 and h.p==11,'6 krt. ♠ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt.'),('3♠',lambda h:h.H==6 and h.p==11,'6 krt. ♥ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt.'))
@@ -442,8 +448,8 @@ def bank(plan,n=50):
 def nakijken(U):
   # Multi belooft een 6 krt., maar bij het trekken telde een 7 krt. ook mee. De regel daar aanpassen verandert
   # alle volgende handen en dus hun sleutels. Daarom worden alleen de foute vragen hier achteraf verbeterd.
-  global NAKIJK
-  NAKIJK=True
+  global NAKIJK,OUD
+  NAKIJK=OUD=True
   P['#0'][1].extend((b,lambda h,b=b:opening(h,0)==b,'') for b in('3♥','3♠'))
   for k,l in U.items():
     for q in l[:]:
@@ -459,7 +465,8 @@ def nakijken(U):
       elif not re.search(r'verdeling (7-|\d-7-)',q.get('anders',{}).get('t','')): continue
       q.pop('anders',None);z=anders(f'#{kw}',h,b)
       if z and z['bod'] in q['o']: q['anders']=z
-  # 2♦ - 2♠ met ♥: sinds het herwaarderen telt een singleton of renonce mee
+  # 2♦ - 2♠ met ♥: sinds het herwaarderen telt een singleton of renonce mee. Eerst met de oude telling zonder doubleton:
+  # dan blijven de handen die hierna worden getrokken gelijk
   na='2♦ > 2♠';tel={};zien=set()
   for k,l in U.items():
     for q in l:
@@ -497,6 +504,15 @@ def nakijken(U):
       if z and z['bod'] in q['o']: q['anders']=z
   for i,r in enumerate(P[na][1]):
     while tel.get(r[0],0)<4: U['_sit'].append(maak(na,i,zien));tel[r[0]]=tel.get(r[0],0)+1
+  # 2♦ - 2♠ met ♥: een doubleton telt nu ook 1 pt.
+  OUD=False;na='2♦ > 2♠'
+  for k,l in U.items():
+    for q in l:
+      if q['na']!=na or q['bod']=='pas': continue
+      h=Hd(q['h']);b=een(na,h);assert b in q['o'],(k,q)
+      if b!=q['bod']: print('verbeterd:',k,q['h'],q['bod'],'wordt',b)
+      q.update(bod=b,waarom=hwt(h));q.pop('anders',None);z=anders(na,h,b)
+      if z and z['bod'] in q['o']: q['anders']=z
 def both(f): return [x for M in '♥♠' for x in f(M)]
 PLAN={
 'stayman':[('1SA',['2♣'],14),('1SA',['3♣','2♦','2♥','pas','3SA'],6),('1SA > 2♣',None,12),('1SA > 2♣ > 2♦',None,4),('1SA > 2♣ > 2♥',None,8),('1SA > 2♣ > 2♠',None,3),('1SA > 2♣ > 2♥ > 2♠',None,3)],
