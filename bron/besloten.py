@@ -27,7 +27,7 @@ for t,M,o in(('3♦','♥','♠'),('3♥','♠','♥')):
    *[('4'+m,lambda h,m=m:h.n(m)==5,f'5 krt. {M} en 5 krt. {m}: die tweede kleur bied je nu.') for m in '♣♦'],
    *([('4♥',lambda h:h.H==5,'5-5 in ♥ en ♠: na 3♥ en 3♠ bied je 4♥.')] if M=='♠' else []))
 pos('1SA > 4SA',sa1,('pas',lambda h:h.p<=15,'14-15 pt. is een minimum: passen.'),('6SA',lambda h:h.p>=16,'16-17 pt. is een maximum: 6SA.'))
-bank.slemtransfers();e=P['2SA'];P['2SA']=(lambda h:h.p<=11 and sum(x>=5 for x in h.l)<=1 and (h.p<=9 or bank.slem6(h)),)+tuple(e[1:])
+bank.slemtransfers();bank.manche18();e=P['2SA'];P['2SA']=(lambda h:h.p<=11 and sum(x>=5 for x in h.l)<=1 and (h.p<=9 or bank.slem6(h)),)+tuple(e[1:])
 # ---------- openaar na 1♥ - 1♠. Met 3 krt. ♠ én een tweede kleur passen 2♠ en 2♣/2♦ allebei: geen vraag
 tk=lambda h,m:h.n(m)>=4 and h.n(m)>h.n('♦' if m=='♣' else '♣') and h.S<3
 pos('1♥ > 1♠',lambda h:h.p>=12 and 5<=h.H<=6 and h.H>h.S and h.H>=max(h.l) and not sa1(h) and not(h.S>=3 and max(h.D,h.C)>=4),
@@ -74,11 +74,7 @@ pos('1♦ > 2♣',lambda h:openen(h,0)=='1♦',
 pos('2♣ > 2♦',bank.z2,('2♥',lambda h:h.H>=h.S,lambda h:'4-4 in de hoge kleuren: dan bied je altijd 2♥.' if h.S==h.H else '♥ is je langste hoge kleur.'),('2♠',lambda h:h.S>h.H,'♠ is je langste hoge kleur.'))
 # ---------- 1♣/1♦ - 1♥/1♠ - 2♥/2♠: allebei herwaarderen met 4+ krt. in de kleur. Geldt alleen in dit biedverloop
 STEUN=[(m,M,f'1{m} > 1{M} > 2{M}') for m in '♣♦' for M in '♥♠']
-hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)
-def hwdt(h,w):
-  n=[(sum(x==k for x in h.l),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
-  t=' en '.join({1:a,2:a.replace('een ','twee ')+'s'}[c] for c,a in n if c)
-  return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
+hwd,hwdt=bank.hwd,bank.hwdt
 vlak12=lambda h:h.D==h.C==3 and max(h.S,h.H)==4 and 12<=h.p<=13   # 4-3-3-3: 1♦ belooft 4 krt., dus 1♣
 for m,M,s in STEUN:
   bank.HERW[s]=bank.HERW[f'{s} > 3{M}']=hwd

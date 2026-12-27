@@ -104,7 +104,7 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 '1m-ve':('''**Na 1♥ - 1♠:** 2♠ = 12-14 met 3 of 4 krt. ♠ (gaat voor); 3♠ = 15-17 en 4♠ = 18-19 met 4 krt.
 1SA = 12-13 vlak; 2♣/2♦ = 12-17, 5-4, NF; 3♣/3♦ = 18-19, MF
 2♥ = 11-14, 3♥ = 15-17 met 6 krt. ♥
-**Na 2♥/2♠:** trial bid = 15-17''',['1♥ > 1♠ > *','1♥ > 2♥ > *','1♠ > 2♠ > *'],[]),
+**Na 2♥/2♠**, na herwaardering: pas = 13, 3♥/3♠ = 14, trial bid = 15-17; manche = 18+''',['1♥ > 1♠ > *','1♥ > 2♥ > *','1♠ > 2♠ > *'],[]),
 '1m-tb':('''**Na dbl:** system on
 **Na volgbod, met fit:** 2♥/2♠ = 6-10; 3♥/3♠ = 0-5; hun kleur = 11-12 met 3 krt.; 4♥/4♠ = 13-15
 **1♥ - (2♠) zwak:** Lebensohl, Fast Shows Stop; 3♥ = 12+, MF''',['1♥ > (dbl) > #','1♠ > (dbl) > #']+[f'{a} > *' for a in('1♥ > (1♠)','1♥ > (2♣)','1♥ > (2♦)','1♥ > (2♠)','1♠ > (2♣)','1♠ > (2♦)','1♠ > (2♥)')],[]),

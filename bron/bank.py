@@ -166,22 +166,37 @@ def los(k):
   if n>=3: return 3-len(t&set('AHV'))
   if n==2: return 2-len(t&set('AH'))
   return 0 if k in('','A') else 1
+# herwaarderen met steun: doubleton 1, singleton 2, renonce 3
+hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)
+def hwdt(h,w):
+  n=[(sum(x==k for x in h.l),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
+  t=' en '.join({1:a,2:a.replace('een ','twee ')+'s',3:a.replace('een ','drie ')+'s'}[c] for c,a in n if c)
+  return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
+# na 1♥/1♠ - 2♥/2♠ telt bij elke volgende keuze iedereen zo, openaar en partner (besloten op 27 december 2026); de handen zijn nog met de oude telling getrokken
+hwp=lambda h:hwd(h) if NAKIJK else h.p
+TRIAL=[]
+PASTM=13   # openaar past t/m dit aantal punten na herwaardering
 for M in '♥♠':
   o=O[M]
-  hw=lambda h,M=M:h.p+sum({0:3,1:2}.get(x,0) for i,x in enumerate(h.l) if SU[i]!=M)+max(0,h.n(M)-5)
+  hw=lambda h,M=M:hwd(h) if NAKIJK else h.p+sum({0:3,1:2}.get(x,0) for i,x in enumerate(h.l) if SU[i]!=M)+max(0,h.n(M)-5)
   pre=lambda h,M=M,o=o:h.n(M)>=5 and h.n(o)<5 and (h.r20 or h.p>=12) and h.p>=10 and not sa1(h) and not(h.n(M)>=6 and h.p<=11)
   oth=[s for s in '♣♦♥♠' if s!=M]
   ts=lambda h,oth=oth:[s for s in oth if h.n(s)>=3 and los(h.k(s))>=2]
   lab=lambda s,M=M:('2♠' if s=='♠' else '3'+s)
-  L=[('pas',lambda h,hw=hw:11<=hw(h)<=12,'11-12 pt. na herwaardering: geen manche in zicht.'),(f'3{M}',lambda h,hw=hw:13<=hw(h)<=14,'13-14 pt. na herwaardering.'),
-     ('2SA',lambda h,hw=hw,ts=ts:15<=hw(h)<=17 and not ts(h),'15-17 pt. na herwaardering, zonder kleur waarin je hulp nodig hebt: de generieke trial.')]
-  L+=[(lab(s),lambda h,hw=hw,ts=ts,s=s:15<=hw(h)<=17 and ts(h)==[s],f'15-17 pt. na herwaardering en 2 of 3 verliezers in {s}: vraag daar om hulp.') for s in oth]
-  pos(f'1{M} > 2{M}',pre,*L);P[f'1{M} > 2{M}']+=(lambda h,hw=hw:f'Neem aan: na herwaardering tel je {hw(h)} pt.',)
+  L=[('pas',lambda h,hw=hw:11<=hw(h)<=(PASTM if NAKIJK else 12),lambda h:hwdt(h,f'Met {PASTM} pt. is er geen manche in zicht: passen.')),(f'3{M}',lambda h,hw=hw:(PASTM+1 if NAKIJK else 13)<=hw(h)<=14,lambda h,M=M:hwdt(h,f'Met 14 pt. bied je 3{M}.')),
+     ('2SA',lambda h,hw=hw,ts=ts:15<=hw(h)<=17 and not ts(h),lambda h:hwdt(h,'Met 15-17 pt. en geen kleur waarin je hulp nodig hebt is het 2SA: de generieke trial.'))]
+  L+=[(lab(s),lambda h,hw=hw,ts=ts,s=s:15<=hw(h)<=17 and ts(h)==[s],lambda h,s=s:hwdt(h,f'Met 15-17 pt. en 2 of 3 verliezers in {s} vraag je daar om hulp.')) for s in oth]
+  pos(f'1{M} > 2{M}',pre,*L)
   R2=lambda h,M=M:h.n(M)>=3 and 6<=h.p<=10
-  pos(f'1{M} > 2{M} > 2SA',R2,(f'3{M}',lambda h:h.p<=8,'6-8 pt. is minimum: afzwaaien.'),(f'4{M}',lambda h:h.p>=9,'9-10 pt. is maximum: de manche.'))
+  pos(f'1{M} > 2{M} > 2SA',R2,(f'3{M}',lambda h:hwp(h)<=8,lambda h:hwdt(h,'6-8 pt. is een minimum: afzwaaien.')),(f'4{M}',lambda h:hwp(h)>=9,lambda h:hwdt(h,'Vanaf 9 pt. heb je een maximum: de manche.')))
+  TRIAL+=[f'1{M} > 2{M}',f'1{M} > 2{M} > 2SA']
   for s in oth:
     pos(f'1{M} > 2{M} > {lab(s)}',R2,(f'4{M}',lambda h,s=s:los(h.k(s))<=1,f'Hooguit één verliezer in {s}: precies de hulp die partner zoekt, dus de manche.'),
-     (f'4{M}',lambda h,s=s:los(h.k(s))==2 and h.p>=9,f'Twee verliezers in {s}, maar 9-10 pt. is maximum: toch de manche.'),(f'3{M}',lambda h,s=s:los(h.k(s))==2 and h.p<=8,f'Twee verliezers in {s} en maar 6-8 pt.: niet verder.'))
+     (f'4{M}',lambda h,s=s:los(h.k(s))==2 and hwp(h)>=9,lambda h,s=s:hwdt(h,f'Twee verliezers in {s}, maar vanaf 9 pt. heb je een maximum: toch de manche.')),(f'3{M}',lambda h,s=s:los(h.k(s))==2 and hwp(h)<=8,lambda h,s=s:hwdt(h,f'Twee verliezers in {s} en 6-8 pt. is een minimum: niet verder.')))
+    TRIAL.append(f'1{M} > 2{M} > {lab(s)}')
+def manche18():   # openaar vanaf 18 pt. na herwaardering; pas toegevoegd na het trekken van de oudere vragen
+  for M in '♥♠':
+    e=P[f'1{M} > 2{M}'];P[f'1{M} > 2{M}']=(e[0],e[1]+((f'4{M}',lambda h:hwd(h)>=18,lambda h,M=M:hwdt(h,f'Vanaf 18 pt. bied je meteen 4{M}.')),))+tuple(e[2:])
 # ---------- checkback
 for m in '♣♦':
   for M in '♥♠':
@@ -380,7 +395,7 @@ def een(na,h):
   ok={r[0] for r in e[1] if r[1](h)}
   return ok.pop() if len(ok)==1 else None
 LB=lambda s,k:SU[s]+('10' if k=='T' else k)
-HERW={'2♦ > 2♠':hwm}   # biedverlopen waarin je punten na herwaardering telt
+HERW={'2♦ > 2♠':hwm,**{na:hwp for na in TRIAL}}   # biedverlopen waarin je punten na herwaardering telt
 def anders(na,h,bod):
   best=[]
   for s in range(4):
@@ -483,7 +498,7 @@ def nakijken(U):
   for i,r in enumerate(P[na][1]):
     while tel.get(r[0],0)<4: U['_sit'].append(maak(na,i,zien));tel[r[0]]=tel.get(r[0],0)+1
   # 2SA met een 6 krt. en 8+ pt.: transfer op 4-niveau
-  slemtransfers()
+  slemtransfers();manche18()
   for k,l in U.items():
     for q in l:
       if q['na']!='2SA' or q.get('kop'): continue
@@ -516,6 +531,24 @@ def nakijken(U):
       if z and z['bod'] in q['o']: q['anders']=z
   for i,b in enumerate(r[0] for r in P[na][1]):   # van elk bod minstens 4 vragen
     while b!='pas' and tel.get(b,0)<4: U['_sit'].append(maak(na,i,zien));tel[b]=tel.get(b,0)+1
+  # na 1♥/1♠ - 2♥/2♠ telt iedereen opnieuw. Met twee kleuren om hulp in te vragen is geen bod afgesproken: daar komt een andere hand. Het toeval gaat daarna verder waar het was, zodat latere vragen gelijk blijven
+  toeval=random.getstate()
+  for k,l in U.items():
+    for q in l:
+      if q['na'] not in TRIAL: continue
+      h=Hd(q['h']);b=een(q['na'],h);q.pop('bij',None)
+      if not b:
+        assert len([s for s in SU if h.n(s)>=3 and los(h.k(s))>=2])>1,q
+        print('andere hand:',k,q['na'],q['h'],q['bod']);z=maak(q['na'],q['bod'],{tuple(x['h']) for y in U.values() for x in y if x['na']==q['na']});q.pop('anders',None);q.update(z);continue
+      if b not in q['o']: q['o'][next(i for i,x in enumerate(q['o']) if x not in('pas',q['bod']))]=b;q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
+      if b!=q['bod']: print('verbeterd:',k,q['na'],q['h'],q['bod'],'wordt',b)
+      q.update(bod=b,waarom=next(w(h) if callable(w) else w for x,f,w in P[q['na']][1] if x==b and f(h)));q.pop('anders',None);z=anders(q['na'],h,b)
+      if z and z['bod'] in q['o']: q['anders']=z
+  for na in TRIAL:   # van elk bod minstens 4 vragen
+    l=[q for x in U.values() for q in x if q['na']==na];zien={tuple(q['h']) for q in l}
+    for b in dict.fromkeys(r[0] for r in P[na][1]):
+      for _ in range(4-sum(q['bod']==b for q in l)): U['_sit'].append(maak(na,b,zien))
+  random.setstate(toeval)
 def both(f): return [x for M in '♥♠' for x in f(M)]
 PLAN={
 'stayman':[('1SA',['2♣'],14),('1SA',['3♣','2♦','2♥','pas','3SA'],6),('1SA > 2♣',None,12),('1SA > 2♣ > 2♦',None,4),('1SA > 2♣ > 2♥',None,8),('1SA > 2♣ > 2♠',None,3),('1SA > 2♣ > 2♥ > 2♠',None,3)],

@@ -65,12 +65,13 @@ c('walsh',G,'Walsh','Na 1♣ gaat een vierkaart hoog voor ruiten.','Met minder d
  ('1♣','B52 84 HV863 T72','1♦',6,'3253','Geen vierkaart hoog en minder dan 12 pt.'),
  ('1♣','AB74 8 AHV63 T72','1♦',14,'4153','Mancheforcing met 5 krt. ♦ en 4 krt. ♠: eerst 1♦, later ♠.'),
  ('1♣ > 1♦','AH74 8 V53 HT962','2♣',12,'4135','Jij bent openaar: 5 krt. ♣ met een singleton en 11-15 pt. 1♠ zou 16-19 pt. zijn.')])
-c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek naar de manche.','De enkele verhoging is 6-10 pt. Openaar met 15-17 pt. vraagt met een trial bid of partner aan de goede kant zit. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met 11-12 pt. en precies 3 krt. steun bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.',
+c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek naar de manche.','De enkele verhoging is 6-10 pt. Daarna staat de fit vast en telt iedereen opnieuw: een doubleton 1 pt., een singleton 2 pt. en een renonce 3 pt. Een extra troef telt niet.\n\nOpenaar past met 13 pt. en biedt 3♥ met 14 pt. Met 15-17 pt. vraagt hij met een trial bid of partner aan de goede kant zit. Vanaf 18 pt. biedt hij meteen 4♥. Na 2SA biedt partner 3♥ met 6-8 pt. en 4♥ vanaf 9 pt. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nPartner kijkt dan naar zijn verliezers in die kleur. Met hooguit één verliezer biedt hij de manche. Met twee verliezers tellen zijn punten: vanaf 9 pt. biedt hij de manche, met 6-8 pt. niet.\n\nZo tel je verliezers in een kleur:\n• Drie kaarten of meer: kijk naar de hoogste drie. Elke aas, heer of vrouw die je mist, is een verliezer. HB2 heeft er twee, HV2 een.\n• Twee kaarten: alleen aas en heer tellen. H2 heeft een verliezer, 72 twee.\n• Singleton: een verliezer, behalve een kale aas.\n• Renonce: geen verliezer.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met 11-12 pt. en precies 3 krt. steun bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.',
  ['1♥ :: 2♥ 3♥ 4♥','1♥ > 2♥','1♥ > 2♥ > 3♣','1♥ > 2♥ > 2SA'],[
  ('1♥','84 H973 A852 964','2♥',7,'2443','Fit en 6-10 pt.'),
  ('1♠','V9752 8 B974 T63','3♠',3,'5143','0-5 pt. met 4+ krt. steun: preëmptief.'),
  ('1♥ > 2♥','5 AHB84 AH3 T972','3♣',15,'1534','Jij bent openaar en hebt hulp nodig in ♣: long suit trial.'),
- ('1♥ > 2♥ > 3♣','A84 V973 8652 H5','4♥',9,'3442','Hooguit één verliezer in ♣: de manche.')])
+ ('1♥ > 2♥ > 3♣','A84 V973 8652 H5','4♥',9,'3442','Hooguit één verliezer in ♣: de manche.'),
+ ('1♠ > 2♠ > 3♥','A763 HB2 92 T876','4♠',8,'4324','Twee verliezers in ♥, maar met de doubleton ♦ tel je 9 pt.: een maximum.')])
 c('relay',G,'2♣/2♦-relay na 1♥/1♠','Eén bod voor verschillende sterkere handen.','Vanaf 10-11 pt. begin je met 2♣ of 2♦. In de basis vraagt dat naar de andere hoge kleur. Met je volgende bod maak je duidelijk welke hand je hebt.',
  ['1♥ :: 2♣ 2♦','1♥ > 2♣','1♠ :: 2♣ 2♦'],[
  ('1♥','HV74 85 A6 HB963','2♣',13,'4225','4 krt. ♠ en lange ♣: relay, op zoek naar de ♠-fit.'),

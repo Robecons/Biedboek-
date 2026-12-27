@@ -27,6 +27,9 @@
     "1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, ook met een tweede kleur. 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.",
     "1♥ - 1♠, met 6 krt. ♥ en zonder steun in ♠: 2♥ is 11-14 pt. en 3♥ is 15-17 pt. Partner mag passen.",
     "1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.",
+    "1♥/♠ - 2♥/♠: daarna telt iedereen opnieuw. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.; een extra troef telt niet. De steun zelf geef je nog op gewone punten.",
+    "1♥/♠ - 2♥/♠, openaar na herwaardering: pas met 13 pt., 3♥/♠ met 14 pt., een trial bid met 15-17 pt. en 4♥/♠ vanaf 18 pt.",
+    "1♥/♠ - 2♥/♠ en 2SA: partner biedt 3♥/♠ met 6-8 pt. en 4♥/♠ vanaf 9 pt., na herwaardering. Na een trial bid in een kleur geldt dat met twee verliezers in die kleur.",
     "7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠."
    ]
   },
@@ -192,6 +195,76 @@
    "nu": "Geen 3 krt. ♠."
   },
   {
+   "k": "1♥ > 2♥ > pas",
+   "was": "11-12 pt. Punten na herwaardering. In competitie: partner past met 6-8 pt. en biedt 3♥ met 9-10 pt.",
+   "nu": "13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. Een extra troef telt niet. Elke opening is dan minstens 13 pt. In competitie telt partner net zo: hij past met 6-8 pt. en biedt 3♥ vanaf 9 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 2♠",
+   "was": "15-17 pt. Long suit trial in ♠: 2 of 3 verliezers in die kleur.",
+   "nu": "15-17 pt. Long suit trial in ♠: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 2SA",
+   "was": "15-17 pt. Generieke trial zonder duidelijke trialkleur. Scheve hand, vaak met singleton of renonce; geen 1SA-hand.",
+   "nu": "15-17 pt. Generieke trial zonder duidelijke trialkleur, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. Scheve hand, vaak met singleton of renonce; geen 1SA-hand."
+  },
+  {
+   "k": "1♥ > 2♥ > 3♣",
+   "was": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur.",
+   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 3♦",
+   "was": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur.",
+   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 3♥",
+   "was": "13-14 pt. Na herwaardering. Partner past.",
+   "nu": "14 pt. Net iets meer, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. Partner past."
+  },
+  {
+   "k": "1♥ > 2♥ > 2SA > 3♥",
+   "was": "6-8 pt. Minimum.",
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 2SA > 4♥",
+   "was": "9-10 pt. Maximum.",
+   "nu": "6-10 pt. Maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 2♠ > 3♥",
+   "was": "6-8 pt. Twee verliezers in ♠ en minimum.",
+   "nu": "6-8 pt. Twee verliezers in ♠ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 2♠ > 4♥",
+   "was": "6-10 pt. Geen of één verliezer in ♠; of twee verliezers en 9-10 pt.",
+   "nu": "6-10 pt. Geen of één verliezer in ♠. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 3♣ > 3♥",
+   "was": "6-8 pt. Twee verliezers in ♣ en minimum.",
+   "nu": "6-8 pt. Twee verliezers in ♣ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 3♣ > 4♥",
+   "was": "6-10 pt. Geen of één verliezer in ♣; of twee verliezers en 9-10 pt.",
+   "nu": "6-10 pt. Geen of één verliezer in ♣. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 3♦ > 3♥",
+   "was": "6-8 pt. Twee verliezers in ♦ en minimum.",
+   "nu": "6-8 pt. Twee verliezers in ♦ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♥ > 2♥ > 3♦ > 4♥",
+   "was": "6-10 pt. Geen of één verliezer in ♦; of twee verliezers en 9-10 pt.",
+   "nu": "6-10 pt. Geen of één verliezer in ♦. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
    "k": "1♥ > 2♣ > #",
    "was": "Mogelijke handen van partner:\n• 4 krt. ♣ en 4 krt. ♠, 11+ pt.\n• 3 krt. ♥, 11-12 pt.: later 3♥\n• 6 krt. ♠, 12+ pt.: later 2♠\n• 3+ krt. ♥, 16-19 pt.: later 4♥\n• hooguit 2 krt. ♥, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♣, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.",
    "nu": "Mogelijke handen van partner:\n• 4 krt. ♣ en 4 krt. ♠, 11+ pt.\n• 3 krt. ♥, 11-12 pt.: later 3♥\n• 6 krt. ♠, 12+ pt.: later 2♠\n• 3+ krt. ♥, 16-19 pt.: later 4♥\n• hooguit 2 krt. ♥, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♣, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.\nHerbiedingen van openaar: common sense."
@@ -200,6 +273,76 @@
    "k": "1♥ > 2♦ > #",
    "was": "Mogelijke handen van partner:\n• 4 krt. ♦ en 4 krt. ♠, 11+ pt.\n• 3 krt. ♥, 11-12 pt.: later 3♥\n• 6 krt. ♠, 12+ pt.: later 2♠\n• 3+ krt. ♥, 16-19 pt.: later 4♥\n• hooguit 2 krt. ♥, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♦, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.",
    "nu": "Mogelijke handen van partner:\n• 4 krt. ♦ en 4 krt. ♠, 11+ pt.\n• 3 krt. ♥, 11-12 pt.: later 3♥\n• 6 krt. ♠, 12+ pt.: later 2♠\n• 3+ krt. ♥, 16-19 pt.: later 4♥\n• hooguit 2 krt. ♥, 16-19 pt.: later 3SA\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\n• 6+ krt. ♦, 12+ pt.: later kleurherhaling\nDe ontbrekende kleur bieden is hier al vierde kleur.\nHerbiedingen van openaar: common sense."
+  },
+  {
+   "k": "1♠ > 2♠ > pas",
+   "was": "11-12 pt. Punten na herwaardering. In competitie: partner past met 6-8 pt. en biedt 3♠ met 9-10 pt.",
+   "nu": "13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. Een extra troef telt niet. Elke opening is dan minstens 13 pt. In competitie telt partner net zo: hij past met 6-8 pt. en biedt 3♠ vanaf 9 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 2SA",
+   "was": "15-17 pt. Generieke trial zonder duidelijke trialkleur. Scheve hand, vaak met singleton of renonce; geen 1SA-hand.",
+   "nu": "15-17 pt. Generieke trial zonder duidelijke trialkleur, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. Scheve hand, vaak met singleton of renonce; geen 1SA-hand."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♣",
+   "was": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur.",
+   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♦",
+   "was": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur.",
+   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♥",
+   "was": "15-17 pt. Long suit trial in ♥: 2 of 3 verliezers in die kleur.",
+   "nu": "15-17 pt. Long suit trial in ♥: 2 of 3 verliezers in die kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♠",
+   "was": "13-14 pt. Na herwaardering. Partner past.",
+   "nu": "14 pt. Net iets meer, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. Partner past."
+  },
+  {
+   "k": "1♠ > 2♠ > 2SA > 3♠",
+   "was": "6-8 pt. Minimum.",
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 2SA > 4♠",
+   "was": "9-10 pt. Maximum.",
+   "nu": "6-10 pt. Maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♣ > 3♠",
+   "was": "6-8 pt. Twee verliezers in ♣ en minimum.",
+   "nu": "6-8 pt. Twee verliezers in ♣ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♣ > 4♠",
+   "was": "6-10 pt. Geen of één verliezer in ♣; of twee verliezers en 9-10 pt.",
+   "nu": "6-10 pt. Geen of één verliezer in ♣. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♦ > 3♠",
+   "was": "6-8 pt. Twee verliezers in ♦ en minimum.",
+   "nu": "6-8 pt. Twee verliezers in ♦ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♦ > 4♠",
+   "was": "6-10 pt. Geen of één verliezer in ♦; of twee verliezers en 9-10 pt.",
+   "nu": "6-10 pt. Geen of één verliezer in ♦. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♥ > 3♠",
+   "was": "6-8 pt. Twee verliezers in ♥ en minimum.",
+   "nu": "6-8 pt. Twee verliezers in ♥ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
+  },
+  {
+   "k": "1♠ > 2♠ > 3♥ > 4♠",
+   "was": "6-10 pt. Geen of één verliezer in ♥; of twee verliezers en 9-10 pt.",
+   "nu": "6-10 pt. Geen of één verliezer in ♥. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt."
   },
   {
    "k": "1♠ > 2♣ > #",
@@ -970,6 +1113,16 @@
    "k": "1♦ > 1♠ > 2SA > 3♣ > 3♠",
    "was": "",
    "nu": "18-19 pt. 3 krt. ♠."
+  },
+  {
+   "k": "1♥ > 2♥ > 4♥",
+   "was": "",
+   "nu": "18+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. Partner past."
+  },
+  {
+   "k": "1♠ > 2♠ > 4♠",
+   "was": "",
+   "nu": "18+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. Partner past."
   },
   {
    "k": "2♦ > 2♠ > 4♥",
