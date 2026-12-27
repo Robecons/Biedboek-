@@ -24,16 +24,12 @@ def zet(g,st): g.evaluate("s=>localStorage.setItem('biedboek-vragen',JSON.string
 def lees(g,k='biedboek-vragen'): return g.evaluate("k=>JSON.parse(localStorage.getItem(k)||'{}')",k)
 def naar(g,u): g.goto('about:blank');g.goto(u);g.wait_for_selector('.tegel');g.wait_for_timeout(700)
 def over(g,w=''):
-  g.click('#tab2')
-  if not g.locator('[data-a=oordeel]').count(): g.click('#tab2')
-  g.click('[data-a=oordeel]')
+  g.click('#tab5')
   if w: g.click(f'[data-a=wie][data-k={w}]')
   g.wait_for_timeout(500);return g.inner_text('main')
 tel=lambda g:[int(x) for x in g.locator('.tel b').all_inner_texts()]
 def antwoord(g,k):
-  g.click('#tab2')
-  if not g.locator('[data-a=oordeel]').count(): g.click('#tab2')
-  g.click('[data-a=oordeel]');d=g.locator('.weinig:not([open]) summary')
+  g.click('#tab5');d=g.locator('.weinig:not([open]) summary')
   if d.count(): d.click()
   g.click(f'[data-a=vb][data-k="b:{k}"]');n=0
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
