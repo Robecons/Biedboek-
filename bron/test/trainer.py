@@ -1,0 +1,73 @@
+# Draai vanuit de map bron, na maak.sh: controleert de trainer op niveau
+import json,subprocess,time,re,sys,collections
+from playwright.sync_api import sync_playwright as P
+U='http://localhost:8147/';srv=subprocess.Popen(['python3','-m','http.server','8147','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
+B=json.load(open('bundels.json'))['bundels'];OW={b['id']+'/'+o['id']:o for b in B for o in b['ow']};fout=[]
+V=json.load(open('vragen.json'));vid=lambda v:v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or []);Q={vid(v):v for l in V.values() for v in l}
+sys.path.insert(0,"."); from bundel import niveaus
+def eis(ok,t):
+  if not ok: fout.append(t);print('FOUT',t)
+# moeilijkheid: elk onderwerp begint bij 1, zonder gaten, elk niveau groot genoeg
+for i,o in OW.items():
+  c=collections.Counter(o['n']);eis(len(o['n'])==len(o['v']) and sorted(c)==[str(x+1) for x in range(len(c))] and min(c.values())>=6,('niveaus',i,c));eis(o['n']==niveaus([Q[x] for x in o['v']]),('zelfde uitkomst',i))
+try:
+ with P() as p:
+  br=p.chromium.launch();g=br.new_context(viewport={'width':320,'height':780},service_workers='block').new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
+  ls=lambda k:json.loads(g.evaluate("k=>localStorage.getItem(k)||'{}'",k))
+  def begin(x={}):
+    g.goto(U);g.evaluate("x=>{localStorage.clear();for(const k in x)localStorage.setItem(k,JSON.stringify(x[k]))}",x);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2')
+  smal=lambda w:eis(g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),('smal',w))
+  start=lambda k:(g.click('[data-a=vb][data-k="t:"]'),smal('startkeuze'),g.click(f'[data-a=tstart][data-k="{k}"]'))
+  def ronde(goed):
+    """goed(i, id) bepaalt of het antwoord klopt. Geeft per vraag (onderwerp, moeilijkheid, sleutel)."""
+    uit=[]
+    while g.locator('[data-a=keus]').count():
+      S=g.evaluate("(()=>{const x=document.querySelector('main').innerText;return x})()");eis(not g.locator('.onderw').count(),'onderwerp te vroeg');namen=[o['naam'] for o in OW.values() if len(o['naam'])>12];eis(not any(n in S for n in namen),('verraadt',S[:120]))
+      voor=ls('biedboek-vragen');tv=ls('biedboek-trainer');b=g.locator('[data-a=keus]')
+      # juiste bod opzoeken via hand en tekst
+      ho=g.locator('.hand').inner_text() if g.locator('.hand').count() else '';hand=re.sub(r'[^AHVBT2-9\n♠♥♦♣–]','',ho.replace('10','T'));ks=[x.get_attribute('data-k') for x in b.all()]
+      kand=[v for v in Q.values() if (('\n'.join(s+(x or '–') for s,x in zip('♠♥♦♣',v['h']))==hand) if v.get('h') and hand else not hand and not v.get('h') and v.get('tekst','') and v['tekst'] in S) and v['bod'] in ks]
+      juist={v['bod'] for v in kand};i=len(uit)
+      wil=goed(i);k=next((x for x in ks if (x in juist)==wil),ks[0]);b.nth(ks.index(k)).click()
+      na=ls('biedboek-vragen');d=[x for x in na if voor.get(x)!=na[x]];ok=g.locator('.keus .goed').get_attribute('data-k')==k
+      eis(ok==wil,('antwoord',i,wil,S[:80]));eis(len(kand)<2 or len(juist)==1,'dubbelzinnig')
+      v=(d or [None])[0] or vid(kand[0]);n=g.locator('main p.dim').first.inner_text();lab={'Basis':1,'Gevorderd':2,'Expert':3}[re.match(r'Niveau (\w+) · ',n)[1]]
+      ids=[o for o,x in OW.items() if v in x['v']];eis(any(int(OW[o]['n'][OW[o]['v'].index(v)])==lab for o in ids),('niveau klopt',v,lab))
+      uit.append((ids,lab,v));smal('vraag');g.click('[data-a=volg]')
+    eis(len(uit)==10,('tien',len(uit)));eis(len({x[2] for x in uit})==10,'dubbele vraag');eis(all(set(a[0]).isdisjoint(b[0]) or len(a[0])+len(b[0])>2 for a,b in zip(uit,uit[1:])),'twee keer achter elkaar hetzelfde onderwerp');smal('einde');return uit
+  st=lambda:ls('biedboek-trainer')
+  # beginner: alleen basis uit de eerste trap; alles goed: niveaus omhoog, moeilijker en later onderwerpen erbij
+  begin();start(1);r=ronde(lambda i:True);eis(all(x[1]==1 and any(OW[o]['trap']==1 for o in x[0]) for x in r),('beginner',[(x[0],x[1]) for x in r]))
+  som=[]
+  for i in range(14): g.click('[data-a=weer]');r=ronde(lambda i:True);som.append(sum(x[1] for x in r)/10)
+  o=st()['o'];eis(all(x['r']>=0 for x in o.values()) and max(x['n'] for x in o.values())>1,'omhoog');print('gemiddelde moeilijkheid',som,'onderwerpen',len(o));eis(sum(som[-4:])>sum(som[:4]),'wordt moeilijker')
+  eis(all(1<=x['n']<=int(max(OW[k]['n'])) for k,x in o.items()),'binnen de grenzen')
+  # alles fout: terug
+  voor=st()['o'];g.click('[data-a=weer]');ronde(lambda i:False);eis('Even terug' in g.inner_text('main') or all(x['n']==1 for x in voor.values()),'terug zichtbaar')
+  for i in range(3): g.click('[data-a=weer]');ronde(lambda i:False)
+  na=st()['o'];eis(sum(x['n'] for k,x in na.items() if k in voor)<sum(x['n'] for x in voor.values()),'niveaus omlaag');print('na fouten',sum(x['n'] for x in voor.values()),'->',sum(x['n'] for k,x in na.items() if k in voor))
+  g.screenshot(path='/tmp/tr-eind.png',full_page=True)
+  g.click('[data-a=trainer]');smal('niveaus');eis(sum(int(x) for x in g.locator('.tel b').all_inner_texts())==len(na),'telling');g.screenshot(path='/tmp/tr-niv.png',full_page=True)
+  # opnieuw kiezen: eerst niets kwijt
+  t=st();g.click('[data-a=tkies]');eis(st()==t,'kiezen wist nog niets');g.click('[data-a=tkiesnee]');eis(st()==t and g.locator('.tel').count()==1,'blijft staan');g.click('[data-a=klaar]');eis(g.locator('[data-a=trainer]').count()==1,'terug bij Oefenen');g.screenshot(path='/tmp/tr-oef.png')
+  # ervaren: moeilijk en uit alle trappen
+  begin();start(3);r=[]
+  for i in range(4):
+    if i: g.click('[data-a=weer]')
+    r+=ronde(lambda i:True)
+  eis(all(x[1]==max(int(max(OW[o]['n'])) for o in x[0]) or len(x[0])>1 for x in r),'ervaren krijgt het hoogste niveau');eis({OW[o]['trap'] for x in r for o in x[0]}=={1,2,3},'alle trappen')
+  # eerdere voortgang telt mee bij het begin, en fouten in een andere oefening ook
+  w=OW['sa/stayman'];begin({'biedboek-vragen':{x:1 for x in w['v'][:12]},'biedboek-trainer':{'s':1,'o':{}}})
+  g.click('[data-a=od][data-k="1"]');g.click('[data-a=oefc][data-k=stayman]');g.click('[data-a=vb][data-k=stayman]')
+  while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')
+  eis('sa/stayman' in st()['o'],'andere oefening telt mee')
+  # beheerst na vijf keer goed op het hoogste niveau; onderwerp met één fout komt eerst terug
+  begin({'biedboek-trainer':{'s':1,'o':{'slem/azen':{'n':1,'r':4},'slem/rkc':{'n':1,'r':-1}}}});g.click('[data-a=vb][data-k="t:"]');r=ronde(lambda i:True);eis(st()['o']['slem/azen'].get('b')==1,('beheerst',st()));eis('dit beheers je nu' in g.inner_text('main'),'melding beheerst');eis(sum('slem/rkc' in x[0] for x in r)==2,'fout komt terug')
+  # instelling tussenbiedingen, uitleg en terug, wissen
+  begin({'biedboek-trainer':{'s':1,'o':{}},'biedboek-tussenbod':'met'} );g.evaluate("localStorage.setItem('biedboek-tussenbod','met')");g.reload();g.wait_for_selector('.tegel');g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');eis('Met tussenbod' in g.inner_text('main'),'met tussenbod');r=ronde(lambda i:i%2==0);g.click('[data-a=weer]')
+  g.locator('[data-a=keus]').first.click();t=g.inner_text('main');g.locator('main [data-a=conv],main [data-a=ga]').first.click();g.locator('.terug').first.click();eis(g.inner_text('main')==t,'terug naar dezelfde vraag');g.click('[data-a=volg]');g.click('[data-a=klaar]')
+  g.click('[data-a=oordeel]');g.click('[data-a=wis]');g.click('[data-a=wisja]');eis(st()=={},'wissen')
+  # vormgeving op telefoon
+  g.set_viewport_size({'width':390,'height':800});begin();g.screenshot(path='/tmp/tr-start.png',full_page=False);g.click('[data-a=vb][data-k="t:"]');g.screenshot(path='/tmp/tr-kies.png')
+finally: srv.kill()
+print('klaar, fouten:',len(fout));sys.exit(bool(fout))
