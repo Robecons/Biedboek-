@@ -18,10 +18,11 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
 - `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
 - `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie linkt naar de pdf van de web-app, dus daar hoeft geen bestand bij
+- `word.py`: maakt `biedsysteem.docx` in de hoofdmap. Leest de opmaak die `pdf.py` maakt, dus inhoud en indeling zijn vanzelf gelijk aan de pdf. Heeft `python-docx`, `pypdf` en LibreOffice nodig (pad eventueel in `SOFFICE`); LibreOffice telt de bladzijden voor de inhoudsopgave. Ook dit bestand blijft staan als er niets is veranderd
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
 
 ## Twee versies
 
@@ -30,6 +31,14 @@ De app heet in beide versies "Ons Biedboek", met als ondertitel "Vijfkaart hoog 
     KEUZES=export.txt sh maak.sh
 
 Zonder `KEUZES` blijft `keuzes.json` in de hoofdmap zoals het is.
+
+## Pdf en Word
+
+Bij elke wijziging in de afspraken gaan de pdf en het Word-bestand mee: `sh maak.sh` maakt ze allebei opnieuw. Zet ze samen met de rest in de hoofdmap. Beide versies van de app linken naar de bestanden van de web-app.
+
+- Het Word-bestand is uitvoer. Wat iemand in zijn eigen kopie verandert, komt niet terug in de app en staat ook niet in een volgend bestand. Een nieuwe afspraak hoort dus altijd in de bron.
+- Een onderdeel dat nieuw is in de opmaak van `pdf.py`, moet `word.py` ook kennen. `test/word.py` controleert of alle tekst uit de pdf in het Word-bestand staat.
+- Het oude, met de hand gemaakte Word-biedboek wordt niet meer bijgewerkt. Daar staan namen in; zet het dus nooit in deze map.
 
 ## Afspraken over de inhoud
 
