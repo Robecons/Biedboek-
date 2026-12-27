@@ -94,7 +94,7 @@ Na een serie handen kan iemand een link delen. Alles zit achter het hekje van di
 
 ## Melden dat iets niet klopt
 
-Bij elk bod, onderwerp, voorbeeldhand, betekeniskaartje, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". Die opent een formulier bij Jotform (`FORM` in `app.js`), met de melding en de plek al ingevuld. De gebruiker verstuurt het daar.
+Bij elk bod, onderwerp, voorbeeldhand, beantwoorde oefenvraag en gespeelde bieding staat de knop "Klopt er iets niet?". Die opent een formulier bij Jotform (`FORM` in `app.js`), met de melding en de plek al ingevuld. De gebruiker verstuurt het daar.
 
 - Inzendingen worden elk uur nagekeken. Wat klopt als melding komt in `meldingen.json` in de hoofdmap, zonder namen, en in de Claude-versie. Iedereen ziet het bij Open punten. Ook staat er een hint bij het bod zelf.
 - Een regel in `meldingen.json`: `id` (nummer van de inzending), `datum` (jjjj-mm-dd), `waar` (kop), `tekst` (de melding), en als het kan `k` (biedverloop, zoals `1SA > 2♣`) of `c` (id van het onderwerp), `bij` (hand, antwoord, code) en `besluit` (uitkomst; dan staat hij bij Afgehandelde meldingen).
@@ -134,7 +134,7 @@ Een eigen onderdeel in het menu bovenaan, "Beheersing" (`T[5]`, `oordeelscherm`)
 - Per persoon staat één document in Firestore (`paren/<code>/deel/1` en `/2`), versleuteld met AES-GCM. De code is sha256 van `biedboek-paar|<geheim>`. `firestore.rules` laat alleen die code toe.
 - Van elke vraag wint het nieuwste antwoord, ook tussen twee toestellen van dezelfde persoon. "Opnieuw beginnen" geldt voor alle toestellen van die persoon.
 - Antwoorden door elkaar gaan mee in dezelfde lijst, met een `g` voor de code van de vraag, en biedingen met partner met een `p` voor de code van de afspraak. Een toestel met een oudere versie laat ze ongemoeid.
-- De niveaus van de trainer gaan mee: per onderwerp wint de nieuwste stand (`t`), en een nieuw gekozen startniveau (`st`) wist oudere standen. Kaartjes en het totaal aantal gespeelde spellen blijven per toestel.
+- De niveaus van de trainer gaan mee: per onderwerp wint de nieuwste stand (`t`), en een nieuw gekozen startniveau (`st`) wist oudere standen. Het totaal aantal gespeelde spellen blijft per toestel.
 - Wie het eerst een link opent op een toestel, houdt de voortgang die er al stond. De ander krijgt daar een eigen plek (`-1` of `-2` achter de sleutel).
 - Bij het openen van een persoonlijke link komt de naam uit de link in `biedboek-bijnaam`, ook als er al een naam stond. Wijzigen kan daarna via Meer, maar niet in de naam van je partner. Je eigen naam komt daarna uit `biedboek-bijnaam`, die van je partner uit de link. Namen gaan niet naar Firestore.
 - Opnieuw inrichten: Firebase-project met Firestore, projectnaam en web-sleutel in `STEL`, de regels plakken met de code van het paar.
@@ -146,11 +146,17 @@ Sinds 27 december 2026 worden uitkomen en signaleren niet meer geoefend (`NIETOE
 
 ## Indeling van Oefenen
 
-Sinds 27 december 2026: eerst de basis: "Wie opent, en wie biedt tussen?" en het aantal vragen (`biedboek-aantal`: 5, 10, 20 of 30). Die gelden voor de trainer en voor wat iemand zelf kiest. Dan de trainer, dan "Zelf kiezen wat je oefent" met door elkaar, per thema, per conventie en per biedverloop. Daaronder de hele bieding en het vergelijken. Wat iemand zelf kiest, telt mee voor de trainer; kaartjes en hele biedingen niet.
+Sinds 27 december 2026, op verzoek van de gebruiker:
+
+- Bovenaan "Trainen op jouw niveau", met twee uitklapbare keuzes: "Wat wil je oefenen?" (wie opent, en wie tussenbiedt) en "Hoeveel vragen?" (`biedboek-aantal`: 5, 10, 20 of 30). Na een keuze klapt het blok dicht (`keuzeblok`).
+- Daaronder "Zelf oefenen": door elkaar, per thema, per conventie, per biedverloop en de hele bieding met partner (`partijblok`). Eén tik op een keuze begint meteen; bij de hele bieding kies je eerst welke spellen en hoeveel. Dezelfde twee keuzes gelden ook hier, behalve dat een biedverloop zelf al zegt wie opent. De biedverlopen in de lijst (`sitlijst`) zijn die na een opening of na een tussenbod op onze opening, met minstens tien vragen. Wat iemand zelf kiest, telt mee voor de trainer.
+- De hele bieding telt niet mee voor de trainer.
+- Na elke ronde met vragen, ook van de trainer, staat op het eindscherm "Deel deze ronde met je partner". Een ontvangen link plakken kan daar en onderaan Oefenen, ingeklapt (`plakblok`).
+- De kaartjes ("Wat betekent dit bod?") zijn overal weg. `biedboek-kaarten` staat alleen nog in `VOORTGANG`, zodat "Opnieuw beginnen" oude gegevens opruimt.
 
 ## Trainer op niveau
 
-Bij Oefenen, "Trainer op jouw niveau". Kiest bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.
+Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.
 
 - `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
 - Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
@@ -160,7 +166,7 @@ Bij Oefenen, "Trainer op jouw niveau". Kiest bestaande vragen bij wat iemand al 
 
 ## Met of zonder tussenbiedingen
 
-De instelling bovenaan bij Oefenen staat op het toestel, onder `biedboek-tussenbod`: alles (leeg), wij openen zonder tussenbod (`zonder`), wij openen en zij bieden tussen (`met`), zij openen en wij bieden tussen (`zij`). Vragen over slem en uitkomen horen bij `zonder`. De trainer volgt de instelling. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
+De keuze "Wat wil je oefenen?" bij Oefenen staat op het toestel, onder `biedboek-tussenbod`: alles (leeg), wij openen zonder tussenbod (`zonder`), wij openen en zij bieden tussen (`met`), zij openen en wij bieden tussen (`zij`). Vragen over slem en uitkomen horen bij `zonder`. De trainer volgt de instelling. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
 
 Hier ontbreekt een afspraak, dus er zijn geen vragen over:
 

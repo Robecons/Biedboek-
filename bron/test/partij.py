@@ -14,7 +14,7 @@ try:
     b=p.chromium.launch();c=b.new_context(viewport={'width':390,'height':844},service_workers='block');g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
     LEES="s=>[...document.querySelectorAll(s)].map(H=>[...H.children].map(x=>x.innerText.slice(1).replace(/[ –]/g,'').replace(/10/g,'T')))"
     KEUS="[...document.querySelectorAll('[data-a=bied]')].map(x=>x.dataset.k)"
-    def begin(): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.wait_for_selector('#spelform')
+    def begin(): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.click('[data-a=od][data-k="4"]');g.wait_for_selector('#spelform')
     klik=lambda k:g.evaluate("k=>[...document.querySelectorAll('[data-a=bied]')].find(x=>x.dataset.k===k).click()",k)
     def start(wat,n): g.select_option('#spelwat',wat);g.fill('#spelaantal',str(n));g.click('#spelform button')
     begin();W=g.evaluate("[...document.querySelectorAll('#spelwat option')].map(x=>x.value)");print(W)
