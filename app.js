@@ -156,8 +156,10 @@ function convzoek(z){z=z.replace(/\bstrict(\s*5)?(\s*m(ajor)?\b)?(\s*(\+|plus\b)
  const zit=t=>w.every(x=>t.includes(x));
  return{c:C.filter(c=>zit((c.naam+' '+c.kort+' '+c.uitleg+' '+(ZOEK[c.id]||'')).toLowerCase())).sort((a,b)=>zit(b.naam.toLowerCase())-zit(a.naam.toLowerCase())),r:R.filter(r=>r.bod&&zit((r.bod+' '+r.na+' '+r.tekst+' '+r.hfst+' '+r.pt+' '+(r.verd||'')+' '+(r.vw||'')).toLowerCase()))}}
 // Vragenbank: 50 per onderdeel (vragen.json), met voortgang per apparaat
+// Met een persoonlijke link (toegang.js, alleen web-app) heeft ieder een eigen plek voor de voortgang en zien beiden elkaars overzicht.
+const TG=window.TOEGANG,ls=k=>TG?TG.sleutel(k):k;
 const vkey=v=>v.na+(v.tekst||'')+v.bod+(v.h||[]).join('.');
-const vlees=()=>{try{return JSON.parse(localStorage.getItem('biedboek-vragen')||'{}')}catch{return{}}},vzet=(v,g)=>{const o=vlees();o[vkey(v)]=g?1:0;try{localStorage.setItem('biedboek-vragen',JSON.stringify(o))}catch{}};
+const vlees=()=>{try{return JSON.parse(localStorage.getItem(ls('biedboek-vragen'))||'{}')}catch{return{}}},vzet=(v,g)=>{const o=vlees();o[vkey(v)]=g?1:0;try{localStorage.setItem(ls('biedboek-vragen'),JSON.stringify(o))}catch{}TG?.antwoord(code(vkey(v),5))};
 const poel=id=>{const b=[...(VR?.[id]||[]),...[...(VR?._tb||[]),...(VR?._bes||[])].filter(v=>v.cv===id)].filter(v=>v.kop||!vfout(v)).map(v=>({...v,c:id}));return[...b,...vast(vbs(C.find(c=>c.id===id)).filter(v=>v.eigen||!VR))].filter(tbpast)};
 const stand50=id=>{const o=vlees(),p=poel(id);return{n:p.length,goed:p.filter(v=>o[vkey(v)]===1).length,fout:p.filter(v=>o[vkey(v)]===0).length}};
 const tegel=c=>`<button class="tegel" data-a="conv" data-k="${c.id}"><b>${kl(c.naam)}</b><span>${kl(c.kort)}</span></button>`;
@@ -207,27 +209,40 @@ function startbundel(id){const b=bundel(id),l=b?kiesbundel(b):[];if(!l.length)re
  van=null;sessie={soort:'vb',k:'b:'+id,i:0,goed:0,keus:'',n:10,l};tab=T[2];teken();scrollTo(0,0)}
 // Overzicht per onderwerp uit de bestaande voortgang. Van elke vraag telt het laatste antwoord. Onder de 10 antwoorden volgt geen oordeel.
 const GENOEG=10,GOEDDEEL=.8,OORDEEL=[['let','Vraagt aandacht'],['goed','Gaat goed'],['weinig','Nog te weinig geoefend']];
-const oordeel=()=>{const o=vlees();return(BU?.bundels||[]).flatMap(b=>b.ow.map(w=>{const s=new Set((bundelpoel(bundel(b.id+'/'+w.id))[0]?.l||[]).map(vkey)),a=[...s].filter(k=>k in o),goed=a.filter(k=>o[k]===1).length;
+const oordeel=(o=vlees())=>{return(BU?.bundels||[]).flatMap(b=>b.ow.map(w=>{const s=new Set((bundelpoel(bundel(b.id+'/'+w.id))[0]?.l||[]).map(vkey)),a=[...s].filter(k=>k in o),goed=a.filter(k=>o[k]===1).length;
  return{id:b.id+'/'+w.id,naam:w.naam,thema:b.titel,n:s.size,gedaan:a.length,goed,soort:a.length<Math.min(GENOEG,s.size)?'weinig':goed>=GOEDDEEL*a.length?'goed':'let'}})).filter(x=>x.n)};
 // Opnieuw beginnen: wist alle oefenvoortgang op dit toestel. Afspraken, eigen keuzes en instellingen blijven staan.
 const VOORTGANG=['biedboek-vragen','biedboek-trainer','biedboek-kaarten','biedboek-gespeeld','biedboek-partijen'];
-const heeftvoortgang=()=>{try{return VOORTGANG.some(k=>!['{}',null].includes(localStorage.getItem(k)))}catch{return false}};
-const wisblok=()=>wisvraag?`<div class="punten" id="wis" role="group" aria-label="Opnieuw beginnen"><b>Weet je het zeker?</b><p>Al je antwoorden, kaartjes en gespeelde biedingen op dit apparaat verdwijnen, en dus ook alle oordelen. Terughalen kan niet. De afspraken in het biedboek blijven staan.</p><div class="act"><button class="vol" data-a="wisja">Ja, wis mijn voortgang</button><button data-a="wisnee">Nee, bewaar alles</button></div></div>`:heeftvoortgang()?'<div class="act"><button class="knop" data-a="wis">Opnieuw beginnen</button></div>':'';
+const heeftvoortgang=()=>{try{return VOORTGANG.some(k=>!['{}',null].includes(localStorage.getItem(ls(k))))}catch{return false}};
+const wisblok=()=>wisvraag?`<div class="punten" id="wis" role="group" aria-label="Opnieuw beginnen"><b>Weet je het zeker?</b><p>Al je antwoorden, kaartjes en gespeelde biedingen${TG?.ik?'':' op dit apparaat'} verdwijnen, en dus ook alle oordelen.${TG?.ik?' Ook op je andere toestellen, en in wat '+esc(TG.namen[2-TG.ik])+' van je ziet.':''} Terughalen kan niet. De afspraken in het biedboek blijven staan.</p><div class="act"><button class="vol" data-a="wisja">Ja, wis mijn voortgang</button><button data-a="wisnee">Nee, bewaar alles</button></div></div>`:heeftvoortgang()?'<div class="act"><button class="knop" data-a="wis">Opnieuw beginnen</button></div>':'';
 let wisvraag=false;
-function oordeelscherm(){const l=oordeel(),van_=s=>l.filter(x=>x.soort===s),let_=van_('let').sort((a,b)=>a.goed/a.gedaan-b.goed/b.gedaan),goed=van_('goed'),weinig=van_('weinig'),klaar=let_.length+goed.length,pn=uitslag();
- const rij=x=>`<section class="bdl"><h3>${kl(x.naam)}</h3><p>${kl(x.thema)}</p><small>${x.gedaan?`${x.goed} van ${x.gedaan} goed`:'Nog niet geoefend'}</small><button class="knop" data-a="vb" data-k="b:${x.id}" aria-label="Oefen ${esc(x.naam)}">Oefen</button></section>`,lijst=x=>`<div class="bdls">${x.map(rij).join('')}</div>`;
- return `<h2>Hoe goed beheers je het systeem?</h2><p>${klaar?`Over ${klaar} van de ${l.length} onderwerpen is iets te zeggen. ${goed.length===klaar?klaar===1?'Dat gaat goed.':'Die gaan allemaal goed.':`Daarvan ${goed.length===1?'gaat er 1':`gaan er ${goed.length}`} goed.`}`:'Je hebt nog te weinig geoefend voor een oordeel. Na tien vragen over een onderwerp zie je hier hoe het gaat.'}</p>
+// Voortgang van de partner komt binnen per code; hier weer per vraagsleutel
+const vancode=m=>{const o={};for(const k of vindex().keys()){const c=code(k,5);if(c in m)o[k]=m[c]}return o};
+const tweestand=x=>x.gedaan?`${x.goed} van ${x.gedaan} goed${x.soort==='weinig'?', nog te weinig':''}`:'nog niet geoefend';
+function samenscherm(){const a=oordeel(),m=new Map(oordeel(vancode(TG.ander())).map(x=>[x.id,x])),l=a.map(x=>[x,m.get(x.id)||{...x,gedaan:0,goed:0,soort:'weinig'}]),s=(x,t)=>x.soort===t;
+ const rij=([x,y])=>`<section class="bdl"><h3>${kl(x.naam)}</h3><p>${kl(x.thema)}</p><small>Jij: ${tweestand(x)}<br>${esc(TG.namen[2-TG.ik])}: ${tweestand(y)}</small><button class="knop" data-a="vb" data-k="b:${x.id}" aria-label="Oefen ${esc(x.naam)}">Oefen</button></section>`;
+ const blok=(t,f)=>{const z=l.filter(f);return z.length?`<h3>${t} (${z.length})</h3><div class="bdls">${z.map(rij).join('')}</div>`:''};
+ const let_=([x,y])=>s(x,'let')||s(y,'let'),beide=([x,y])=>s(x,'goed')&&s(y,'goed'),een=p=>!let_(p)&&!beide(p)&&(s(p[0],'goed')||s(p[1],'goed'));
+ const deel=blok('Vraagt aandacht bij een van jullie of allebei',let_)+blok('Gaat bij jullie allebei goed',beide)+blok('Gaat goed bij één, de ander oefende nog te weinig',een),rest=l.filter(p=>!let_(p)&&!beide(p)&&!een(p)).length;
+ return (deel||'<p>Er is nog niet genoeg geoefend om jullie te vergelijken.</p>')+(deel&&rest?`<p class="dim">Over de andere ${rest} onderwerpen is bij jullie allebei nog te weinig bekend.</p>`:'')}
+let wie='ik';
+const toegangkop=()=>{if(!TG?.ik)return'';const t=TG.stand(),p=esc(TG.namen[2-TG.ik]);return `<nav class="deel" aria-label="Wiens overzicht">${[['ik',esc(bijnaam)],['ander',p],['samen','Samen']].map(([k,n])=>`<button data-a="wie" data-k="${k}" aria-pressed="${wie===k}">${n}</button>`).join('')}</nav>${t==='fout'?'<p class="dim">Er is nu geen verbinding. Je antwoorden blijven op dit toestel staan en worden later bijgewerkt.</p>':t==='geheim'?'<p class="dim">Je persoonlijke link klopt niet meer. Open de link opnieuw.</p>':t?'':'<p class="dim">Bezig met bijwerken…</p>'}`};
+const toegangvoet=()=>!TG?'':TG.ik?`<details><summary>Jouw toegang</summary><p>Je oefent als ${esc(bijnaam)}. Alleen jij en ${esc(TG.namen[2-TG.ik])} kunnen deze resultaten zien. Deel je persoonlijke link dus met niemand.</p><button class="knop" data-a="toegangstop">Stop op dit toestel</button></details>`:`<details><summary>Ik heb een persoonlijke link</summary><form id="toegangf"><label for="tlink">Plak je link</label><input id="tlink" class="veld" autocomplete="off"><div class="act"><button class="knop">Open mijn toegang</button></div></form></details>`;
+function oordeelscherm(){const ik=!TG?.ik||wie==='ik';if(TG?.ik&&wie==='samen')return `<h2>Hoe goed beheersen jullie het systeem?</h2>${toegangkop()}${samenscherm()}<div class="act"><button class="knop" data-a="klaar">Terug naar Oefenen</button></div>`;
+ const l=ik?oordeel():oordeel(vancode(TG.ander())),van_=s=>l.filter(x=>x.soort===s),let_=van_('let').sort((a,b)=>a.goed/a.gedaan-b.goed/b.gedaan),goed=van_('goed'),weinig=van_('weinig'),klaar=let_.length+goed.length,pn=ik?uitslag():{n:0};
+ const rij=x=>`<section class="bdl"><h3>${kl(x.naam)}</h3><p>${kl(x.thema)}</p><small>${x.gedaan?`${x.goed} van ${x.gedaan} goed`:'Nog niet geoefend'}</small>${ik?`<button class="knop" data-a="vb" data-k="b:${x.id}" aria-label="Oefen ${esc(x.naam)}">Oefen</button>`:''}</section>`,lijst=x=>`<div class="bdls">${x.map(rij).join('')}</div>`;
+ return `<h2>${ik?'Hoe goed beheers je het systeem?':`Hoe goed beheerst ${esc(TG.namen[2-TG.ik])} het systeem?`}</h2>${toegangkop()}<p>${klaar?`Over ${klaar} van de ${l.length} onderwerpen is iets te zeggen. ${goed.length===klaar?klaar===1?'Dat gaat goed.':'Die gaan allemaal goed.':`Daarvan ${goed.length===1?'gaat er 1':`gaan er ${goed.length}`} goed.`}`:`${ik?'Je hebt':esc(TG.namen[2-TG.ik])+' heeft'} nog te weinig geoefend voor een oordeel. Na tien vragen over een onderwerp zie je hier hoe het gaat.`}</p>
  <div class="tel">${OORDEEL.map(([s,t])=>`<div><b>${van_(s).length}</b>${t}</div>`).join('')}</div>
  ${let_.length?`<h3>Vraagt aandacht</h3>${lijst(let_)}`:''}${goed.length?`<h3>Gaat goed</h3>${lijst(goed)}`:''}${weinig.length?`<details class="weinig"${klaar?'':' open'}><summary>Nog te weinig geoefend (${weinig.length})</summary>${lijst(weinig)}</details>`:''}
  ${pn.n?`<h3>Hele bieding met partner</h3><p>${pn.goed} van ${pn.n} ${pn.n===1?'spel':'spellen'} helemaal volgens het biedboek.</p>`:''}
- <p class="dim" style="margin-top:20px">Een onderwerp gaat goed als minstens 80% van je antwoorden klopt. Van elke vraag telt je laatste antwoord. Bij minder dan tien beantwoorde vragen volgt geen oordeel. Dit gaat alleen over wat je op dit apparaat hebt geoefend.</p><div class="act"><button class="knop" data-a="klaar">Terug naar Oefenen</button></div>${wisblok()}`}
-const oordeelopen=()=>{van=null;wisvraag=false;sessie={soort:'oordeel',k:'',i:0,l:[]};tab=T[2];teken();scrollTo(0,0)};
+ <p class="dim" style="margin-top:20px">Een onderwerp gaat goed als minstens 80% van de antwoorden klopt. Van elke vraag telt het laatste antwoord. Bij minder dan tien beantwoorde vragen volgt geen oordeel.${TG?.ik?'':' Dit gaat alleen over wat je op dit apparaat hebt geoefend.'}</p>${toegangvoet()}<div class="act"><button class="knop" data-a="klaar">Terug naar Oefenen</button></div>${ik?wisblok():''}`}
+const oordeelopen=()=>{TG?.ververs();van=null;wisvraag=false;sessie={soort:'oordeel',k:'',i:0,l:[]};tab=T[2];teken();scrollTo(0,0)};
 
 // Trainer: per onderwerp een eigen niveau, dat na elk antwoord meebeweegt. bundels.json geeft per onderwerp de trap (volgorde) en per vraag de moeilijkheid (n).
 // Opslag: s = gekozen startniveau, o = per onderwerp n (niveau), r (reeks: goed telt op, fout telt af) en b (beheerst).
 const TNIV=['','Basis','Gevorderd','Expert','Beheerst'],TKLAAR=5,TOP=3,TNEER=-2,TSTART=[['Ik leer het systeem nog','Je begint met de basis van elk onderwerp.'],['Ik ken de basis','Je slaat de makkelijkste vragen over.'],['Ik ken het systeem goed','Je begint met de moeilijkste vragen uit alle onderwerpen.']];
 let trkies=false;
-const trlees=()=>{try{const t=JSON.parse(localStorage.getItem('biedboek-trainer'));return t&&t.o?t:null}catch{return null}},trzet=t=>{try{localStorage.setItem('biedboek-trainer',JSON.stringify(t))}catch{}};
+const trlees=()=>{try{const t=JSON.parse(localStorage.getItem(ls('biedboek-trainer')));return t&&t.o?t:null}catch{return null}},trzet=t=>{try{localStorage.setItem(ls('biedboek-trainer'),JSON.stringify(t))}catch{}};
 let TV=null;const tvan=()=>{if(TV)return TV;TV={ow:new Map(),v:new Map()};for(const b of BU?.bundels||[])for(const w of b.ow){const id=b.id+'/'+w.id;TV.ow.set(id,{w,thema:b.titel,max:Math.max(1,...(w.n||''))});w.v.forEach((k,i)=>(TV.v.get(k)||TV.v.set(k,{}).get(k))[id]=+(w.n?.[i]||1))}return TV};
 // Een onderwerp zonder trainerstand begint op het gekozen niveau, bijgesteld met wat je er eerder van goed had
 const tstand=(t,id)=>{if(t.o[id])return t.o[id];const{w,max}=tvan().ow.get(id),o=vlees(),a=w.v.filter(k=>k in o),g=a.filter(k=>o[k]===1).length/a.length;return{n:Math.min(max,a.length<5?t.s:g>=GOEDDEEL?Math.max(t.s,2):g<.6?1:t.s),r:0}};
@@ -237,7 +252,7 @@ function trainbij(S,v,goed){const t=trlees(),in_=tvan().v.get(vkey(v)),tr=S.k===
  for(const[id,q]of Object.entries(in_)){const x={...tstand(t,id)},{w,max}=tvan().ow.get(id),was=tcode(x);if(!(tr&&v.tid===id)&&(goed?q<x.n:q>x.n))continue;
   x.r=goed?Math.max(x.r,0)+1:Math.min(x.r,0)-1;
   if(goed&&x.b)x.r=0;else if(x.r>=(x.n<max?TOP:TKLAAR)){if(x.n<max)x.n++;else x.b=1;x.r=0}else if(x.r<=TNEER){if(x.b)delete x.b;else x.n=Math.max(1,x.n-1);x.r=0}
-  t.o[id]=x;const nu=tcode(x);if(tr&&nu!==was){S.nu.push([w.naam,was,nu]);S.op[id]=[w.naam,S.op[id]?.[1]??was,nu]}}
+  if(TG?.ik)x.t=TG.tijd();t.o[id]=x;const nu=tcode(x);if(tr&&nu!==was){S.nu.push([w.naam,was,nu]);S.op[id]=[w.naam,S.op[id]?.[1]??was,nu]}}
  if(tr){if(goed)delete S.mis[v.tid];else S.mis[v.tid]=v.na+'|'+v.bod}
  trzet(t)}
 const tpoel=()=>BU.bundels.flatMap(b=>bundelpoel(b).map(x=>({id:b.id+'/'+x.w.id,w:x.w,l:x.l.filter(v=>!v.eigen)}))).filter(x=>x.l.length);
@@ -264,7 +279,7 @@ const trainopen=()=>{van=null;trkies=false;sessie={soort:'trainer',k:'',i:0,l:[]
 const trainblok=()=>{const t=trlees();return `<h2 class="ruim">Trainer op jouw niveau</h2><p class="dim">Tien vragen die passen bij wat je al kunt. Gaat een onderwerp goed, dan worden de vragen moeilijker. Gaat het fout, dan krijg je meer oefening en makkelijkere vragen.</p><div class="act" style="padding-top:0"><button class="knop vol" data-a="vb" data-k="t:">${t?'10 vragen op jouw niveau':'Start de trainer'}</button>${t?'<button class="knop" data-a="trainer">Bekijk je niveaus</button>':''}</div>`};
 
 // Flashcards: goed = 3, 7, 21, 60 dagen later terug; fout = morgen terug
-const lees=()=>{try{return JSON.parse(localStorage.getItem('biedboek-kaarten')||'{}')}catch{return{}}},bewaar=o=>{try{localStorage.setItem('biedboek-kaarten',JSON.stringify(o))}catch{}};
+const lees=()=>{try{return JSON.parse(localStorage.getItem(ls('biedboek-kaarten'))||'{}')}catch{return{}}},bewaar=o=>{try{localStorage.setItem(ls('biedboek-kaarten'),JSON.stringify(o))}catch{}};
 const dag=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
 const stapel=k=>R.filter(r=>r.bod&&r.tekst&&!zij(r.bod)&&!r.vraag&&!r.voorstel&&!/^Verplicht/.test(r.tekst)&&gr(sl(r))!==G[3]&&(k===''||sl(r).startsWith(k+' > ')));
 const D=[['1SA-opening','1SA'],['1♣-opening','1♣'],['1♦-opening','1♦'],['1♥-opening','1♥'],['1♠-opening','1♠'],['2♣-opening','2♣'],['2♦ Multi','2♦'],['2♥ en 2♠','2♥|2♠'],['2SA-opening','2SA'],['Zij openen','@'+G[1]],['Slem en overig','@'+G[2]],['Alles','']];
@@ -327,12 +342,12 @@ const WEBAPP='https://robecons.github.io/Biedboek-/',PDF='biedsysteem.pdf',WORD=
 const code=(t,n)=>{let x=2166136261;for(let i=0;i<t.length;i++)x=Math.imul(x^t.charCodeAt(i),16777619)>>>0;x=(x^x>>>15)>>>0;let u='';for(;n--;x=Math.floor(x/64))u+=B64[x%64];return u};
 const tekst64=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=/g,''),van64=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
 const naamnet=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,20);
-let bijnaam='',plak='',linkin='';try{bijnaam=naamnet(localStorage.getItem('biedboek-bijnaam'))}catch{}
+let bijnaam='',plak='',linkin='';try{bijnaam=naamnet(localStorage.getItem(ls('biedboek-bijnaam')))}catch{}
 // Eén naam per toestel, gevraagd bij het eerste gebruik. Hij gaat mee met een melding en een gedeelde link en staat verder alleen op het toestel.
 let naamvraag=false;
 const naamscherm=()=>`<form class="uit" id="naamf"><h2 style="margin-top:0">${bijnaam?'Wijzig je naam':'Hoe heet je?'}</h2><label for="naam">Je naam</label><input id="naam" maxlength="20" autocomplete="given-name" value="${esc(bijnaam)}"><p class="dim">Je naam blijft op dit apparaat. Hij gaat alleen mee als je zelf een melding verstuurt of een link met oefeningen deelt.</p><div class="act"><button class="knop vol">${bijnaam?'Bewaar':'Verder'}</button>${bijnaam?'<button type="button" class="knop" data-a="naamstop">Annuleer</button>':''}</div></form>`;
 function naambewaar(){const n=naamnet($('naam').value);if(!n){meld('Vul eerst je naam in.');$('naam').focus();return}
- bijnaam=n;naamvraag=false;if(sessie)sessie.link='';try{localStorage.setItem('biedboek-bijnaam',n)}catch{}teken();scrollTo(0,0)}
+ bijnaam=n;naamvraag=false;if(sessie)sessie.link='';try{localStorage.setItem(ls('biedboek-bijnaam'),n)}catch{}teken();scrollTo(0,0)}
 const maaklink=(l,p)=>(window.BIEDWEB&&/^http/.test(location.protocol)?location.origin+location.pathname.replace(/index\.html$/,''):WEBAPP)+'#v='+['1',tekst64(p[0].naam),l.map(v=>code(vkey(v),5)).join(''),p[0].a.map(x=>code(x,2)).join(''),...p.slice(1).flatMap(x=>[tekst64(x.naam),x.a.map(y=>code(y,2)).join('')]),'e'].join('.');
 function leeslink(t){const m=String(t).match(/#v=1\.([\w-]*)\.((?:[\w-]{5})+)\.((?:[\w-]{2})+)(?:\.([\w-]*)\.((?:[\w-]{2})+))?\.e/);if(!m||!VR)return null;
  try{const ids=m[2].match(/.{5}/g),p=[[m[1],m[3]],...(m[5]?[[m[4],m[5]]]:[])].map(([n,a],i)=>({naam:naamnet(van64(n))||'Speler '+(i+1),a:a.match(/../g)}));
@@ -369,7 +384,7 @@ const RG=window.REGELS;
 const klopt=k=>{const r=op.get(k),m=RG.merk[k];return m?!!r&&!r.vraag&&!r.voorstel&&code(`${r.pt}|${r.tekst}|${r.verd||''}`,3)===m:!r||r.bod==='pas'};
 const pcode=d=>code(d.jij+'|'+d.kw+'|'+d.h.map(x=>x.join('.')).join('|'),6);
 const stappen=k=>{const p=k.split(' > ');return p.map((_,i)=>p.slice(0,i+1).join(' > '))};
-const uitslag=()=>{try{const u=JSON.parse(localStorage.getItem('biedboek-gespeeld'));if(u)return u;const o=Object.values(JSON.parse(localStorage.getItem('biedboek-partijen')||'{}'));return{n:o.length,goed:o.filter(x=>x===1).length}}catch{return{n:0,goed:0}}};
+const uitslag=()=>{try{const u=JSON.parse(localStorage.getItem(ls('biedboek-gespeeld')));if(u)return u;const o=Object.values(JSON.parse(localStorage.getItem(ls('biedboek-partijen'))||'{}'));return{n:o.length,goed:o.filter(x=>x===1).length}}catch{return{n:0,goed:0}}};
 let spel={wat:'',n:10};try{spel={...spel,...JSON.parse(localStorage.getItem('biedboek-spel')||'{}')}}catch{}
 // Onderwerpen bij een keuze: '' is willekeurig, 't:sa' een thema, 'c:stayman' een conventie. Per onderwerp de biedingen die erbij horen
 const spelsoort=w=>{const g={};for(const[k,l]of Object.entries(RG.plek))for(const[t,o,c]of l){const id=w==='t:'+t?`t:${t}/${o}`:c&&w==='c:'+c?w:'';if(id)(g[id]??=[]).push(k)}return g};
@@ -394,7 +409,7 @@ function bied(S,b){if(S.af)return;const d=S.d,k=plus(S.na,b),w=boekbod(S,S.na,0)
  if(b!=='pas'&&!op.has(k)&&w?.bod!==b){if(!S.mis.some(m=>m.na===S.na&&m.b===b))S.mis.push({na:S.na,b});meld(`Voor ${b} staat hier geen afspraak in het biedboek. Kies een ander bod.`);return}
  S.log.push({na:S.na,b,w});S.na=k;
  if(b==='pas')S.af='klaar';else{const p=boekbod(S,k,2)?.bod;if(!p)S.af='stil';else{S.na=plus(k,p);if(p==='pas')S.af='klaar';else if(S.na===d.l)S.af='stil'}}
- if(S.af){const g=S.log.every(x=>x.w?.bod===x.b)&&!S.mis.length,u=uitslag();S.uit.push({l:d.l,na:S.na,g});try{localStorage.setItem('biedboek-gespeeld',JSON.stringify({n:u.n+1,goed:u.goed+g}))}catch{}}
+ if(S.af){const g=S.log.every(x=>x.w?.bod===x.b)&&!S.mis.length,u=uitslag();S.uit.push({l:d.l,na:S.na,g});try{localStorage.setItem(ls('biedboek-gespeeld'),JSON.stringify({n:u.n+1,goed:u.goed+g}))}catch{}}
  teken();if(S.af)scrollTo(0,0)}
 function biedbak(na){const h=Math.max(0,...na.split(' > ').map(b=>/^[1-7]/.test(b)?rang(b):0)),rij=n=>['♣','♦','♥','♠','SA'].map(s=>n+s).map(b=>rang(b)>h?`<button class="bid" data-a="bied" data-k="${b}">${kl(b)}</button>`:'<span></span>').join('');
  const v=[1,2,3,4,5,6,7].filter(n=>n*5+4>h),laag=v.filter(n=>n<5),hoog=v.filter(n=>n>4);
@@ -462,12 +477,14 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='terug'){if(await zet(k,null))meld('Teruggedraaid.')}
  else if(a==='oefen'||a==='start'){if(a==='oefen')van={kies,groep};start(k)}
  else if(a==='weer')S.soort==='vb'?startvb(S.k,S.n===10?10:S.n<0&&!S.l.some(v=>vlees()[vkey(v)]===0)?10:S.n):start(S.k);
- else if(a==='oordeel')oordeelopen();
+ else if(a==='oordeel'){wie='ik';oordeelopen()}
+ else if(a==='wie'){wie=k;teken()}
+ else if(a==='toegangstop'){if(b.dataset.zeker)TG.stop();else{b.dataset.zeker=1;b.textContent='Zeker? Je voortgang blijft bewaard'}}
  else if(a==='trainer')trainopen();
- else if(a==='tstart'){trkies=false;trzet({s:+k,o:{}});starttrain()}
+ else if(a==='tstart'){trkies=false;trzet({s:+k,o:{},...(TG?.ik?{st:TG.tijd()}:{})});TG?.straks();starttrain()}
  else if(a==='tkies'||a==='tkiesnee'){trkies=a==='tkies';teken();scrollTo(0,0)}
  else if(a==='wis'||a==='wisnee'){wisvraag=a==='wis';teken();if(wisvraag)$('wis').scrollIntoView({block:'nearest'})}
- else if(a==='wisja'){try{VOORTGANG.forEach(x=>localStorage.removeItem(x));oordeelopen();meld('Je begint weer helemaal opnieuw.')}catch{meld('Wissen is niet gelukt.')}}
+ else if(a==='wisja'){try{VOORTGANG.forEach(x=>localStorage.removeItem(ls(x)));TG?.wis();oordeelopen();meld('Je begint weer helemaal opnieuw.')}catch{meld('Wissen is niet gelukt.')}}
  else if(a==='klaar'&&S?.soort==='vb'&&/^b:.*\//.test(S.k)&&!van)oordeelopen();
  else if(a==='klaar'){const c=S.soort==='vb'?(/^[sbt]:/.test(S.k)?'':S.k):S.k?.startsWith?.('c:')?S.k.slice(2):'';sessie=null;if(van){const v=van;van=null;kies=v.kies;groep=v.groep;tab=T[1]}else if(c){conv=c;cd=2;tab=T[0]}teken();scrollTo(0,0)}
  else if(a==='conv'){conv=k;cd=0;vf=null;tab=T[0];teken();scrollTo(0,0)}
@@ -492,6 +509,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 document.addEventListener('input',e=>{if(e.target.id==='mt'){mld.t=e.target.value;$('mlink').href=meldlink()}else if(e.target.id==='plak')plak=e.target.value;else if(e.target.id==='zoek'){q=e.target.value;teken()}else if(vf&&e.target.closest('#vf')){(vf.w??={})[e.target.id]=e.target.value}else if(form){(form.v??={})[e.target.id]=e.target.value}});
 document.addEventListener('change',e=>{if(e.target.id==='spelwat')spel.wat=e.target.value;else if(e.target.id==='spelaantal'&&+e.target.value)spel.n=+e.target.value});
 document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='naamf')return naambewaar();if(e.target.id==='spelform')return startspel();
+ if(e.target.id==='toegangf'){if(TG.neem($('tlink').value))location.reload();else meld('Deze link is niet compleet. Kopieer hem opnieuw.');return}
  if(e.target.id==='plakf')return openlink(plak);
  if(e.target.id==='vf'){const h=[0,1,2,3].map(i=>$('v'+i).value.toUpperCase().replace(/10/g,'T').replace(/K/g,'H').replace(/Q/g,'V').replace(/J/g,'B').replace(/[\s,-]/g,'')),n=h.join('').length;
   if(h.some(s=>/[^AHVBT2-9]/.test(s)||new Set(s).size!==s.length))return meld('Gebruik A, H, V, B, 10 en 9 t/m 2, elke kaart één keer per kleur.');
@@ -513,6 +531,7 @@ window.claude?.hot?.snapshot?.(staat);
 const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw 0;basis=await r.json();const v=await fetch('conventies.json');if(!v.ok)throw 0;C=await v.json();try{BES=await(await fetch('besluiten.json')).json()}catch{}try{OP=await(await fetch('open.json')).json()}catch{}try{VR=await(await fetch('vragen.json')).json()}catch{}try{BU=await(await fetch('bundels.json')).json()}catch{}try{const m=await(await fetch('meldingen.json')).json();if(Array.isArray(m))MEL=m.sort((x,y)=>x.datum<y.datum?1:-1)}catch{}}catch{app.innerHTML='<p>De biedafspraken konden niet laden. Ververs de pagina.</p>';return}
  bouw();if(d?.v===3){({tab,groep,kies,q,sessie}=d);conv=d.conv||'';vf=d.vf||null;cd=d.cd||0;van=d.van||null;od=d.od||0;mld=d.mld||null;terug=d.terug&&sessie?{...d.terug,s:sessie}:null;if(d.form){form=d.form;if(!form.nieuw)form.r=R.find(r=>r.na===form.r.na&&r.bod===form.r.bod)||null;if(!form.r)form=null}}teken();
  uithash();if(linkin)setTimeout(linkopen,3000);addEventListener('hashchange',()=>{uithash();linkopen()});
+ if(VR)TG?.start({lees:()=>Object.fromEntries(Object.entries(vlees()).map(([k,g])=>[code(k,5),g])),trlees,trzet:t=>{if(t)trzet(t);else try{localStorage.removeItem(ls('biedboek-trainer'))}catch{}},schrijf:m=>{const o={...vlees(),...vancode(m)};for(const k in o)if(o[k]===null||m[code(k,5)]===null)delete o[k];try{localStorage.setItem(ls('biedboek-vragen'),JSON.stringify(o))}catch{}},klaar:()=>{if(['oordeel','trainer'].includes(sessie?.soort)&&!trkies&&tab===T[2]&&document.activeElement?.id!=='tlink')teken()}});
  // Zegt de pagina niets over de rechten, dan blijven de knoppen staan: de database weigert toch wie niet mag schrijven.
  if(!window.BIEDWEB)(async()=>{let m=true;try{m=await(await window.claude.use('user')).canEdit()}catch{}mag=m!==false&&!!await window.claude?.use?.('db');if(mag&&!form&&!vf)teken()})().catch(()=>{});
  try{const x=await window.claude?.use?.('db');if(!x)return linkopen();

@@ -1,0 +1,85 @@
+# Draai vanuit de map bron, na maak.sh: controleert de eigen toegang voor twee personen, elk op een eigen toestel.
+# Gebruikt een nagebootste opslag. Met FIRESTORE_URL (de Firestore-emulator) worden ook de echte regels gebruikt.
+import json,subprocess,time,sys,os,base64
+from playwright.sync_api import sync_playwright as P
+U='http://localhost:8129/';FS=os.environ.get('FIRESTORE_URL','');srv=subprocess.Popen(['python3','-m','http.server','8129','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
+B=json.load(open('bundels.json'))['bundels'];ow={b['id']+'/'+o['id']:o['v'] for b in B for o in b['ow']};fout=[];docs={};weg=False
+G=os.environ.get('GEHEIM','geheimgeheimgeheimgeheimgeheimgeheimgeheim1');n64=lambda t:base64.urlsafe_b64encode(t.encode()).decode().rstrip('=')
+link=lambda i,g=G:f'{U}#ik=1.{i}.{g}.{n64("Ruit")}.{n64("Klaver")}.e'
+def eis(ok,t):
+  if not ok: fout.append(t);print('FOUT',t)
+def opslag(r):
+  if weg: return r.abort()
+  k=r.request.url.split('?')[0]
+  if r.request.method=='PATCH': docs[k]=r.request.post_data;return r.fulfill(body=docs[k],content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
+  if r.request.method=='OPTIONS': return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'*'})
+  r.fulfill(status=200 if k in docs else 404,body=docs.get(k,'{}'),content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
+def toestel(b,stel=True,naam=True,**k):
+  c=b.new_context(viewport={'width':320,'height':780},service_workers='block',**k);g=c.new_page();g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
+  if naam: c.add_init_script("try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}")
+  if stel: c.add_init_script('window.TOEGANG_STEL='+json.dumps({'project':'demo-bied','sleutel':'x','url':FS or 'https://opslag.test'}));
+  if stel and not FS: c.route('https://opslag.test/**',opslag)
+  g.goto(U);return g
+def zet(g,st): g.evaluate("s=>localStorage.setItem('biedboek-vragen',JSON.stringify(s))",st)
+def lees(g,k='biedboek-vragen'): return g.evaluate("k=>JSON.parse(localStorage.getItem(k)||'{}')",k)
+def naar(g,u): g.goto('about:blank');g.goto(u);g.wait_for_selector('.tegel');g.wait_for_timeout(700)
+def over(g,w=''):
+  g.click('#tab2')
+  if not g.locator('[data-a=oordeel]').count(): g.click('#tab2')
+  g.click('[data-a=oordeel]')
+  if w: g.click(f'[data-a=wie][data-k={w}]')
+  g.wait_for_timeout(500);return g.inner_text('main')
+tel=lambda g:[int(x) for x in g.locator('.tel b').all_inner_texts()]
+def antwoord(g,k):
+  g.click('#tab2')
+  if not g.locator('[data-a=oordeel]').count(): g.click('#tab2')
+  g.click('[data-a=oordeel]');d=g.locator('.weinig:not([open]) summary')
+  if d.count(): d.click()
+  g.click(f'[data-a=vb][data-k="b:{k}"]');n=0
+  while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
+  return n
+A={x:int(i<9) for i,x in enumerate(ow['sa/stayman'][:10])};K={x:int(i<3) for i,x in enumerate(ow['sa/stayman'][:12])}
+try:
+ with P() as p:
+  b=p.chromium.launch()
+  # zonder persoonlijke link gaat er niets naar buiten
+  g=toestel(b,False);net=[];g.on('request',lambda r:net.append(r.url));g.reload();g.wait_for_selector('.tegel');t=over(g);eis('persoonlijke link' in t and not g.locator('[data-a=wie]').count(),'zonder link alleen de plek om te plakken');eis(all(x.startswith(U) for x in net),('zonder link geen verkeer',net[-3:]))
+  # ieder een eigen toestel; bestaande voortgang gaat mee
+  a=toestel(b);zet(a,A);naar(a,link(1));eis('#' not in a.url,'link uit de adresbalk');eis(tel(a)==[] and lees(a)==A,'voortgang blijft')
+  k=toestel(b);zet(k,K);naar(k,link(2));t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('[data-a=vb]').count(),('ander',t[:200]))
+  t=over(k,'samen');eis('Jij: 3 van 12 goed' in t and 'Ruit: 9 van 10 goed' in t,('samen',t[:300]))
+  eis(k.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),'smal scherm');k.screenshot(path='/tmp/samen.png')
+  naar(a,U);eis('3 van 12 goed' in over(a,'ander') and 'Klaver' in a.inner_text('main'),'andersom')
+  if not FS:
+    eis(len(docs)==2 and not any(x in v+u for u,v in docs.items() for x in('Ruit','Klaver','stayman',G,'AHV')),'alleen versleuteld opgeslagen')
+  # verkeerde geheime code: niets te zien
+  if not FS:
+    x=toestel(b);naar(x,link(1,'x'*43));over(x,'ander');eis(tel(x)[:2]==[0,0],'andere code ziet niets')
+  # tweede toestel van dezelfde persoon neemt de stand over en werkt terug
+  a2=toestel(b);naar(a2,link(1));eis(lees(a2)==A,('tweede toestel',len(lees(a2))));n=antwoord(a2,'sa/niemeijer');eis(n==10,'ronde');a2.wait_for_timeout(5200);na=lees(a2);eis(len(na)==20,'20 antwoorden');naar(a,U);eis(lees(a)==na,'terug op het eerste toestel')
+  # twee personen op een toestel lopen niet door elkaar
+  naar(a,link(2));eis(lees(a)==na and lees(a,'biedboek-vragen-2')==K,('gescheiden op een toestel',len(lees(a,'biedboek-vragen-2'))));eis('3 van 12 goed' in over(a),'oordeel tweede persoon');naar(a,link(1));eis(lees(a)==na,'terug naar de eerste')
+  # geen verbinding: gewoon door oefenen, later bijwerken
+  if not FS:
+    weg=True;naar(k,U);t=over(k);eis('geen verbinding' in t and '3 van 12' in t,'zonder verbinding');weg=False
+  # opnieuw beginnen geldt voor alle toestellen van die persoon en niet voor de ander
+  naar(a,U);over(a);a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1500);eis(lees(a)=={},'gewist');naar(a2,U);eis(lees(a2)=={},('ook tweede toestel',len(lees(a2))));naar(a,U);eis(lees(a)=={},'komt niet terug');naar(k,U);eis(lees(k)==K,'ander houdt alles');over(k,'ander');eis(tel(k)[:2]==[0,0],'ander ziet leeg')
+  a.wait_for_timeout(1100);antwoord(a,'sa/minor');a.wait_for_timeout(5200);naar(a2,U);eis(len(lees(a2))==10,('na wissen weer oefenen',len(lees(a2))))
+  # niveaus van de trainer lopen gelijk op beide toestellen, ook na een nieuw startniveau en na opnieuw beginnen
+  tr=lambda g:lees(g,'biedboek-trainer')
+  def train(g):
+    naar(g,U);g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');n=0
+    if g.locator('[data-a=tstart]').count(): g.click('[data-a=tstart][data-k="2"]')
+    while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
+    g.wait_for_timeout(5200);return n
+  eis(train(a)==10,'trainerronde');eis(len(tr(a)['o'])>3,'standen');naar(a2,U);eis(tr(a2)==tr(a),('trainer op tweede toestel',tr(a2)));train(a2);naar(a,U);eis(tr(a)==tr(a2),'trainer terug')
+  naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');a.click('[data-a=tstart][data-k="3"]');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']=={},('nieuw startniveau',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
+  naar(a,U);over(a);a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1500);naar(a2,U);eis(tr(a2)=={} and tr(a)=={},'trainer gewist');naar(a,U);eis(tr(a)=={},'trainer komt niet terug')
+  # link plakken in de geinstalleerde app, en stoppen
+  q=toestel(b);q.wait_for_selector('.tegel');q.wait_for_timeout(300);over(q);q.click('details:has(#toegangf) summary');q.fill('#tlink','kapot');q.click('#toegangf button');eis('niet compleet' in q.inner_text('#meld'),'kapotte link');q.fill('#tlink',link(2));q.click('#toegangf button');q.wait_for_timeout(1200);eis(lees(q)==K,'geplakt')
+  over(q);q.click('summary:text("Jouw toegang")');q.click('[data-a=toegangstop]');q.click('[data-a=toegangstop]');q.wait_for_timeout(700);over(q);eis(not q.locator('[data-a=wie]').count() and lees(q)==K,'gestopt, voortgang blijft')
+  # een nieuw toestel zonder naam neemt de naam uit de link; een naam die er al is, blijft
+  z=toestel(b,naam=False);naar(z,link(2));eis(not z.locator('#naamf').count() and z.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Klaver','naam uit de link')
+  eis(q.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Test','eigen naam blijft')
+finally: srv.kill()
+print('klaar, fouten:',len(fout));sys.exit(bool(fout))
