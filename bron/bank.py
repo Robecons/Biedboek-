@@ -175,17 +175,21 @@ def hwdt(h,w):
 # na 1♥/1♠ - 2♥/2♠ telt bij elke volgende keuze iedereen zo, openaar en partner (besloten op 27 december 2026); de handen zijn nog met de oude telling getrokken
 hwp=lambda h:hwd(h) if NAKIJK else h.p
 TRIAL=[]
+TWEE=False   # aan na het trekken van de oudere vragen: met twee kleuren om hulp in te vragen kies je de langste, zie hulp()
+def hulp(h,l):   # l staat op volgorde van het laagste bod
+  m=max([h.n(s) for s in l]+[0]);return [s for s in l if h.n(s)==m][:1] if TWEE else l
 PASTM=13   # openaar past t/m dit aantal punten na herwaardering
 for M in '♥♠':
   o=O[M]
   hw=lambda h,M=M:hwd(h) if NAKIJK else h.p+sum({0:3,1:2}.get(x,0) for i,x in enumerate(h.l) if SU[i]!=M)+max(0,h.n(M)-5)
   pre=lambda h,M=M,o=o:h.n(M)>=5 and h.n(o)<5 and (h.r20 or h.p>=12) and h.p>=10 and not sa1(h) and not(h.n(M)>=6 and h.p<=11)
   oth=[s for s in '♣♦♥♠' if s!=M]
-  ts=lambda h,oth=oth:[s for s in oth if h.n(s)>=3 and los(h.k(s))>=2]
+  alle=lambda h,oth=oth,M=M:[s for s in ('♠♣♦' if M=='♥' else oth) if h.n(s)>=3 and los(h.k(s))>=2]
+  ts=lambda h,alle=alle:hulp(h,alle(h))
   lab=lambda s,M=M:('2♠' if s=='♠' else '3'+s)
   L=[('pas',lambda h,hw=hw:11<=hw(h)<=(PASTM if NAKIJK else 12),lambda h:hwdt(h,f'Met {PASTM} pt. is er geen manche in zicht: passen.')),(f'3{M}',lambda h,hw=hw:(PASTM+1 if NAKIJK else 13)<=hw(h)<=14,lambda h,M=M:hwdt(h,f'Met 14 pt. bied je 3{M}.')),
      ('2SA',lambda h,hw=hw,ts=ts:15<=hw(h)<=17 and not ts(h),lambda h:hwdt(h,'Met 15-17 pt. en geen kleur waarin je hulp nodig hebt is het 2SA: de generieke trial.'))]
-  L+=[(lab(s),lambda h,hw=hw,ts=ts,s=s:15<=hw(h)<=17 and ts(h)==[s],lambda h,s=s:hwdt(h,f'Met 15-17 pt. en 2 of 3 verliezers in {s} vraag je daar om hulp.')) for s in oth]
+  L+=[(lab(s),lambda h,hw=hw,ts=ts,s=s:15<=hw(h)<=17 and ts(h)==[s],lambda h,s=s,alle=alle:hwdt(h,f'Met 15-17 pt. en 2 of 3 verliezers in {s} vraag je daar om hulp.' if len(alle(h))==1 else f'Met 15-17 pt. vraag je om hulp. '+(f'Dat kan in meer kleuren: neem je langste, {s}.' if [h.n(x) for x in alle(h)].count(h.n(s))==1 else f'Dat kan in kleuren die even lang zijn: neem het laagste bod, {lab(s)}.'))) for s in oth]
   pos(f'1{M} > 2{M}',pre,*L)
   R2=lambda h,M=M:h.n(M)>=3 and 6<=h.p<=10
   pos(f'1{M} > 2{M} > 2SA',R2,(f'3{M}',lambda h:hwp(h)<=8,lambda h:hwdt(h,'6-8 pt. is een minimum: afzwaaien.')),(f'4{M}',lambda h:hwp(h)>=9,lambda h:hwdt(h,'Vanaf 9 pt. heb je een maximum: de manche.')))
@@ -195,6 +199,8 @@ for M in '♥♠':
      (f'4{M}',lambda h,s=s:los(h.k(s))==2 and hwp(h)>=9,lambda h,s=s:hwdt(h,f'Twee verliezers in {s}, maar vanaf 9 pt. heb je een maximum: toch de manche.')),(f'3{M}',lambda h,s=s:los(h.k(s))==2 and hwp(h)<=8,lambda h,s=s:hwdt(h,f'Twee verliezers in {s} en 6-8 pt. is een minimum: niet verder.')))
     TRIAL.append(f'1{M} > 2{M} > {lab(s)}')
 def manche18():   # openaar vanaf 18 pt. na herwaardering; pas toegevoegd na het trekken van de oudere vragen
+  global TWEE
+  TWEE=True
   for M in '♥♠':
     e=P[f'1{M} > 2{M}'];P[f'1{M} > 2{M}']=(e[0],e[1]+((f'4{M}',lambda h:hwd(h)>=18,lambda h,M=M:hwdt(h,f'Vanaf 18 pt. bied je meteen 4{M}.')),))+tuple(e[2:])
 # ---------- checkback
@@ -464,7 +470,7 @@ def bank(plan,n=50):
 def nakijken(U):
   # Multi belooft een 6 krt., maar bij het trekken telde een 7 krt. ook mee. De regel daar aanpassen verandert
   # alle volgende handen en dus hun sleutels. Daarom worden alleen de foute vragen hier achteraf verbeterd.
-  global NAKIJK,OUD
+  global NAKIJK,OUD,TWEE
   NAKIJK=OUD=True
   P['#0'][1].extend((b,lambda h,b=b:opening(h,0)==b,'') for b in('3♥','3♠'))
   for k,l in U.items():
@@ -498,7 +504,7 @@ def nakijken(U):
   for i,r in enumerate(P[na][1]):
     while tel.get(r[0],0)<4: U['_sit'].append(maak(na,i,zien));tel[r[0]]=tel.get(r[0],0)+1
   # 2SA met een 6 krt. en 8+ pt.: transfer op 4-niveau
-  slemtransfers();manche18()
+  slemtransfers();manche18();TWEE=False
   for k,l in U.items():
     for q in l:
       if q['na']!='2SA' or q.get('kop'): continue
@@ -548,6 +554,16 @@ def nakijken(U):
     l=[q for x in U.values() for q in x if q['na']==na];zien={tuple(q['h']) for q in l}
     for b in dict.fromkeys(r[0] for r in P[na][1]):
       for _ in range(4-sum(q['bod']==b for q in l)): U['_sit'].append(maak(na,b,zien))
+  # met twee of drie kleuren om hulp in te vragen: van elk trial bid 2 vragen, en bij gelijke lengte ook
+  TWEE=True
+  for M in '♥♠':
+    na=f'1{M} > 2{M}';e=P[na];zien={tuple(q['h']) for x in U.values() for q in x if q['na']==na}
+    nood=lambda h:[h.n(s) for s in SU if s!=M and h.n(s)>=3 and los(h.k(s))>=2]
+    for gelijk in(False,True):
+      P[na]=(lambda h:e[0](h) and len(nood(h))>1 and (nood(h).count(max(nood(h)))>1)==gelijk,)+tuple(e[1:])
+      for b in [r[0] for r in e[1] if r[0] in ('2♠','3♣','3♦','3♥') and r[0]!='3'+M]:
+        if not gelijk or b in('2♠','3♣'): U['_sit']+=[maak(na,b,zien) for _ in range(2)]
+    P[na]=e
   random.setstate(toeval)
 def both(f): return [x for M in '♥♠' for x in f(M)]
 PLAN={
