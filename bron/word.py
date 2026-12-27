@@ -284,7 +284,7 @@ if __name__=='__main__':
   office=os.environ.get('SOFFICE') or shutil.which('soffice') or shutil.which('libreoffice')
   if not office: raise SystemExit('Geen LibreOffice gevonden, nodig voor de bladzijdenummers. Zet het pad in de variabele SOFFICE.')
   from pypdf import PdfReader
-  nu=datetime.now(ZoneInfo('Europe/Amsterdam'));stand=f"{nu.day} {'januari februari maart april mei juni juli augustus september oktober november december'.split()[nu.month-1]} {nu.year}"
+  stand=PdfReader('../biedsysteem.pdf').metadata['/Stand']   # zelfde datum en tijd als in de pdf
   with tempfile.TemporaryDirectory() as d:
     for _ in range(4):   # herhalen tot de bladzijdenummers kloppen
       maak(stand,merk).save(d+'/a.docx')

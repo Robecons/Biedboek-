@@ -202,7 +202,7 @@ if __name__=='__main__':
   chrome=os.environ.get('CHROME') or next((x for x in('/opt/pw-browsers/chromium',*map(shutil.which,('chromium','google-chrome','chrome')))if x and os.path.exists(x)),None)
   if not chrome: raise SystemExit('Geen Chromium of Chrome gevonden. Zet het pad in de variabele CHROME.')
   nu=datetime.now(ZoneInfo('Europe/Amsterdam'))
-  stand=f"{nu.day} {'januari februari maart april mei juni juli augustus september oktober november december'.split()[nu.month-1]} {nu.year}"
+  stand=f"{nu.day} {'januari februari maart april mei juni juli augustus september oktober november december'.split()[nu.month-1]} {nu.year}, {nu:%H.%M} uur"
   with tempfile.TemporaryDirectory() as d:
     for _ in range(5):   # herhalen tot de bladzijdenummers kloppen
       open(d+'/a.html','w').write(document(stand).replace('</body>','<script>'+open('pdf.js').read()+'</script></body>'))
@@ -212,5 +212,5 @@ if __name__=='__main__':
       PAG.clear();PAG.update(n)
     else: raise SystemExit('bladzijdenummers komen niet tot rust')
   w=PdfWriter(clone_from=R);tikbaar(w);w.metadata=None
-  w.add_metadata({'/Title':'Ons Biedboek','/Subject':'Vijfkaart hoog met Multi','/Inhoud':merk});w.write(UIT)
+  w.add_metadata({'/Title':'Ons Biedboek','/Subject':'Vijfkaart hoog met Multi','/Inhoud':merk,'/Stand':stand,'/Tijd':f'{nu:%Y-%m-%d %H.%M}'});w.write(UIT)
   print('biedsysteem.pdf',len(R.pages),'bladzijden')
