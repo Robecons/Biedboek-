@@ -31,6 +31,12 @@ try:
   g.click('[data-a=klaar]');eis(g.locator('[data-a=oordeel]').count()==1,'terug naar Oefenen')
   # de instelling voor tussenbiedingen verandert het overzicht niet
   begin(st,{'biedboek-tussenbod':'zonder'});eis(tel()==[2,1,len(ow)-3],('tussenbod',tel()));g.click('.weinig summary');g.click('[data-k="b:tussen/leb1sa"]');eis(g.locator('[data-a=keus]').count()>1,'tussenbod oefenen')
+  # Oefenen zelf: wat goed gaat en wat niet, met een voorlopige indicatie vanaf vier antwoorden
+  S2=dict(st);S2.update({x:int(i<1) for i,x in enumerate(ow['sa/stayman']['v'][:4])});S2.update({x:1 for x in ow['sa/jacoby']['v'][:5]});S2.update({x:0 for x in ow['sa/minor']['v'][:3]})
+  begin(S2);eis(tel()==[2,1,len(ow)-3],('voorlopig telt niet als oordeel',tel()));g.click('.weinig summary');w=g.locator('.weinig .bdl').all_inner_texts();eis('1 van 4 goed' in w[0] and 'Voorlopig: vraagt aandacht' in w[0] and 'Voorlopig: gaat goed' in w[1]+w[2],('voorlopig eerst',w[:3]));eis(sum('Voorlopig' in x for x in w)==3,'drie voorlopig')
+  g.set_viewport_size({'width':320,'height':780});g.click('main [data-a=klaar]');b=[x.split('\n') for x in g.locator('.beheers dd').all_inner_texts()];b=[[y.strip() for y in x if y.strip()] for x in b]
+  eis(b==[['Two-way checkback','Azen vragen bij SA','Stayman voorlopig'],['Niemeijer','2♦ Multi voorlopig','Jacoby-transfer voorlopig']],('op Oefenen',b));eis(f'Over {len(ow)-6} andere onderwerpen' in g.inner_text('main'),'rest');eis(g.evaluate('document.documentElement.scrollWidth<=innerWidth'),'smal Oefenen');g.locator('.beheers').scroll_into_view_if_needed();g.screenshot(path='/tmp/beheers.png')
+  begin();g.click('main [data-a=klaar]');eis(not g.locator('.beheers').count() and 'Na 4 vragen' in g.inner_text('main'),'Oefenen zonder voortgang')
   # opnieuw beginnen: pas na bevestiging, en alleen de voortgang
   X={'biedboek-kaarten':'{"1SA":{"n":1,"d":1}}','biedboek-gespeeld':'{"n":3,"goed":2}','biedboek-partijen':'{"a":1}','biedboek-tussenbod':'met','biedboek-bijnaam':'Test','biedboek-keuzes':'{}'}
   begin();eis(not g.locator('[data-a=wis]').count(),'niets te wissen');begin(st,X);alles=lambda:g.evaluate('({...localStorage})');voor=alles()
