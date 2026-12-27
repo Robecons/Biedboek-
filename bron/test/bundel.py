@@ -51,7 +51,7 @@ with P() as p:
     print(b['id'],tot);g.click('[data-a=klaar]');eis(g.locator('.bdl').count()==len(B),'terug naar overzicht')
   # eerdere fouten: hooguit drie vooraan, daarna nieuwe vragen; goede vragen pas als laatste
   b=next(x for x in B if x['id']=='tussen');ids=[x for o in b['ow'] for x in o['v']];f=ids[::60];goedv=[x for x in ids if x not in f][::2]
-  g.evaluate(f"s=>localStorage.setItem('{SL}',s)",json.dumps({**{x:0 for x in f},**{x:1 for x in goedv}}));g.click(f'[data-a=vb][data-k="b:tussen"]')
+  g.evaluate(f"s=>['{SL}','biedboek-gemengd'].forEach(k=>localStorage.setItem(k,s))",json.dumps({**{x:0 for x in f},**{x:1 for x in goedv}}));g.click(f'[data-a=vb][data-k="b:tussen"]')
   hands=[]
   while g.locator('[data-a=keus]').count():
     h=''.join(re.sub(r'10','T',x.inner_text()) for x in g.locator('.hand').all());hands.append(re.sub(r'[^AHVBT2-9\n♠♥♦♣–]','',h));g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')

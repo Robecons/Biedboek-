@@ -115,9 +115,11 @@ De app vraagt bij het eerste gebruik één keer een naam (`naamscherm` in `app.j
 
 ## Overzicht: hoe goed beheers je het systeem
 
-Een eigen onderdeel in het menu bovenaan, "Beheersing" (`T[5]`, `oordeelscherm`). Het leest alleen de bestaande voortgang op het toestel (`biedboek-vragen`) en slaat zelf niets op.
+Een eigen onderdeel in het menu bovenaan, "Beheersing" (`T[5]`, `oordeelscherm`). Het leest de voortgang op het toestel (`biedboek-vragen` en `biedboek-gemengd`).
 
-- Per onderwerp uit `bundels.json` telt van elke vraag het laatste antwoord. Vanaf 10 beantwoorde vragen volgt een oordeel: vanaf 80% gaat het goed, daaronder vraagt het aandacht (`GENOEG` en `GOEDDEEL` in `app.js`). Bij 4 tot en met 9 antwoorden staat er een voorlopige indicatie (`VOORLOPIG`); die telt niet mee als oordeel. Die onderwerpen staan onder "Voorlopig beeld".
+- Per onderwerp uit `bundels.json` telt van elke vraag het laatste antwoord. Op verzoek van de gebruiker telt gericht oefenen veel minder dan door elkaar: een antwoord door elkaar telt voor 1, per thema of per biedverloop voor de helft (`HALF`), gericht voor een kwart (`GERICHT`). Vanaf 10 punten volgt een oordeel: vanaf 80% gaat het goed, daaronder vraagt het aandacht (`GENOEG` en `GOEDDEEL` in `app.js`). Daaronder staat er vanaf 4 antwoorden een voorlopige indicatie (`VOORLOPIG`); die telt niet mee als oordeel. Die onderwerpen staan onder "Voorlopig beeld".
+- Door elkaar is: de trainer en alles door elkaar. Gericht is: per conventie, één onderwerp uit het overzicht, en elke vraag waarvan dezelfde afspraak eerder in die serie langskwam (`zwaarte`). De zwaarder tellende antwoorden staan in `biedboek-gemengd` (0 of 1 door elkaar, 2 of 3 per thema of biedverloop); lichter oefenen verandert een zwaarder antwoord niet. Een vraag die alleen lichter tellend goed ging, komt bij zwaarder tellend oefenen gewoon weer aan de beurt (`vmix`).
+- Antwoorden van vóór deze weging (27 december 2026) staan alleen in `biedboek-vragen` en tellen dus als gericht.
 - De vragen die in geen bundel zitten, tellen niet mee. De instelling voor tussenbiedingen verandert het overzicht niet.
 - "Opnieuw beginnen" onder het overzicht wist na bevestiging de oefenvoortgang op het toestel (`VOORTGANG` in `app.js`). Afspraken, eigen keuzes, naam en instellingen blijven staan. Komt er een nieuwe opslag voor voortgang bij, zet die dan ook in dat lijstje.
 - `test/oordeel.py` controleert dit.
@@ -129,6 +131,7 @@ Een eigen onderdeel in het menu bovenaan, "Beheersing" (`T[5]`, `oordeelscherm`)
 - Ieder krijgt een persoonlijke link: `#ik=1.<1 of 2>.<geheim van 43 tekens>.<bijnaam 1>.<bijnaam 2>.e` (bijnamen in base64url). Geheim en bijnamen staan alleen in de link en op het toestel. Zet ze nooit in de repository.
 - Per persoon staat één document in Firestore (`paren/<code>/deel/1` en `/2`), versleuteld met AES-GCM. De code is sha256 van `biedboek-paar|<geheim>`. `firestore.rules` laat alleen die code toe.
 - Van elke vraag wint het nieuwste antwoord, ook tussen twee toestellen van dezelfde persoon. "Opnieuw beginnen" geldt voor alle toestellen van die persoon.
+- Antwoorden door elkaar gaan mee in dezelfde lijst, met een `g` voor de code van de vraag. Een toestel met een oudere versie laat ze ongemoeid.
 - De niveaus van de trainer gaan mee: per onderwerp wint de nieuwste stand (`t`), en een nieuw gekozen startniveau (`st`) wist oudere standen. Kaartjes en de telling van hele biedingen blijven per toestel.
 - Wie het eerst een link opent op een toestel, houdt de voortgang die er al stond. De ander krijgt daar een eigen plek (`-1` of `-2` achter de sleutel).
 - Bij het openen van een persoonlijke link komt de naam uit de link in `biedboek-bijnaam`, ook als er al een naam stond. Wijzigen kan daarna via Meer, maar niet in de naam van je partner. Je eigen naam komt daarna uit `biedboek-bijnaam`, die van je partner uit de link. Namen gaan niet naar Firestore.
