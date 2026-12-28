@@ -84,6 +84,10 @@ try:
     g.wait_for_timeout(5200);return n
   eis(train(a)==10,'trainerronde');eis(len(tr(a)['o'])>3,'standen');naar(a2,U);eis(len(lees(a,'biedboek-gemengd'))>5 and lees(a2,'biedboek-gemengd')==lees(a,'biedboek-gemengd'),'gemengd op tweede toestel');eis(tr(a2)==tr(a),('trainer op tweede toestel',tr(a2)));train(a2);naar(a,U);eis(tr(a)==tr(a2),'trainer terug')
   naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');a.select_option('#kiesniv','3');a.click('[data-a=tstart]');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']=={},('nieuw startniveau',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
+  # een niveau dat zichzelf aanpast en het terugzetten gaan mee naar het tweede toestel; de partner ziet hetzelfde niveau in het overzicht
+  a.evaluate("(()=>{const k='biedboek-trainer',t=JSON.parse(localStorage.getItem(k));t.w={1:'0'.repeat(20)};t.wt=Math.floor(Date.now()/1e3)+5;localStorage.setItem(k,JSON.stringify(t))})()");a.wait_for_timeout(1100);train(a);t=tr(a);eis(t['s']==2 and t['van']==3 and len(t['o'])>3,('aangepast',t));naar(a2,U);eis(tr(a2)==t,('aanpassing op tweede toestel',tr(a2)))
+  naar(k,U);over(k,'ander');k.wait_for_timeout(500);eis(k.inner_text('#niveau h3')=='Niveau: Gevorderd',('niveau van de ander',k.inner_text('#niveau h3')))
+  a2.wait_for_timeout(1100);a2.click('#tab2');a2.click('[data-a=nivterug]');a2.wait_for_timeout(2500);naar(a,U);eis(tr(a)==tr(a2) and tr(a)['s']==3 and 'van' not in tr(a) and tr(a)['o']==t['o'],('terugzetten op eerste toestel',tr(a)))
   naar(a,U);over(a);a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1500);naar(a2,U);eis(tr(a2)=={} and tr(a)=={},'trainer gewist');naar(a,U);eis(tr(a)=={},'trainer komt niet terug')
   # link plakken in de geinstalleerde app, en stoppen
   q=toestel(b);q.wait_for_selector('.tegel');q.wait_for_timeout(300);over(q);q.click('details:has(#toegangf) summary');q.fill('#tlink','kapot');q.click('#toegangf button');eis('niet compleet' in q.inner_text('#meld'),'kapotte link');q.fill('#tlink',link(2));q.click('#toegangf button');q.wait_for_timeout(1200);eis(lees(q)==K,'geplakt')
