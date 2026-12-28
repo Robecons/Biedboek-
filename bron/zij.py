@@ -10,6 +10,7 @@ ALIAS={}
 ZQ={}   # biedverloop -> (voorwaarde, [(bod, wanneer, waarom)]), met echte biedingen
 def zet(na,pre,*rs): assert na not in ZQ,na;ZQ[na]=(pre,list(rs),None)
 def pas(na,w,pre=ANY): zet(na,pre,('pas',ANY,w))
+MUID=4   # zoveel krt. steun vraagt 3♥/3♠ na onze Muiderberg; bij het trekken van de oefenvragen nog 3, zie verbeter()
 SUL=[f'(1{s})' for s in KL]+['(1SA sterk)','(2♦ zwak)','(2♥)','(2♠)']   # openingen waarna we samen verder kunnen bieden
 for z in SUL: ZQ[z]=(P[z][0],list(P[z][1]),None)
 laag=lambda x,s:f'{1 if idx(x)>idx(s) else 2}{x}'   # laagste bod in x na een opening van 1 in s
@@ -74,8 +75,8 @@ pas(na+' > 2♦ > 2♥ > 2♠','Partner heeft ♠ en jij vroeg niet verder: pass
 for M in '♥♠':
   n=f'{na} > 2{M}'
   zet(n,lambda h:max(h.l)<=6,
-   ('pas',lambda h,M=M:h.n(M)==2 and h.p<=9 or h.n(M)>=3 and h.p<=5,f'Te zwak om verder te gaan: je speelt 2{M}.'),
-   ('3'+M,lambda h,M=M:h.n(M)>=3 and 6<=h.p<=9,f'3+ krt. {M} en 6-9 pt.: verhogen.'),
+   ('pas',lambda h,M=M:2<=h.n(M)<MUID and h.p<=9 or h.n(M)>=MUID and h.p<=5,lambda h,M=M:f'Voor 3{M} heb je een 4 krt. nodig: je speelt 2{M}.' if h.n(M)==3 and h.p>=6 else f'Te zwak om verder te gaan: je speelt 2{M}.'),
+   ('3'+M,lambda h,M=M:h.n(M)>=MUID and 6<=h.p<=9,f'4+ krt. {M} en 6-9 pt.: verhogen.'),
    ('2SA',lambda h,M=M:h.n(M)<=2 and 10<=h.p<=14,'10+ pt.: vragen naar de lage kleur.'),
    ('3♣',lambda h,M=M:h.n(M)<=1 and min(h.C,h.D)>=3 and h.p<=9,f'Kort in {M} en wel steun in de lage kleuren. 3♣: partner past met ♣ of verbetert naar 3♦.'))
   zet(n+' > 3♣',ANY,('pas',lambda h:h.C>=4 and h.D<4,'♣ is je lage kleur: passen.'),('3♦',lambda h:h.D>=4 and h.C<4,'♦ is je lage kleur: verbeteren naar 3♦.'));pas(n+' > 3♣ > 3♦','Partner heeft nu zijn lage kleur laten zien: passen.')
@@ -124,6 +125,7 @@ if __name__=='__main__':
   from keuzes import stelsel
   from partij import merk
   REC={(r["na"],r["bod"]):r for r in stelsel().values()}   # met de genomen keuzes, zoals de antwoorden op Landy
+  import zij;zij.MUID=3   # partij.py haalt de regels als module op, en die staan dan in P
   random.seed(20261229);U=json.load(open('vragen.json'));U.pop('_zij',None);sl=lambda q:q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or []);had={sl(q) for l in U.values() for q in l};uit=[]
   for na,cv in VRAAG:
     seen=set();n=6 if cv=='landy' else 5 if cv=='zwak2' else 4
@@ -140,4 +142,13 @@ if __name__=='__main__':
         if cv: q['cv']=cv
         if r and (na,b) not in bank.REC: q['m']=merk(na+' > '+b)   # de afspraak komt uit een keuze: code van de tekst waar de vraag bij is gemaakt
         had.add(sl(q));uit.append(q)
+  # 3♥/3♠ na Muiderberg vraagt een 4 krt. Achteraf verbeteren, zodat alle andere vragen gelijk blijven
+  zij.MUID=4
+  for q in uit:
+    na=q['na']
+    if na not in('(1SA sterk) > 2♥','(1SA sterk) > 2♠'): continue
+    h=Hd(q['h']);b=bank.een(na,h);assert b in q['o'],q
+    if b!=q['bod']: print('verbeterd:',na,q['h'],q['bod'],'wordt',b);q['m']=merk(na+' > '+b)
+    w=next(w for x,f,w in P[na][1] if x==b and f(h));q.update(bod=b,waarom=w(h) if callable(w) else w);q.pop('anders',None);z=bank.anders(na,h,b)
+    if z and z['bod'] in q['o']: q['anders']=z
   U['_zij']=uit;json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'));print(len(uit),'vragen waarbij zij openen erbij')
