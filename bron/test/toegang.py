@@ -42,11 +42,7 @@ try:
   g=toestel(b,False);net=[];g.on('request',lambda r:net.append(r.url));g.reload();g.wait_for_selector('.tegel');t=over(g);eis(not g.locator('#paar').is_visible() and g.text_content('#paar')=='','zonder link geen namen onder de titel');eis('persoonlijke link' in t and not g.locator('[data-a=wie]').count(),'zonder link alleen de plek om te plakken');eis(all(x.startswith(U) for x in net),('zonder link geen verkeer',net[-3:]))
   # ieder een eigen toestel; bestaande voortgang gaat mee
   a=toestel(b);zet(a,A);naar(a,link(1));eis('#' not in a.url,'link uit de adresbalk');eis(tel(a)==[] and lees(a)==A,'voortgang blijft')
-<<<<<<< HEAD
-  k=toestel(b);zet(k,K);naar(k,link(2));t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('main .waar').count() and k.locator('#niveau').count()==1,('ander',t[:200]))
-=======
-  k=toestel(b);zet(k,K);naar(k,link(2));eis(k.inner_text('#paar')=='Ruit en Klaver','namen onder de titel');t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('[data-a=vb]').count(),('ander',t[:200]))
->>>>>>> origin/main
+  k=toestel(b);zet(k,K);naar(k,link(2));eis(k.inner_text('#paar')=='Ruit en Klaver','namen onder de titel');t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('main .waar').count() and k.locator('#niveau').count()==1,('ander',t[:200]))
   eis(not k.locator('[data-a=wie][data-k=samen]').count() and '9 van 10 goed door elkaar' in t,'ander, zonder samen');eis(k.evaluate("(()=>{const n=document.querySelector('.deel.twee').getBoundingClientRect(),b=[...document.querySelectorAll('.deel.twee button')].map(x=>x.getBoundingClientRect());return b.length===2&&Math.abs(b[0].width-b[1].width)<1&&n.right-b[1].right<2})()"),'balk past om twee keuzes');k.set_viewport_size({'width':1100,'height':700});k.screenshot(path='/tmp/ander_breed.png');k.set_viewport_size({'width':320,'height':780})
   eis(k.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),'smal scherm');k.screenshot(path='/tmp/ander.png')
   naar(a,U);eis('3 van 12 goed' in over(a,'ander') and 'Klaver' in a.inner_text('main'),'andersom')
