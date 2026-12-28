@@ -166,6 +166,7 @@ def los(k):
   if n>=3: return 3-len(t&set('AHV'))
   if n==2: return 2-len(t&set('AH'))
   return 0 if k in('','A') else 1
+verlies=lambda h:sum(los(k) for k in h.h)   # verliezers in de hele hand; de Wereldconventie vraagt er hoogstens 5
 # herwaarderen met steun: doubleton 1, singleton 2, renonce 3
 hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)
 def hwdt(h,w):
@@ -366,7 +367,7 @@ for X in '♦♥♠':
    ('2SA',lambda h:16<=h.p<=18 and h.bal and max(h.S,h.H)<5,'16-18 pt. en evenwichtig.')]
   L+=[('2'+x,lambda h,x=x,rest=rest:11<=h.p<=15 and h.n(x)>=5 and all(h.n(y)<4 for y in rest if y!=x) and len(set(h.k(x))&set('AHV'))>=2,f'Goede 5+ krt. {x} en 10-15 pt.') for x in rest if idx(x)>idx(X)]
   L+=[('3'+x,lambda h,x=x,rest=rest:12<=h.p<=15 and h.n(x)>=6 and all(h.n(y)<4 for y in rest if y!=x) and len(set(h.k(x))&set('AHV'))>=2,f'Goede 6+ krt. {x} en 12-15 pt.') for x in rest if idx(x)<idx(X)]
-  L+=[(b,lambda h,a=a:14<=h.p<=18 and all(h.n(x)>=5 for x in a),f'Wereldconventie: sterke 5-5 in {a[0]} en {a[1]}.') for b,a in W.items()]
+  L+=[(b,lambda h,a=a:14<=h.p<=18 and all(h.n(x)>=5 for x in a) and (not NAKIJK or verlies(h)<=5),f'Wereldconventie: sterke 5-5 in {a[0]} en {a[1]}.') for b,a in W.items()]
   pos(na,lambda h:max(h.l)<=7,*L)
   l4=lambda h,rest=rest:[x for x in rest if h.n(x)>=4]
   L=[('2'+x,lambda h,x=x,l4=l4:h.p<=7 and l4(h)==[x],f'0-7 pt. en {x} kan nog op 2-niveau.') for x in rest if idx(x)>idx(X)]
@@ -564,6 +565,15 @@ def nakijken(U):
       for b in [r[0] for r in e[1] if r[0] in ('2♠','3♣','3♦','3♥') and r[0]!='3'+M]:
         if not gelijk or b in('2♠','3♣'): U['_sit']+=[maak(na,b,zien) for _ in range(2)]
     P[na]=e
+  # de Wereldconventie vraagt hoogstens 5 verliezers. Bij het trekken telde dat niet mee: een hand met meer wordt vervangen
+  for k,l in U.items():
+    for q in l:
+      if q['na'] not in('(2♦ zwak)','(2♥)','(2♠)') or 'h' not in q or q.get('kop'): continue
+      if q['bod'][0]=='4' and verlies(Hd(q['h']))>5:
+        print('andere hand:',k,q['na'],q['h'],q['bod']);z=maak(q['na'],q['bod'],{tuple(x['h']) for y in U.values() for x in y if x['na']==q['na']});q.pop('anders',None);q.update(z)
+      elif q.get('anders',{}).get('bod','')[:1]=='4':
+        q.pop('anders');z=anders(q['na'],Hd(q['h']),q['bod'])
+        if z and z['bod'] in q['o']: q['anders']=z
   random.setstate(toeval)
 def both(f): return [x for M in '♥♠' for x in f(M)]
 PLAN={
