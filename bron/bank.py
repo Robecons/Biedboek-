@@ -13,6 +13,10 @@ class Hd:
     k=s.k(x);return 'A' in k or('H' in k and len(k)>1) or('V' in k and len(k)>2)
   def nost(s,x):   # duidelijk geen dekking (Bxxx is een twijfelgeval)
     return not s.st(x) and not(len(s.k(x))>3 and 'B' in s.k(x))
+# De afspraken van 28 december 2026 (zie ronde1.py). Pas aan na het trekken van alle oudere vragen, zodat die hun sleutel houden
+DEC28=False
+# biedingen waarvan de oude handen nog volgens de vorige afspraak zijn getrokken: ronde1.py verbetert en controleert die
+LATER={*[(f'1{m}{x}','2'+M) for m in '♣♦' for x in('',' > (dbl)') for M in '♥♠'],('1♥ > (2♦)','2♠'),('1♥ > (2♦)','3♣'),('2SA > 3♠ > 4♣','pas')}
 def deal():
   c=random.sample(DECK,13);h=[[],[],[],[]]
   for s,k in c:h[s].append(k)
@@ -81,7 +85,7 @@ pos('1SA > 2♠',sa1,('2SA',lambda h:top(h,'♣'),'3+ krt. ♣ met minstens de v
 pos('1SA > 2SA',sa1,('3♣',lambda h:top(h,'♦'),'3+ krt. ♦ met minstens de vrouw: met 3♣ toon je goede steun.'),('3♦',lambda h:not top(h,'♦'),'Te weinig ♦, of geen vrouw of hoger in ♦: gewoon 3♦.'))
 for o,f in(('1SA',sa1),('2SA',sa2)):
   pos(o+' > 3♣',f,('3♥',lambda h:h.H==5,'5 krt. ♥: die toon je meteen.'),('3♠',lambda h:h.S==5,'5 krt. ♠: die toon je meteen.'),('3♦',lambda h:M4(h),'Geen 5 krt. hoog, wel minstens één 4 krt. hoog.'),('3SA',no4,'Geen 4 of 5 krt. hoog.'))
-  pos(o+' > 3♣ > 3♦',(lambda h:R1(h) and h.p>=10 and M4(h) and max(h.l)<6) if o=='1SA' else (lambda h:5<=h.p<=9 and max(h.S,h.H)<5 and max(h.l)<6),
+  pos(o+' > 3♣ > 3♦',(lambda h:R1(h) and h.p>=10 and M4(h) and max(h.l)<6) if o=='1SA' else (lambda h:5<=h.p<=9 and max(h.S,h.H)<5 and max(h.l)<(7 if DEC28 and h.p<=7 else 6)),
    ('3♥',lambda h:h.S==4 and h.H<4,'Je hebt 4 krt. ♠. Je biedt de kleur die je níet hebt, dus 3♥.'),('3♠',lambda h:h.H==4 and h.S<4,'Je hebt 4 krt. ♥. Je biedt de kleur die je níet hebt, dus 3♠.'),
    ('4♦',lambda h:h.S==h.H==4,'Allebei de hoge kleuren: partner mag kiezen.'),('3SA',no4,'Geen vierkaart hoog: 3SA.'))
 W2=lambda h:h.p<=9 and sum(x>=5 for x in h.l)<=1
@@ -91,18 +95,18 @@ def slemtransfers():
   e=P['2SA'];P['2SA']=(e[0],e[1]+tuple((b,lambda h,s=s:h.n(s)==6 and h.p>=8 and all(h.n(x)<4 for x in '♠♥' if x!=s),f'6 krt. {s} en 8+ pt.: sleminteresse. Met {b} laat je openaar {s} zien.') for b,s in(('4♣','♦'),('4♦','♥'),('4♥','♠'))))
 pos('2SA',W2,
  ('pas',lambda h:h.p<=4 and max(h.S,h.H)<5 and max(h.D,h.C)<6,'0-4 pt. zonder lange kleur: passen.'),
- ('3♣',lambda h:h.p>=5 and max(h.S,h.H)<5 and max(h.D,h.C)<6,'5-9 pt. zonder 5 krt. hoog: via 3♣. Direct 3SA zou 5 krt. ♠ en 4 krt. ♥ tonen.'),
+ ('3♣',lambda h:h.p>=5 and max(h.S,h.H)<5 and max(h.D,h.C)<(7 if DEC28 and h.p<=7 else 6),'5-9 pt. zonder 5 krt. hoog: via 3♣. Direct 3SA zou 5 krt. ♠ en 4 krt. ♥ tonen.'),
  ('3♦',lambda h:h.H>=5 and h.S<4 and not slem6(h),'5+ krt. ♥: Jacoby op 3-niveau, met elke kracht.'),('3♥',lambda h:h.S>=5 and h.H<4 and not slem6(h),'5+ krt. ♠: Jacoby op 3-niveau, met elke kracht.'),
- ('3♠',lambda h:h.p<=4 and max(h.D,h.C)>=6 and no4(h),'Zwak met een lange lage kleur: partner biedt 4♣, jij past of corrigeert naar 4♦.'),
+ ('3♠',lambda h:h.p<=4 and max(h.D,h.C)>=6 and no4(h),'0-4 pt. met een 6 krt. ♣ of ♦: partner biedt 4♣, jij past of corrigeert naar 4♦.'),
  ('3SA',lambda h:h.S==5 and h.H==4 and h.p>=5,'Precies 5 krt. ♠ en 4 krt. ♥ met 5-9 pt.'))
 pos('2SA > 3♠ > 4♣',lambda h:h.p<=4 and max(h.D,h.C)>=6 and no4(h),('pas',lambda h:h.C>=6,'♣ is je lange kleur: passen.'),('4♦',lambda h:h.D>=6,'♦ is je lange kleur: corrigeren.'))
 pos('2SA > 3♦',sa2,('4♥',lambda h:h.H==4 and h.p==22,'4 krt. ♥ en 22 pt.: sprong.'),('3♥',lambda h:not(h.H==4 and h.p==22),'Gewoon de transfer aannemen.'))
 # ---------- 1 laag
 def r1m(m):
   o='♦' if m=='♣' else '♣'
-  L=[('1♥',lambda h:4<=h.H<=5 and h.S<4 and h.p>=6 and not(h.p>=12 and h.n(o)>=5),lambda h:'4+ krt. ♥ en 6+ pt.'+(' Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).' if m=='♣' and h.D>h.H else ' Een hoge kleur gaat voor steun in '+m+' of SA.')),
-     ('1♠',lambda h:4<=h.S<=5 and h.H<4 and h.p>=6 and not(h.p>=12 and h.n(o)>=5),lambda h:'4+ krt. ♠ en 6+ pt.'+(' Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).' if m=='♣' and h.D>h.S else ' Een hoge kleur gaat voor steun in '+m+' of SA.')),
-     ('2♥',lambda h:h.H>=6 and h.S<4 and 6<=h.p<=11,'6 krt. ♥ en 6-11 pt.: sprong.'),('2♠',lambda h:h.S>=6 and h.H<4 and 6<=h.p<=11,'6 krt. ♠ en 6-11 pt.: sprong.')]
+  L=[('1♥',lambda h:(4<=h.H<=5 or DEC28 and h.H>=6 and h.p>=11) and h.S<4 and h.p>=6 and not(h.p>=12 and h.n(o)>=5),lambda h:'4+ krt. ♥ en 6+ pt.'+(' De sprong naar 2♥ is hooguit 10 pt.' if h.H>=6 else ' Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).' if m=='♣' and h.D>h.H else ' Een hoge kleur gaat voor steun in '+m+' of SA.')),
+     ('1♠',lambda h:(4<=h.S<=5 or DEC28 and h.S>=6 and h.p>=11) and h.H<4 and h.p>=6 and not(h.p>=12 and h.n(o)>=5),lambda h:'4+ krt. ♠ en 6+ pt.'+(' De sprong naar 2♠ is hooguit 10 pt.' if h.S>=6 else ' Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).' if m=='♣' and h.D>h.S else ' Een hoge kleur gaat voor steun in '+m+' of SA.')),
+     ('2♥',lambda h:h.H>=6 and h.S<4 and 6<=h.p<=(10 if DEC28 else 11),'6 krt. ♥ en 6-10 pt.: sprong.'),('2♠',lambda h:h.S>=6 and h.H<4 and 6<=h.p<=(10 if DEC28 else 11),'6 krt. ♠ en 6-10 pt.: sprong.')]
   if m=='♣': L+=[
      ('1♦',lambda h:no4(h) and 6<=h.p<=10 and 4<=h.D<=5 and h.C<4,'Geen vierkaart hoog en minder dan 12 pt.: 1♦.'),
      ('1♦',lambda h:h.p>=12 and h.D>=5 and max(h.S,h.H)==4 and min(h.S,h.H)<4,'12+ pt., 5+ krt. ♦ en een vierkaart hoog: mancheforcing beginnen met 1♦.'),
@@ -125,7 +129,7 @@ def r1m(m):
   return L
 pos('1♣',lambda h:h.p<=18 and max(h.l)<=7,*r1m('♣'));pos('1♦',lambda h:h.p<=18 and max(h.l)<=7,*r1m('♦'))
 o1k=lambda h:h.p>=12 and max(h.S,h.H)<=4 and h.C>=4 and h.C>h.D and not sa1(h)
-o1r=lambda h:h.p>=12 and max(h.S,h.H)<=4 and h.D>=4 and h.D>h.C and not sa1(h)
+o1r=lambda h:h.p>=12 and max(h.S,h.H)<=4 and h.D>=4 and (h.D>h.C or DEC28 and h.D==h.C) and not sa1(h)
 sg=lambda h,s:h.n(s)<=1 and 14<=h.p<=15
 def ss(x,no): return lambda h:h.st(x) and all(h.nost(y) for y in no) and min(h.l)>=2 and h.p<=15
 pos('1♣ > 2♣',lambda h:o1k(h) and h.p<=15,
@@ -140,12 +144,12 @@ pos('1♦ > 2♦',lambda h:o1r(h) and h.p<=15,
 # ---------- 1 hoog
 def relay(M,m):
   o=O[M];x='♦' if m=='♣' else '♣'
-  return lambda h:h.n(m)>=4 and h.n(x)<4 and ((h.n(o)==4 and h.n(M)<3 and 11<=h.p<=17) or (h.n(M)==3 and 11<=h.p<=12 and h.n(o)<4) or (h.n(M)>=3 and 16<=h.p<=19 and h.n(o)<4) or (h.n(m)>=6 and 12<=h.p<=17 and h.n(M)<3 and h.n(o)<4))
+  return lambda h:h.n(m)>=4 and h.n(x)<4 and ((h.n(o)==4 and h.n(M)<3 and (10 if DEC28 else 11)<=h.p<=17) or (h.n(M)==3 and 11<=h.p<=12 and h.n(o)<4) or (h.n(M)>=3 and 16<=h.p<=19 and h.n(o)<4) or (h.n(m)>=6 and 12<=h.p<=17 and h.n(M)<3 and h.n(o)<4))
 def rwhy(M,m):
   o=O[M]
   def w(h):
     if h.n(M)>=3: return f'Fit in {M} met {"11-12 pt.: eerst 2"+m+", later 3"+M if h.p<=12 else "16-19 pt.: eerst 2"+m+", later 4"+M}.'
-    if h.n(o)==4: return f'4 krt. {m} en 4 krt. {o} met 11+ pt.: relay, op zoek naar een fit in {o}.'
+    if h.n(o)==4: return f'4 krt. {m} en 4 krt. {o} met 10+ pt.: relay, op zoek naar een fit in {o}.'
     return f'6+ krt. {m} en 12+ pt.: eerst 2{m}, later herhaal je de kleur.'
   return w
 for M in '♥♠':
@@ -159,7 +163,7 @@ for M in '♥♠':
    ('3SA',lambda h,M=M,o=o:h.n(M)<3 and h.n(o)<4 and 13<=h.p<=15 and h.bal,'Geen fit, evenwichtig en 13-15 pt.'),
    *[('3'+m,lambda h,M=M,o=o,m=m:h.n(M)<3 and h.n(o)<4 and h.n(m)>=6 and 8<=h.p<=11,f'6 krt. {m} en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig.') for m in '♣♦']]
   if M=='♥': L+=[('1♠',lambda h:h.H<3 and h.S>=4 and 6<=h.p<=9,'4+ krt. ♠ en geen fit in ♥.'),('2♠',lambda h:h.H<3 and h.S>=5 and (10 if NAKIJK else 11)<=h.p<=15 and max(h.D,h.C)<5,'5+ krt. ♠, 10+ pt. en geen fit: sprong naar 2♠.'),('1SA',lambda h:h.H<3 and h.S<4 and max(h.D,h.C)<6 and 6<=h.p<=10,'6-10 pt., geen fit en geen 4 krt. ♠.')]
-  else: L+=[('2♥',lambda h:h.S<3 and h.H>=5 and 10<=h.p<=15 and max(h.D,h.C)<5,'5 krt. ♥, 10+ pt. en geen fit in ♠.'),('1SA',lambda h:h.S<3 and h.H<=5 and max(h.D,h.C)<6 and 6<=h.p<=10,'6-10 pt. en geen fit in ♠.')]
+  else: L+=[('2♥',lambda h:h.S<3 and h.H>=5 and 10<=h.p<=15 and max(h.D,h.C)<5,'5 krt. ♥, 10+ pt. en geen fit in ♠.'),('1SA',lambda h:h.S<3 and h.H<=5 and max(h.D,h.C)<6 and 6<=h.p<=10 and not(DEC28 and h.p==10 and h.H==4),'6-10 pt. en geen fit in ♠.')]
   pos('1'+M,lambda h:max(h.l)<=7,*L)
 def los(k):
   n=min(3,len(k));t=set(k[:3]) if len(k)>=3 else set(k)
@@ -209,7 +213,7 @@ for m in '♣♦':
   for M in '♥♠':
     b=f'1{m} > 1{M} > 1SA';n=lambda h,M=M:h.n(M);o=O[M]
     rp=lambda h,M=M,o=o:h.n(M)>=5 and h.n(o)<4 and max(h.D,h.C)<=5 and max(h.l)<=6
-    pos(b,lambda h,rp=rp:rp(h),(f'2{M}',lambda h:6<=h.p<=10,f'5+ krt. {M} en 6-10 pt.: gewoon 2{M}, om te spelen.'),('2♣',lambda h:11<=h.p<=12,f'5+ krt. {M} en 11-12 pt.: inviterend, dus via 2♣.'),('2♦',lambda h:13<=h.p<=17,f'5+ krt. {M} en 13+ pt.: mancheforcing, dus 2♦.'))
+    pos(b,lambda h,rp=rp:rp(h),(f'2{M}',lambda h,M=M:6<=h.p<=10 and not(DEC28 and h.n(M)>=6),f'5 krt. {M} en 6-10 pt.: gewoon 2{M}, om te spelen.'),('2♣',lambda h:11<=h.p<=12,f'5+ krt. {M} en 11-12 pt.: inviterend, dus via 2♣.'),('2♦',lambda h:13<=h.p<=17,f'5+ krt. {M} en 13+ pt.: mancheforcing, dus 2♦.'))
     five=lambda h,m:h.n(m)>=5
     pos(b+' > 2♣ > 2♦',lambda h,rp=rp:rp(h) and 11<=h.p<=12,(f'2{M}',lambda h,M=M:h.n(M)>=6 and h.p>=11,f'6+ krt. {M} en 11-12 pt.'),('2SA',lambda h,M=M:h.n(M)==5 and h.p>=11 and max(h.D,h.C)<5,f'Precies 5 krt. {M} en 11-12 pt.'),
      ('3♣',lambda h,M=M:h.n(M)==5 and h.C>=5,f'5-5 in {M} en ♣ met 11-12 pt.: inviterend.'),('3♦',lambda h,M=M:h.n(M)==5 and h.D>=5,f'5-5 in {M} en ♦ met 11-12 pt.: inviterend.'))
@@ -237,7 +241,7 @@ def opening(h,kw):
   if p>=20: return None
   if p>=12 or(p>=10 and h.r20):
     if max(S,H)>=5: return None if S==H else('1♠' if S>H else '1♥')
-    if D>C and D>=4: return '1♦'
+    if D>=4 and (D>C or DEC28 and D==C): return '1♦'
     if C>D: return '1♣'
     return None
   if max(S,H)>=5 and min(S,H)<4 and max(D,C)<5:
@@ -730,7 +734,7 @@ if __name__=='__main__':
         r=REC.get((q['na'],q['bod']))
         if q['na'] and not r and q['bod']!='pas' and '(dbl)' not in q['na'] : print('GEEN AFSPRAAK',k,q['na'],q['bod']);fout+=1
         if r and not q.get('kop') and k!='major' and q['na'] not in('1♥ > 2♥','1♠ > 2♠','2♦ > 2♠'):
-          m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'])
+          m=(q['na'],q['bod']) not in LATER and re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'])
           if m and not int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])): print('BUITEN',k,q['na'],q['bod'],p,r['pt'],q['h']);fout+=1
           if r.get('vraag') or r.get('voorstel'): print('OPEN',k,q['na'],q['bod']);fout+=1
   json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'))

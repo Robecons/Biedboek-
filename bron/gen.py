@@ -172,7 +172,7 @@ pas | 11-12 | Punten na herwaardering. In competitie: partner past met 6-8 pt. e
   for m in '♣♦':
     six='\\n• 6 krt. ♠, 12+ pt.: later 2♠' if M=='♥' else ''
     D(f'''@1{M} > 2{m}
-= Mogelijke handen van partner:\\n• 4 krt. {m} en 4 krt. {o}, 11+ pt.\\n• 3 krt. {M}, 11-12 pt.: later 3{M}{six}\\n• 3+ krt. {M}, 16-19 pt.: later 4{M}\\n• hooguit 2 krt. {M}, 16-19 pt.: later 3SA\\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\\n• 6+ krt. {m}, 12+ pt.: later kleurherhaling\\nDe ontbrekende kleur bieden is hier al vierde kleur. | De herbiedingen van openaar staan als "common sense". Willen jullie die vastleggen?''')
+= Mogelijke handen van partner:\\n• 4 krt. {m} en 4 krt. {o}, 10+ pt.\\n• 3 krt. {M}, 11-12 pt.: later 3{M}{six}\\n• 3+ krt. {M}, 16-19 pt.: later 4{M}\\n• hooguit 2 krt. {M}, 16-19 pt.: later 3SA\\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\\n• 6+ krt. {m}, 12+ pt.: later kleurherhaling\\nDe ontbrekende kleur bieden is hier al vierde kleur. | De herbiedingen van openaar staan als "common sense". Willen jullie die vastleggen?''')
 D('''
 # Verder bieden na een opening van een in een kleur
 @1♥ > 1♠
@@ -400,7 +400,7 @@ for o in ('1♣','1♦','1♥','1♠'):
   comp(o,'1SA','pas | 0-10 | \ndbl | 11-12 | Straf.\n'+x)
 q='Het overzicht zegt 2SA = 11-12 met dekking, het Lebensohl-hoofdstuk maakt 2SA na een volgbod op 2-niveau conventioneel. Geldt Lebensohl ook hier?'
 comp('1♥','2♣',f'= Met fit gelden de gewone antwoorden.\npas | 0-10 | \ndbl | 6+ | 4+ krt. ♠.\n2♦ | 8-11 | 5 krt. ♦.\n2♠ | 8-11 | 5 krt. ♠.\n2SA | 11-12 | Met dekking. | {q}\n3SA | 13-15 | Met dekking.')
-comp('1♥','2♦',f'= Met fit gelden de gewone antwoorden.\npas | 0-10 | \ndbl | 6+ | 4 krt. ♠.\n2♠ | 10+ | 5 krt. ♠.\n2SA | 11-12 | Met dekking. | {q}\n3♣ | 10+ | 5 krt. ♣.\n3SA | 13-15 | Met dekking.')
+comp('1♥','2♦',f'= Met fit gelden de gewone antwoorden.\npas | 0-10 | \ndbl | 6+ | 4 krt. ♠.\n2♠ | 8-11 | 5 krt. ♠.\n2SA | 11-12 | Met dekking. | {q}\n3♣ | 8-11 | 5 krt. ♣.\n3SA | 13-15 | Met dekking.')
 comp('1♠','2♣',f'= Met fit gelden de gewone antwoorden.\npas | 0-10 | \ndbl | 6+ | 4+ krt. ♥.\n2♦ | 8-11 | 5 krt. ♦.\n2♥ | 8-11 | 5 krt. ♥.\n2SA | 11-12 | Met dekking. | {q}\n3SA | 13-15 | Met dekking.')
 comp('1♠','2♦',f'= Met fit gelden de gewone antwoorden.\npas | 0-10 | \ndbl | 6+ | 4 krt. ♥.\n2♥ | 8-11 | 5 krt. ♥.\n2SA | 11-12 | Met dekking. | {q}\n3♣ | 8-11 | 5/6 krt. ♣.\n3SA | 13-15 | Met dekking.')
 comp('1♠','2♥',f'= Met fit gelden de gewone antwoorden. Bij een fit op 3-niveau is 3♠ 8-11 pt.\npas | 0-10 | \ndbl | 6+ | 4 krt. ♣ en 4 krt. ♦.\n2SA | 11-12 | Met dekking. | {q}\n3♣ | 8-11 | 5 krt. ♣.\n3♦ | 8-11 | 5 krt. ♦.\n3♠ | 8-11 | Fit in ♠.\n3SA | 13-15 | Met dekking.')

@@ -323,7 +323,7 @@
   "groep": "Na onze SA-opening",
   "naam": "Na onze 2SA-opening",
   "kort": "Weinig ruimte, dus elk bod telt.",
-  "uitleg": "Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.\n\nMet een 6-kaart en sleminteresse (vanaf 8 pt.) gebruik je een transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ begin je met 3♠. Openaar biedt verplicht 4♣ en daarna betekent 4♥: 6-kaart ♣ met sleminteresse. Dat zegt niets over ♥. Openaar biedt 5♣ met een minimum; met een maximum vraagt hij azen met 4SA of biedt hij 6♣. Die 4♥ kan vanaf 8 pt.; met minder pas je op 4♣. Wil je zelf al naar slem, dan bied je na 4♣ 4SA: RKC 0314 met ♣ als troef.\n\nMet een 6-kaart ♥ of ♠ en 8+ pt. bied je dus altijd 4♦ of 4♥, en niet 3♦ of 3♥.",
+  "uitleg": "Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.\n\nMet een 6-kaart en sleminteresse (vanaf 8 pt.) gebruik je een transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ begin je met 3♠. Dat bod heeft twee betekenissen: 0-4 pt. met een 6-kaart ♣ of ♦, of 8+ pt. met een 6-kaart ♣. Openaar biedt verplicht 4♣ en daarna betekent 4♥: 6-kaart ♣ met sleminteresse. Dat zegt niets over ♥. Openaar biedt 5♣ met een minimum; met een maximum vraagt hij azen met 4SA of biedt hij 6♣. Die 4♥ kan vanaf 8 pt. Met 0-4 pt. pas je op 4♣, of je biedt 4♦ als dat je kleur is. Met 5-7 pt. en een 6-kaart ♣ of ♦ bied je geen 3♠, maar ga je via 3♣ naar 3SA. Wil je zelf al naar slem, dan bied je na 4♣ 4SA: RKC 0314 met ♣ als troef.\n\nMet een 6-kaart ♥ of ♠ en 8+ pt. bied je dus altijd 4♦ of 4♥, en niet 3♦ of 3♥.",
   "stap": [
    {
     "na": "2SA"
@@ -610,7 +610,7 @@
   "groep": "Na onze opening van 1 in een kleur",
   "naam": "2♣/2♦-relay na 1♥/1♠",
   "kort": "Eén bod voor verschillende sterkere handen.",
-  "uitleg": "Vanaf 10-11 pt. begin je met 2♣ of 2♦. In de basis vraagt dat naar de andere hoge kleur. Met je volgende bod maak je duidelijk welke hand je hebt.",
+  "uitleg": "Vanaf 10 pt. begin je met 2♣ of 2♦. In de basis vraagt dat naar de andere hoge kleur. Met je volgende bod maak je duidelijk welke hand je hebt.",
   "stap": [
    {
     "na": "1♥",
