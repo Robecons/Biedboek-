@@ -48,7 +48,7 @@ with P() as p:
         k=[x for x in ks if x];eis(len(set(k))==len(k),(b['id'],'dubbel'))
       eis({x for x in ks if x}<=ids,(b['id'],'vreemde vraag'))
       if b['id']!='sa':
-        c=collections.Counter(o[0] for o in ows);n=[c[o['naam']] for o in b['ow']];eis(max(n)-min(n)<=1,(b['id'],'spreiding',n));eis(all(x!=y for x,y in zip(ows,ows[1:])),(b['id'],'twee keer achter elkaar hetzelfde onderwerp'))
+        c=collections.Counter(o[0] for o in ows);n=[c[o['naam']] for o in b['ow']];n=[c[o['naam']] for o in b['ow'] if o['id'] not in('rkc','azen')];eis(max(n)-min(n)<=1 and all(c[o['naam']]<=1 for o in b['ow'] if o['id'] in('rkc','azen')),(b['id'],'spreiding',c));eis(all(x!=y for x,y in zip(ows,ows[1:])),(b['id'],'twee keer achter elkaar hetzelfde onderwerp'))
       else: eis({y for o in ows for y in o}=={o['naam'] for o in b['ow']},'sa: elk onderwerp komt voor');n=dict(collections.Counter(y for o in ows for y in o))
       tot.append(n)
     print(b['id'],tot);g.click('[data-a=klaar]');eis(g.locator('.bdl').count()==len(B),'terug naar overzicht')
@@ -59,7 +59,7 @@ with P() as p:
   while g.locator('[data-a=keus]').count():
     h=''.join(re.sub(r'10','T',x.inner_text()) for x in g.locator('.hand').all());hands.append(re.sub(r'[^AHVBT2-9\n♠♥♦♣–]','',h));g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')
   hk={'\n'.join(s+(x or '–') for s,x in zip('♠♥♦♣',Q[i]['h'])):i for i in ids};k=[hk.get(h) for h in hands]
-  eis(None not in k,('hand niet herkend',hands[:1]));eis(sum(x in f for x in k)==3,('drie fouten',sum(x in f for x in k)));eis(not any(x in goedv for x in k),'geen al goede vragen zolang er nieuwe zijn');eis(len(set(k))==10,'dubbel');print('fouten eerst:',sum(x in f for x in k),'van',len(f))
+  eis(None not in k,('hand niet herkend',hands[:1]));eis(sum(x in f for x in k)==4,('vier fouten',sum(x in f for x in k)));eis(not any(x in goedv for x in k),'geen al goede vragen zolang er nieuwe zijn');eis(len(set(k))==10,'dubbel');print('fouten eerst:',sum(x in f for x in k),'van',len(f))
   g.click('[data-a=klaar]')
   # dezelfde voortgang bij conventie en bundel; oude voortgang blijft
   x=vid(V['stayman'][0]);g.evaluate(f"s=>localStorage.setItem('{SL}',s)",json.dumps({x:1}))

@@ -213,7 +213,7 @@ const HALF=.5,zwaarte=S=>{const f=v=>(v.na||v.kop)+'|'+v.bod,v=S.l[S.i];if(S.l.s
  return S.k===''||S.k==='t:'?1:S.k.startsWith('s:')||S.k.startsWith('b:')&&!S.k.includes('/')?HALF:0};
 // Uitkomen en signaleren staan bij Afspraken, maar worden niet geoefend (keuze van 27 december 2026). De vragen blijven in vragen.json voor oude deellinks.
 const NIETOEF=new Set(['uitkomst']);
-const poel=id=>{if(NIETOEF.has(id))return[];const b=[...(VR?.[id]||[]),...[...(VR?._tb||[]),...(VR?._bes||[]),...(VR?._zij||[])].filter(v=>v.cv===id)].filter(v=>v.kop||!vfout(v)).map(v=>({...v,c:id}));return[...b,...vast(vbs(C.find(c=>c.id===id)).filter(v=>v.eigen||!VR))].filter(tbpast)};
+const poel=id=>{if(NIETOEF.has(id))return[];const b=[...(VR?.[id]||[]),...[...(VR?._tb||[]),...(VR?._bes||[]),...(VR?._zij||[]),...(VR?._slem||[])].filter(v=>v.cv===id)].filter(v=>v.kop||!vfout(v)).map(v=>({...v,c:id}));return[...b,...vast(vbs(C.find(c=>c.id===id)).filter(v=>v.eigen||!VR))].filter(tbpast)};
 const stand50=id=>{const o=vlees(),p=poel(id);return{n:p.length,goed:p.filter(v=>o[vkey(v)]===1).length,fout:p.filter(v=>o[vkey(v)]===0).length}};
 const tegel=c=>`<button class="tegel" data-a="conv" data-k="${c.id}"><b>${kl(c.naam)}</b><span>${kl(c.kort)}</span></button>`;
 // De Claude-versie linkt voor de systeemkaart naar #kaart in de web-app, want alleen die kan de kaart met namen geven.
@@ -236,19 +236,30 @@ function vbform(c){const o=c.stap.flatMap(s=>stapr(s).map(r=>sl(r)));const w=vf.
 // Alles door elkaar met tussenbod, of met hun opening: om en om uit elke biedsituatie, anders overheersen de grootste onderwerpen
 const salles=()=>{const g=new Map(),had=new Set();for(const[c,l]of Object.entries(VR||{}))for(const v of l)if(tbpast(v)&&!had.has(vkey(v))&&(v.kop||!vfout(v)&&!hoort(v)?.vs?.pt&&!hoort(v)?.voorstel)){had.add(vkey(v));const k=v.na||v.kop;(g.get(k)||g.set(k,[]).get(k)).push({...v,c:c[0]==='_'?v.cv||'':c})}return[...g.values()].flatMap(l=>schud(l).slice(0,3))};
 // Vergelijkbaar: hetzelfde biedverloop, waarbij ♣ en ♦ en ook ♥ en ♠ als gelijk tellen. soort neemt het antwoord mee.
-const vouw=t=>t.replace(/[♣♦]/g,'L').replace(/[♥♠]/g,'M'),verloop=v=>vouw(v.na||v.kop||'open'),soort=v=>verloop(v)+'|'+vouw(v.bod);
+const vouw=t=>t.replace(/[♣♦]/g,'L').replace(/[♥♠]/g,'M'),verloop=v=>vouw(v.na||v.vl||v.kop||'open'),soort=v=>verloop(v)+'|'+vouw(v.bod);
 // Alles door elkaar: elk soort biedverloop één keer, en wat al goed ging pas als de rest op is
 const gemengd=l=>{const o=vmix(),had=new Set(),a=[],b=[],c=[];for(const v of l){const k=verloop(v);if(o[vkey(v)]===1)c.push(v);else if(had.has(k))b.push(v);else{had.add(k);a.push(v)}}return[...a,...b,...c]};
 // Wie een conventie oefent, moet hem vooral echt gebruiken. NIET: de eerste keuzes waarbij je de conventie juist niet gebruikt; passen telt daar ook als niet gebruiken.
 const NIET={stayman:/^1SA > (?!2♣|\()/,jacoby:/^1SA > (?!2[♦♥]|\()|^2SA > (?!3[♦♥])/,minor:/^1SA > (?!2♠|2SA|\()/,niemeijer:/^[12]SA > (?!3♣|\()/,relay:/^1[♥♠] > (?!2[♣♦]|\()/,twoway:/ > 1SA > (?!2[♣♦])/,tweeklaver:/^(?!2♣)/,multi:/^(?!2♦)/,strict:/^(?!2[♥♠])/,raptor:/^\(1.\) > (?!1SA)/,infodbl:/^\(1.\) > (?!dbl)/,tweekleuren:/^\(1(.)\) > (?!2\1|2SA)/};
 const gebruikt=(c,k)=>!/(^|> )pas$/.test(k)&&!NIET[c]?.test(k);
 // Een ronde van n over één conventie: vier op de vijf gebruiken hem echt, de lastigste eerst. De rest is er om te herkennen wanneer je hem niet gebruikt. Binnen elk deel eerst fouten, dan nieuwe vragen, dan wat al goed ging.
-const conventieronde=(id,p,o,n)=>{const zwaar=v=>Math.max(1,...Object.values(tvan().v.get(vkey(v))||{})),st=v=>[0,2,1][o[vkey(v)]===undefined?2:o[vkey(v)]],orde=l=>[...l].sort((a,b)=>st(a)-st(b)||zwaar(b)-zwaar(a)),
- wel=v=>v.kop||gebruikt(id,plus(v.na,v.bod)),W=orde(p.filter(wel)),N=orde(p.filter(v=>!wel(v))),nog=v=>st(v)<2,m=N.filter(nog).slice(0,Math.floor(n/5)),l=W.filter(nog).slice(0,n-m.length);
+const conventieronde=(id,p,o,n)=>{const zwaar=v=>Math.max(1,...Object.values(tvan().v.get(vkey(v))||{})),st=v=>[0,2,1][o[vkey(v)]===undefined?2:o[vkey(v)]],R=fouten(),rf=v=>st(v)?0:R.indexOf(vkey(v))+1||99,orde=l=>[...l].sort((a,b)=>st(a)-st(b)||rf(a)-rf(b)||zwaar(b)-zwaar(a)),
+ wel=v=>!simpel(v)&&(v.kop||gebruikt(id,plus(v.na,v.bod))),W=orde(p.filter(wel)),N=orde(p.filter(v=>!wel(v))),nog=v=>st(v)<2,m=N.filter(nog).slice(0,Math.floor(n/5)),l=W.filter(nog).slice(0,n-m.length);
  return[...new Set([...l,...m,...W,...N])].slice(0,n)};
+// Wat je fout had, komt nooit in dezelfde ronde terug, maar in de volgende ronde of die daarna. De lijst (nieuwste achteraan) onthoudt welke vragen dat zijn; goed beantwoord gaat een vraag eraf.
+const lijst_=(k,n)=>{try{const l=JSON.parse(localStorage.getItem(ls(k)));return Array.isArray(l)?l.slice(-n):[]}catch{return[]}},lijstzet=(k,l)=>{try{localStorage.setItem(ls(k),JSON.stringify(l))}catch{}};
+const fouten=()=>lijst_('biedboek-fout',60).reverse(),foutbij=(v,goed)=>{const k=vkey(v),l=lijst_('biedboek-fout',60).filter(x=>x!==k);if(!goed)l.push(k);lijstzet('biedboek-fout',l)};
+const foutmax=n=>Math.max(1,Math.round(n*.4));
+// Slem (wens van de gebruiker, 28 december 2026): gewone antwoorden op een azenvraag komen weinig, de vervolgvragen, DOPI/ROPI en 4SA na 1SA juist vaak
+const simpel=v=>/^4SA \((troef|in SA)\)$/.test(v.na||''),slemplus=v=>!!v.vl,WEINIG=new Set(['slem/rkc','slem/azen']),VAAK=new Set(['slem/vrouw','slem/heren','slem/dopi','sa/kwant']);
+// Door elkaar: bij elke tien vragen een van die slemvragen, en een gewone azenvraag maar in een op de vier rondes
+// Door elkaar begint met wat onlangs fout ging, hooguit foutmax vragen. Geen vraag staat er dubbel in.
+const mixronde=(p,n)=>{const alle=new Map([...C.flatMap(c=>poel(c.id)),...p].map(v=>[vkey(v),v])),f=fouten().filter(k=>alle.has(k)).slice(0,foutmax(n)).map(k=>alle.get(k));return[...new Map([...f,...slemmix(p,n)].map(v=>[vkey(v),v])).values()]};
+const slemmix=(p,n)=>{const o=vmix(),q=schud(poel('rkc').concat(poel('azen')).filter(slemplus)),l=[...q.filter(v=>o[vkey(v)]!==1),...q],soorten=new Set(),x=[];for(const v of l)if(x.length<Math.max(1,Math.round(n/10))&&!soorten.has(v.vl)){soorten.add(v.vl);x.push(v)}
+ return[...x,...Math.random()<.25?p.filter(simpel).slice(0,1):[],...p.filter(v=>!simpel(v))]};
 // n: aantal vragen, 99 = alle, -1 = alleen mijn fouten
-function startvb(id,n=aantal){if(id==='t:')return starttrain(n);if(id.startsWith('b:'))return startbundel(id.slice(2),n);const o=id.startsWith('s:')?vmix(3):vlees(),p=id?spreid(id.startsWith('s:')?situatievragen(id.slice(2)):poel(id)):gemengd(schud(tkeus==='met'||tkeus==='zij'?salles():C.flatMap(c=>{const o=vmix(),l=schud(poel(c.id));return[...l.filter(v=>o[vkey(v)]!==1),...l.filter(v=>o[vkey(v)]===1)].slice(0,5)}))),z=f=>p.filter(f);
- let l=n<0?z(v=>o[vkey(v)]===0):id&&n<99&&!id.startsWith('s:')&&BU?conventieronde(id,p,o,n):id?[...z(v=>o[vkey(v)]===0).slice(0,3),...z(v=>o[vkey(v)]===undefined),...z(v=>o[vkey(v)]===0).slice(3),...z(v=>o[vkey(v)]===1)]:p;l=schud(n<0||n===99?l:l.slice(0,n));if(!l.length)return meld('Hier zijn nu geen vragen voor.');
+function startvb(id,n=aantal){if(id==='t:')return starttrain(n);if(id.startsWith('b:'))return startbundel(id.slice(2),n);const o=id.startsWith('s:')?vmix(3):vlees(),p=id?spreid(id.startsWith('s:')?situatievragen(id.slice(2)):poel(id)):gemengd(schud(tkeus==='met'||tkeus==='zij'?salles():C.flatMap(c=>{const o=vmix(),l=schud(poel(c.id));return[...l.filter(v=>o[vkey(v)]!==1),...l.filter(v=>o[vkey(v)]===1)].slice(0,5)}))),z=f=>p.filter(f),R=fouten(),fz=l=>[...l].sort((a,b)=>(R.indexOf(vkey(a))+1||99)-(R.indexOf(vkey(b))+1||99));
+ let l=n<0?z(v=>o[vkey(v)]===0):id&&n<99&&!id.startsWith('s:')&&BU?conventieronde(id,p,o,n):id?[...fz(z(v=>o[vkey(v)]===0)).slice(0,foutmax(n)),...z(v=>o[vkey(v)]===undefined),...fz(z(v=>o[vkey(v)]===0)).slice(foutmax(n)),...z(v=>o[vkey(v)]===1)]:mixronde(p,n);l=schud(n<0||n===99?l:l.slice(0,n));if(!l.length)return meld('Hier zijn nu geen vragen voor.');
  sessie={soort:'vb',k:id,i:0,goed:0,keus:'',n,l:l.map(metkeus)};tab=T[2];teken();scrollTo(0,0)}
 function metkeus(v){if(v.o)return v;const g=(kind.get(v.na)||[]).filter(r=>r.bod!==v.bod&&(v.na?!zij(r.bod):r.groep===gr(v.bod))&&/^([1-7](♣|♦|♥|♠|SA)|pas|r?dbl)$/.test(r.bod)).map(r=>r.bod);if(!g.includes('pas')&&v.bod!=='pas'&&!v.na.includes('4SA'))g.push('pas');return{...v,o:[v.bod,...schud(g).slice(0,5)].sort((a,b)=>(a==='pas'?-1:rang(a))-(b==='pas'?-1:rang(b)))}}
 // Oefenbundels (bundels.json): per onderwerp een lijst sleutels van bestaande vragen. De vragen zelf staan alleen in vragen.json.
@@ -264,11 +275,11 @@ const bundelpoel=b=>{const m=vindex(),e=eigen.filter(v=>v.h&&hoort(v));return b.
 const bundelstand=b=>{const o=vlees(),s=new Set(bundelpoel(b).flatMap(x=>x.l.map(vkey)));return{n:s.size,goed:[...s].filter(k=>o[k]===1).length}};
 // Vraag waarbij je vooraf niet ziet om welk onderwerp het gaat; ow zijn de namen voor na het antwoord
 const verborgen=(w,v,ow)=>{const N=BU.neutraal;return{...metkeus(v),c:w.conv||'',ow,...(N.kop[v.kop]?{kop:N.kop[v.kop]}:{}),...(N.bij[v.bij]?{bij:N.bij[v.bij]}:{})}};
-// Een ronde, om en om uit elk onderwerp. Eerst hooguit drie eerdere fouten, dan nieuwe vragen, en binnen een onderwerp steeds een ander bod.
+// Een ronde, om en om uit elk onderwerp. Eerst hooguit vier op de tien eerdere fouten, dan nieuwe vragen, en binnen een onderwerp steeds een ander bod.
 function kiesbundel(b,aantal=10){const o=b.los?vlees():vmix(3),P=bundelpoel(b),in_=new Map(),uit=[],had=new Set(),bod={};let fout=0;
  P.forEach(x=>x.l.forEach(v=>{const k=vkey(v);(in_.get(k)||in_.set(k,[]).get(k)).push(x.w.naam)}));
- const vol=v=>v.na+(v.tekst||'')+'|'+v.bod,rg=v=>{const s=o[vkey(v)];return s===0?(fout<3?0:2):s===1?3:1};
- while(uit.length<aantal){let ronde=0;const vorig=uit.at(-1)?.w,L=schud([...P]);if(L.length>1&&L[0].w===vorig)L.push(L.shift());
+ const R=new Set(fouten().slice(0,foutmax(aantal))),vers=x=>fout<foutmax(aantal)&&x.l.some(v=>R.has(vkey(v))&&!had.has(vkey(v))),vol=v=>v.na+(v.tekst||'')+'|'+v.bod,rg=v=>{const s=o[vkey(v)];return s===0?(fout<foutmax(aantal)?R.has(vkey(v))?-1:0:2):s===1?3:1};
+ while(uit.length<aantal){let ronde=0,gewoon=0;const vorig=uit.at(-1)?.w,L=schud([...P]).filter((x,_,l)=>l.length<3||!WEINIG.has(b.id+'/'+x.w.id)||vers(x)||!gewoon++&&!uit.some(y=>WEINIG.has(b.id+'/'+y.w.id))).sort((x,y)=>vers(y)-vers(x));if(L.length>1&&L[0].w===vorig)L.push(L.shift());
   for(const{w,l}of L){if(uit.length>=aantal)break;const c=schud(l.filter(v=>!had.has(vkey(v))));if(!c.length)continue;
    const sc=v=>rg(v)*1e4+(bod[vol(v)]||0)*100+(bod[w.id+v.bod]||0)*10+(bod[w.id+'@'+v.na]||0),v=c.reduce((x,y)=>sc(y)<sc(x)?y:x);
    if(o[vkey(v)]===0)fout++;had.add(vkey(v));for(const k of[vol(v),w.id+v.bod,w.id+'@'+v.na])bod[k]=(bod[k]||0)+1;uit.push({w,v});ronde++}
@@ -285,7 +296,7 @@ const oordeel=(o=vlees(),m=glees(),p=plees())=>{return(BU?.bundels||[]).flatMap(
  const ruw=deel>=GOEDDEEL?'goed':'let',weinig=telt<Math.min(GENOEG,s.size);return{id:b.id+'/'+w.id,naam:w.naam,thema:b.titel,n:s.size,gedaan,deel,st,tid:b.id,conv:w.conv||'',mis:[...fm].sort((x,y)=>y[1]-x[1]),soort:weinig?'weinig':ruw,voor:weinig&&gedaan>=VOORLOPIG?ruw:''}})).filter(x=>x.n)};
 const zwakst=(a,b)=>a.deel-b.deel,voort=x=>x.voor?`Voorlopig: ${x.voor==='goed'?'gaat goed':'vraagt aandacht'}`:'';
 // Opnieuw beginnen: wist alle oefenvoortgang op dit toestel. Afspraken, eigen keuzes en instellingen blijven staan.
-const VOORTGANG=['biedboek-vragen','biedboek-gemengd','biedboek-biedingen','biedboek-trainer','biedboek-recent','biedboek-kaarten','biedboek-gespeeld','biedboek-partijen'];
+const VOORTGANG=['biedboek-vragen','biedboek-gemengd','biedboek-biedingen','biedboek-trainer','biedboek-recent','biedboek-fout','biedboek-foutspel','biedboek-kaarten','biedboek-gespeeld','biedboek-partijen'];
 const heeftvoortgang=()=>{try{return VOORTGANG.some(k=>!['{}',null].includes(localStorage.getItem(ls(k))))}catch{return false}};
 const wisblok=()=>wisvraag?`<div class="punten" id="wis" role="group" aria-label="Opnieuw beginnen"><b>Weet je het zeker?</b><p>Al je antwoorden en gespeelde biedingen${TG?.ik?'':' op dit apparaat'} verdwijnen, en dus ook alle oordelen.${TG?.ik?' Ook op je andere toestellen, en in wat '+esc(TG.namen[2-TG.ik])+' van je ziet.':''} Terughalen kan niet. De afspraken in het biedboek blijven staan.</p><div class="act"><button class="vol" data-a="wisja">Ja, wis mijn voortgang</button><button data-a="wisnee">Nee, bewaar alles</button></div></div>`:heeftvoortgang()?'<div class="act"><button class="knop" data-a="wis">Opnieuw beginnen</button></div>':'';
 let wisvraag=false;
@@ -303,7 +314,7 @@ const inschatting=(o=vlees(),m=glees(),p=plees())=>{const L=[1,2,3].map(n=>({n,n
  return{n,naam:TNIV[n],L,stuk,gedaan:L.reduce((t,x)=>t+x.gedaan,0)}};
 const proc=x=>Math.floor(x.deel*100+1e-9)+'%';
 // Waar je een onderwerp bij Oefenen vindt: bij zijn conventie als die er staat en minstens tien van zijn vragen heeft, anders bij het thema. Het overzicht start zelf geen vragen.
-const WC=new Map(),plek=x=>{if(!WC.has(x.id)){const c=x.conv&&!NIETOEF.has(x.conv)&&C.find(c=>c.id===x.conv),w=bundel(x.id).ow[0].v,in_=c&&new Set([...(VR[c.id]||[]),...['_tb','_bes','_zij'].flatMap(l=>VR[l]||[]).filter(v=>v.cv===c.id)].map(vkey));WC.set(x.id,c&&w.filter(k=>in_.has(k)).length>=GENOEG?[1,c.id,c.naam]:[0,x.tid,x.thema])}return WC.get(x.id)};
+const WC=new Map(),plek=x=>{if(!WC.has(x.id)){const c=x.conv&&!NIETOEF.has(x.conv)&&C.find(c=>c.id===x.conv),w=bundel(x.id).ow[0].v,in_=c&&new Set([...(VR[c.id]||[]),...['_tb','_bes','_zij','_slem'].flatMap(l=>VR[l]||[]).filter(v=>v.cv===c.id)].map(vkey));WC.set(x.id,c&&w.filter(k=>in_.has(k)).length>=GENOEG?[1,c.id,c.naam]:[0,x.tid,x.thema])}return WC.get(x.id)};
 const waarlink=([i,id,naam])=>`<button class="link waar" data-a="waar" data-n="${i}" data-k="${esc(id)}">Oefenen › ${i?'Per conventie':'Per thema'} › ${kl(naam)}</button>`;
 function naarplek(i,id){const zoek=()=>app.querySelector(`[data-a=vb][data-k="${i?id:'b:'+id}"]:not(:disabled)`);TG?.ververs();sessie=null;terug=null;tab=T[2];od=i;teken();
  if(!zoek()&&tkeus){tkeus='';try{localStorage.setItem('biedboek-tussenbod','')}catch{}teken();meld(`Dit viel buiten je keuze bij “Welke biedingen?”. Die staat nu op ${TK[0][1]}.`)}
@@ -353,25 +364,25 @@ function trainbij(S,v,goed){const t=trlees(),in_=tvan().v.get(vkey(v)),tr=S.k===
   x.r=goed?Math.max(x.r,0)+1:Math.min(x.r,0)-1;
   if(goed&&x.b)x.r=0;else if(x.r>=(x.n<max?TOP:TKLAAR)){if(x.n<max)x.n++;else x.b=1;x.r=0}else if(x.r<=TNEER){if(x.b)delete x.b;else x.n=Math.max(1,x.n-1);x.r=0}
   if(TG?.ik)x.t=TG.tijd();t.o[id]=x;const nu=tcode(x);if(tr&&nu!==was){S.nu.push([w.naam,was,nu]);S.op[id]=[w.naam,S.op[id]?.[1]??was,nu]}}
- if(tr){if(goed)delete S.mis[v.tid];else{S.mis[v.tid]=v.na+'|'+v.bod;if(S.i+3<S.n&&!S.l.slice(0,S.i).some(y=>y.tid===v.tid))(S.terug??=[]).push([v.tid,S.i+3])}
-  recentbij(v)}
+ if(tr){if(!goed)(S.mis??=[]).push(soort(v));recentbij(v)}
  trzet(t)}
 const tpoel=()=>BU.bundels.flatMap(b=>bundelpoel(b).map(x=>({id:b.id+'/'+x.w.id,w:x.w,l:x.l.filter(v=>!v.eigen)}))).filter(x=>x.l.length);
 // De laatste zestig trainervragen: onderwerp en soort, nieuwste achteraan. Alleen voor de afwisseling.
 const recent=()=>{try{const l=JSON.parse(localStorage.getItem(ls('biedboek-recent')));return Array.isArray(l)?l:[]}catch{return[]}},recentbij=v=>{try{localStorage.setItem(ls('biedboek-recent'),JSON.stringify([...recent(),[v.tid,soort(v)]].slice(-60)))}catch{}};
 // Een ronde: steeds verschillende onderwerpen, en niet die van de vorige ronde. Eerst wat fout ging, dan van makkelijk naar moeilijk; hoe langer niet gehad, hoe eerder.
 function starttrain(n=aantal){const t=trlees();if(!t)return niveauopen();
- const L=recent().map(x=>x[0]).reverse(),orde=(id,w,s)=>{const i=L.indexOf(id),fout=s.r<0;return(s.b?8:Math.max(w.trap||1,t.s)+s.n)-(t.o[id]?i<0?3:i/20:1)-(fout?3:0)+(i>=0&&i<10&&!fout?100:0)};
+ const L=recent().map(x=>x[0]).reverse(),orde=(id,w,s)=>{const i=L.indexOf(id),fout=s.r<0;return(s.b?8:Math.max(w.trap||1,t.s)+s.n+(3-tvan().ow.get(id).max)*(t.s-1)/2)+(WEINIG.has(id)?Math.random()<.15&&i<0?-1:100:VAAK.has(id)&&t.s>1?-1.5:0)-(t.o[id]?i<0?3:i/20:1)-(fout?3:0)+(i>=0&&i<10&&!fout?100:0)};
  const P=schud(tpoel().map(x=>{const s=tstand(t,x.id);return{id:x.id,o:orde(x.id,x.w,s),f:s.r<0}})).sort((a,b)=>a.o-b.o);
- const S={soort:'vb',k:'t:',i:0,goed:0,keus:'',n,l:[],plan:P,terug:[],mis:{},op:{},nu:[]};
+ const S={soort:'vb',k:'t:',i:0,goed:0,keus:'',n,l:[],plan:P,mis:[],op:{},nu:[]};
  if(!P.length||!volgtrain(S))return meld('Hier zijn nu geen vragen voor.');sessie=S;tab=T[2];teken();scrollTo(0,0)}
 // De volgende vraag wordt pas gekozen als hij aan de beurt is, zodat je laatste antwoorden meetellen.
-// Een goed beantwoorde vraag komt pas terug als de rest op is. Na een fout komt drie vragen later een andere hand met dezelfde afspraak. Verder in een ronde liefst elk onderwerp en elk biedverloop één keer, en een thema twee keer.
-function volgtrain(S){S.terug??=[];const t=trlees()||{s:1,o:{}},o=vmix(),had=new Set(S.l.map(vkey)),P=new Map(tpoel().map(x=>[x.id,x.l.filter(v=>!had.has(vkey(v)))]).filter(x=>x[1].length)),i=S.l.length;
- const W=S.l.slice(-9),vl=new Set(W.map(verloop)),so=new Set(W.map(soort)),rec=new Set(recent().map(x=>x[1])),tel=id=>S.l.filter(y=>y.tid===id).length,thema=id=>id.split('/')[0];
- const beste=id=>{const s=tstand(t,id),mis=S.mis[id],l=P.get(id),niv=v=>tvan().v.get(vkey(v))?.[id]||1,sc=v=>{const d=niv(v)-s.n,g=o[vkey(v)];return Math.abs(d)*1e4+(d>0?1:0)+(g===1?25e3:g===0&&s.r>=0?100:0)+(mis?v.na+'|'+v.bod===mis?0:1e3:(so.has(soort(v))?6e3:vl.has(verloop(v))?5e3:0)+(s.r>=0&&rec.has(soort(v))?2e3:0))};
+// Een goed beantwoorde vraag komt pas terug als de rest op is. Wat fout ging, komt niet in dezelfde ronde terug, ook niet als andere hand met dezelfde afspraak. Wat in eerdere rondes fout ging, staat om en om tussen de andere vragen. Verder in een ronde liefst elk onderwerp en elk biedverloop één keer, en een thema twee keer.
+function volgtrain(S){const t=trlees()||{s:1,o:{}},o=vmix(),had=new Set(S.l.map(vkey)),P=new Map(tpoel().map(x=>[x.id,x.l.filter(v=>!had.has(vkey(v)))]).filter(x=>x[1].length)),i=S.l.length;
+ const W=S.l.slice(-9),vl=new Set(W.map(verloop)),so=new Set(W.map(soort)),rec=new Set(recent().map(x=>x[1])),mis=new Set(Array.isArray(S.mis)?S.mis:[]),tel=id=>S.l.filter(y=>y.tid===id).length,thema=id=>id.split('/')[0];
+ const beste=id=>{const s=tstand(t,id),l=P.get(id),niv=v=>tvan().v.get(vkey(v))?.[id]||1,sc=v=>{const d=niv(v)-s.n,g=o[vkey(v)];return Math.abs(d)*1e4+(d>0?1:0)+(g===1?25e3:g===0&&s.r>=0?100:0)+(mis.has(soort(v))?5e4:0)+(so.has(soort(v))?6e3:vl.has(verloop(v))?5e3:0)+(s.r>=0&&rec.has(soort(v))?2e3:0)};
   const m=new Map(l.map(v=>[v,sc(v)])),v=schud([...l]).reduce((a,b)=>m.get(b)<m.get(a)?b:a);return{id,v,niv:niv(v)}};
- const T_=S.terug.findIndex(([id,n])=>n<=i&&P.has(id));let x=T_<0?null:beste(S.terug.splice(T_,1)[0][0]);
+ let x=null;
+ if(i%2){const in_=new Map([...P].flatMap(([id,l])=>l.map(v=>[vkey(v),[id,v]])));S.oud??=fouten().slice(0,foutmax(S.n));for(const k of S.oud){const y=in_.get(k);if(y&&y[0]!==S.l[i-1].tid&&!mis.has(soort(y[1]))){x={id:y[0],v:y[1],niv:tvan().v.get(k)?.[y[0]]||1};break}}}
  if(!x){const mag=S.plan.filter(p=>P.has(p.id)&&(!i||p.id!==S.l[i-1].tid)),min=Math.min(...mag.map(p=>tel(p.id))),vrij=mag.filter(p=>tel(p.id)===min),dicht=vrij.filter(p=>p.o<=vrij[0].o+1.5),vorig=i?thema(S.l[i-1].tid):'',nt=id=>W.filter(y=>thema(y.tid)===thema(id)).length,nf=W.filter(y=>S.plan.find(p=>p.id===y.tid)?.f).length,b=new Map(),B=id=>b.get(id)||b.set(id,beste(id)).get(id);
   const kan=[p=>nt(p.id)<2&&thema(p.id)!==vorig&&!vl.has(verloop(B(p.id).v)),p=>nt(p.id)<3&&!vl.has(verloop(B(p.id).v)),p=>!so.has(soort(B(p.id).v)),()=>true].map(f=>p=>!(p.f&&nf>=4)&&f(p)&&o[vkey(B(p.id).v)]!==1);
   const p=dicht.find(kan[0])||vrij.find(p=>p.o<50&&kan[0](p))||dicht.find(kan[1])||vrij.find(kan[1])||vrij.find(kan[2])||vrij.find(kan[3])||vrij[0];x=p?B(p.id):P.size?beste([...P.keys()][0]):null}
@@ -437,7 +448,7 @@ function oefen(){
  if(S.soort==='partij')return partijscherm(S);
  if(S.soort==='trainer')return trainscherm();
  if(S.i>=n)return `<h2>${S.goed} van de ${n} goed</h2><p>${S.goed===n?'Deze zitten er goed in.':tr?'Wat fout ging, komt in een volgende ronde als eerste terug.':'De vragen die fout gingen, komen in een volgende ronde als eerste terug.'}</p>${niveaumelding(S)}${tr?trainuit(S):''}<div class="act"><button class="knop vol" data-a="weer">Nog een ronde</button>${tr?'<button class="knop" data-a="trainer">Bekijk je niveaus</button>':''}<button class="knop" data-a="klaar">Terug naar ${klaarnaam(S)}</button></div>${S.soort==='vb'?(S.tegen?vergelijk(S.l,[S.tegen,{naam:'Jij',a:S.a}]):'')+deelblok(S)+plakblok():''}`;
- const bu=S.k?.startsWith?.('b:')?bundel(S.k.slice(2)):null,kop=`<p class="dim">${bu?kl(bu.titel)+' · ':tr?'Niveau '+TNIV[S.l[S.i].niv]+' · ':''}${S.i+1} van ${n} · ${S.goed} goed</p>${bu&&n<S.n&&!S.i?`<p class="dim">Dit thema heeft nu ${n} geschikte ${n===1?'vraag':'vragen'}. Deze ronde is dus korter dan ${S.n}.</p>`:''}`,stop=`<button class="knop" data-a="klaar">${stopnaam(S)}</button>`;
+ const bu=S.k?.startsWith?.('b:')?bundel(S.k.slice(2)):null,kop=`<p class="dim">${bu?kl(bu.titel)+' · ':tr?'Niveau '+TNIV[S.l[S.i].niv]+' · ':''}${S.i+1} van ${n} · ${S.l.slice(0,S.i+1).filter((v,j)=>[].concat(v.bod).includes(S.a?.[j])).length} goed</p>${bu&&n<S.n&&!S.i?`<p class="dim">Dit thema heeft nu ${n} geschikte ${n===1?'vraag':'vragen'}. Deze ronde is dus korter dan ${S.n}.</p>`:''}`,stop=`<button class="knop" data-a="klaar">${stopnaam(S)}</button>`;
  const v=S.l[S.i],o=S.keus,b=v.kop?null:hoort(v);
   const lang=v.o.some(x=>x.length>4);return kop+`<h2>${kl(v.kop||'Wat bied je?')}</h2>${situatie(v)}${v.h?handje(v.h):''}<div class="keus${lang?' breed':''}">${v.o.map(x=>`<button class="bid ${o?(x===v.bod?'goed':x===o?'fout':''):''}" data-a="keus" data-k="${esc(x)}" ${o?'disabled':''}>${kl(x)}</button>`).join('')}</div>
   ${o&&tr&&S.nu.length?`<p class="nubod">${S.nu.map(tstap).join('<br>')}</p>`:''}${o?`<div class="uit">${v.ow?`<span class="lb vast onderw">${v.ow.map(kl).join(' · ')}</span>\n`:''}<b>${o===v.bod?'Goed.':'Anders dan het biedboek. Daar staat:'} ${kl(v.bod)}</b>${v.h?` met ${pnt(v.h)} pt.`:''} ${kl(v.waarom)}${b?`\n\n<b>Onze afspraak.</b> ${kl(toon(sl(b)))}: ${kl((b.pt?b.pt+' pt. ':'')+b.tekst)}`:''}${v.anders?(z=>`${z?`\n\n<b>Waarom niet ${kl(v.anders.bod)}?</b> Dat toont ${kl(z.pt?z.pt+' pt.: ':'')}${kl(z.tekst)}`:''}\n\n<b>Wanneer zou je ${v.anders.bod==='pas'?'passen':kl(v.anders.bod)+' bieden'}?</b> ${kl(v.anders.t)}`)(op.get(vplek(v,v.anders.bod))):''}</div>`:''}<div class="act">${o?`<button class="knop vol" data-a="volg">${S.i+1<n?'Volgende vraag':'Bekijk je score'}</button>${v.c?`<button class="knop" data-a="conv" data-k="${v.c}">Naar de uitleg</button>`:v.ow&&b?`<button class="knop" data-a="ga" data-k="${esc(sl(b))}">Naar de afspraak</button>`:v.ow&&v.na?`<button class="knop" data-a="ga" data-k="${esc(v.na)}">Naar de afspraak</button>`:''}${meldknop('v:'+vkey(v))}`:''}${stop}</div>`}
@@ -548,7 +559,10 @@ function startspel(){const w=document.getElementById('spelwat').value,n=Math.min
 function serie(w,n){const S={soort:'partij',k:'',i:0,l:[0],wat:w,n,nr:0,uit:[]};if(!volgend(S))return;sessie=S;tab=T[2];teken();scrollTo(0,0)}
 // Elk spel van een serie blijft bewaard, zodat je met Terug ook een vorig spel kunt bekijken
 const berg=S=>{if(S.nr)(S.sp??=[])[S.nr]={d:S.d,na:S.na,log:S.log,mis:S.mis,af:S.af}},spelnaar=(S,{nr,eind})=>{berg(S);S.eind=eind;if(nr!==S.nr)Object.assign(S,S.sp[nr],{nr})};
-function volgend(S){berg(S);if(S.sp?.[S.nr+1]){spelnaar(S,{nr:S.nr+1,eind:false});return true}if(S.nr>=S.n){S.eind=true;niveaucheck(S);return true}const d=deelspel(S.wat,S.uit.map(x=>x.l));if(!d){meld('Hier zijn nu geen spellen voor te maken.');return false}
+// Een spel dat niet volgens het biedboek ging, komt in een volgende serie van dezelfde soort terug, met dezelfde handen. Hooguit foutmax per serie, en alleen als de afspraken nog vaststaan.
+function foutspel(S){if(!S.nr){const l=lijst_('biedboek-foutspel',10),x=l.filter(y=>y?.w===S.wat&&y.d?.h?.length===4&&stappen(y.d.l).every(klopt)).slice(-Math.floor(S.n*.4+Math.random())||99);S.fout=x.map(y=>y.d);lijstzet('biedboek-foutspel',l.filter(y=>!x.includes(y)));S.plek=schud([...Array(S.n).keys()]).slice(0,x.length)}
+ return S.plek?.includes(S.nr)?S.fout.pop():null}
+function volgend(S){berg(S);if(S.sp?.[S.nr+1]){spelnaar(S,{nr:S.nr+1,eind:false});return true}if(S.nr>=S.n){S.eind=true;niveaucheck(S);return true}const d=foutspel(S)||deelspel(S.wat,S.uit.map(x=>x.l));if(!d){meld('Hier zijn nu geen spellen voor te maken.');return false}
  Object.assign(S,{d,nr:S.nr+1,na:d.jij?plus(d.z,RG.bod(d.z,RG.hand(d.h[2]),d.kw)[0]):d.z,log:[],mis:[],af:''});return true}
 const plus=(na,b)=>(na?na+' > ':'')+b;
 const boekbod=(S,na,i)=>{const w=RG.bod(na,RG.hand(S.d.h[i]),S.d.kw);return w&&klopt(plus(na,w[0]))?{bod:w[0],waarom:w[1]}:null};
@@ -556,7 +570,7 @@ function bied(S,b){if(S.af)return;const d=S.d,k=plus(S.na,b),w=boekbod(S,S.na,0)
  if(b!=='pas'&&!afs(k)&&w?.bod!==b){if(!S.mis.some(m=>m.na===S.na&&m.b===b))S.mis.push({na:S.na,b});meld(`Voor ${b} staat hier geen afspraak in het biedboek. Kies een ander bod.`);return}
  S.log.push({na:S.na,b,w});S.na=k;
  if(b==='pas')S.af=d.z&&S.log.length===1&&S.log[0].na===d.z?'stil':'klaar';else{const p=boekbod(S,k,2)?.bod;if(!p)S.af='stil';else{S.na=plus(k,p);if(p==='pas')S.af='klaar';else if(S.na===d.l)S.af='stil'}}
- if(S.af){const g=S.log.every(x=>x.w?.bod===x.b)&&!S.mis.length,u=uitslag();S.uit.push({l:d.l,na:S.na,g});pzet(S);try{localStorage.setItem(ls('biedboek-gespeeld'),JSON.stringify({n:u.n+1,goed:u.goed+g}))}catch{}}
+ if(S.af){const g=S.log.every(x=>x.w?.bod===x.b)&&!S.mis.length,u=uitslag();S.uit.push({l:d.l,na:S.na,g});if(!g)lijstzet('biedboek-foutspel',[...lijst_('biedboek-foutspel',9),{w:S.wat,d}]);pzet(S);try{localStorage.setItem(ls('biedboek-gespeeld'),JSON.stringify({n:u.n+1,goed:u.goed+g}))}catch{}}
  teken();if(S.af)scrollTo(0,0)}
 function biedbak(na){const h=Math.max(0,...na.split(' > ').map(b=>/^\(?[1-7]/.test(b)?rang(b):0)),rij=n=>['♣','♦','♥','♠','SA'].map(s=>n+s).map(b=>rang(b)>h?`<button class="bid" data-a="bied" data-k="${b}">${kl(b)}</button>`:'<span></span>').join('');
  const v=[1,2,3,4,5,6,7].filter(n=>n*5+4>h),laag=v.filter(n=>n<5),hoog=v.filter(n=>n>4);
@@ -639,7 +653,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='vbnieuw'){vf={};teken();$('vk').focus()}
  else if(a==='vbstop'){vf=null;teken()}
  else if(a==='vbweg'){if(b.dataset.zeker){try{await db.doc('voorbeelden/'+k).delete();meld('Voorbeeld verwijderd.')}catch{meld('Verwijderen is niet gelukt.')}}else{b.dataset.zeker=1;b.textContent='Zeker weten?'}}
- else if(a==='keus'){S.keus=k;(S.a??=[])[S.i]=k;const g=[].concat(S.l[S.i].bod).includes(k);if(g)S.goed++;if(S.soort==='vb'){trainbij(S,S.l[S.i],g);const z=zwaarte(S);vzet(S.l[S.i],g,z);if(z)niveaubij(vraagniveau(S.l[S.i]),g)}teken()}
+ else if(a==='keus'){S.keus=k;(S.a??=[])[S.i]=k;const g=[].concat(S.l[S.i].bod).includes(k);if(g)S.goed++;if(S.soort==='vb'){foutbij(S.l[S.i],g);trainbij(S,S.l[S.i],g);const z=zwaarte(S);vzet(S.l[S.i],g,z);if(z)niveaubij(vraagniveau(S.l[S.i]),g)}teken()}
  else if(a==='deel')deel(S);
  else if(a==='naam'){naamvraag=true;teken();scrollTo(0,0);$('naam').focus()}
  else if(a==='naamstop')naamklaar();

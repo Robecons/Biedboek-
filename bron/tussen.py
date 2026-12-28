@@ -178,7 +178,7 @@ def dopi():
     if h.n(t)<4 or not 8<=h.p<=20 or b!=doel[i] or tuple(h.h) in seen: continue
     seen.add(tuple(h.h));a=doel[i] if doel[i]!='pas' else ('rdbl' if x=='dbl' else 'dbl')
     L.append({'na':'','kop':'Wat bied je?','tekst':f'Troef is {t}. Partner vraagt met 4SA, en de tegenstander rechts van je {"doubleert" if x=="dbl" else "biedt "+x}.','h':h.h,'bod':b,'o':['pas',a]+(['5♣','5♦','5♥'] if x=='dbl' else ['5♥','5♠']),
-     'waarom':f'{n} keycard{"" if n==1 else "s"}. Na een {"doublet" if x=="dbl" else "tussenbod"}: {"redoublet" if x=="dbl" else "doublet"} is 0 of 3, pas is 1 of 4.','tb':1,'cv':'rkc'})
+     'waarom':f'{n} keycard{"" if n==1 else "s"}. Na een {"doublet" if x=="dbl" else "tussenbod"}: {"redoublet" if x=="dbl" else "doublet"} is 0 of 3, pas is 1 of 4.','tb':1,'cv':'rkc','vl':'dopi'})
   return L
 if __name__=='__main__':
   U=json.load(open('vragen.json'));U.pop('_tb',None);sl=lambda q:q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or []);had={sl(q) for l in U.values() for q in l}
