@@ -7,7 +7,7 @@ const S=window.TOEGANG_STEL||STEL,enc=new TextEncoder(),dec=new TextDecoder();
 if(S.project&&window.crypto?.subtle){
 const naar64=b=>{let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)},van64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const leesl=()=>{try{const t=JSON.parse(localStorage.getItem(SL));return t&&[1,2].includes(t.ik)&&typeof t.geheim==='string'&&t.namen?.length===2?t:null}catch{return null}};
-let T=leesl(),app=null,klok=0,bezig=null,ander={},andertr=null,stand='',vers=0;
+let T=leesl(),app=null,klok=0,bezig=null,ander={},andert={},anderso={},andertr=null,stand='',vers=0;
 // Wie het eerst op dit toestel komt, houdt de voortgang die er al stond. De ander krijgt een eigen plek.
 const eerste=()=>{try{return +localStorage.getItem(SL+'-eerste')||0}catch{return 0}};
 const neem=t=>{const m=String(t).match(RX);if(!m)return false;
@@ -64,13 +64,18 @@ async function gelijk(){
   if(w>gewist())try{localStorage.setItem(wk(),w)}catch{}
   if(Object.keys(bij).length){zettijd(t);app.schrijf(bij)}
   const th=app.trlees(),tn=trainer(th,ver.tr,w);if(!zelfde(th,tn))app.trzet(tn);
-  if(w!==(ver.w||0)||!zelfde(tn,ver.tr||null)||Object.keys(v).length!==Object.keys(uit).length||Object.entries(uit).some(([k,x])=>!v[k]||v[k][0]!==x[0]||v[k][1]!==x[1]))await stuur({w,v:uit,...(tn?{tr:tn}:{})});
-  const zij=await haal(3-T.ik);andertr=zij.tr&&zij.tr.o&&zij.tr.s?zij.tr:null;ander=Object.fromEntries(Object.entries(zij.v||{}).map(([k,x])=>[k,x[0]]));stand='goed';vers=Date.now()}
+  // Niveau per soort vraag. in en ip: wat persoon 1 koos voor zichzelf en voor persoon 2; die staan alleen in het document van persoon 1. so: de stand van ieder zelf.
+  // Per soort wint het nieuwste. Opnieuw beginnen wist de stand, niet de keuzes.
+  const sh=app.soort(),mt=x=>Array.isArray(x)?x[1]:x?.t||0,mix=(a={},b={},na=0)=>{const o={};for(const k of new Set([...Object.keys(a),...Object.keys(b)])){const x=mt(a[k])>=mt(b[k])?a[k]:b[k];if(x&&(!na||mt(x)>na))o[k]=x}return o};
+  const gl=(a={},b={})=>{const k=Object.keys(a);return k.length===Object.keys(b).length&&k.every(x=>JSON.stringify(a[x])===JSON.stringify(b[x]))},sn={so:mix(sh.so,ver.so,w),...(T.ik===1?{in:mix(sh.in,ver.in),ip:mix(sh.ip,ver.ip)}:{})};
+  if(!Object.keys(sn).every(k=>gl(sn[k],sh[k])))app.soortzet(sn);
+  if(!Object.keys(sn).every(k=>gl(sn[k],ver[k]))||w!==(ver.w||0)||!zelfde(tn,ver.tr||null)||Object.keys(v).length!==Object.keys(uit).length||Object.entries(uit).some(([k,x])=>!v[k]||v[k][0]!==x[0]||v[k][1]!==x[1]))await stuur({w,v:uit,...(tn?{tr:tn}:{}),...Object.fromEntries(Object.entries(sn).filter(([,o])=>Object.keys(o).length))});
+  const zij=await haal(3-T.ik);andertr=zij.tr&&zij.tr.o&&zij.tr.s?zij.tr:null;ander=Object.fromEntries(Object.entries(zij.v||{}).map(([k,x])=>[k,x[0]]));andert=Object.fromEntries(Object.entries(zij.v||{}).map(([k,x])=>[k,x[1]]));anderso=zij.so||{};if(T.ik===2)app.soortzet({in:zij.in||{},ip:zij.ip||{}});stand='goed';vers=Date.now()}
  catch(e){stand=e.name==='OperationError'?'geheim':'fout'}
  app.klaar()}
 const nu=()=>{clearTimeout(klok);klok=0;return bezig??=gelijk().finally(()=>{bezig=null})};
 const straks=ms=>{clearTimeout(klok);klok=setTimeout(()=>bezig?straks(2000):nu(),ms)};
-window.TOEGANG={sleutel,vanpartner:n=>!!T&&zelfdenaam(n,T.namen[2-T.ik]),neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,andertrainer:()=>andertr,stand:()=>stand,kaart:()=>kstand,
+window.TOEGANG={sleutel,vanpartner:n=>!!T&&zelfdenaam(n,T.namen[2-T.ik]),neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,andertijd:()=>andert,andersoort:()=>anderso,andertrainer:()=>andertr,stand:()=>stand,kaart:()=>kstand,
  start(a){if(!T)return;app=a;nu();document.addEventListener('visibilitychange',()=>{if(document.hidden?klok:Date.now()-vers>6e4)nu()});addEventListener('online',()=>nu())},
  antwoord(k){if(!T)return;const t=tijden();t[k]=tijd();zettijd(t);straks(4000)},
  ververs(){if(T&&app&&Date.now()-vers>1e4)nu()},

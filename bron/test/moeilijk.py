@@ -19,7 +19,10 @@ try:
   g=speler();g.select_option('#kiesmo','hoog');eis(g.evaluate("localStorage.getItem('biedboek-moeilijk')")=='hoog','bewaard');eis('vooral vragen op niveau Gevorderd en Expert' in g.inner_text('main'),'tekst');eis(g.evaluate("document.documentElement.scrollWidth<=innerWidth"),'smal');g.locator('#kiesmo').scroll_into_view_if_needed();g.screenshot(path='/tmp/kiesmo.png')
   for k,minst in(('t:',.85),('',.85),('b:sa',.95),('b:slem',.95),('stayman',.95),('jacoby',.95),('s:1SA',.95),('azen',.95)):
     n=h=0
-    for _ in range(6): r=g.evaluate(RONDE,[k,10]);eis(len(r)==10==len({x[0] for x in r}),('tien',k,len(r)));n+=len(r);h+=sum(x[1] for x in r)
+    for _ in range(6):
+      # elke ronde vers, anders schuiven soorten die steeds goed gaan omlaag
+      g.evaluate("['biedboek-soort','biedboek-vragen','biedboek-gemengd'].forEach(k=>localStorage.removeItem(k))");g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2')
+      r=g.evaluate(RONDE,[k,10]);eis(len(r)==10==len({x[0] for x in r}),('tien',k,len(r)));n+=len(r);h+=sum(x[1] for x in r)
     print(k or 'door elkaar',h,'van',n);eis(h/n>=minst,('te veel Basis',k,h,n))
   deel=lambda:g.evaluate("()=>{let n=0;const al=[];for(let i=0;i<20;i++){const d=T.spel('',al);al.push(d.l);n+=T.st(d.l).some(k=>T.an().get(k)>1)}return n}")
   h=deel();g.click('#tab2');g.select_option('#kiesmo','alles');a=deel();print('spellen met Gevorderd of Expert',h,'tegen',a,'van 20');eis(h>=14,('spellen',h))

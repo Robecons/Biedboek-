@@ -5,7 +5,7 @@ const kl=s=>esc(s).replace(/\n*^• (.*)$\n?/gm,'<span class="bul">$1</span>').r
 const zij=b=>/^\(.*\)$/.test(b);
 const kaart=(b,x='')=>{const t=zij(b)?b.slice(1,-1):b;return `<span class="bid${zij(b)?' zij':''}${t.length>4?' lang':''} ${x}">${kl(t)}</span>`};
 const sl=r=>(r.na?r.na+' > ':'')+r.bod,toon=p=>p.split(' > ').join(' – ');
-const T=['Afspraken','Biedverloop','Oefenen','Open punten','Wijzigingen','Beheersing'],G=['Wij openen','Zij openen','Slem en overig','Niet spelen'],TB='Wij openen, zij bieden tussen',ZT='Zij openen, wij bieden tussen',gnaam=g=>g===G[1]?ZT:g;   // op het scherm heet de groep 'Zij openen' overal ZT
+const T=['Afspraken','Biedverloop','Oefenen','Open punten','Wijzigingen','Beheersing','Indeling per niveau'],G=['Wij openen','Zij openen','Slem en overig','Niet spelen'],TB='Wij openen, zij bieden tussen',ZT='Zij openen, wij bieden tussen',gnaam=g=>g===G[1]?ZT:g;   // op het scherm heet de groep 'Zij openen' overal ZT
 const HIST='<h2 style="margin-top:28px">Eerdere versies van het biedboek</h2>'+[['Oktober 2025','Basissysteem.'],['20 mei 2026','Uitbreiding met zwakke SA in de 3e en 4e hand (vooralsnog niet spelen), Niemeijer 3♣ en Jacoby 3♦/♥ na 1SA, transfer 2♠ en 2SA na 1SA, aangepaste slemconventies.'],['25 augustus 2026','Two-way checkback Stayman, 2SA - 3SA als bijbod met 5-4 ♠/♥, Zwakke 2♥/2♠ (heette toen Strict 5 M+) inclusief 6 krt. zwak, inverted minors vervallen na een bod maar niet na doublet, 2♣ met 8 of 10 slagen en 2♦ met 9 slagen, verder bieden na een reële zwakke 2-opening en na een Multi 2♦ van de tegenstanders.'],['25 september 2026','Checkback Stayman na 2SA-herbieding, vervolg na een obstructief 2♦/♥/♠-volgbod na voorpas van partner. Nog te bespreken: doublet na 1♣ - (1♦).']].map(([d,t])=>`<div class="uit"><b>${d}</b>\n${kl(t)}</div>`).join('');
 let BES=null;
 const BHTML=()=>BES?`<h2 style="margin-top:28px">Besluiten van ${esc(BES.datum)}</h2>${BES.besluiten.map(g=>`<div class="uit" style="white-space:normal"><b>${kl(g.groep)}</b><ul style="margin:4px 0;padding-inline-start:20px">${g.punten.map(p=>`<li>${kl(p)}</li>`).join('')}</ul></div>`).join('')}<details><summary>Alle ${BES.biedingen.length} gewijzigde biedingen, met de vorige tekst</summary>${BES.biedingen.map(b=>`<div class="uit"><b>${kl(toon(b.k.replace(/( > )?#$/,' (toelichting)')))}</b>\n${b.nu?kl(b.nu):'Vervallen.'}\n<span class="dim">${b.was?'Was: '+kl(b.was):'Nieuw.'}</span></div>`).join('')}</details>`:'';
@@ -254,15 +254,15 @@ const foutmax=n=>Math.max(1,Math.round(n*.4));
 const simpel=v=>/^4SA \((troef|in SA)\)$/.test(v.na||''),slemplus=v=>!!v.vl,WEINIG=new Set(['slem/rkc','slem/azen']),VAAK=new Set(['slem/vrouw','slem/heren','slem/dopi','sa/kwant']);
 // Door elkaar: bij elke tien vragen een van die slemvragen, en een gewone azenvraag maar in een op de vier rondes
 // Door elkaar begint met wat onlangs fout ging, hooguit foutmax vragen. Geen vraag staat er dubbel in.
-const mixronde=(p,n)=>{const alle=new Map([...C.flatMap(c=>poel(c.id)),...p].map(v=>[vkey(v),v])),f=fouten().filter(k=>alle.has(k)).slice(0,foutmax(n)).map(k=>alle.get(k));const h=hoog(),b=h?schud([...alle.values()].filter(v=>vraagniveau(v)===1&&!moeilijk(v))).slice(0,basisdeel(n)):[],q=h?p.filter(moeilijk):p;return[...new Map([...f,...b,...slemmix(q,n),...p].map(v=>[vkey(v),v])).values()]};
-const slemmix=(p,n)=>{const o=vmix(),q=schud(poel('rkc').concat(poel('azen')).filter(slemplus)),l=[...q.filter(v=>o[vkey(v)]!==1),...q],soorten=new Set(),x=[];for(const v of l)if(x.length<Math.max(1,Math.round(n/10))&&!soorten.has(v.vl)){soorten.add(v.vl);x.push(v)}
+const mixronde=(p,n)=>{const alle=new Map([...fris(C.flatMap(c=>poel(c.id))),...p].map(v=>[vkey(v),v])),f=fouten().filter(k=>alle.has(k)).slice(0,foutmax(n)).map(k=>alle.get(k));const h=hoog(),b=h?schud([...alle.values()].filter(v=>soortniveau(v)===1)).slice(0,basisdeel(n)):[],q=h?p.filter(moeilijk):p;const o=vmix(),x=schud([...alle.values()].filter(v=>taai(v)&&o[vkey(v)]!==1)).slice(0,Math.round(n/5));return[...new Map([...f,...x,...b,...slemmix(q,n),...p].map(v=>[vkey(v),v])).values()]};
+const slemmix=(p,n)=>{const o=vmix(),q=schud(fris(poel('rkc').concat(poel('azen')).filter(slemplus),.1).filter(v=>soortniveau(v)!==4||Math.random()<.1)),l=[...q.filter(v=>o[vkey(v)]!==1),...q],soorten=new Set(),x=[];for(const v of l)if(x.length<Math.max(1,Math.round(n/10))&&!soorten.has(v.vl)){soorten.add(v.vl);x.push(v)}
  return[...x,...Math.random()<.25?p.filter(simpel).slice(0,1):[],...p.filter(v=>!simpel(v))]};
 // Eerst hooguit foutmax eerdere fouten, dan nieuwe vragen, dan de rest
 const sitronde=(p,o,n)=>{const R=fouten(),z=x=>p.filter(v=>o[vkey(v)]===x),f=z(0).sort((a,b)=>(R.indexOf(vkey(a))+1||99)-(R.indexOf(vkey(b))+1||99)),m=foutmax(n);return[...f.slice(0,m),...z(undefined),...f.slice(m),...z(1)]};
 // Vooral Gevorderd en Expert: de ronde komt uit die vragen en uit wat onlangs fout ging. Alleen als dat er te weinig zijn, vult Basis aan.
 const hoogeerst=(p,n,f)=>{const R=new Set(fouten()),a=p.filter(v=>moeilijk(v)||R.has(vkey(v))),h=a.length?f(a).slice(0,n):[],s=new Set(h.map(vkey));return[...h,...(h.length<n?f(p.filter(v=>!s.has(vkey(v)))):[])].slice(0,n)};
 // n: aantal vragen, 99 = alle, -1 = alleen mijn fouten
-function startvb(id,n=aantal){if(id==='t:')return starttrain(n);if(id.startsWith('b:'))return startbundel(id.slice(2),n);const o=id.startsWith('s:')?vmix(3):vlees(),p=id?spreid(id.startsWith('s:')?situatievragen(id.slice(2)):poel(id)):gemengd(schud(tkeus==='met'||tkeus==='zij'?alleenhoog(salles()):C.flatMap(c=>{const o=vmix(),l=schud(alleenhoog(poel(c.id)));return[...l.filter(v=>o[vkey(v)]!==1),...l.filter(v=>o[vkey(v)]===1)].slice(0,5)}))),z=f=>p.filter(f);
+function startvb(id,n=aantal){if(id==='t:')return starttrain(n);if(id.startsWith('b:'))return startbundel(id.slice(2),n);const o=id.startsWith('s:')?vmix(3):vlees(),p=id?spreid((l=>{const f=n>0&&n<99?fris(l):l;return f.length<n?l:f})(id.startsWith('s:')?situatievragen(id.slice(2)):poel(id))):gemengd(schud(tkeus==='met'||tkeus==='zij'?alleenhoog(fris(salles())):C.flatMap(c=>{const o=vmix(),l=schud(alleenhoog(fris(poel(c.id),.02)));return[...l.filter(v=>o[vkey(v)]!==1),...l.filter(v=>o[vkey(v)]===1)].slice(0,5)}))),z=f=>p.filter(f);
  let l=n<0?z(v=>o[vkey(v)]===0):id&&n<99&&!id.startsWith('s:')&&BU?hoog()?hoogeerst(p,n,q=>conventieronde(id,q,o,n)):conventieronde(id,p,o,n):id&&n<99&&hoog()?hoogeerst(p,n,q=>sitronde(q,o,n)):id?sitronde(p,o,n):mixronde(p,n);l=schud(n<0||n===99?l:l.slice(0,n));if(!l.length)return meld('Hier zijn nu geen vragen voor.');
  sessie={soort:'vb',k:id,i:0,goed:0,keus:'',n,l:l.map(metkeus)};tab=T[2];teken();scrollTo(0,0)}
 function metkeus(v){if(v.o)return v;const g=(kind.get(v.na)||[]).filter(r=>r.bod!==v.bod&&(v.na?!zij(r.bod):r.groep===gr(v.bod))&&/^([1-7](♣|♦|♥|♠|SA)|pas|r?dbl)$/.test(r.bod)).map(r=>r.bod);if(!g.includes('pas')&&v.bod!=='pas'&&!v.na.includes('4SA'))g.push('pas');return{...v,o:[v.bod,...schud(g).slice(0,5)].sort((a,b)=>(a==='pas'?-1:rang(a))-(b==='pas'?-1:rang(b)))}}
@@ -280,14 +280,14 @@ const bundelstand=b=>{const o=vlees(),s=new Set(bundelpoel(b).flatMap(x=>x.l.map
 // Vraag waarbij je vooraf niet ziet om welk onderwerp het gaat; ow zijn de namen voor na het antwoord
 const verborgen=(w,v,ow)=>{const N=BU.neutraal;return{...metkeus(v),c:w.conv||'',ow,...(N.kop[v.kop]?{kop:N.kop[v.kop]}:{}),...(N.bij[v.bij]?{bij:N.bij[v.bij]}:{})}};
 // Een ronde, om en om uit elk onderwerp. Eerst hooguit vier op de tien eerdere fouten, dan nieuwe vragen, en binnen een onderwerp steeds een ander bod.
-function kiesbundel(b,aantal=10){const o=b.los?vlees():vmix(3),FO=new Set(fouten()),heel=bundelpoel(b),smal=hoog()?heel.map(x=>({...x,l:x.l.filter(v=>moeilijk(v)||FO.has(vkey(v)))})).filter(x=>x.l.length):heel;let P=smal.length?smal:heel;const in_=new Map(),uit=[],had=new Set(),bod={};let fout=0;
+function kiesbundel(b,aantal=10){const o=b.los?vlees():vmix(3),FO=new Set(fouten()),ruim=bundelpoel(b),heel=b.los?ruim:ruim.map(x=>({...x,l:fris(x.l,.05)})),smal=hoog()?heel.map(x=>({...x,l:x.l.filter(v=>moeilijk(v)||FO.has(vkey(v)))})).filter(x=>x.l.length):heel;let P=smal.length?smal:heel;const in_=new Map(),uit=[],had=new Set(),bod={};let fout=0;
  P.forEach(x=>x.l.forEach(v=>{const k=vkey(v);(in_.get(k)||in_.set(k,[]).get(k)).push(x.w.naam)}));
  const R=new Set(fouten().slice(0,foutmax(aantal))),vers=x=>fout<foutmax(aantal)&&x.l.some(v=>R.has(vkey(v))&&!had.has(vkey(v))),vol=v=>v.na+(v.tekst||'')+'|'+v.bod,rg=v=>{const s=o[vkey(v)];return s===0?(fout<foutmax(aantal)?R.has(vkey(v))?-1:0:2):s===1?3:1};
  while(uit.length<aantal){let ronde=0,gewoon=0;const vorig=uit.at(-1)?.w,L=schud([...P]).filter((x,_,l)=>l.length<3||!WEINIG.has(b.id+'/'+x.w.id)||vers(x)||!gewoon++&&!uit.some(y=>WEINIG.has(b.id+'/'+y.w.id))).sort((x,y)=>vers(y)-vers(x));if(L.length>1&&L[0].w===vorig)L.push(L.shift());
   for(const{w,l}of L){if(uit.length>=aantal)break;const c=schud(l.filter(v=>!had.has(vkey(v))));if(!c.length)continue;
    const sc=v=>rg(v)*1e4+(bod[vol(v)]||0)*100+(bod[w.id+v.bod]||0)*10+(bod[w.id+'@'+v.na]||0),v=c.reduce((x,y)=>sc(y)<sc(x)?y:x);
    if(o[vkey(v)]===0)fout++;had.add(vkey(v));for(const k of[vol(v),w.id+v.bod,w.id+'@'+v.na])bod[k]=(bod[k]||0)+1;uit.push({w,v});ronde++}
-  if(!ronde){if(P===heel)break;P=heel}}
+  if(!ronde){if(P===ruim)break;P=P===heel?ruim:heel}}
  return uit.map(({w,v})=>verborgen(w,v,in_.get(vkey(v))))}
 function startbundel(id,n=aantal){const b=bundel(id),l=b?kiesbundel(b,n):[];if(!l.length)return meld('Hier zijn nu geen vragen voor.');
  sessie={soort:'vb',k:'b:'+id,i:0,goed:0,keus:'',n,l};tab=T[2];teken();scrollTo(0,0)}
@@ -300,7 +300,7 @@ const oordeel=(o=vlees(),m=glees(),p=plees())=>{return(BU?.bundels||[]).flatMap(
  const ruw=deel>=GOEDDEEL?'goed':'let',weinig=telt<Math.min(GENOEG,s.size);return{id:b.id+'/'+w.id,naam:w.naam,thema:b.titel,n:s.size,gedaan,deel,st,tid:b.id,conv:w.conv||'',mis:[...fm].sort((x,y)=>y[1]-x[1]),soort:weinig?'weinig':ruw,voor:weinig&&gedaan>=VOORLOPIG?ruw:''}})).filter(x=>x.n)};
 const zwakst=(a,b)=>a.deel-b.deel,voort=x=>x.voor?`Voorlopig: ${x.voor==='goed'?'gaat goed':'vraagt aandacht'}`:'';
 // Opnieuw beginnen: wist alle oefenvoortgang op dit toestel. Afspraken, eigen keuzes en instellingen blijven staan.
-const VOORTGANG=['biedboek-vragen','biedboek-gemengd','biedboek-biedingen','biedboek-trainer','biedboek-recent','biedboek-fout','biedboek-foutspel','biedboek-kaarten','biedboek-gespeeld','biedboek-partijen'];
+const VOORTGANG=['biedboek-vragen','biedboek-gemengd','biedboek-biedingen','biedboek-trainer','biedboek-recent','biedboek-fout','biedboek-foutspel','biedboek-kaarten','biedboek-gespeeld','biedboek-partijen','biedboek-soort'];
 const heeftvoortgang=()=>{try{return VOORTGANG.some(k=>!['{}',null].includes(localStorage.getItem(ls(k))))}catch{return false}};
 const wisblok=()=>wisvraag?`<div class="punten" id="wis" role="group" aria-label="Opnieuw beginnen"><b>Weet je het zeker?</b><p>Al je antwoorden en gespeelde biedingen${TG?.ik?'':' op dit apparaat'} verdwijnen, en dus ook alle oordelen.${TG?.ik?' Ook op je andere toestellen, en in wat '+esc(TG.namen[2-TG.ik])+' van je ziet.':''} Terughalen kan niet. De afspraken in het biedboek blijven staan.</p><div class="act"><button class="vol" data-a="wisja">Ja, wis mijn voortgang</button><button data-a="wisnee">Nee, bewaar alles</button></div></div>`:heeftvoortgang()?'<div class="act"><button class="knop" data-a="wis">Opnieuw beginnen</button></div>':'';
 let wisvraag=false;
@@ -376,15 +376,15 @@ const recent=()=>{try{const l=JSON.parse(localStorage.getItem(ls('biedboek-recen
 // Een ronde: steeds verschillende onderwerpen, en niet die van de vorige ronde. Eerst wat fout ging, dan van makkelijk naar moeilijk; hoe langer niet gehad, hoe eerder.
 function starttrain(n=aantal){const t=trlees();if(!t)return niveauopen();
  const L=recent().map(x=>x[0]).reverse(),orde=(id,w,s)=>{const i=L.indexOf(id),fout=s.r<0;return(s.b?8:Math.max(w.trap||1,t.s)+s.n+(3-tvan().ow.get(id).max)*(t.s-1)/2)+(WEINIG.has(id)?Math.random()<.15&&i<0?-1:100:VAAK.has(id)&&t.s>1?-1.5:0)-(t.o[id]?i<0?3:i/20:1)-(fout?3:0)+(i>=0&&i<10&&!fout?100:0)};
- const P=schud(tpoel().map(x=>{const s=tstand(t,x.id);return{id:x.id,o:orde(x.id,x.w,s),f:s.r<0}})).sort((a,b)=>a.o-b.o);
+ const P=schud(tpoel().map(x=>{const s=tstand(t,x.id);return{id:x.id,o:orde(x.id,x.w,s)-(x.l.some(taai)?2:0),f:s.r<0}})).sort((a,b)=>a.o-b.o);
  const S={soort:'vb',k:'t:',i:0,goed:0,keus:'',n,l:[],plan:P,mis:[],op:{},nu:[]};
  if(!P.length||!volgtrain(S))return meld('Hier zijn nu geen vragen voor.');sessie=S;tab=T[2];teken();scrollTo(0,0)}
 // De volgende vraag wordt pas gekozen als hij aan de beurt is, zodat je laatste antwoorden meetellen.
 // Een goed beantwoorde vraag komt pas terug als de rest op is. Wat fout ging, komt niet in dezelfde ronde terug, ook niet als andere hand met dezelfde afspraak. Wat in eerdere rondes fout ging, staat om en om tussen de andere vragen. Verder in een ronde liefst elk onderwerp en elk biedverloop één keer, en een thema twee keer.
-function volgtrain(S){const t=trlees()||{s:1,o:{}},o=vmix(),had=new Set(S.l.map(vkey)),alle=new Map(tpoel().map(x=>[x.id,x.l.filter(v=>!had.has(vkey(v)))]).filter(x=>x[1].length)),i=S.l.length;
+function volgtrain(S){const t=trlees()||{s:1,o:{}},o=vmix(),had=new Set(S.l.map(vkey)),in4=new Set(fouten()),alle=(m=>{const f=new Map([...m].map(([id,l])=>[id,l.filter(v=>soortniveau(v)!==4||in4.has(vkey(v)))]).filter(x=>x[1].length));return f.size&&Math.random()>.03?f:m})(new Map(tpoel().map(x=>[x.id,x.l.filter(v=>!had.has(vkey(v)))]).filter(x=>x[1].length))),i=S.l.length;
  S.basis??=hoog()?schud([...Array(S.n).keys()]).slice(0,basisdeel(S.n)):null;const smal=S.basis?new Map([...alle].map(([id,l])=>[id,l.filter(v=>S.basis.includes(i)!==moeilijk(v))]).filter(x=>x[1].length)):alle,P=smal.size?smal:alle;
  const W=S.l.slice(-9),vl=new Set(W.map(verloop)),so=new Set(W.map(soort)),rec=new Set(recent().map(x=>x[1])),mis=new Set(Array.isArray(S.mis)?S.mis:[]),tel=id=>S.l.filter(y=>y.tid===id).length,thema=id=>id.split('/')[0];
- const beste=id=>{const s=tstand(t,id),l=P.get(id),niv=v=>tvan().v.get(vkey(v))?.[id]||1,sc=v=>{const d=niv(v)-s.n,g=o[vkey(v)];return Math.abs(d)*1e4+(d>0?1:0)+(g===1?25e3:g===0&&s.r>=0?100:0)+(mis.has(soort(v))?5e4:0)+(so.has(soort(v))?6e3:vl.has(verloop(v))?5e3:0)+(s.r>=0&&rec.has(soort(v))?2e3:0)};
+ const beste=id=>{const s=tstand(t,id),l=P.get(id),niv=v=>{const n=soortniveau(v);return n&&n<4?n:tvan().v.get(vkey(v))?.[id]||1},sc=v=>{const d=taai(v)?0:niv(v)-s.n,g=o[vkey(v)];return Math.abs(d)*1e4+(d>0?1:0)+(g===1?25e3:g===0&&s.r>=0?100:0)+(mis.has(soort(v))?5e4:0)+(so.has(soort(v))?6e3:vl.has(verloop(v))?5e3:0)+(s.r>=0&&rec.has(soort(v))?2e3:0)};
   const m=new Map(l.map(v=>[v,sc(v)])),v=schud([...l]).reduce((a,b)=>m.get(b)<m.get(a)?b:a);return{id,v,niv:niv(v)}};
  let x=null;
  if(i%2){const in_=new Map([...alle].flatMap(([id,l])=>l.map(v=>[vkey(v),[id,v]])));S.oud??=fouten().slice(0,foutmax(S.n));for(const k of S.oud){const y=in_.get(k);if(y&&y[0]!==S.l[i-1].tid&&!mis.has(soort(y[1]))){x={id:y[0],v:y[1],niv:tvan().v.get(k)?.[y[0]]||1};break}}}
@@ -420,8 +420,8 @@ const snaam=n=>TNIV[n]+': '+TSTART[n-1][0].toLowerCase();
 const lijstkeuze=(id,naam,opt,nu)=>`<div><label for="${id}">${naam}</label><select class="veld" id="${id}">${opt.map(([k,t])=>`<option value="${k}"${String(nu)===String(k)?' selected':''}>${t}</option>`).join('')}</select></div>`;
 // Welk niveau (wens van de gebruiker, 28 december 2026). Per persoon bewaard; wie nog niets koos, krijgt alle niveaus, behalve de eerste persoon van de persoonlijke links: die vroeg om vooral Gevorderd en Expert.
 const NK=[['alles','Alle niveaus'],['hoog','Vooral Gevorderd en Expert']],nivkeus=()=>{let k=null;try{k=localStorage.getItem(ls('biedboek-moeilijk'))}catch{}return NK.some(x=>x[0]===k)?k:TG?.ik===1?'hoog':'alles'},hoog=()=>!!BU&&nivkeus()==='hoog';
-// Gevorderd of Expert volgens bundels.json. De moeilijkheid daar vergelijkt alleen binnen een onderwerp. Vragen uit slem.py, en onderwerpen met maar één niveau die pas laat aan bod komen, tellen daarom ook als Gevorderd.
-let MO=null;const moeilijk=v=>{MO??=new Set([...tvan().ow].filter(([,x])=>x.max===1&&x.w.trap===3).flatMap(([,x])=>x.w.v));return vraagniveau(v)>1||!!v.vl||MO.has(vkey(v))};
+// Gevorderd of Expert volgens het niveau per soort vraag van wie nu oefent, dus met eigen keuzes en verschuivingen
+const moeilijk=v=>[2,3].includes(soortniveau(v));
 const alleenhoog=l=>{if(!hoog())return l;const h=l.filter(moeilijk);return h.length?h:l};
 // Af en toe toch Basis: een op de tien vragen
 const basisdeel=n=>Math.floor(n/10+Math.random()*(n<10));
@@ -605,19 +605,79 @@ function partijscherm(S){if(S.eind)return serieklaar(S);const d=S.d,tel_=S.n>1?`
  <h3>Alle handen</h3><p class="dim">${kw} Samen hebben jullie ${P[0]+P[2]} punten.</p>${nm.length?`<p class="dim">Conventie in dit spel: ${kl(nm.join(', '))}.</p>`:''}<div class="tafel">${vak('Partner',2)}${vak('Links',1)}${vak('Rechts',3)}${vak('Jij',0)}</div>
  <h3>Bod voor bod</h3>${rijen}`}
 
+// Niveau per soort vraag (s in bundels.json), voor ieder apart: 1 Basis, 2 Gevorderd, 3 Expert, 4 Beheerst. Wens van de gebruiker, 28 december 2026.
+// Het begint bij wat de beheerder (persoon 1) voor die persoon koos, anders bij de app. Daarna schuift het mee: steeds fout is een niveau omhoog, steeds goed een omlaag; onder Basis is Beheerst.
+// biedboek-indeling: keuzes voor persoon 1, biedboek-indeling-partner: voor persoon 2, per soort [niveau, seconde]; niveau 0 is teruggezet. Wat voor persoon 1 is gekozen (behalve Beheerst) is ook het begin voor persoon 2.
+// biedboek-soort: per soort n (niveau), w (antwoorden sinds de laatste wijziging, 1 is goed), t (laatste antwoord), c (tijd van de keuze waar het op rust), v (niveau voor Beheerst) en s (laatste verschuiving: van, naar, seconde).
+const INDK=['','biedboek-indeling','biedboek-indeling-partner'],SOK='biedboek-soort',NGOED=5,NFOUT=3,NVAN=4,NBEH=2;
+const ruw=k=>{try{return localStorage.getItem(ls(k))||'{}'}catch{return'{}'}},ruwo=k=>{try{return JSON.parse(ruw(k))||{}}catch{return{}}};
+let SI=null;const sindex=()=>{if(SI)return SI;SI={l:[],id:new Map(),v:new Map()};for(const b of BU?.bundels||[])for(const o of b.ow)if(o.s){const L=o.s.map(([id,naam,n,nu,vb])=>({id,naam,n,nu,vb,o,tid:b.id,k:[]}));for(const x of L){SI.l.push(x);SI.id.set(x.id,x)}o.v.forEach((k,i)=>{const x=L[parseInt(o.sv[i],36)];if(x){x.k.push(k);(SI.v.get(k)||SI.v.set(k,[]).get(k)).push(x)}})}return SI};
+// Eén antwoord erbij. Goed bij gericht oefenen telt niet: dan weet je vooraf wat er komt. Fout telt altijd.
+function sstap(r,goed,gericht,t,nu){if(goed&&gericht)return r;const w=(r.w+(goed?1:0)).slice(-NGOED),f=[...w.slice(-NVAN)].filter(x=>x==='0').length;
+ const naar=!goed?r.n===4?f>=NBEH&&(r.v||nu):r.n<3&&f>=NFOUT&&r.n+1:r.n!==4&&w==='1'.repeat(NGOED)&&(r.n>1?r.n-1:4);
+ return naar?{n:naar,w:'',t,c:r.c,s:[r.n,naar,t],...(naar===4?{v:r.n}:{})}:{...r,w,t}}
+const persoon=()=>TG?.ik||0;
+function skeus(p,x,K){const a=K[1][x.id],b=p===2?K[2][x.id]:a,erf=p===2&&!b?.[0]&&a?.[0]<4?a[0]:0;return{n:b?.[0]||erf||x.nu,t:b?.[1]||0,zelf:!!b?.[0],erf:!!erf}}
+let CO=new Map();const vcode=k=>CO.get(k)||CO.set(k,code(k,5)).get(k);
+// Zonder eigen stand telt wat er al beantwoord is, op volgorde van tijd, vanaf de laatste keuze
+function sstanden(p,so,ant){const K=[0,ruwo(INDK[1]),ruwo(INDK[2])],m=new Map();for(const x of sindex().l){const k=skeus(p,x,K);let r=so[x.id];
+  if(!r||(r.c||0)<k.t){r={n:k.n,w:'',t:0,c:k.t};for(const[,g,z,t]of x.k.map((q,i)=>{const y=ant(q);return y&&[i,...y]}).filter(y=>y&&(!k.t||y[3]>k.t)).sort((y,z)=>y[3]-z[3]))r=sstap(r,g,z,t,x.nu)}
+  m.set(x.id,{...r,k})}return m}
+let SM=null;const mijn=()=>{if(SM)return SM;const o=vlees(),g=glees(),t=ruwo('biedboek-tijd');return SM=sstanden(persoon(),ruwo(SOK),k=>k in g?[g[k]&1,g[k]>>1===2,t['g'+vcode(k)]||0]:k in o?[o[k],true,t[vcode(k)]||0]:null)};
+const zijne=()=>{const a=TG.ander(),t=TG.andertijd();return sstanden(3-TG.ik,TG.andersoort(),k=>{const c=vcode(k);return'g'+c in a?[a['g'+c]&1,a['g'+c]>>1===2,t['g'+c]||0]:c in a?[a[c],true,t[c]||0]:null})};
+// Het niveau van een vraag voor wie nu oefent. Is de soort nog niet verschoven of gekozen, dan telt de moeilijkheid van de vraag zelf (n in bundels.json); begint de soort in soorten.py hoger dan de meeste van zijn vragen, dan is dat minstens 2.
+// Hoort een vraag bij twee soorten, dan telt de moeilijkste; Beheerst alleen als ze dat allebei zijn. 0: hoort nergens bij.
+const soortniveau=v=>{const l=(sindex().v.get(vkey(v))||[]).map(x=>{const r=mijn().get(x.id);return r.s||r.k.zelf||r.k.erf||r.n!==x.nu?r.n:Math.max(vraagniveau(v),x.nu>1+x.n.indexOf(Math.max(...x.n))?2:0)}),m=l.filter(n=>n<4);return m.length?Math.max(...m):l.length?4:vraagniveau(v)};
+// Wat bij deze persoon steeds misgaat, komt vaker: omhoog geschoven, of blijven hangen op Expert
+const taai=v=>(sindex().v.get(vkey(v))||[]).some(x=>{const r=mijn().get(x.id);return r.n<4&&(r.s&&(r.s[0]===4||r.s[1]>r.s[0]&&r.s[1]<4)||r.w.split('0').length>NFOUT)});
+// Wat iemand beheerst, komt bijna niet meer: alleen wat onlangs fout ging, en af en toe één vraag om te zien of het nog klopt
+const fris=(l,af=.3)=>{const F=new Set(fouten()),b=[],a=l.filter(v=>soortniveau(v)!==4||F.has(vkey(v))||!b.push(v));if(b.length&&Math.random()<af)a.push(b[Math.floor(Math.random()*b.length)]);return a.length?a:l};
+function soortbij(v,goed,gericht){const l=sindex().v.get(vkey(v));if(!l)return;const M=mijn(),so=ruwo(SOK),t=TG?.ik?TG.tijd():Math.floor(Date.now()/1e3);for(const x of l){const{k,...r}=M.get(x.id);so[x.id]={...sstap(r,goed,gericht,t,x.nu),t}}try{localStorage.setItem(ls(SOK),JSON.stringify(so))}catch{}SM=null}
+
+// Indeling per niveau: alleen in de web-app, en alleen op het scherm van persoon 1 van de persoonlijke link. Die ziet daar beide personen en kan elk niveau zelf veranderen.
+const beheer=()=>TG?.ik===1&&!!BU?.bundels[0].ow[0].s,indruw=()=>ruw(INDK[1])+ruw(INDK[2]);
+let indwie=1,indtab=1,indthema='',indheel='',indvast=null,indgelijk=null;
+const INDUIT=()=>['Lichtblauw is het niveau van nu. Donkerblauw heb je zelf gekozen.','De makkelijkste vragen, waar iemand mee begint.','Voor wie de basis van het onderwerp kent.','De moeilijkste vragen, of wat steeds misgaat.',`Wat ${indwie===1?'jij':esc(TG.namen[1])} al kent. Dit komt bijna niet meer terug.`];
+const indst=()=>indwie===1?mijn():zijne();
+const indseg=(a,nu,zelf)=>`<div class="seg" role="group" aria-label="Niveau">${[1,2,3,4].map(n=>`<button data-a="${a[0]}" data-k="${a[1]}" data-n="${n}" aria-pressed="${n===nu}"${n===nu?` class="${zelf?'sz':'sn'}"`:''}>${TNIV[n]}</button>`).join('')}</div>`;
+const indbed=(x,M)=>{const r=M.get(x.id),k=r.k,z=r.s,op=z&&(z[1]===4||z[0]!==4&&z[1]<z[0]);
+ const uit=[z?`<b>Verschoven door de app</b>: van ${TNIV[z[0]]} naar ${TNIV[z[1]]}${z[2]?' op '+new Date(z[2]*1e3).toLocaleDateString('nl-NL',{day:'numeric',month:'long'}):''}, want ${op?`de laatste ${NGOED} antwoorden waren goed`:`${z[0]===4?NBEH:NFOUT} van de laatste ${NVAN} antwoorden waren fout`}.`:'',k.zelf?z?`Jouw keuze was ${TNIV[k.n]}.`:k.n===x.nu?'Zelf gekozen.':`Zelf gekozen, was ${TNIV[x.nu]}.`:k.erf&&!z?'Overgenomen van jouw eigen indeling.':'',r.w?`Daarna: ${[...r.w].map(c=>c==='1'?'✓':'✗').join(' ')}`.replace('Daarna',z||k.t?'Daarna':'Laatste antwoorden'):''].filter(Boolean);
+ return indseg(['ind',x.id],r.n,k.zelf&&!z)+(uit.length||k.zelf?`<p class="dim">${uit.join('<br>')}${k.zelf?` <button class="link" data-a="ind" data-k="${x.id}" data-n="0">Wis mijn keuze</button>`:''}</p>`:'')};
+const indhl=(o,M)=>{const l=sindex().l.filter(x=>x.o===o),g=l.map(x=>M.get(x.id).n);return indheel!==o.id?'':`<div class="uit" style="white-space:normal"><p style="margin:0 0 8px">Zet alle ${l.length} soorten van dit onderwerp op:</p>${indseg(['indo',o.id],g.every(n=>n===g[0])?g[0]:0,l.every(x=>M.get(x.id).k.zelf&&!M.get(x.id).s))}</div>`};
+const indkop=M=>{const l=sindex().l,c=[l.length,0,0,0,0],z=l.filter(x=>M.get(x.id).k.zelf).length,a=l.filter(x=>M.get(x.id).s).length,t=TG.stand();for(const x of l)c[M.get(x.id).n]++;
+ return `<div class="indtabs" role="group" aria-label="Toon niveau">${['Alles',...TNIV.slice(1)].map((n,i)=>`<button data-a="indtab" data-k="${i}" aria-pressed="${i===indtab}"><b>${c[i]}</b>${n}</button>`).join('')}</div><p role="status">${t==='geheim'?'Je persoonlijke link klopt niet meer. Je keuzes staan alleen op dit toestel.':t==='fout'?'Geen verbinding. Je keuzes staan op dit toestel en gaan later mee.':!t||indgelijk!==indruw()?'Bewaard op dit toestel, online bijwerken…':`${z} zelf gekozen, ${a} verschoven door de app. Alles is bewaard.`}</p>`};
+const indvb=v=>`<div class="uit" style="white-space:normal"><p style="margin:0">${v.kop?`<b>${kl(v.kop)}</b><br>${kl(v.tekst)}`:v.na?`Bieden tot nu toe: <b>${kl(toon(v.na))}</b>`:'Jij mag openen.'}${v.bij?'<br>'+kl(v.bij):''}</p>${v.h?.length?handje(v.h,'klein'):''}<p style="margin:0">Goed antwoord: <b>${kl([].concat(v.bod)[0])}</b></p>${v.waarom?`<p class="dim" style="margin:4px 0 0">${kl(v.waarom)}</p>`:''}</div>`;
+function indeling(){const M=indst(),al=sindex().l,p=esc(TG.namen[1]);indvast??=new Set(al.filter(x=>indthema==='*'?M.get(x.id).s:!indtab||M.get(x.id).n===indtab).map(x=>x.id));
+ const rij=x=>{const d=x.n.map((y,i)=>y?`${y} ${TNIV[i+1]}`:'').filter(Boolean),n=x.k.length;return `<div class="soort" id="s-${x.id}"><p><b>${kl(x.naam)}</b><br><span class="dim">${n} ${n===1?'vraag':'vragen'}${d.length>1?', begonnen als '+d.join(', '):''}</span></p><div class="bd">${indbed(x,M)}</div><details data-vb="${x.id}"><summary>Voorbeelden</summary><div></div></details></div>`};
+ const lijst=BU.bundels.filter(b=>!indthema||indthema==='*'||b.id===indthema).map(b=>{const w=b.ow.map(o=>{const a=al.filter(x=>x.o===o),l=a.filter(x=>indvast.has(x.id)),r=a.length-l.length;return l.length?`<section class="indow"><div class="indk"><h4>${kl(o.naam)}</h4>${a.length>1?`<button class="link" data-a="indheel" data-k="${o.id}" aria-expanded="${indheel===o.id}">Heel onderwerp</button>`:''}</div><div class="hl" data-o="${o.id}">${indhl(o,M)}</div>${r&&indthema!=='*'?`<p class="dim" style="margin:0">Nog ${r} ${r===1?'soort':'soorten'} op een ander niveau</p>`:''}${l.map(rij).join('')}</section>`:''}).join('');return w&&`<h3>${kl(b.titel)}</h3>${w}`}).join('');
+ return `<h2>${T[6]}</h2><nav class="deel twee" aria-label="Voor wie">${[1,2].map(i=>`<button data-a="indwie" data-k="${i}" aria-pressed="${indwie===i}">${esc(i===1?bijnaam:TG.namen[1])}</button>`).join('')}</nav><p>Tik op het niveau dat jij vindt passen${indwie===1?'':' voor '+p}. Daarna schuift de app zelf mee: steeds fout is een niveau omhoog, steeds goed een niveau omlaag.</p>
+ <details class="zo"><summary>Zo werkt het</summary><p>Bij ${NFOUT} fouten in de laatste ${NVAN} antwoorden gaat een soort vraag een niveau omhoog. Bij ${NGOED} goede antwoorden achter elkaar gaat hij omlaag, van Basis naar Beheerst. Gaat iets dat op Beheerst staat ${NBEH} keer fout in ${NVAN} antwoorden, dan komt het terug op het niveau van daarvoor. Na elke wijziging, ook van jou, tellen alleen nieuwe antwoorden.</p><p>Een goed antwoord bij gericht oefenen op één conventie telt hierbij niet, een fout wel. Hele biedingen met partner tellen niet mee.</p><p>Wat je voor jezelf kiest, is ook het begin voor ${p}, behalve Beheerst. Alleen jij krijgt dit scherm te zien.</p></details>
+ <div class="indbalk" id="indkop">${indkop(M)}</div><p>${indthema==='*'?'Alles wat de app heeft verschoven, van elk niveau.':INDUIT()[indtab]}</p><select class="veld" id="indthema" aria-label="Wat wil je zien?"><option value="">Alle thema’s</option><option value="*"${indthema==='*'?' selected':''}>Verschoven door de app</option>${BU.bundels.map(b=>`<option value="${b.id}"${b.id===indthema?' selected':''}>${esc(b.titel)}</option>`).join('')}</select>
+ ${lijst||`<p>${indthema==='*'?'De app heeft nog niets verschoven.':'Hier staat niets op dit niveau.'}</p>`}`}
+// Na een tik of een nieuwe stand van een ander toestel blijft alles op zijn plek staan: alleen de knoppen en aantallen veranderen
+function indbij(){if(tab!==T[6]||!$('indkop'))return;const M=indst(),f=document.activeElement,[a,k,n]=[f?.dataset?.a,f?.dataset?.k,f?.dataset?.n];$('indkop').innerHTML=indkop(M);
+ for(const x of sindex().l){const e=$('s-'+x.id)?.querySelector('.bd');if(e)e.innerHTML=indbed(x,M)}
+ for(const b of BU.bundels)for(const o of b.ow){const e=app.querySelector(`.hl[data-o="${o.id}"]`);if(e)e.innerHTML=indhl(o,M)}
+ if(a?.startsWith('ind'))app.querySelector(`[data-a="${a}"][data-k="${k}"]${n?`[data-n="${n}"]`:''}`)?.focus({preventScroll:true})}
+function indzet(l){const s=INDK[indwie],K=ruwo(s),nu=TG.tijd();for(const[id,n]of l)K[id]=[n,Math.max(nu,(K[id]?.[1]||0)+1)];
+ try{localStorage.setItem(ls(s),JSON.stringify(K))}catch{return meld('Opslaan is niet gelukt. Misschien blokkeert je browser de opslag.')}SM=null;TG.straks();indbij()}
+app.addEventListener('toggle',e=>{const d=e.target,x=d.open&&d.dataset?.vb&&!d.lastElementChild.innerHTML&&sindex().id.get(d.dataset.vb);if(x)d.lastElementChild.innerHTML=x.vb.map(i=>vindex().get(x.o.v[i])).filter(Boolean).map(indvb).join('')},true);
+
 const vlak=(r,x='',s=status(r))=>`<button class="rij" style="grid-template-columns:minmax(0,1fr)" data-a="ga" data-k="${esc(r.bod?sl(r):r.na)}"><span><b>${kl(toon(r.bod?sl(r):r.na))}</b>${x} ${s[0]!=='Afgesproken'?`<span class="lb ${s[1]}">${s[0]}</span>`:r.vs?'<span class="lb open">Open vraag</span>':''}<br>${r.pt?`<span class="pt">${kl(r.pt)}${/[\d+]$/.test(r.pt)&&gr(sl(r))!==G[2]?' pt.':''}</span> `:''}${kl(r.tekst)}</span></button>`;
 function teken(){
+ if(tab===T[6]&&!beheer())tab=T[0];
  const f=document.activeElement,fk=f?.dataset?.k,fa=f?.dataset?.a,fid=f?.id,sel=fid==='zoek'?f.selectionStart:0,V=vragen();
  onthoud();
  if(!bijnaam||naamvraag){if(!$('naamf')){$('tabs').innerHTML=$('menu').innerHTML=$('gebruiker').innerHTML='';app.innerHTML=naamscherm()}return}
  $('tabs').innerHTML=[0,1,2,5].map(i=>[T[i],i]).map(([t,i])=>`<button class="chip" id="tab${i}" data-a="tab" data-k="${i}" aria-pressed="${t===tab}">${t}</button>`).join('');
  $('gebruiker').innerHTML=`<button data-a="naam" aria-label="${esc(bijnaam)}, wijzig je naam"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21c0-5 4-7.5 9-7.5s9 2.5 9 7.5z"/></svg><span>${esc(bijnaam)}</span></button>`;
- const nop=OPo().length+V.length+meldopen().length;$('menu').innerHTML=`<button class="chip" id="meer" data-a="menu" data-k="" aria-expanded="${menu}">Meer${nop?` (${nop})`:''}</button>${menu?`<div class="lijstje"><button id="tab3" data-a="tab" data-k="3">Open punten (${nop})</button><button id="tab4" data-a="tab" data-k="4">Wijzigingen</button><a href="${PDF}" target="_blank" rel="noopener">Biedboek als pdf</a><a href="${WORD}" target="_blank" rel="noopener">Biedboek in Word</a><a href="${KAARTPDF}" target="_blank" rel="noopener">Systeemkaart als pdf</a><a href="${KAARTWORD}" target="_blank" rel="noopener">Systeemkaart in Word</a><button data-a="naam">Naam: ${esc(bijnaam)}</button></div>`:''}`;
+ const nop=OPo().length+V.length+meldopen().length;$('menu').innerHTML=`<button class="chip" id="meer" data-a="menu" data-k="" aria-expanded="${menu}">Meer${nop?` (${nop})`:''}</button>${menu?`<div class="lijstje">${beheer()?`<button id="tab6" data-a="tab" data-k="6">${T[6]}</button>`:''}<button id="tab3" data-a="tab" data-k="3">Open punten (${nop})</button><button id="tab4" data-a="tab" data-k="4">Wijzigingen</button><a href="${PDF}" target="_blank" rel="noopener">Biedboek als pdf</a><a href="${WORD}" target="_blank" rel="noopener">Biedboek in Word</a><a href="${KAARTPDF}" target="_blank" rel="noopener">Systeemkaart als pdf</a><a href="${KAARTWORD}" target="_blank" rel="noopener">Systeemkaart in Word</a><button data-a="naam">Naam: ${esc(bijnaam)}</button></div>`:''}`;
  let h='';
  if(tab===T[0])h=conv?convpagina(C.find(c=>c.id===conv)):convlijst();
  else if(tab===T[1])h=kies&&op.has(kies)?stand(kies):begin0();
  else if(tab===T[2])h=oefen();
  else if(tab===T[5])h=VR&&BU?oordeelscherm():'<p>De oefenvragen konden niet laden. Ververs de pagina.</p>';
+ else if(tab===T[6])h=indeling();
  else if(tab===T[3])h=openpunten();
  else{const e=Object.entries(wijz).sort((a,b)=>(b[1].op||0)-(a[1].op||0));
   h='<h2>Wijzigingen</h2><p class="dim">Aanpassingen die in dit biedboek zelf zijn gemaakt.</p>'+[...BSL].sort((x,y)=>y.op-x.op).map(b=>`<div class="uit"><b>${kl(b.titel)}</b> <span class="dim">${dag2(b.op)}</span>\n${b.punt?kl(OP.find(o=>o.id===b.punt)?.keuzes[b.keuze]?.t||''):b.sets.length===1?Object.entries(b.sets[0].set||{}).filter(([v])=>['forcing','aard','pt','doel'].includes(v)).map(([,t])=>esc(t)).join(', ')||'Bevestigd.':b.sets.length+' voorstellen overgenomen.'}${mag?`<div class="act" style="padding-bottom:0"><button class="knop" data-a="terugb" data-k="${esc(b.id)}">Draai terug</button></div>`:''}</div>`).join('')+(e.map(([k,r])=>`<div class="uit"><b>${kl(toon(k.replace('#','')))}</b> <span class="dim">${r.op?new Date(r.op).toLocaleDateString('nl-NL',{day:'numeric',month:'long'}):''}</span>\n${r.weg?'Verwijderd.':inh(r)}${(o=>o&&(o.tekst||o.pt)?`\n<span class="dim">Was: ${kl((o.pt?o.pt+' pt. ':'')+o.tekst)}</span>`:o?'':'\n<span class="dim">Nieuw toegevoegd.</span>')(basis.find(b=>sl(b)+(b.bod?'':'#')===k))}${mag?`<div class="act" style="padding-bottom:0"><button class="knop" data-a="terug" data-k="${esc(k)}">Draai terug</button></div>`:''}</div>`).join('')||(BSL.length?'':'<p>Nog geen nieuwe wijzigingen.</p>'))+BHTML()+HIST}
@@ -633,7 +693,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  if(tab===T[2]&&S&&(a==='conv'||a==='ga'||a==='tab'&&['vb','partij'].includes(S.soort)&&S.i<S.l.length))terug={s:S};
  if(a==='menu'){menu=!menu;teken()}
  else if(a==='terugoef'||a==='tab'&&k==='2'&&kanterug()){if(form||vf)return meld('Sla eerst je wijziging op of annuleer.');if(kanterug())terugoef()}
- else if(a==='tab'){const zelfde=tab===T[k];if(T[k]===T[1]&&zelfde){kies='';if(groep!==TB)groep=G[0]}tab=T[k];if(tab===T[5]){wie='ik';wisvraag=false;TG?.ververs()}else if(sessie&&zelfde)sessie=null;conv='';cd=0;vf=null;form=null;q='';teken();scrollTo(0,0)}
+ else if(a==='tab'){const zelfde=tab===T[k];if(T[k]===T[1]&&zelfde){kies='';if(groep!==TB)groep=G[0]}tab=T[k];if(tab===T[6]){indvast=null;indheel='';TG?.ververs()}if(tab===T[5]){wie='ik';wisvraag=false;TG?.ververs()}else if(sessie&&zelfde)sessie=null;conv='';cd=0;vf=null;form=null;q='';teken();scrollTo(0,0)}
  else if(a==='opnieuw'){kies='';groep=G[0];form=null;teken();scrollTo(0,0)}
  else if(a==='stap')stap();
  else if(a==='uitleg'){conv=k;cd=+b.dataset.n;tab=T[0];teken();scrollTo(0,0)}
@@ -655,19 +715,24 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='terug'){if(await zet(k,null))meld('Teruggedraaid.')}
  else if(a==='weer')opnieuw(S,()=>startvb(S.k,S.tegen||S.k==='t:'||S.n<0&&!S.l.some(v=>vlees()[vkey(v)]===0)?undefined:S.n));
  else if(a==='wie'){wie=k;teken()}
+ else if(a==='indwie'){indwie=+k;indvast=null;indheel='';teken()}
+ else if(a==='indtab'){if(indthema==='*')indthema='';indtab=+k;indvast=null;indheel='';teken();const y=$('indkop').offsetTop;if(scrollY>y)scrollTo(0,y)}
+ else if(a==='indheel'){indheel=indheel===k?'':k;app.querySelectorAll('[data-a=indheel]').forEach(x=>x.setAttribute('aria-expanded',x.dataset.k===indheel));indbij()}
+ else if(a==='ind')indzet([[k,+b.dataset.n]]);
+ else if(a==='indo')indzet(sindex().l.filter(x=>x.o.id===k).map(x=>[x.id,+b.dataset.n]));
  else if(a==='toegangstop'){if(b.dataset.zeker)TG.stop();else{b.dataset.zeker=1;b.textContent='Zeker? Je voortgang blijft bewaard'}}
  else if(a==='trainer')trainopen();
  else if(a==='nivterug'){const t=trlees();if(t?.van===+k){niveaunaar(t,+k);if(S?.niv)S.niv.terug=1;else meld(`Je niveau is weer ${TNIV[k]}.`);teken()}}
  else if(a==='tkies')niveauopen();
  else if(a==='wis'||a==='wisnee'){wisvraag=a==='wis';teken();if(wisvraag)$('wis').scrollIntoView({block:'nearest'})}
- else if(a==='wisja'){try{VOORTGANG.forEach(x=>localStorage.removeItem(ls(x)));TG?.wis();oordeelopen();meld('Je begint weer helemaal opnieuw.')}catch{meld('Wissen is niet gelukt.')}}
+ else if(a==='wisja'){try{VOORTGANG.forEach(x=>localStorage.removeItem(ls(x)));TG?.wis();SM=null;oordeelopen();meld('Je begint weer helemaal opnieuw.')}catch{meld('Wissen is niet gelukt.')}}
  else if(a==='klaar')klaar(S);
  else if(a==='conv'){conv=k;cd=0;vf=null;tab=T[0];teken();scrollTo(0,0)}
  else if(a==='vb')startvb(k,+b.dataset.n||undefined);
  else if(a==='vbnieuw'){vf={};teken();$('vk').focus()}
  else if(a==='vbstop'){vf=null;teken()}
  else if(a==='vbweg'){if(b.dataset.zeker){try{await db.doc('voorbeelden/'+k).delete();meld('Voorbeeld verwijderd.')}catch{meld('Verwijderen is niet gelukt.')}}else{b.dataset.zeker=1;b.textContent='Zeker weten?'}}
- else if(a==='keus'){S.keus=k;(S.a??=[])[S.i]=k;const g=[].concat(S.l[S.i].bod).includes(k);if(g)S.goed++;if(S.soort==='vb'){foutbij(S.l[S.i],g);trainbij(S,S.l[S.i],g);const z=zwaarte(S);vzet(S.l[S.i],g,z);if(z)niveaubij(vraagniveau(S.l[S.i]),g)}teken()}
+ else if(a==='keus'){S.keus=k;(S.a??=[])[S.i]=k;const g=[].concat(S.l[S.i].bod).includes(k);if(g)S.goed++;if(S.soort==='vb'){foutbij(S.l[S.i],g);trainbij(S,S.l[S.i],g);const z=zwaarte(S),nv=soortniveau(S.l[S.i]);soortbij(S.l[S.i],g,!z);vzet(S.l[S.i],g,z);if(z&&nv<4)niveaubij(nv,g)}teken()}
  else if(a==='deel')deel(S);
  else if(a==='naam'){naamvraag=true;teken();scrollTo(0,0);$('naam').focus()}
  else if(a==='naamstop')naamklaar();
@@ -679,6 +744,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
 document.addEventListener('input',e=>{if(e.target.id==='plak')plak=e.target.value;else if(e.target.id==='zoek'){q=e.target.value;teken()}else if(vf&&e.target.closest('#vf')){(vf.w??={})[e.target.id]=e.target.value}else if(form){(form.v??={})[e.target.id]=e.target.value}});
 document.addEventListener('change',e=>{const id=e.target.id,w=e.target.value,zet_=k=>{try{localStorage.setItem(k,w)}catch{}teken();$(id)?.focus({preventScroll:true})};
  if(id==='kiestb'){tkeus=w;return zet_('biedboek-tussenbod')}
+ if(id==='indthema'){indthema=w;indvast=null;indheel='';teken();return $(id)?.focus({preventScroll:true})}
  if(id==='kiesmo'){try{localStorage.setItem(ls('biedboek-moeilijk'),w)}catch{}teken();return $(id)?.focus({preventScroll:true})}
  if(id==='kiesn'){aantal=+w;return zet_('biedboek-aantal')}
  if(id==='kiesniv'){const t=trlees(),k=+w;if(!k)return;if(k!==t?.s)niveauzet(k);return}
@@ -710,7 +776,7 @@ const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw
  try{history.scrollRestoration='manual';if(history.state?.biedboek===loop)br=history.state.n;else history.replaceState(merk(0),'')}catch{hist=false}
  teken();if(d?.v===4)herstel(PAD[hier]);schuif();
  uithash();uitkaart();if(linkin)setTimeout(linkopen,3000);addEventListener('hashchange',()=>{uithash();uitkaart();linkopen()});
- if(VR)TG?.start({lees:()=>Object.fromEntries([[vlees(),''],[glees(),'g'],[plees(),'p']].flatMap(([o,p])=>Object.entries(o).map(([k,g])=>[p+code(k,5),g]))),trlees,trzet:t=>{if(t)trzet(t);else try{localStorage.removeItem(ls('biedboek-trainer'))}catch{}},schrijf:m=>{for(const[l,s,p]of[[vlees,'biedboek-vragen',''],[glees,'biedboek-gemengd','g'],[plees,'biedboek-biedingen','p']]){const o={...l(),...vancode(m,p)};for(const k in o)if(o[k]===null||m[p+code(k,5)]===null)delete o[k];try{localStorage.setItem(ls(s),JSON.stringify(o))}catch{}}},klaar:()=>{if((tab===T[5]||tab===T[2]&&(sessie?.soort==='trainer'||!sessie&&!app.querySelector('details[open]')&&document.activeElement?.tagName!=='SELECT'))&&document.activeElement?.id!=='tlink')teken()}});
+ if(VR)TG?.start({lees:()=>Object.fromEntries([[vlees(),''],[glees(),'g'],[plees(),'p']].flatMap(([o,p])=>Object.entries(o).map(([k,g])=>[p+code(k,5),g]))),trlees,trzet:t=>{if(t)trzet(t);else try{localStorage.removeItem(ls('biedboek-trainer'))}catch{}},schrijf:m=>{for(const[l,s,p]of[[vlees,'biedboek-vragen',''],[glees,'biedboek-gemengd','g'],[plees,'biedboek-biedingen','p']]){const o={...l(),...vancode(m,p)};for(const k in o)if(o[k]===null||m[p+code(k,5)]===null)delete o[k];try{localStorage.setItem(ls(s),JSON.stringify(o))}catch{}}},soort:()=>{indgelijk=indruw();return{in:ruwo(INDK[1]),ip:ruwo(INDK[2]),so:ruwo(SOK)}},soortzet:o=>{try{for(const[k,s]of[['in',INDK[1]],['ip',INDK[2]],['so',SOK]])if(o[k])localStorage.setItem(ls(s),JSON.stringify(o[k]))}catch{}SM=null;indgelijk=indruw()},klaar:()=>{SM=null;if(tab===T[6])indbij();if((tab===T[5]||tab===T[2]&&(sessie?.soort==='trainer'||!sessie&&!app.querySelector('details[open]')&&document.activeElement?.tagName!=='SELECT'))&&document.activeElement?.id!=='tlink')teken()}});
  // Zegt de pagina niets over de rechten, dan blijven de knoppen staan: de database weigert toch wie niet mag schrijven.
  if(!window.BIEDWEB)(async()=>{let m=true;try{m=await(await window.claude.use('user')).canEdit()}catch{}mag=m!==false&&!!await window.claude?.use?.('db');if(mag&&!form&&!vf)teken()})().catch(()=>{});
  try{const x=await window.claude?.use?.('db');if(!x)return linkopen();

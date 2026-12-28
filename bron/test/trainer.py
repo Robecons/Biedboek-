@@ -31,7 +31,7 @@ try:
     uit=[]
     while g.locator('[data-a=keus]').count():
       S=g.evaluate("(()=>{const x=document.querySelector('main').innerText;return x})()");eis(not g.locator('.onderw').count(),'onderwerp te vroeg');namen=[o['naam'] for o in OW.values() if len(o['naam'])>12];eis(not any(n in S for n in namen),('verraadt',S[:120]))
-      voor=ls('biedboek-vragen');tv=ls('biedboek-trainer');b=g.locator('[data-a=keus]')
+      voor=ls('biedboek-vragen');so=ls('biedboek-soort');tv=ls('biedboek-trainer');b=g.locator('[data-a=keus]')
       # juiste bod opzoeken via hand en tekst
       ho=g.locator('.hand').inner_text() if g.locator('.hand').count() else '';hand=re.sub(r'[^AHVBT2-9\n♠♥♦♣–]','',ho.replace('10','T'));ks=[x.get_attribute('data-k') for x in b.all()]
       kand=[v for v in Q.values() if (('\n'.join(s+(x or '–') for s,x in zip('♠♥♦♣',v['h']))==hand) if v.get('h') and hand else not hand and not v.get('h') and v.get('tekst','') and v['tekst'] in S) and v['bod'] in ks]
@@ -43,8 +43,10 @@ try:
       v=(d or [None])[0] or (vid(kand[0]) if kand else None)
       if not v: uit.append(([],0,i));g.click('[data-a=volg]');continue
       n=g.locator('main p.dim').first.inner_text();lab={'Basis':1,'Gevorderd':2,'Expert':3}[re.match(r'Niveau (\w+) · ',n)[1]]
-      ids=[o for o,x in OW.items() if v in x['v']];eis(any(int(OW[o]['n'][OW[o]['v'].index(v)])==lab for o in ids),('niveau klopt',v,lab))
-      uit.append((ids,lab,v));smal('vraag');g.click('[data-a=volg]')
+      ids=[o for o,x in OW.items() if v in x['v']];ns=[int(OW[o]['n'][OW[o]['v'].index(v)]) for o in ids]
+      # op het scherm staat het niveau van de soort vraag: dat van de vraag zelf, of waar de soort begint of heen is geschoven
+      sr=[OW[o]['s'][int(c,36)] for o in ids for c in OW[o]['sv'][OW[o]['v'].index(v)] if c!='-'];eis(lab in ns+[x[3] for x in sr]+[so[x[0]]['n'] for x in sr if x[0] in so],('niveau klopt',v,lab));op=lab;lab=lab if lab in ns else max(ns)
+      uit.append((ids,lab,v,op));smal('vraag');g.click('[data-a=volg]')
     eis(len(uit)==10,('tien',len(uit)));eis(len({x[2] for x in uit})==10,'dubbele vraag');eis(all(set(a[0]).isdisjoint(b[0]) or len(a[0])+len(b[0])>2 for a,b in zip(uit,uit[1:])),'twee keer achter elkaar hetzelfde onderwerp');smal('einde');return uit
   st=lambda:ls('biedboek-trainer')
   # beginner: alleen basis uit de eerste trap; alles goed: niveaus omhoog, moeilijker en later onderwerpen erbij
@@ -73,7 +75,7 @@ try:
   for i in range(4):
     if i: g.click('[data-a=weer]')
     r+=ronde(lambda i:True)
-  eis(all(len(x[0])!=1 or x[1]==int(max(OW[x[0][0]]['n'])) for x in r),'ervaren krijgt het hoogste niveau');eis({OW[o]['trap'] for x in r for o in x[0]}=={1,2,3},'alle trappen')
+  eis(all(len(x[0])!=1 or max(x[1],x[3])>=int(max(OW[x[0][0]]['n'])) for x in r),'ervaren krijgt het hoogste niveau');eis({OW[o]['trap'] for x in r for o in x[0]}=={1,2,3},'alle trappen')
   # eerdere voortgang telt mee bij het begin, en fouten in een andere oefening ook
   w=OW['sa/stayman'];begin({'biedboek-vragen':{x:1 for x in w['v'][:12]},'biedboek-trainer':{'s':1,'o':{}}})
   rij_(g,1);g.click('[data-a=vb][data-k=stayman]')

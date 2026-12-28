@@ -16,6 +16,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `keuzes.py`: leest de genomen keuzes uit `keuzes.json` en geeft het biedsysteem met die keuzes erin (`stelsel()`)
 - `besloten.py`: regels en oefenvragen (lijst `_bes`) bij de keuzes van 26 december 2026, met een eigen startgetal. Verandert ook wat `partij.py` en de voorbeeldhanden in `conv.py` volgen
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
+- `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
 - `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
 - `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. `pdf.js` verdeelt de tekst daarbij over de bladzijden. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie verwijst naar de web-app, dus daar hoeft geen bestand bij
@@ -24,7 +25,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `niveau.py` controleert het algemene niveau, `bewaard.py` of een update alles laat staan, `fouten.py` of fouten pas in een volgende ronde terugkomen, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `vorige.py` controleert de terugknop naar het vorige scherm, ook die van de browser, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `niveau.py` controleert het algemene niveau, `bewaard.py` of een update alles laat staan, `indeling.py` het niveau per soort vraag en wie dat scherm ziet, `fouten.py` of fouten pas in een volgende ronde terugkomen, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `vorige.py` controleert de terugknop naar het vorige scherm, ook die van de browser, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
 
 ## Twee versies
 
@@ -196,9 +197,22 @@ Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al 
 - Antwoorden uit andere oefenvormen tellen mee zodra iemand een startniveau heeft gekozen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
 - `test/trainer.py` controleert dit.
 
+## Niveau per soort vraag
+
+Wens van de gebruiker (28 december 2026): zelf aangeven wat Basis, Gevorderd, Expert of Beheerst is, en de app die indeling per persoon laten meeschuiven, zodat vooral zinvolle vragen overblijven.
+
+- Elke soort vraag (`s` in `bundels.json`) heeft per persoon een niveau. Het begin is het niveau waar de meeste vragen van die soort op staan; slemvragen uit `slem.py` en onderwerpen met één niveau in trap 3 beginnen op Gevorderd.
+- Verschuiven (`sstap`; grenzen gekozen door Claude): 3 fout in de laatste 4 is een niveau omhoog, 5 goed achter elkaar een omlaag, en onder Basis is Beheerst. Bij Beheerst brengen 2 fouten in de laatste 4 de soort terug op het niveau van daarvoor. Na elke wijziging tellen alleen nieuwe antwoorden. Goed bij gericht oefenen telt niet, fout wel. Hele biedingen tellen niet mee. Zonder stand telt wat al beantwoord was.
+- Een eigen keuze gaat voor, maar de app verschuift daarna gewoon verder (uitdrukkelijke wens).
+- Scherm "Indeling per niveau" (`T[6]`, onder Meer): alleen in de web-app voor persoon 1 van de persoonlijke link (`beheer`). Die ziet en wijzigt beide personen. Wat persoon 1 voor zichzelf kiest, is ook het begin voor persoon 2, behalve Beheerst.
+- Opslag op het toestel: `biedboek-indeling` en `biedboek-indeling-partner` (keuzes), `biedboek-soort` (stand). Online: `in` en `ip` in het document van persoon 1, `so` in dat van ieder zelf; per soort wint de nieuwste. "Opnieuw beginnen" wist `biedboek-soort`, niet de keuzes.
+- Het scherm is verborgen, niet versleuteld voor de partner: beide personen delen één geheim, en het toestel van persoon 2 heeft de keuzes nodig om de goede vragen te geven.
+- Bij het kiezen van vragen: `soortniveau(v)` geeft het niveau, `fris` laat Beheerst bijna altijd weg (wat onlangs fout ging blijft terugkomen), `taai` haalt naar voren wat steeds misgaat.
+- Test: `test/indeling.py`.
+
 ## Welk niveau?
 
-Wens van de gebruiker (28 december 2026): de keuzelijst "Welk niveau?" bij Oefenen geeft "Alle niveaus" of "Vooral Gevorderd en Expert", voor de trainer en voor zelf oefenen. Bewaard onder `biedboek-moeilijk`, per persoon en per toestel. Zonder keuze zijn het alle niveaus, behalve voor persoon 1 van de persoonlijke links. `moeilijk(v)` bepaalt overal wat Gevorderd of Expert is, uit `n` in `bundels.json`; vragen uit `slem.py` en onderwerpen met één niveau in trap 3 tellen ook zo. In de trainer en bij door elkaar blijft een op de tien vragen Basis. Bij een thema, conventie of biedverloop komt Basis alleen als aanvulling, of als je die vraag laatst fout had. Test: `test/moeilijk.py`.
+Wens van de gebruiker (28 december 2026): de keuzelijst "Welk niveau?" bij Oefenen geeft "Alle niveaus" of "Vooral Gevorderd en Expert", voor de trainer en voor zelf oefenen. Bewaard onder `biedboek-moeilijk`, per persoon en per toestel. Zonder keuze zijn het alle niveaus, behalve voor persoon 1 van de persoonlijke links. `moeilijk(v)` bepaalt overal wat Gevorderd of Expert is, uit het niveau per soort vraag van wie oefent (zie hieronder). In de trainer en bij door elkaar blijft een op de tien vragen Basis. Bij een thema, conventie of biedverloop komt Basis alleen als aanvulling, of als je die vraag laatst fout had. Test: `test/moeilijk.py`.
 
 ## Fouten komen in een volgende ronde terug
 
