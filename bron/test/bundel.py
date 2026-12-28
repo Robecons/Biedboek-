@@ -63,7 +63,7 @@ with P() as p:
   g.click('[data-a=klaar]')
   # dezelfde voortgang bij conventie en bundel; oude voortgang blijft
   x=vid(V['stayman'][0]);g.evaluate(f"s=>localStorage.setItem('{SL}',s)",json.dumps({x:1}))
-  g.reload();g.wait_for_selector('.tegel');g.click('#tab2');rij_(g,0);eis('1 van' in g.locator('.bdl').first.inner_text(),'bundel telt bestaande voortgang');rij_(g,1);eis(f'1/{50+sum(v.get("cv")=="stayman" for v in V["_tb"]+V["_bes"])}' in g.locator('[data-a=vb][data-k=stayman]').inner_text(),'conventie telt bestaande voortgang')
+  g.reload();g.wait_for_selector('.tegel');g.click('#tab2');rij_(g,0);eis('1 van' in g.locator('.bdl',has=g.locator('[data-k="b:sa"]')).inner_text(),'bundel telt bestaande voortgang');rij_(g,1);eis(f'1/{50+sum(v.get("cv")=="stayman" for v in V["_tb"]+V["_bes"])}' in g.locator('[data-a=vb][data-k=stayman]').inner_text(),'conventie telt bestaande voortgang')
   # een conventie: hooguit twee van de tien vragen waarbij je hem niet gebruikt
   g.evaluate(f"localStorage.removeItem('{SL}')");rij_(g,1);g.click('[data-a=vb][data-k=twoway]')
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')

@@ -15,6 +15,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `zij.py`: het vervolg nadat zij openen en wij tussenbieden: oefenvragen (lijst `_zij`, eigen startgetal) en de regels voor "Hele bieding met partner". `ALIAS` wijst van een echt bod (2♣) naar de omschrijving in het biedboek (zonder sprong)
 - `keuzes.py`: leest de genomen keuzes uit `keuzes.json` en geeft het biedsysteem met die keuzes erin (`stelsel()`)
 - `besloten.py`: regels en oefenvragen (lijst `_bes`) bij de keuzes van 26 december 2026, met een eigen startgetal. Verandert ook wat `partij.py` en de voorbeeldhanden in `conv.py` volgen
+- `openen.py`: oefenvragen over openen en passen (lijst `_open`, eigen startgetal). `kan()` geeft elke opening die volgens de afspraken past; alleen handen met precies één passend bod worden een vraag. `vl` is het onderwerp, `so` de soort. Bovenin staat wat bewust ontbreekt
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
