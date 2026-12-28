@@ -12,6 +12,12 @@ S={
 'open2sa':[('sa','Openen met 2SA','sa',A),('net','18 of 19 punten, maar geen 2SA','net',A)],
 'open3':[('open','Openen met 3♣, 3♦, 3♥ of 3♠','open',A)],
 'passen':[('pas','Te weinig punten om te openen','pas',A),('kwets','Zwakke hand met ♥ of ♠, maar kwetsbaar','kwets',A)],
+'antwpas':[('pas','Te weinig punten om partner te antwoorden','pas',A),('net','Net genoeg punten om partner te antwoorden','net',A),('spr','Na 1♠: sprong naar 3♥ met een zeskaart ♥','spr',A)],
+'walsh2':[('hoog','Na 1♣ met minder dan 12 punten: ♥ of ♠ gaat voor langere ♦','hoog',A),('ruiten','Na 1♣ met 12 of meer punten: eerst de langere ♦','ruiten',A)],
+'her2':[('steun','Openaar steunt ♥ of ♠: naar 2, 3 of 4','steun',A),('eigen','Openaar herhaalt zijn zeskaart ♣ of ♦: naar 2 of 3','eigen',A),('sa','Openaar biedt 1SA of 2SA','sa',A),('tweede','Openaar biedt een tweede kleur','tweede',A)],
+'na1sa2':[('pas','Passen op openaars 1SA met maar een vierkaart','pas',A),('kleur','Na openaars 1SA je vijfkaart herhalen','kleur',A)],
+'tr2sa':[('aan','Na 2SA - 3♥: gewoon 3♠ bieden','aan',A),('spr','Na 2SA - 3♥: springen naar 4♠','spr',A)],
+'zwakpas':[('klaver','Je opende zwak 2♣ en partner kiest 2♥ of 2♠','klaver',A),('hoog','Partner opent zwak 2♥ of 2♠ en je hebt geen steun','hoog',A)],
 'stayman':[('vraag','Na 1SA: met welke hand bied je 2♣?','1SA',A),('openaar','Openaar antwoordt op 2♣','1SA > 2♣',A),('verder','Antwoorder gaat verder na 2♦, 2♥ of 2♠',f'1SA > 2♣ > 2{K}',A),('slot','Openaar beslist na de uitnodiging','1SA > 2♣ > 2.*',A)],
 'jacoby':[('vraag','Na 1SA: transfer naar ♥ of ♠','1SA',A),('dbl','Transfer nadat zij 1SA doubleren',r'1SA > \(dbl\)',A),('openaar','Openaar voert de transfer uit of springt','1SA > 2.',A),('verder','Antwoorder na de transfer: passen, uitnodigen of manche','1SA > 2. > 2.',A),('vraag2','Na 2SA: transfer naar ♥ of ♠','2SA',A),('openaar2','Na 2SA: openaar voert de transfer uit of springt','2SA > 3.',A)],
 'minor':[('vraag','Na 1SA: transfer naar ♣ of ♦','1SA',A),('dbl','Transfer naar ♣ of ♦ nadat zij 1SA doubleren',r'1SA > \(dbl\)',A),('openaar','Openaar laat zien of er goede steun is voor ♣ of ♦','1SA > 2.*',A)],
@@ -72,6 +78,12 @@ WAT={
 'open2sa':'2SA is een evenwichtige hand met 20-22 pt., soms met 19.',
 'open3':'Met een lange kleur en een zwakke hand maak je het de tegenpartij lastig.',
 'passen':'Niet elke hand is een opening. Wanneer pas je als eerste?',
+'antwpas':'Een antwoord op 1 in een kleur vraagt minstens 6 punten. Met minder pas je, tenzij je steun hebt.',
+'walsh2':'Na 1♣ bied je met minder dan 12 punten eerst een vierkaart ♥ of ♠, ook als je ♦ langer zijn.',
+'her2':'Je opende 1♣ of 1♦ en partner bood 1♥ of 1♠. Met je tweede bod vertel je hoe sterk je bent.',
+'na1sa2':'Openaar biedt 1SA na jouw 1♥ of 1♠. Met 6-10 pt. en een vierkaart speel je daar.',
+'tr2sa':'Partner biedt 3♥ na jouw 2SA en heeft dus minstens vijf ♠.',
+'zwakpas':'Een zwakke opening hoeft niet verder. Wanneer is 2♥ of 2♠ hoog genoeg?',
 'stayman':'Na 1SA vraagt 2♣ of openaar een vierkaart ♥ of ♠ heeft.',
 'jacoby':'Met een vijfkaart ♥ of ♠ bied je de kleur eronder, zodat openaar jouw kleur biedt.',
 'minor':'Na 1SA zijn 2♠ en 2SA transfers: je bent zwak en hebt een lange ♣ of ♦.',
@@ -134,7 +146,8 @@ NIVEAU={i.split(':')[0]+'-'+k:n for n,t in {
  major:steun,dbl gewoonhoog:sa,kleur,dbl na1s:steun,tweede,rest vierde:punten tweeklaver:open,antwoord,na2ruit multi:open,antwoord,na2h
  strict:open,antwoord gewoonopen:pas negatief:dbl,kleur sa1volg:sa steunlaag:steun support:kleur,dbl na1hoog:steun,dbl,sa,pas,kleur na1sa:dbl,kleur
  openaar:pas,kleur heropen:kleur infodbl:dbl,antwoord raptor:bied tweekleuren:cue,sa gewoonvolg:laag,hoog landy:bied,na2sa zwak2:dbl,kleur
- rkc:antwoord azen:antwoord open1:laag,hoog regel20:open,niet open1sa:sa,net open2sa:sa,net open3:open passen:pas,kwets''',
+ rkc:antwoord azen:antwoord open1:laag,hoog regel20:open,niet open1sa:sa,net open2sa:sa,net open3:open passen:pas,kwets
+ antwpas:pas,net,spr walsh2:hoog,ruiten her2:steun,eigen,sa,tweede na1sa2:pas,kleur tr2sa:aan,spr zwakpas:klaver,hoog''',
 2:'''stayman:verder,slot jacoby:verder minor:openaar niemeijer:verder sa2:laagrkc,niemeijerna,laagvraagslem tweehoog:vraag,verder kwant:vraag,openaar
  inverted:antwoord,dbl invertedna:openaar nasteun:antwoorder,openaar naopen:na1ruit trial:openaar,na2sa,nakleur relay:antwoord,dbl
  twoway:vraag,na2klaver,openaar,na2ruit checkback2:openaar vierde:openaar tweeklaver:tussen,na2sa multi:na2s,na2sa strict:na2sa gewoonopen:open

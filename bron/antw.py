@@ -62,7 +62,7 @@ p('tr2sa','aan','2SA > 3♥','3♠',3,lambda h:h.S==4);p('tr2sa','aan','2SA > 3�
 for M in '♥♠':
   p('zwakpas','klaver','2♣ > 2'+M,'pas',2,lambda h,M=M:h.n(M)==5 and h.p>=9);p('zwakpas','klaver','2♣ > 2'+M,'pas',2,lambda h,M=M:h.n(M)==4)
   for a,b in((3,7),(8,11),(12,14)): p('zwakpas','hoog','2'+M,'pas',2,lambda h,a=a,b=b:a<=h.p<=b)
-OW={'antwpas':('Passen of antwoorden op partners 1 in een kleur',24),'walsh2':('Na 1♣: ♥ en ♠ gaan voor langere ♦ (Walsh)',16),'spr3':('1♠ - 3♥ met een 6 krt. ♥',6),'her2':('Openaars tweede bod: de grenzen',40),'na1sa2':('Partner biedt 1SA: passen of 2♥/2♠',16),'tr2sa':('Openaar na 2SA - 3♥',8),'zwakpas':('Passen op 2♥ of 2♠',20)}
+OW={'antwpas':('Passen of antwoorden op partners 1 in een kleur',30),'walsh2':('Na 1♣: ♥ en ♠ gaan voor langere ♦ (Walsh)',16),'her2':('Openaars tweede bod: de grenzen',40),'na1sa2':('Partner biedt 1SA: passen of 2♥/2♠',16),'tr2sa':('Openaar na 2SA - 3♥',8),'zwakpas':('Passen op 2♥ of 2♠',20)}
 BIJ={1:'Partner opent.',2:'Jij bent de openaar.',3:'Partner is de openaar.'}
 GRENS=3000000
 def maaklijst():
@@ -79,7 +79,7 @@ def maaklijst():
       i=BOD.index(b);r=sorted({x[0] for x in P[na][1]}|{'pas'},key=lambda x:abs(BOD.index(x)-i));extra=[BOD[x] for x in sorted(range(len(BOD)),key=lambda x:abs(x-i)) if x>(BOD.index(na.split(' > ')[-1]))]
       o=list(dict.fromkeys(x for x in [b]+([z['bod']] if z else [])+(['pas'] if vl!='her2' or b=='1SA' else [])+r+extra))[:6 if len(r)>4 else 5]
       kw='' if vl!='spr3' else f' Je bent {"" if j%2 else "niet "}kwetsbaar.'
-      uit.append({'na':na,'h':h.h,'bod':b,'waarom':w,'bij':BIJ[na.count('>')+1]+kw,**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':vl,'so':so})
+      uit.append({'na':na,'h':h.h,'bod':b,'waarom':w,'bij':BIJ[na.count('>')+1]+kw,**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':'antwpas' if vl=='spr3' else vl,'so':so})
       assert b in o and len(o)>=4
   for vl,(t,n) in OW.items(): assert sum(q['vl']==vl for q in uit)==n,(vl,sum(q['vl']==vl for q in uit))
   return uit
