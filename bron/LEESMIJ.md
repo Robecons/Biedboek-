@@ -199,15 +199,15 @@ Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al 
 
 ## Niveau per soort vraag
 
-Wens van de gebruiker (28 december 2026): zelf aangeven wat Basis, Gevorderd, Expert of Beheerst is, en de app die indeling per persoon laten meeschuiven, zodat vooral zinvolle vragen overblijven.
+Wens van de gebruiker (28 december 2026): persoon 1 geeft zelf aan wat Basis, Gevorderd, Expert of Beheerst is. De beginindeling van de app is het uitgangspunt. De app verschuift niets zelf (dat zat er kort in en is op verzoek weer weg). Persoon 2 mag de indeling zien, maar niet aanpassen.
 
-- Elke soort vraag (`s` in `bundels.json`) heeft per persoon een niveau. Het begin is het niveau waar de meeste vragen van die soort op staan; slemvragen uit `slem.py` en onderwerpen met één niveau in trap 3 beginnen op Gevorderd.
-- Verschuiven (`sstap`; grenzen gekozen door Claude): 3 fout in de laatste 4 is een niveau omhoog, 5 goed achter elkaar een omlaag, en onder Basis is Beheerst. Bij Beheerst brengen 2 fouten in de laatste 4 de soort terug op het niveau van daarvoor. Na elke wijziging tellen alleen nieuwe antwoorden. Goed bij gericht oefenen telt niet, fout wel. Hele biedingen tellen niet mee. Zonder stand telt wat al beantwoord was.
-- Een eigen keuze gaat voor, maar de app verschuift daarna gewoon verder (uitdrukkelijke wens).
-- Scherm "Indeling per niveau" (`T[6]`, onder Meer): alleen in de web-app voor persoon 1 van de persoonlijke link (`beheer`). Die ziet en wijzigt beide personen. Wat persoon 1 voor zichzelf kiest, is ook het begin voor persoon 2, behalve Beheerst.
-- Opslag op het toestel: `biedboek-indeling` en `biedboek-indeling-partner` (keuzes), `biedboek-soort` (stand). Online: `in` en `ip` in het document van persoon 1, `so` in dat van ieder zelf; per soort wint de nieuwste. "Opnieuw beginnen" wist `biedboek-soort`, niet de keuzes.
-- Het scherm is verborgen, niet versleuteld voor de partner: beide personen delen één geheim, en het toestel van persoon 2 heeft de keuzes nodig om de goede vragen te geven.
-- Bij het kiezen van vragen: `soortniveau(v)` geeft het niveau, `fris` laat Beheerst bijna altijd weg (wat onlangs fout ging blijft terugkomen), `taai` haalt naar voren wat steeds misgaat.
+- Elke soort vraag (`s` in `bundels.json`, uit `soorten.py`) heeft één niveau, voor beide partners. Het begin is het niveau waar de meeste vragen van die soort op staan; slemvragen uit `slem.py` en onderwerpen met één niveau in trap 3 beginnen op Gevorderd.
+- Beheerst geldt alleen voor persoon 1. Persoon 2 houdt dan de beginindeling (`indkeus`).
+- Scherm "Indeling per niveau" (`T[6]`, onder Meer): alleen in de web-app met een persoonlijke link (`indzien`); aanpassen kan alleen persoon 1 (`beheer`, ook gecontroleerd in `indzet`).
+- Zonder iets te openen moet duidelijk zijn wat een soort is: per onderwerp een zin (`WAT` in `soorten.py`, in `bundels.json` als `wat`), per soort een naam die op zichzelf te begrijpen is, en een voorbeeld met het goede antwoord en de uitleg. `TYPISCH` kiest een gewoon voorbeeld als het eerste een uitzondering is. Zet er geen afspraken in die nergens anders staan.
+- "Download als pdf" (`indpdf`): de indeling van dat moment, op het toestel gemaakt door `indeling.js`, zonder namen.
+- Opslag op het toestel: `biedboek-indeling`. Online: `in` in het document van persoon 1; per soort wint de nieuwste. "Opnieuw beginnen" wist de keuzes niet. `biedboek-soort`, `biedboek-indeling-partner` en `ip` zijn van een eerdere versie en doen niets meer.
+- Bij het kiezen van vragen: `soortniveau(v)` geeft het niveau, `fris` laat Beheerst bijna altijd weg (wat onlangs fout ging blijft terugkomen). Het algemene niveau en de stand per onderwerp in de trainer bewegen wel mee: die gaan over de persoon, niet over de indeling.
 - Test: `test/indeling.py`.
 
 ## Welk niveau?

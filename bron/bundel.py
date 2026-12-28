@@ -2,7 +2,7 @@
 # De indeling kijkt naar het biedverloop en het juiste bod van elke vraag, niet naar het lijstje waar de vraag in staat.
 import json,re
 from keuzes import stelsel
-from soorten import soorten
+from soorten import soorten,WAT
 V=json.load(open('vragen.json'));REC={(r['na'],r['bod']):r for r in stelsel().values()}
 HP=dict(A=4,H=3,V=2,B=1)
 # Zelfde sleutel als vkey in app.js. Hieraan hangt ook de voortgang op het toestel: niet veranderen.
@@ -127,7 +127,7 @@ if __name__=='__main__':
     for i,naam,conv,f in ows:
       q=[v for _,v in alle if f(v) and vid(v) not in af];l=[vid(v) for v in q];assert l,(b,i);nv=niveaus(q);so,sv=soorten(i,q,nv,TRAP[i])
       for x in l: zit.setdefault(x,set()).add(b)
-      print(f'  {len(l):4} {naam} (trap {TRAP[i]}, per niveau {[nv.count(x) for x in sorted(set(nv))]})');o.append({'id':i,'naam':naam,'conv':conv,'trap':TRAP[i],'n':nv,'s':so,'sv':sv,'v':l})
+      print(f'  {len(l):4} {naam} (trap {TRAP[i]}, per niveau {[nv.count(x) for x in sorted(set(nv))]})');o.append({'id':i,'naam':naam,'wat':WAT[i],'conv':conv,'trap':TRAP[i],'n':nv,'s':so,'sv':sv,'v':l})
     uit.append({'id':b,'titel':titel,'kort':kort,'ow':o})
   rest=[(c,v['na'],v['bod']) for c,v in alle if vid(v) not in zit and vid(v) not in af];assert not rest,('zonder bundel',rest[:9])
   assert all(len(b)==1 for b in zit.values())
