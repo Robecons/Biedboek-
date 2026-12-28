@@ -16,6 +16,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `keuzes.py`: leest de genomen keuzes uit `keuzes.json` en geeft het biedsysteem met die keuzes erin (`stelsel()`)
 - `besloten.py`: regels en oefenvragen (lijst `_bes`) bij de keuzes van 26 december 2026, met een eigen startgetal. Verandert ook wat `partij.py` en de voorbeeldhanden in `conv.py` volgen
 - `openen.py`: oefenvragen over openen en passen (lijst `_open`, eigen startgetal). `kan()` geeft elke opening die volgens de afspraken past; alleen handen met precies één passend bod worden een vraag. `vl` is het onderwerp, `so` de soort. Bovenin staat wat bewust ontbreekt
+- `antw.py`: op dezelfde manier oefenvragen over het vervolg op onze opening (lijst `_antw`): passen of antwoorden, en de grenzen van openaars tweede bod
 - `ronde1.py`: zet de besluiten van 28 december 2026 aan (`toepassen()`, ook voor `partij.py`) en vervangt of verbetert de vragen die daardoor niet meer klopten
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan

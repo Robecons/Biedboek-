@@ -22,9 +22,9 @@ def ander(q):   # de hand waar "Had je ..." over gaat
   return Hd([''.join(sorted(x,key=RK.index)) for x in g])
 if __name__=='__main__':
   from besloten import derde
-  import tussen
+  import tussen,antw   # vullen de regels in bank.P aan
   from keuzes import stelsel
-  bank.NAKIJK=True;derde();S=stelsel();U=json.load(open('vragen.json'));random.seed(20270102)
+  bank.NAKIJK=True;derde();S=stelsel();U=json.load(open('vragen.json'));random.seed(20270115)
   A=[(k,q) for k,l in U.items() for q in l if 'h' in q and not q.get('kop') and q['na'] and P.get(q['na'])]
   # besloten.py en tussen.py vullen regels aan bij biedverlopen die bank.py al kende; daarom eerst kijken wat er vóór deze ronde uitkwam
   oud={id(q):bank.een(q['na'],Hd(q['h'])) for _,q in A};toepassen()
