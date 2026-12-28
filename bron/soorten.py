@@ -1,5 +1,6 @@
 # Soorten vragen per onderwerp: de regels op het scherm "Indeling per niveau", waar de beheerder zelf aangeeft hoe moeilijk iets is.
 # Per onderwerp: (id, omschrijving, biedverloop, juiste bod). De eerste regel die past geldt. Bij vragen met een eigen kop staat die, of het soort vraag, in plaats van het biedverloop.
+# Een vijfde deel is het begin van de uitleg bij de vraag, voor handen die alleen daaraan te herkennen zijn.
 # Een lege omschrijving hoort bij de regel met dezelfde id. 'elders': deze vragen staan ook bij een ander onderwerp en worden daar ingedeeld.
 # Verander de id's niet: daar hangen de keuzes aan. bundel.py zet het resultaat in bundels.json en stopt als een vraag nergens past.
 import re
@@ -9,7 +10,7 @@ S={
 'jacoby':[('vraag','Na 1SA: transfer naar ♥ of ♠','1SA',A),('dbl','Transfer nadat zij 1SA doubleren',r'1SA > \(dbl\)',A),('openaar','Openaar voert de transfer uit of springt','1SA > 2.',A),('verder','Antwoorder na de transfer: passen, uitnodigen of manche','1SA > 2. > 2.',A),('vraag2','Na 2SA: transfer naar ♥ of ♠','2SA',A),('openaar2','Na 2SA: openaar voert de transfer uit of springt','2SA > 3.',A)],
 'minor':[('vraag','Na 1SA: transfer naar ♣ of ♦','1SA',A),('dbl','Transfer naar ♣ of ♦ nadat zij 1SA doubleren',r'1SA > \(dbl\)',A),('openaar','Openaar laat zien of er goede steun is voor ♣ of ♦','1SA > 2.*',A)],
 'niemeijer':[('vraag','Na 1SA: met welke hand bied je 3♣?','1SA',A),('dbl','Na 1SA en hun doublet: met welke hand bied je 3♣?',r'1SA > \(dbl\)',A),('openaar','Openaar antwoordt op 3♣','[12]SA > 3♣',A),('verder','Antwoorder gaat verder na 3♦','[12]SA > 3♣ > 3♦',A),('vraag2','Na 2SA: met welke hand bied je 3♣?','2SA',A)],
-'sa2':[('hoog','Eerste antwoord op 2SA: vragen naar ♥ en ♠, ze tonen, of gewoon SA','2SA','3[♣♦♥]|3SA|pas'),('hoogslem','Na 2SA: 6-kaart met sleminteresse, 4♣, 4♦ of 4♥','2SA','4.'),('laagvraag','Na 2SA: met welke hand bied je 3♠?','2SA','3♠'),('laagverder','Antwoorder na 3♠ - 4♣','2SA > 3♠ > 4♣',A),('laagrkc','Openaar antwoordt op 4SA met ♣ als troef','2SA > 3♠ > 4♣ > 4SA',A),('niemeijer','Openaar antwoordt op 3♣ (Niemeijer)','2SA > 3♣',A),('niemeijerna','Antwoorder na 3♣ - 3♦','2SA > 3♣ > 3♦',A),('transfer','Openaar na de transfer 3♦','2SA > 3♦',A)],
+'sa2':[('hoog','Eerste antwoord op 2SA: vragen naar ♥ en ♠, ze tonen, of gewoon SA','2SA','3[♣♦♥]|3SA|pas'),('hoogslem','Na 2SA: 6-kaart met sleminteresse, 4♣, 4♦ of 4♥','2SA','4.'),('laagvraag','Na 2SA: 3♠ met een zwakke hand en een lange ♣ of ♦','2SA','3♠','Zwak'),('laagvraagslem','Na 2SA: 3♠ met een lange ♣ en sleminteresse','2SA','3♠'),('laagslem','Na 2SA - 3♠ - 4♣: met 4♥ sleminteresse tonen','2SA > 3♠ > 4♣','4♥'),('laagverder','Na 2SA - 3♠ - 4♣: passen of corrigeren','2SA > 3♠ > 4♣','pas|4♦'),('laagrkc','Openaar antwoordt op 4SA met ♣ als troef','2SA > 3♠ > 4♣ > 4SA',A),('niemeijer','Openaar antwoordt op 3♣ (Niemeijer)','2SA > 3♣',A),('niemeijerna','Antwoorder na 3♣ - 3♦','2SA > 3♣ > 3♦',A),('transfer','Openaar na de transfer 3♦','2SA > 3♦',A)],
 'tweehoog':[('vraag','Na 1SA: 3♦ of 3♥ met een tweekleurenhand','1SA',A),('verder','Na 1SA - 3♦ of 3♥: je tweede kleur laten zien','1SA > 3.*',A)],
 'gewoon1sa':[('manche','Na 1SA: passen of 3SA','1SA','pas|3SA'),('elders','','1SA','4SA|6SA'),('dbl','Passen of 3SA nadat zij 1SA doubleren',r'1SA > \(dbl\)',A),('elders','','1SA > 4SA',A)],
 'kwant':[('vraag','Na 1SA: 3SA, 4SA of 6SA?','1SA',A),('openaar','Openaar na 4SA: passen of 6SA','1SA > 4SA',A)],
@@ -113,22 +114,38 @@ WAT={
 }
 # Bij deze soorten is het eerste voorbeeld op het scherm een vraag met deze uitleg, omdat de eerste vraag een uitzondering is
 TYPISCH={'stayman-vraag':'Een vierkaart hoog en 8-9','naopen-steun':'4 krt. steun','strict-open':'5 krt','na1sa-dbl':'11-12 pt.','support-kleur':'Precies 3 krt','invertedna-openaar':'Wel een'}
-# Geeft (1) per soort [id, omschrijving, aantal vragen per moeilijkheid, moeilijkheid van de meeste vragen, plaats van twee voorbeelden in de vragenlijst] en (2) per vraag een teken: het nummer van de soort
-# Slemvragen uit slem.py, en onderwerpen met één niveau die pas laat aan bod komen (trap 3), beginnen minstens op Gevorderd: de moeilijkheid per vraag vergelijkt alleen binnen het onderwerp.
-def soorten(ow,q,n,trap):
+# Het niveau per soort, goedgekeurd door de gebruiker op 28 december 2026: 1 Basis, 2 Gevorderd, 3 Expert. Een vervolgbod of een doublet van hen maakt een soort niet vanzelf moeilijker.
+# Pas dit alleen aan als de gebruiker dat vraagt. Een nieuwe soort moet hier ook staan, anders stopt bundel.py.
+NIVEAU={i.split(':')[0]+'-'+k:n for n,t in {
+1:'''stayman:vraag,openaar jacoby:vraag,dbl,openaar,vraag2,openaar2 minor:vraag,dbl niemeijer:vraag,dbl,openaar,vraag2
+ sa2:hoog,laagvraag,laagverder,niemeijer,transfer gewoon1sa:manche,dbl walsh:antwoord,dbl naopen:na2klaver,steun,sa,kleur gewoonlaag:sa,kleur,dbl
+ major:steun,dbl gewoonhoog:sa,kleur,dbl na1s:steun,tweede,rest vierde:punten tweeklaver:open,antwoord,na2ruit multi:open,antwoord,na2h
+ strict:open,antwoord gewoonopen:pas negatief:dbl,kleur sa1volg:sa steunlaag:steun support:kleur,dbl na1hoog:steun,dbl,sa,pas,kleur na1sa:dbl,kleur
+ openaar:pas,kleur heropen:kleur infodbl:dbl,antwoord raptor:bied tweekleuren:cue,sa gewoonvolg:laag,hoog landy:bied,na2sa zwak2:dbl,kleur
+ rkc:antwoord azen:antwoord''',
+2:'''stayman:verder,slot jacoby:verder minor:openaar niemeijer:verder sa2:laagrkc,niemeijerna,laagvraagslem tweehoog:vraag,verder kwant:vraag,openaar
+ inverted:antwoord,dbl invertedna:openaar nasteun:antwoorder,openaar naopen:na1ruit trial:openaar,na2sa,nakleur relay:antwoord,dbl
+ twoway:vraag,na2klaver,openaar,na2ruit checkback2:openaar vierde:openaar tweeklaver:tussen,na2sa multi:na2s,na2sa strict:na2sa gewoonopen:open
+ leb1sa:na2klaver,nahoger,verder leb1k:oplaag,ophoog,verder na1hoog:cue openaar:dbl heropen:pas infodbl:steun raptor:antwoord navolg:antwoord
+ landy:na2klaver,na2ruit,nahoog zwak2:nadbl,lebensohl,navolg tegenmulti:dbl,kleur controles:bied slemzone:zone vrouw:vraag heren:vraag,antwoord''',
+3:'''sa2:hoogslem,laagslem zwak2:vijfvijf vrouw:antwoord dopi:ropi,dopi''',
+}.items() for i in t.split() for k in i.split(':')[1].split(',')}
+# Geeft (1) per soort [id, omschrijving, aantal vragen, niveau, plaats van twee voorbeelden in de vragenlijst] en (2) per vraag een teken: het nummer van de soort
+# n: hoe lastig een vraag is vergeleken met de rest van het onderwerp (niveaus() in bundel.py). Alleen om een gewoon voorbeeld te kiezen.
+def soorten(ow,q,n):
   R=S.get(ow,[]);g={};bij=[]
   for i,(v,m) in enumerate(zip(q,n)):
     kop=v.get('kop') or '';waar=v['na'] if v['na'] or not kop else v['vl'] if v.get('vl') in('vrouw vragen','troefvrouw','heren vragen','heren') else v['tekst'] if ow=='dopi' else kop
-    k=next((r[0] for r in R if re.fullmatch(r[2],waar) and re.fullmatch(r[3],v['bod'])),None)
+    k=next((r[0] for r in R if re.fullmatch(r[2],waar) and re.fullmatch(r[3],v['bod']) and (len(r)<5 or (v.get('waarom') or '').startswith(r[4]))),None)
     assert k,('soorten.py: geen soort voor',ow,waar,v['bod'])
     bij.append(k)
     if k!='elders': g.setdefault(k,[]).append((int(m),i,v))
   uit=[]
   for k in dict.fromkeys(r[0] for r in R if r[0]!='elders'):
     l=g.get(k);assert l,('soorten.py: geen vragen bij',ow,k)
-    c=[sum(x[0]==j for x in l) for j in(1,2,3)];nu=1+c.index(max(c));e=[(i,v) for m,i,v in l if m==nu];ty=TYPISCH.get(ow+'-'+k,'');e.sort(key=lambda x:not (x[1].get('waarom') or '').startswith(ty));a=e[0][1];assert (a.get('waarom') or '').startswith(ty),('soorten.py: geen typisch voorbeeld',ow,k)
+    c=[sum(x[0]==j for x in l) for j in(1,2,3)];e=[(i,v) for m,i,v in l if m==1+c.index(max(c))];assert ow+'-'+k in NIVEAU,('soorten.py: geen niveau voor',ow,k);ty=TYPISCH.get(ow+'-'+k,'');e.sort(key=lambda x:not (x[1].get('waarom') or '').startswith(ty));a=e[0][1];assert (a.get('waarom') or '').startswith(ty),('soorten.py: geen typisch voorbeeld',ow,k)
     # Het tweede voorbeeld liefst met een ander bod, en als het kan na een ander biedverloop
     e2=sorted(e[1:],key=lambda x:(x[1]['bod']==a['bod'],x[1]['na']==a['na']))[:1]
-    uit.append([ow+'-'+k,next(r[1] for r in R if r[0]==k and r[1]),c,max(nu,2) if any(v.get('vl') for _,_,v in l) or trap==3 and set(n)=={'1'} else nu,[i for i,_ in e[:1]+e2]])
+    uit.append([ow+'-'+k,next(r[1] for r in R if r[0]==k and r[1]),len(l),NIVEAU[ow+'-'+k],[i for i,_ in e[:1]+e2]])
   volg=[x[0][len(ow)+1:] for x in uit];assert len(volg)<36
   return uit,''.join('-' if k=='elders' else '0123456789abcdefghijklmnopqrstuvwxyz'[volg.index(k)] for k in bij)

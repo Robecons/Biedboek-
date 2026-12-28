@@ -68,7 +68,9 @@ async function gelijk(){
   // Indeling per niveau (in): de keuzes van persoon 1, voor beide partners. Ze staan alleen in het document van persoon 1; per soort wint de nieuwste. Opnieuw beginnen wist ze niet.
   // ip: keuzes apart voor persoon 2, uit een eerdere versie. Ze doen niets meer, maar blijven staan.
   const zi=app.indeling(),vi=ver.in||{},ind={};if(T.ik===1){for(const k of new Set([...Object.keys(zi),...Object.keys(vi)]))ind[k]=nieuwst(zi[k],vi[k]);if(!gelijkin(ind,zi))app.indelingzet(ind)}
-  if(T.ik===1&&!gelijkin(ind,vi)||w!==(ver.w||0)||!zelfde(tn,ver.tr||null)||Object.keys(v).length!==Object.keys(uit).length||Object.entries(uit).some(([k,x])=>!v[k]||v[k][0]!==x[0]||v[k][1]!==x[1]))await stuur({w,v:uit,...(tn?{tr:tn}:{}),...(Object.keys(ind).length?{in:ind}:{}),...(ver.ip?{ip:ver.ip}:{})});
+  // Beheerst (bh): ieders eigen voortgang per soort vraag, in het eigen document. De nieuwste wint.
+  const zb=app.beheerst(),vb=ver.bh||{},bh={};for(const k of new Set([...Object.keys(zb),...Object.keys(vb)]))bh[k]=nieuwst(zb[k],vb[k]);if(!gelijkin(bh,zb))app.beheerstzet(bh);
+  if(!gelijkin(bh,vb)||T.ik===1&&!gelijkin(ind,vi)||w!==(ver.w||0)||!zelfde(tn,ver.tr||null)||Object.keys(v).length!==Object.keys(uit).length||Object.entries(uit).some(([k,x])=>!v[k]||v[k][0]!==x[0]||v[k][1]!==x[1]))await stuur({w,v:uit,...(tn?{tr:tn}:{}),...(Object.keys(ind).length?{in:ind}:{}),...(Object.keys(bh).length?{bh}:{}),...(ver.ip?{ip:ver.ip}:{})});
   const zij=await haal(3-T.ik);andertr=zij.tr&&zij.tr.o&&zij.tr.s?zij.tr:null;ander=Object.fromEntries(Object.entries(zij.v||{}).map(([k,x])=>[k,x[0]]));if(T.ik===2)app.indelingzet(zij.in||{});stand='goed';vers=Date.now()}
  catch(e){stand=e.name==='OperationError'?'geheim':'fout'}
  app.klaar()}
