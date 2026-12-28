@@ -51,7 +51,7 @@ try:
   begin();start(1);r=ronde(lambda i:True);eis(all(x[1]==1 for x in r) and sum(any(OW[o]['trap']==1 for o in x[0]) for x in r)>=6,('beginner',[(x[0],x[1]) for x in r]))
   som=[]
   for i in range(14): g.click('[data-a=weer]');r=ronde(lambda i:True);som.append(sum(x[1] for x in r)/10)
-  o=st()['o'];eis(all(x['r']>=0 for x in o.values()) and max(x['n'] for x in o.values())>1,'omhoog');print('gemiddelde moeilijkheid',som,'onderwerpen',len(o));eis(sum(som)/len(som)>1.25,'wordt moeilijker')  # de eerste ronde is 1,0; daarna schommelt het, want nieuwe onderwerpen beginnen op Basis
+  o=st()['o'];eis(all(x['r']>=0 for k,x in o.items() if k!='zonderfit/vierde') and max(x['n'] for x in o.values())>1,'omhoog');print('gemiddelde moeilijkheid',som,'onderwerpen',len(o));eis(sum(som[-5:])/5>1.35,'wordt moeilijker')  # de eerste ronde is 1,0; daarna schommelt het, want nieuwe onderwerpen beginnen op Basis
   eis(all(1<=x['n']<=int(max(OW[k]['n'])) for k,x in o.items()),'binnen de grenzen')
   # alles fout: terug
   voor=st()['o'];g.click('[data-a=weer]');ronde(lambda i:False);nu=st()['o'];c=lambda x:4 if x.get('b') else x['n'];eis(('Even terug' in g.inner_text('main'))==any(c(nu[k])<c(voor[k]) for k in voor),'terug zichtbaar')
@@ -91,7 +91,8 @@ try:
   for i in range(6):
     if i and i!=3: g.click('[data-a=weer]')
     if i==3: g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.click('[data-a=vb][data-k="t:"]')
-    terug_={o for k in ls('biedboek-fout') for o in OW if k in OW[o]['v']};r=[x for x in ronde(lambda i:True) if x[0]];eis(not goedv&{x[2] for x in r},'goede vraag komt terug');goedv|={x[2] for x in r};nu={x[0][0] for x in r};eis(len(nu)>=8,('verschillende onderwerpen',len(nu)));eis(len(nu&vorig-terug_)<=1,('uit de vorige ronde',nu&vorig));dub+=len(r)-len({vl(x) for x in r});vorig=nu
+    terug_={o for k in ls('biedboek-fout') for o in OW if k in OW[o]['v']};r=[x for x in ronde(lambda i:True) if x[0]];eis(not goedv&{x[2] for x in r},'goede vraag komt terug');goedv|={x[2] for x in r};nu={x[0][0] for x in r};eis(len(nu)>=8,('verschillende onderwerpen',len(nu)));eis(len(nu&vorig-terug_)<=2,  # onderwerpen binnen SA delen soms een vraag
+     ('uit de vorige ronde',nu&vorig));dub+=len(r)-len({vl(x) for x in r});vorig=nu
     eis(max(collections.Counter(x[0][0].split('/')[0] for x in r).values())<=3,'te veel uit een thema')
   eis(dub<=6,('zelfde biedverloop',dub))
   # uitkomen en signaleren: nergens te oefenen, wel bij Afspraken

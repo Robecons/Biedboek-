@@ -196,6 +196,10 @@ Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al 
 - Antwoorden uit andere oefenvormen tellen mee zodra iemand een startniveau heeft gekozen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
 - `test/trainer.py` controleert dit.
 
+## Welk niveau?
+
+Wens van de gebruiker (28 december 2026): de keuzelijst "Welk niveau?" bij Oefenen geeft "Alle niveaus" of "Vooral Gevorderd en Expert", voor de trainer en voor zelf oefenen. Bewaard onder `biedboek-moeilijk`, per persoon en per toestel. Zonder keuze zijn het alle niveaus, behalve voor persoon 1 van de persoonlijke links. `moeilijk(v)` bepaalt overal wat Gevorderd of Expert is, uit `n` in `bundels.json`; vragen uit `slem.py` en onderwerpen met één niveau in trap 3 tellen ook zo. In de trainer en bij door elkaar blijft een op de tien vragen Basis. Bij een thema, conventie of biedverloop komt Basis alleen als aanvulling, of als je die vraag laatst fout had. Test: `test/moeilijk.py`.
+
 ## Fouten komen in een volgende ronde terug
 
 Wens van de gebruiker (28 december 2026), voor alle manieren van oefenen. `biedboek-fout` onthoudt tot 60 fout beantwoorde vragen; goed beantwoord gaat een vraag eraf. Een ronde neemt er hooguit vier op de tien uit (`foutmax`), de nieuwste eerst. Bij hele biedingen bewaart `biedboek-foutspel` tot tien spellen die niet volgens het biedboek gingen; die komen met dezelfde handen terug in een volgende serie van dezelfde soort. Deze lijsten blijven per toestel. Test: `test/fouten.py`.
