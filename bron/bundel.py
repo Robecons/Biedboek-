@@ -18,7 +18,7 @@ steunlaag=lambda v:of(r(rf'1♣ > \(1{K}\)','[23]♣'),r(rf'1♦ > \(1{K}\)','[2
 def of(*f): return lambda v:any(g(v) for g in f)
 # Zonder de extra vragen uit slem.py, zodat dit onderwerp en ieders niveau erin gelijk blijven
 def oud(*f): return lambda v:v.get('vl')!='kwant' and of(*f)(v)
-# De vragen uit openen.py en antw.py horen bij de thema's 'openen' en 'vervolg' en nergens anders
+# De vragen uit openen.py, antw.py en zijop.py horen bij de thema's 'openen', 'vervolg' en 'nahun' en nergens anders
 def open_(i): return lambda v:v.get('vl')==i and 'so' in v
 # id, titel, omschrijving, onderwerpen: (id, naam na het antwoord, conventie voor de uitleg of None, regel)
 BUNDELS=[
@@ -36,6 +36,11 @@ BUNDELS=[
  ('na1sa2','Passen op openaars 1SA, of niet',None,open_('na1sa2')),
  ('tr2sa','Openaar na 2SA - 3♥',None,open_('tr2sa')),
  ('zwakpas','Passen op 2♥ of 2♠',None,open_('zwakpas'))]),
+('nahun','Volgen, doubleren of passen','Zij openen, of ze volgen op onze opening. Doe je mee?',[
+ ('naop','Na hun 1 in een kleur',None,open_('naop')),
+ ('nazwak1','Na hun zwakke 1SA',None,open_('nazwak1')),
+ ('nazwak2','Na hun zwakke 2: doubleren of passen',None,open_('nazwak2')),
+ ('navolg2','Na hun volgbod: supportdoublet of 1SA','support',open_('navolg2'))]),
 ('sa','Na onze SA-opening','Vragen naar een hoge kleur, transfers of gewoon SA, na 1SA en 2SA.',[
  ('stayman','Stayman','stayman',of(r('1SA','2♣'),r('1SA > 2♣( > .*)?'))),
  ('jacoby','Jacoby-transfer','jacoby',of(r('[12]SA > 2[♦♥]( > .*)?|2SA > 3[♦♥]( > .*)?'),r('1SA','2[♦♥]'),r('2SA','3[♦♥]'))),
@@ -97,7 +102,7 @@ BUNDELS=[
  ('azen','Azen vragen bij SA','azen',r(r'4SA \(in SA\)( > .*)?')),
  ('heren','Heren vragen bij SA','azen',lambda v:v.get('vl') in('heren vragen','heren'))])]
 # Trainer: in welke volgorde de onderwerpen aan bod komen. 1 = eerst, 3 = laatst. Elk onderwerp moet hier precies één keer staan.
-LEERPAD={1:'open1 regel20 open1sa open2sa open3 passen antwpas walsh2 her2 na1sa2 tr2sa zwakpas stayman jacoby gewoon1sa walsh gewoonlaag naopen major gewoonhoog na1s tweeklaver multi strict gewoonopen infodbl gewoonvolg',
+LEERPAD={1:'open1 regel20 open1sa open2sa open3 passen antwpas walsh2 her2 na1sa2 tr2sa zwakpas naop nazwak1 nazwak2 navolg2 stayman jacoby gewoon1sa walsh gewoonlaag naopen major gewoonhoog na1s tweeklaver multi strict gewoonopen infodbl gewoonvolg',
  2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support navolg raptor tweekleuren landy zwak2 rkc azen kwant',
  3:'tweehoog checkback2 leb1sa leb1k na1hoog na1sa heropen tegenmulti controles slemzone dopi vrouw heren'}
 TRAP={i:t for t,l in LEERPAD.items() for i in l.split()}
@@ -111,7 +116,7 @@ def grens(v):
   return 0 if not t else 2 if a and abs(HP.get(a[1],0)-HP.get(a[2],0))==1 else 1
 KLEIN=6
 def niveaus(q):
-  if 'so' in q[0]: return '1'*len(q)   # openen.py en antw.py zijn allemaal Basis
+  if 'so' in q[0]: return '1'*len(q)   # openen.py, antw.py en zijop.py zijn allemaal Basis
   kort=min(map(stappen,q));al=all(map(tussenin,q))
   p=[2*(stappen(v)-kort)+(tussenin(v) and not al)+grens(v)+v.get('zw',0) for v in q];g=[[],[],[]];n=0
   for x in sorted(set(p)): g[int(3*(n+p.count(x)/2)/len(q))].append(x);n+=p.count(x)
@@ -129,7 +134,8 @@ def buiten(v):
   if v.get('kop')=='Welk bod is hier de vierde kleur?': return 'De vraag noemt zelf de conventie'
   if v.get('kop'): return
   a=REC.get((plek(v),v['bod']))
-  if not a and v['bod']!='pas': return 'Dit bod staat niet als afspraak in het biedboek'
+  if not a and v['bod']!='pas' and v.get('vl')!='navolg2':   # het supportdoublet na hun 2♣, 2♦ of 2♥ staat bij 'Doublet'
+    return 'Dit bod staat niet als afspraak in het biedboek'
   if a and re.search('Let op kwetsbaarheid|Kwetsbaarheid en speelsterkte',a['tekst']) and pt(v)<8: return KW
 if __name__=='__main__':
   assert sorted(TRAP)==sorted(o[0] for b in BUNDELS for o in b[3]) and len(TRAP)==sum(len(l.split()) for l in LEERPAD.values()),'LEERPAD klopt niet'
