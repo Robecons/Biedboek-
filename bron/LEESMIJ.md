@@ -212,7 +212,9 @@ Wens van de gebruiker (28 december 2026): zelf aangeven wat Basis, Gevorderd, Ex
 
 ## Welk niveau?
 
-Wens van de gebruiker (28 december 2026): de keuzelijst "Welk niveau?" bij Oefenen geeft "Alle niveaus" of "Vooral Gevorderd en Expert", voor de trainer en voor zelf oefenen. Bewaard onder `biedboek-moeilijk`, per persoon en per toestel. Zonder keuze zijn het alle niveaus, behalve voor persoon 1 van de persoonlijke links. `moeilijk(v)` bepaalt overal wat Gevorderd of Expert is, uit het niveau per soort vraag van wie oefent (zie hieronder). In de trainer en bij door elkaar blijft een op de tien vragen Basis. Bij een thema, conventie of biedverloop komt Basis alleen als aanvulling, of als je die vraag laatst fout had. Test: `test/moeilijk.py`.
+Wens van de gebruiker (28 december 2026): drie vinkjes bij Oefenen, Basis, Gevorderd en Expert, in elke combinatie. Ze gelden voor de trainer en voor zelf oefenen, en je krijgt alleen vragen van de aangevinkte niveaus. Er blijft altijd minstens één vinkje aan. Bewaard onder `biedboek-moeilijk` als cijfers (`23`), per persoon en per toestel; `alles` en `hoog` van de oudere keuzelijst blijven gelden. Zonder keuze staan ze alle drie aan, behalve voor persoon 1 van de persoonlijke links: Gevorderd en Expert.
+
+`opniv(lijst)` is de enige plek die filtert, op `vinkniveau(v)`: het niveau per soort vraag van wie oefent (zie hieronder). Beheerst heeft geen vinkje: zo'n vraag telt met zijn eigen moeilijkheid. Ook een eerdere fout komt alleen terug als zijn niveau aan staat. Zijn er te weinig vragen, dan is de ronde korter en staat dat erbij; de app vult nooit stil aan. Bij hele biedingen telt de moeilijkste afspraak in het spel; is zo'n spel na een paar keer delen niet te vinden, dan komt er een ander. Test: `test/moeilijk.py`.
 
 ## Fouten komen in een volgende ronde terug
 
