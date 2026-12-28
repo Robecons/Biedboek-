@@ -124,7 +124,7 @@ def maaklijst():
       # afleiders: het bod van de vergelijkingshand, dan buren die in de buurt van de hand liggen, dan de rest
       s=max('♠♥♦♣',key=h.n);buur=['pas','1'+s,'1SA','2'+s if s in '♥♠' else '3'+s,'2♦' if h.q[0]>=6 and s in '♥♠' else '2♣' if h.S>=4 and h.H>=4 else '1♣','1♦','2SA' if h.p>=17 else '3'+s if h.q[0]>=6 else '1♥','1♠','2♣']
       o=list(dict.fromkeys(x for x in [b]+([z['bod']] if z else [])+buur))[:6]
-      q={'na':'','h':h.h,'bod':b,'waarom':w,'bij':f'Jij mag als eerste bieden. Je bent {"" if kw else "niet "}kwetsbaar.',**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':ow,'so':so}
+      q={'na':'','h':h.h,'bod':b,'waarom':w,'bij':f'Je bent {"" if kw else "niet "}kwetsbaar.',**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':ow,'so':so}
       assert b in q['o'] and 4<=len(set(q['o']))==len(q['o']);uit.append(q);k+=1
   for ow,(t,n) in OW.items(): assert sum(q['vl']==ow for q in uit)==n,(ow,sum(q['vl']==ow for q in uit))
   return uit

@@ -88,7 +88,7 @@ try:
   eis(len({x[2] for x in r})==10 and not any(af(x[2]) in[af(m) for m in mis if af(m)] for x in r if x[0] and x[2] not in mis),('zelfde ronde',mis));eis(set(mis)<=set(ls('biedboek-fout')),('lijst',mis,ls('biedboek-fout')))
   g.click('[data-a=weer]');r2=ronde(lambda i:True);eis(set(mis)<={x[2] for x in r2},('volgende ronde',mis));eis(not set(mis)&set(ls('biedboek-fout')),('lijst leeg',ls('biedboek-fout')))
   # afwisseling: zonder fouten elk onderwerp en elk soort biedverloop één keer, en niets uit de vorige ronde
-  vouw=lambda t:re.sub('[♥♠]','M',re.sub('[♣♦]','L',t));vl=lambda x:vouw(Q[x[2]]['na'] or Q[x[2]].get('kop') or 'open')
+  vouw=lambda t:re.sub('[♥♠]','M',re.sub('[♣♦]','L',t));vl=lambda x:vouw(Q[x[2]]['na'] or Q[x[2]].get('vl') or Q[x[2]].get('kop') or 'open')  # zoals verloop() in app.js
   begin();start(2);vorig=set();dub=0;goedv=set()
   for i in range(6):
     if i and i!=3: g.click('[data-a=weer]')
