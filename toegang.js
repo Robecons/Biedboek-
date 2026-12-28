@@ -7,7 +7,7 @@ const S=window.TOEGANG_STEL||STEL,enc=new TextEncoder(),dec=new TextDecoder();
 if(S.project&&window.crypto?.subtle){
 const naar64=b=>{let s='';for(const x of b)s+=String.fromCharCode(x);return btoa(s)},van64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
 const leesl=()=>{try{const t=JSON.parse(localStorage.getItem(SL));return t&&[1,2].includes(t.ik)&&typeof t.geheim==='string'&&t.namen?.length===2?t:null}catch{return null}};
-let T=leesl(),app=null,klok=0,bezig=null,ander={},stand='',vers=0;
+let T=leesl(),app=null,klok=0,bezig=null,ander={},andertr=null,stand='',vers=0;
 // Wie het eerst op dit toestel komt, houdt de voortgang die er al stond. De ander krijgt een eigen plek.
 const eerste=()=>{try{return +localStorage.getItem(SL+'-eerste')||0}catch{return 0}};
 const neem=t=>{const m=String(t).match(RX);if(!m)return false;
@@ -52,8 +52,10 @@ const wk=()=>sleutel('biedboek-gewist'),gewist=()=>{try{return +localStorage.get
 // Trainer: het laatst gekozen startniveau telt, en per onderwerp de nieuwste stand van daarna.
 const trainer=(a,b,w)=>{const l=[a,b].filter(x=>x&&x.o&&(!w||(x.st||0)>w));if(!l.length)return null;const st=Math.max(...l.map(x=>x.st||0)),o={};
  for(const x of l)for(const[k,y]of Object.entries(x.o))if((y.t||0)>=st&&(!o[k]||(y.t||0)>(o[k].t||0)))o[k]=y;
- return{s:l.find(x=>(x.st||0)===st).s,o,...(st?{st}:{})}};
-const zelfde=(a,b)=>{const f=x=>x&&JSON.stringify([x.s,x.st||0,Object.entries(x.o).sort(([p],[q])=>p<q?-1:1).map(([k,y])=>[k,y.n,y.r,y.b||0,y.t||0])]);return f(a)===f(b)};
+ // Het algemene niveau beweegt mee: de laatste wijziging (nt) telt, en daarvan de nieuwste reeks antwoorden (w, met tijd wt).
+ const{s,nt,wt,w:reeks,van}=l.filter(x=>(x.st||0)===st).reduce((p,x)=>(x.nt||0)>(p.nt||0)||(x.nt||0)===(p.nt||0)&&(x.wt||0)>(p.wt||0)?x:p);
+ return JSON.parse(JSON.stringify({s,o,st:st||undefined,nt,wt,w:reeks,van}))};
+const zelfde=(a,b)=>{const f=x=>x&&JSON.stringify([x.s,x.st||0,x.nt||0,x.wt||0,x.van||0,Object.entries(x.o).sort(([p],[q])=>p<q?-1:1).map(([k,y])=>[k,y.n,y.r,y.b||0,y.t||0])]);return f(a)===f(b)};
 async function gelijk(){
  try{const ver=await haal(T.ik),v=ver.v||{},w=Math.max(gewist(),ver.w||0),telt=x=>x&&(!w||x[1]>w),t=tijden(),hier=Object.fromEntries(Object.entries(app.lees()).map(([k,g])=>[k,[g,t[k]||0]])),uit={};
   for(const k of new Set([...Object.keys(v),...Object.keys(hier)])){const x=nieuwst(telt(hier[k])?hier[k]:null,telt(v[k])?v[k]:null);if(x)uit[k]=x}
@@ -63,12 +65,12 @@ async function gelijk(){
   if(Object.keys(bij).length){zettijd(t);app.schrijf(bij)}
   const th=app.trlees(),tn=trainer(th,ver.tr,w);if(!zelfde(th,tn))app.trzet(tn);
   if(w!==(ver.w||0)||!zelfde(tn,ver.tr||null)||Object.keys(v).length!==Object.keys(uit).length||Object.entries(uit).some(([k,x])=>!v[k]||v[k][0]!==x[0]||v[k][1]!==x[1]))await stuur({w,v:uit,...(tn?{tr:tn}:{})});
-  ander=Object.fromEntries(Object.entries((await haal(3-T.ik)).v||{}).map(([k,x])=>[k,x[0]]));stand='goed';vers=Date.now()}
+  const zij=await haal(3-T.ik);andertr=zij.tr&&zij.tr.o&&zij.tr.s?zij.tr:null;ander=Object.fromEntries(Object.entries(zij.v||{}).map(([k,x])=>[k,x[0]]));stand='goed';vers=Date.now()}
  catch(e){stand=e.name==='OperationError'?'geheim':'fout'}
  app.klaar()}
 const nu=()=>{clearTimeout(klok);klok=0;return bezig??=gelijk().finally(()=>{bezig=null})};
 const straks=ms=>{clearTimeout(klok);klok=setTimeout(()=>bezig?straks(2000):nu(),ms)};
-window.TOEGANG={sleutel,vanpartner:n=>!!T&&zelfdenaam(n,T.namen[2-T.ik]),neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,stand:()=>stand,kaart:()=>kstand,
+window.TOEGANG={sleutel,vanpartner:n=>!!T&&zelfdenaam(n,T.namen[2-T.ik]),neem,ik:T?.ik||0,namen:T?.namen||[],tijd,straks:()=>{if(T&&app)straks(1000)},ander:()=>ander,andertrainer:()=>andertr,stand:()=>stand,kaart:()=>kstand,
  start(a){if(!T)return;app=a;nu();document.addEventListener('visibilitychange',()=>{if(document.hidden?klok:Date.now()-vers>6e4)nu()});addEventListener('online',()=>nu())},
  antwoord(k){if(!T)return;const t=tijden();t[k]=tijd();zettijd(t);straks(4000)},
  ververs(){if(T&&app&&Date.now()-vers>1e4)nu()},
