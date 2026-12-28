@@ -9,13 +9,13 @@ def keuze_(g,a,k):   # keuzelijst bovenaan Oefenen
 NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8147/';srv=subprocess.Popen(['python3','-m','http.server','8147','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 B=json.load(open('bundels.json'))['bundels'];OW={b['id']+'/'+o['id']:o for b in B for o in b['ow']};fout=[]
-V=json.load(open('vragen.json'));vid=lambda v:v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or []);Q={vid(v):v for l in V.values() for v in l}
-sys.path.insert(0,"."); from bundel import niveaus
+V=json.load(open('vragen.json'));leer={};vid=lambda v:v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or []);Q={vid(v):v for l in V.values() for v in l}
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
-# moeilijkheid: elk onderwerp begint bij 1, zonder gaten, elk niveau groot genoeg
+# moeilijkheid: het niveau van de soort; een vraag in twee onderwerpen heeft overal hetzelfde niveau
+HN={}
 for i,o in OW.items():
-  c=collections.Counter(o['n']);eis(len(o['n'])==len(o['v']) and sorted(c)==[str(x+1) for x in range(len(c))] and min(c.values())>=6,('niveaus',i,c));eis(o['n']==niveaus([Q[x] for x in o['v']]),('zelfde uitkomst',i))
+  eis(len(o['n'])==len(o['v'])==len(o['sv']),('lengte',i));eis(all(c=='-' or int(n)==o['s'][int(c,36)][3] for n,c in zip(o['n'],o['sv'])),('niveau van de soort',i));eis(all(HN.setdefault(x,n)==n for x,n in zip(o['v'],o['n'])),('overal gelijk',i))
 try:
  with P() as p:
   br=p.chromium.launch();g=br.new_context(viewport={'width':320,'height':780},service_workers='block').new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
@@ -35,9 +35,9 @@ try:
       # juiste bod opzoeken via hand en tekst
       ho=g.locator('.hand').inner_text() if g.locator('.hand').count() else '';hand=re.sub(r'[^AHVBT2-9\n♠♥♦♣–]','',ho.replace('10','T'));ks=[x.get_attribute('data-k') for x in b.all()]
       kand=[v for v in Q.values() if (('\n'.join(s+(x or '–') for s,x in zip('♠♥♦♣',v['h']))==hand) if v.get('h') and hand else not hand and not v.get('h') and v.get('tekst','') and v['tekst'] in S) and v['bod'] in ks]
-      juist={v['bod'] for v in kand};i=len(uit)
+      juist={v['bod'] for v in kand};i=len(uit);sl=re.sub(r'^.*?goed\n','',S,count=1,flags=re.S);juist=juist or leer.get(sl,set())
       wil=goed(i);k=next((x for x in ks if (x in juist)==wil),ks[0]);b.nth(ks.index(k)).click()
-      na=ls('biedboek-vragen');d=[x for x in na if voor.get(x)!=na[x]];ok=g.locator('.keus .goed').get_attribute('data-k')==k
+      na=ls('biedboek-vragen');d=[x for x in na if voor.get(x)!=na[x]];gk=g.locator('.keus .goed').get_attribute('data-k');ok=gk==k;leer[sl]={gk}  # zonder opzoeken: de tweede keer weet de test het antwoord
       # een vraag zonder hand, met alleen een biedschema, is vooraf niet op te zoeken
       eis(ok==wil or not kand,('antwoord',i,wil,S[:80]));eis(len(kand)<2 or len(juist)==1,'dubbelzinnig')
       v=(d or [None])[0] or (vid(kand[0]) if kand else None)
@@ -60,7 +60,7 @@ try:
   for i in range(3): g.click('[data-a=weer]');ronde(lambda i:False)
   na=st()['o'];eis(sum(x['n'] for k,x in na.items() if k in voor)<sum(x['n'] for x in voor.values()),'niveaus omlaag');print('na fouten',sum(x['n'] for x in voor.values()),'->',sum(x['n'] for k,x in na.items() if k in voor))
   g.screenshot(path='/tmp/tr-eind.png',full_page=True)
-  g.click('[data-a=trainer]');smal('niveaus');eis(sum(int(x) for x in g.locator('.tel b').all_inner_texts())==len(na),'telling');g.screenshot(path='/tmp/tr-niv.png',full_page=True)
+  g.click('[data-a=trainer]');smal('niveaus');eis(sum(int(x) for x in g.locator('.tel b').all_inner_texts())==sum(not x.get('b') for x in na.values()),'telling');eis(g.locator('.tel div').count()==3 and 'Beheerst' not in g.inner_text('.tel'),'Beheerst is geen niveau');g.screenshot(path='/tmp/tr-niv.png',full_page=True)
   # opnieuw kiezen: eerst niets kwijt
   t=st();eis(not g.locator('main [data-a=vb]').count(),'geen vragen starten bij de niveaus');g.click('[data-a=tkies]');eis(g.evaluate("document.activeElement.id")=='kiesniv' and st()==t,'aanpassen op Oefenen');smal('niveau aanpassen');eis('Inmiddels, per onderwerp' in g.inner_text('main'),'stand per onderwerp')
   g.select_option('#kiesniv','3') if t['s']!=3 else None;n=st();eis(n['s']==3 and n['o']==t['o'] and 'w' not in n and not g.locator('[data-a=keus]').count() and 'blijven staan' in g.inner_text('#meld'),'nieuw niveau, onderwerpen blijven');smal('nieuw niveau');g.screenshot(path='/tmp/tr-oef.png')
@@ -68,7 +68,7 @@ try:
   X=OW['sa/niemeijer'];kn=lambda *a:{x:int(i<gd) for m,n_,gd in a for i,x in enumerate([y for y,z in zip(X['v'],X['n']) if int(z)==m][:n_])};mx=int(max(X['n']))
   for a,wil in(([(1,2,2)],'Wel geoefend'),([(1,3,3)],'Gevorderd' if mx>1 else 'Basis'),([(1,4,2)],'Basis'),([(1,4,4),(2,4,2)],'Gevorderd'),([(1,2,0)],'Basis'),([(mx,5,5)],'Beheerst')):
     q=kn(*a);begin({'biedboek-vragen':q,'biedboek-trainer':{'s':3,'o':{}}});g.click('[data-a=trainer]');g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-    waar=g.evaluate("n=>{const l=[...document.querySelectorAll('main li')].find(x=>x.textContent.startsWith(n)),u=l.parentElement;return (u.previousElementSibling||u.parentElement).textContent}",X['naam']);eis(waar.startswith(wil),('uit antwoorden',a,wil,waar[:60]));eis(ls('biedboek-vragen')==q and st()=={'s':3,'o':{}},'niets overschreven');smal('uit antwoorden')
+    waar=g.evaluate("n=>{const l=[...document.querySelectorAll('main li')].find(x=>x.textContent.startsWith(n)),u=l.parentElement;let e=u.previousElementSibling||u.parentElement;if(e.tagName==='P')e=e.previousElementSibling;return e.textContent}",X['naam']);eis(waar.startswith(wil),('uit antwoorden',a,wil,waar[:60]));eis(ls('biedboek-vragen')==q and st()=={'s':3,'o':{}},'niets overschreven');smal('uit antwoorden')
   begin({'biedboek-trainer':{'s':3,'o':{}},'biedboek-biedingen':{'2♣':5}});g.click('[data-a=trainer]');eis('Wel geoefend, nog te weinig voor een niveau (1)' in g.inner_text('main') and f'Nog niet aan de beurt geweest ({len(OW)-1})' in g.inner_text('main'),'hele bieding is geoefend')
   # ervaren: moeilijk en uit alle trappen
   begin();start(3);r=[]
