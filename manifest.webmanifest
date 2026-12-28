@@ -1,7 +1,7 @@
 {
- "name": "Ons Biedboek",
- "short_name": "Ons Biedboek",
- "description": "Vijfkaart hoog met Multi",
+ "name": "Onze Bridgetrainer",
+ "short_name": "Bridgetrainer",
+ "description": "Ons biedsysteem: vijfkaart hoog met Multi",
  "lang": "nl",
  "start_url": "./",
  "scope": "./",

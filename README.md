@@ -1,6 +1,6 @@
-# Ons Biedboek
+# Onze Bridgetrainer
 
-Vijfkaart hoog met Multi
+Ons biedsysteem: vijfkaart hoog met Multi
 
 Een web-app met ons bridge-biedsysteem: de afspraken bekijken, het bieden volgen en oefenen. Werkt ook zonder internet.
 
