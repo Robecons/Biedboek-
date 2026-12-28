@@ -153,8 +153,9 @@ Sinds 27 december 2026 worden uitkomen en signaleren niet meer geoefend (`NIETOE
 
 Sinds 27 december 2026, op verzoek van de gebruiker:
 
-- Bovenaan "Trainen op jouw niveau", met twee uitklapbare keuzes: "Wat wil je oefenen?" (wie opent, en wie tussenbiedt) en "Hoeveel vragen?" (`biedboek-aantal`: 5, 10, 20 of 30). Na een keuze klapt het blok dicht (`keuzeblok`).
-- Daaronder "Zelf oefenen": door elkaar, per thema, per conventie, per biedverloop en de hele bieding met partner (`partijblok`). Eén tik op een keuze begint meteen; bij de hele bieding kies je eerst welke spellen en hoeveel. Dezelfde twee keuzes gelden ook hier, behalve dat een biedverloop zelf al zegt wie opent. De biedverlopen in de lijst (`sitlijst`) zijn die na een opening of na een tussenbod op onze opening, met minstens tien vragen. Wat iemand zelf kiest, telt mee voor de trainer.
+- Bovenaan "Wat ga je oefenen?" (`keuzeblok`) met twee keuzelijsten: welke biedingen (wie opent, en wie tussenbiedt) en hoeveel vragen (`biedboek-aantal`: 5, 10, 20 of 30). Die gelden voor trainen en voor zelf oefenen. Gewone keuzelijsten, geen uitklapvakken (wens van de gebruiker, 28 december 2026).
+- Dan "Trainen op jouw niveau" (`trainblok`), met het niveau als keuzelijst. De trainer kiest onderwerp en moeilijkheid aan de hand van eerdere antwoorden.
+- Dan "Zelf oefenen", met vragen van elk niveau: door elkaar, per thema, per conventie, per biedverloop en de hele bieding met partner (`partijblok`). Eén tik op een keuze begint meteen; bij de hele bieding kies je eerst welke spellen en hoeveel. De twee keuzelijsten bovenaan gelden ook hier, behalve dat een biedverloop zelf al zegt wie opent. De biedverlopen in de lijst (`sitlijst`) zijn die na een opening of na een tussenbod op onze opening, met minstens tien vragen. Wat iemand zelf kiest, telt mee voor de trainer.
 - De hele bieding telt niet mee voor de trainer.
 - Na elke ronde met vragen, ook van de trainer, staat op het eindscherm "Deel deze ronde met je partner". Een ontvangen link plakken kan daar en onderaan Oefenen, ingeklapt (`plakblok`).
 - De kaartjes ("Wat betekent dit bod?") zijn overal weg. `biedboek-kaarten` staat alleen nog in `VOORTGANG`, zodat "Opnieuw beginnen" oude gegevens opruimt.
@@ -166,12 +167,13 @@ Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al 
 - `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
 - Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
 - Tien vragen achter elkaar hebben liefst tien verschillende onderwerpen, niet die van de vorige ronde, hooguit twee uit hetzelfde thema en elk biedverloop één keer (♣ en ♦ tellen daarbij als gelijk, ♥ en ♠ ook: `soort` en `verloop` in `app.js`). Alleen na een fout komt drie vragen later een andere hand met dezelfde afspraak. De volgende vraag wordt pas na het antwoord gekozen. De laatste zestig trainervragen staan in `biedboek-recent`. Een goed beantwoorde vraag komt pas terug als de andere op zijn, ook bij Alles door elkaar.
-- Antwoorden uit andere oefenvormen tellen mee zodra iemand de trainer is begonnen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
+- Het startniveau kiezen of aanpassen gebeurt op Oefenen en legt het niveau alleen vast; het start geen vragen (verzoek van de gebruiker, 28 december 2026). Zonder niveau is de startknop uit. Zijn er al niveaus per onderwerp, dan vraagt de app eerst om bevestiging, omdat die opnieuw beginnen.
+- Antwoorden uit andere oefenvormen tellen mee zodra iemand een startniveau heeft gekozen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
 - `test/trainer.py` controleert dit.
 
 ## Met of zonder tussenbiedingen
 
-De keuze "Wat wil je oefenen?" bij Oefenen staat op het toestel, onder `biedboek-tussenbod`: alles (leeg), wij openen zonder tussenbod (`zonder`), wij openen en zij bieden tussen (`met`), zij openen en wij bieden tussen (`zij`). Vragen over slem en uitkomen horen bij `zonder`. De trainer volgt de instelling. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
+De keuze "Welke biedingen?" bij Oefenen staat op het toestel, onder `biedboek-tussenbod`: alles (leeg), wij openen zonder tussenbod (`zonder`), wij openen en zij bieden tussen (`met`), zij openen en wij bieden tussen (`zij`). Vragen over slem en uitkomen horen bij `zonder`. De trainer volgt de instelling. Oefenen vanuit een biedverloop en een gedeelde link volgen de instelling niet.
 
 Hier ontbreekt een afspraak, dus er zijn geen vragen over:
 

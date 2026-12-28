@@ -5,8 +5,8 @@ from playwright.sync_api import sync_playwright as P
 def rij_(g,i):   # rijtje bij Zelf oefenen openklappen, als het nog dicht is
   b=g.locator(f'[data-a=od][data-k="{i}"]')
   if b.get_attribute('aria-expanded')=='false': b.click()
-def keuze_(g,a,k):   # uitklapbare keuze van de trainer
-  g.locator(f'details.keuze:has([data-a={a}]) summary').click();g.click(f'[data-a={a}][data-k="{k}"]')
+def keuze_(g,a,k):   # keuzelijst bovenaan Oefenen
+  g.select_option({'tkeus':'#kiestb','aantal':'#kiesn'}[a],str(k))
 NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 DEEL=['zonder','met','allebei','zij','zijsit','situatie0','situatie1'];deel=sys.argv[1:] or DEEL;PO=str(8150+DEEL.index(deel[0]))
 U=f'http://localhost:{PO}/';srv=subprocess.Popen(['python3','-m','http.server',PO,'-d','..'],stdout=-3,stderr=-3);time.sleep(1)
@@ -21,7 +21,7 @@ def eis(ok,t):
 try:
  with P() as p:
   b=p.chromium.launch();c=b.new_context(viewport={'width':320,'height':700},service_workers='block');g=c.new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)))
-  def begin(): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.wait_for_selector('[data-a=tkeus]',state='attached')
+  def begin(): g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.wait_for_selector('#kiestb')
   stand=lambda:g.evaluate("JSON.parse(localStorage.getItem('biedboek-vragen')||'{}')")
   def ronde(soort):
     n=0;s=set()
@@ -31,10 +31,10 @@ try:
         if k not in voor: s.add(k);eis(not soort or soortvan(Q[k])==soort,(soort,k))
       eis(g.evaluate('document.documentElement.scrollWidth<=innerWidth'),'breed');g.click('[data-a=volg]');n+=1
     g.click('[data-a=klaar]');return n,s
-  begin();eis(g.locator('[data-a=tkeus][aria-pressed=true]').text_content()=='Alles','begint met allebei')
+  begin();eis(g.input_value('#kiestb')=='','begint met allebei')
   for k in[{'allebei':''}.get(x,x) for x in deel if x not in('zijsit','situatie0','situatie1')]:
     g.evaluate("localStorage.removeItem('biedboek-vragen')");begin();keuze_(g,'tkeus',k);begin()  # keuze blijft na herladen
-    eis(g.locator('[data-a=tkeus][aria-pressed=true]').get_attribute('data-k')==k,'onthouden')
+    eis(g.input_value('#kiestb')==k,'onthouden')
     for _ in range(3): n,s=ronde(k) if g.click('[data-a=vb][data-k=""]') is None else 0;eis(n==10,('door elkaar',k,n))
     rij_(g,0)
     aan=[x.get_attribute('data-k') for x in g.locator('.bdl button:enabled').all()];print(repr(k),'themas:',aan)

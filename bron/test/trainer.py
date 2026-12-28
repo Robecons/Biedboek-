@@ -4,8 +4,8 @@ from playwright.sync_api import sync_playwright as P
 def rij_(g,i):   # rijtje bij Zelf oefenen openklappen, als het nog dicht is
   b=g.locator(f'[data-a=od][data-k="{i}"]')
   if b.get_attribute('aria-expanded')=='false': b.click()
-def keuze_(g,a,k):   # uitklapbare keuze van de trainer
-  g.locator(f'details.keuze:has([data-a={a}]) summary').click();g.click(f'[data-a={a}][data-k="{k}"]')
+def keuze_(g,a,k):   # keuzelijst bovenaan Oefenen
+  g.select_option({'tkeus':'#kiestb','aantal':'#kiesn'}[a],str(k))
 NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8147/';srv=subprocess.Popen(['python3','-m','http.server','8147','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 B=json.load(open('bundels.json'))['bundels'];OW={b['id']+'/'+o['id']:o for b in B for o in b['ow']};fout=[]
@@ -23,7 +23,9 @@ try:
   def begin(x={}):
     g.goto(U);g.evaluate("x=>{localStorage.clear();for(const k in x)localStorage.setItem(k,JSON.stringify(x[k]))}",x);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2')
   smal=lambda w:eis(g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].filter(b=>b.checkVisibility({contentVisibilityAuto:true})).every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),('smal',w))
-  start=lambda k:(g.click('[data-a=vb][data-k="t:"]'),smal('startkeuze'),g.click(f'[data-a=tstart][data-k="{k}"]'))
+  def start(k):   # het niveau kiezen legt het alleen vast; pas de startknop geeft vragen
+    eis(g.locator('[data-a=vb][data-k="t:"]').is_disabled() and g.input_value('#kiesniv')=='','eerst een niveau');smal('startkeuze');g.select_option('#kiesniv',str(k))
+    eis(not g.locator('[data-a=keus]').count() and ls('biedboek-trainer')=={'s':k,'o':{}},'alleen vastleggen');eis(g.locator('#kiesniv option:checked').inner_text()==['Basis: ik leer het systeem nog','Gevorderd: ik ken de basis','Expert: ik ken het systeem goed'][k-1],'niveau zichtbaar');g.click('[data-a=vb][data-k="t:"]')
   def ronde(goed):
     """goed(i, id) bepaalt of het antwoord klopt. Geeft per vraag (onderwerp, moeilijkheid, sleutel)."""
     uit=[]
@@ -58,7 +60,8 @@ try:
   g.screenshot(path='/tmp/tr-eind.png',full_page=True)
   g.click('[data-a=trainer]');smal('niveaus');eis(sum(int(x) for x in g.locator('.tel b').all_inner_texts())==len(na),'telling');g.screenshot(path='/tmp/tr-niv.png',full_page=True)
   # opnieuw kiezen: eerst niets kwijt
-  t=st();g.click('[data-a=tkies]');eis(st()==t,'kiezen wist nog niets');g.click('[data-a=tkiesnee]');eis(st()==t and g.locator('.tel').count()==1,'blijft staan');g.click('[data-a=klaar]');eis(g.locator('[data-a=trainer]').count()==1,'terug bij Oefenen');g.screenshot(path='/tmp/tr-oef.png')
+  t=st();eis(not g.locator('main [data-a=vb]').count(),'geen vragen starten bij de niveaus');g.click('[data-a=tkies]');eis(g.evaluate("document.activeElement.id")=='kiesniv' and st()==t,'aanpassen op Oefenen');smal('niveau aanpassen');eis('Inmiddels, per onderwerp' in g.inner_text('main'),'stand per onderwerp')
+  g.select_option('#kiesniv','3');eis(st()==t and 'Weet je het zeker?' in g.inner_text('main') and g.locator('[data-a=vb][data-k="t:"]').is_disabled(),'eerst vragen');smal('zeker');g.screenshot(path='/tmp/tr-oef.png');g.click('[data-a=tkiesnee]');eis(st()==t and g.input_value('#kiesniv')==str(t['s']),'toch niet');g.select_option('#kiesniv','3');g.click('[data-a=tstart]');eis(st()=={'s':3,'o':{}} and not g.locator('[data-a=keus]').count(),'nieuw niveau')
   # ervaren: moeilijk en uit alle trappen
   begin();start(3);r=[]
   for i in range(4):
@@ -87,20 +90,20 @@ try:
   eis(not any('uitkomst'==b['id'] for b in B),'bundel uitkomst');g.click('[data-a=klaar]');rij_(g,1);eis(not g.locator('[data-a=vb][data-k=uitkomst]').count() and g.locator('.zelfin [data-a=vb]').count()>20,'conventie uitkomst')
   g.click('#tab0');g.click('[data-a=conv][data-k=uitkomst]');eis(g.locator('.deel [data-a=cd]').count()==2  and g.locator('main .rij').count()>3,'uitleg blijft')
   # indeling van Oefenen: trainer met uitklapbare keuzes eerst, dan zelf oefenen, met door elkaar vooraan en alles ingeklapt
-  begin();k=g.locator('main h2').all_inner_texts();eis([x[:12] for x in k]==[x[:12] for x in('Trainen op jouw niveau','Zelf oefenen')],('volgorde',k))
+  begin();k=g.locator('main h2').all_inner_texts();eis([x[:12] for x in k]==[x[:12] for x in('Wat ga je oefenen?','Trainen op jouw niveau','Zelf oefenen')],('volgorde',k))
   eis(g.locator('.zelf>button b').all_inner_texts()==['Door elkaar','Per thema','Per conventie','Per biedverloop','Hele bieding met partner'] and not g.locator('.zelfin,details[open]').count() and g.locator('[data-a=vb][data-k=""]').count()==1,'door elkaar vooraan')
   rij_(g,2);g.click('main [data-a=tab][data-k="1"]');eis(g.locator('#tab1[aria-pressed=true]').count()==1,'naar biedverloop')
   # aantal vragen: geldt overal, blijft bewaard, en ook met weinig onderwerpen niet twee keer achter elkaar hetzelfde
   begin()
   for n in(5,20,30):
     g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2')
-    keuze_(g,'aantal',n);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2');eis(g.locator('[data-a=aantal][aria-pressed=true]').text_content()==str(n),('onthouden',n))
+    keuze_(g,'aantal',n);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(200);g.click('#tab2');eis(g.input_value('#kiesn')==str(n),('onthouden',n))
     for tb,klik in(('',['[data-a=vb][data-k="t:"]']),('zij',['[data-a=vb][data-k="t:"]']),('',['[data-a=vb][data-k=""]']),('',['[data-a=od][data-k="0"]','[data-a=vb][data-k="b:sa"]']),('',['[data-a=od][data-k="1"]','[data-a=vb][data-k=stayman]'])):
-      if not g.locator('[data-a=tkeus]').count(): g.click('#tab2')
-      if not g.locator('[data-a=tkeus]').count(): g.click('#tab2')
+      if not g.locator('#kiestb').count(): g.click('#tab2')
+      if not g.locator('#kiestb').count(): g.click('#tab2')
       keuze_(g,'tkeus',tb);smal('oefenen')
+      if not ls('biedboek-trainer'): g.select_option('#kiesniv','1')
       for x in klik: rij_(g,x[-3]) if 'a=od' in x else g.locator(x).first.click()
-      if g.locator('[data-a=tstart]').count(): g.locator('[data-a=tstart]').first.click()
       m=0;ks=[];ow=[]
       while g.locator('[data-a=keus]').count():
         v=ls('biedboek-vragen');g.locator('[data-a=keus]').first.click();na=ls('biedboek-vragen');ks+=[x for x in na if x not in v];ow.append(g.locator('.onderw').inner_text() if g.locator('.onderw').count() else str(m));g.click('[data-a=volg]');m+=1
@@ -120,6 +123,6 @@ try:
   g.locator('[data-a=keus]').first.click();t=g.inner_text('main');g.locator('main [data-a=conv],main [data-a=ga]').first.click();g.locator('.terug').first.click();eis(g.inner_text('main')==t,'terug naar dezelfde vraag');g.click('[data-a=volg]');g.click('[data-a=klaar]')
   g.click('#tab5');g.click('[data-a=wis]');g.click('[data-a=wisja]');eis(st()=={},'wissen')
   # vormgeving op telefoon
-  g.set_viewport_size({'width':390,'height':800});begin();g.screenshot(path='/tmp/tr-start.png',full_page=False);g.click('[data-a=vb][data-k="t:"]');g.screenshot(path='/tmp/tr-kies.png')
+  g.set_viewport_size({'width':390,'height':800});begin();g.screenshot(path='/tmp/tr-start.png',full_page=False);g.select_option('#kiesniv','2');g.screenshot(path='/tmp/tr-kies.png',full_page=True)
 finally: srv.kill()
 print('klaar, fouten:',len(fout));sys.exit(bool(fout))
