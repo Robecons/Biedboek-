@@ -77,12 +77,13 @@ try:
   # niveaus van de trainer lopen gelijk op beide toestellen, ook na een nieuw startniveau en na opnieuw beginnen
   tr=lambda g:lees(g,'biedboek-trainer')
   def train(g):
-    naar(g,U);g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');n=0
-    if g.locator('[data-a=tstart]').count(): g.click('[data-a=tstart][data-k="2"]')
+    naar(g,U);g.click('#tab2');n=0
+    if not tr(g): g.select_option('#kiesniv','2')
+    g.click('[data-a=vb][data-k="t:"]')
     while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
     g.wait_for_timeout(5200);return n
   eis(train(a)==10,'trainerronde');eis(len(tr(a)['o'])>3,'standen');naar(a2,U);eis(len(lees(a,'biedboek-gemengd'))>5 and lees(a2,'biedboek-gemengd')==lees(a,'biedboek-gemengd'),'gemengd op tweede toestel');eis(tr(a2)==tr(a),('trainer op tweede toestel',tr(a2)));train(a2);naar(a,U);eis(tr(a)==tr(a2),'trainer terug')
-  naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');a.click('[data-a=tstart][data-k="3"]');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']=={},('nieuw startniveau',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
+  naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');a.select_option('#kiesniv','3');a.click('[data-a=tstart]');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']=={},('nieuw startniveau',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
   naar(a,U);over(a);a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1500);naar(a2,U);eis(tr(a2)=={} and tr(a)=={},'trainer gewist');naar(a,U);eis(tr(a)=={},'trainer komt niet terug')
   # link plakken in de geinstalleerde app, en stoppen
   q=toestel(b);q.wait_for_selector('.tegel');q.wait_for_timeout(300);over(q);q.click('details:has(#toegangf) summary');q.fill('#tlink','kapot');q.click('#toegangf button');eis('niet compleet' in q.inner_text('#meld'),'kapotte link');q.fill('#tlink',link(2));q.click('#toegangf button');q.wait_for_timeout(1200);eis(lees(q)==K,'geplakt')

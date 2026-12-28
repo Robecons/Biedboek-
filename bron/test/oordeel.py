@@ -30,7 +30,7 @@ try:
   g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)");W=g.evaluate("[...document.querySelectorAll('.waar')].map(b=>[b.dataset.n,b.dataset.k,b.textContent])");eis(len({x[1] for x in W})>25 and len(W)>=len(ow),('plekken',len(W)))
   for tk in('','zonder','zij'):
     for n_,k_,t_ in {tuple(x) for x in W}:
-      g.evaluate("t=>{document.querySelector('#tab2').click();document.querySelector('[data-a=tkeus][data-k=\"'+t+'\"]').click();document.querySelector('#tab5').click()}",tk)
+      g.evaluate("t=>{document.querySelector('#tab2').click();{const e=document.querySelector('#kiestb');e.value=t;e.dispatchEvent(new Event('change',{bubbles:true}))}document.querySelector('#tab5').click()}",tk)
       u=g.evaluate("([n,k])=>{[...document.querySelectorAll('.waar')].find(b=>b.dataset.n===n&&b.dataset.k===k).click();const h=document.querySelector('.hier'),o=document.querySelector('[data-a=od][aria-expanded=true]');return[document.querySelector('#tab2').getAttribute('aria-pressed'),o?.innerText||'',h?.innerText||'',!document.querySelector('[data-a=keus]')]}",[n_,k_])
       _,soort_,naam_=t_.split(' › ');eis(u[0]=='true' and soort_ in u[1] and ' '.join(naam_.split()) in ' '.join(u[2].split()) and u[3],('plek',tk,t_,u))
   begin(st)
@@ -38,7 +38,7 @@ try:
   begin(st,{'biedboek-tussenbod':'zonder'});eis(tel()==[2,1,len(ow)-3],('tussenbod',tel()));
   # voorlopige indicatie vanaf vier antwoorden, apart van de oordelen
   S2=dict(st);S2.update({x:int(i<1) for i,x in enumerate(ow['sa/stayman']['v'][:4])});S2.update({x:1 for x in ow['sa/jacoby']['v'][:5]});S2.update({x:0 for x in ow['sa/minor']['v'][:3]})
-  begin(S2);eis(tel()==[2,1,len(ow)-3],('voorlopig telt niet als oordeel',tel()));w=g.locator('main>h3:text-is("Voorlopig beeld") ~ .bdls').first.locator('.bdl').all_inner_texts();eis(len(w)==3 and '1 van 4 goed' in w[0] and 'Voorlopig: vraagt aandacht' in w[0] and all('Voorlopig: gaat goed' in x for x in w[1:]),('voorlopig',w));eis(f'Nog niets over te zeggen ({len(ow)-6})' in g.inner_text('main'),'rest')
+  begin(S2);eis(tel()==[2,1,len(ow)-3],('voorlopig telt niet als oordeel',tel()));w=g.locator('main>h3:text-is("Voorlopig beeld") ~ .bdls').first.locator('.bdl').all_inner_texts();eis(len(w)==2 and all('Voorlopig: gaat goed' in x for x in w),('voorlopig',w));w=[x for x in g.locator('.hiaat .bdl').all_inner_texts() if 'Stayman' in x];eis(len(w)==1 and '1 van 4 goed' in w[0] and 'Voorlopig: vraagt aandacht' in w[0],('voorlopig hiaat',w));eis(f'Nog niets over te zeggen ({len(ow)-6})' in g.inner_text('main'),'rest')
   # eigen knop in het menu: past op een smalle telefoon, is van Oefenen af, en laat een lopende oefening staan
   for w in(320,360,390,1100):
     g.set_viewport_size({'width':w,'height':780});eis(g.evaluate("(()=>{const b=[...document.querySelectorAll('#tabs button')],r=b.map(x=>x.getBoundingClientRect());return b.length===4&&r.every(x=>x.top===r[0].top&&x.height>=44&&x.right<=innerWidth-15)&&b.every(x=>x.scrollWidth<=x.clientWidth)&&document.documentElement.scrollWidth<=innerWidth})()"),('menu past niet',w));g.screenshot(path=f'/tmp/beheer{w}.png')
@@ -77,6 +77,7 @@ try:
   mk=lambda *a:{x:int(i<g_) for n_,t_,g_ in a for i,x in enumerate(Q[n_][:t_])}
   for a_,wil,ook in(([],'Nog geen niveau',''),([(1,12,12)],'Ingeschat niveau: Basis','Over niveau Gevorderd is nog te weinig bekend'),([(1,20,10)],'Ingeschat niveau: Basis','50% goed'),([(1,20,18),(2,20,16)],'Ingeschat niveau: Gevorderd','Over niveau Expert'),([(1,20,18),(2,20,15)],'Ingeschat niveau: Basis','Gevorderd gaan nu voor 75%'),([(1,20,18),(2,20,16),(3,20,9)],'Ingeschat niveau: Gevorderd','Expert gaan nu voor 45%'),([(1,20,18),(2,20,16),(3,20,18)],'Ingeschat niveau: Expert','Ook de moeilijkste')):
     begin(mk(*a_));eis(wil in nv() and ook in nv(),('niveau',a_,nv()))
+  begin(mk((1,20,18),(2,20,16)));g.click('#tab2');eis('Ingeschat niveau: Gevorderd' in g.inner_text('main'),'zelfde niveau op Oefenen');g.click('main [data-a=tab][data-k="5"]');eis(g.locator('#niveau').count()==1,'van Oefenen naar het niveau')
   begin(mk((1,30,30)),mix={});eis('Nog geen niveau' in nv(),('oude antwoorden tellen licht',nv()));begin(mk((1,40,40)),mix={});eis('Ingeschat niveau: Basis' in nv() and 'voorlopige inschatting' in nv(),('oud genoeg',nv()))
   begin({**{x:0 for x in ow['sa/niemeijer']['v'][:10]},**{x:0 for x in ow['sa/jacoby']['v'][:10]}});h_=g.locator('.hiaat');eis(h_.count()==1 and 'oefen het hele thema' in h_.inner_text() and 'Oefenen › Per thema › Na onze SA-opening' in h_.inner_text(),('thema-advies',h_.all_inner_texts()));g.set_viewport_size({'width':320,'height':780});eis(g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44||!b.offsetHeight)"),'smal niveau');g.screenshot(path='/tmp/niveau320.png',full_page=True)
   # opnieuw beginnen: pas na bevestiging, en alleen de voortgang
