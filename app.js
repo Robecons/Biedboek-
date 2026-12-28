@@ -160,6 +160,8 @@ function convzoek(z){z=z.replace(/\bstrict(\s*5)?(\s*m(ajor)?\b)?(\s*(\+|plus\b)
 // Vragenbank: 50 per onderdeel (vragen.json), met voortgang per apparaat
 // Met een persoonlijke link (toegang.js, alleen web-app) heeft ieder een eigen plek voor de voortgang en zien beiden elkaars overzicht.
 const TG=window.TOEGANG,ls=k=>TG?TG.sleutel(k):k;
+// De namen onder de titel komen uit de persoonlijke link; zonder link staan ze er niet.
+if(TG?.ik){$('paar').textContent=TG.namen.join(' en ');$('paar').hidden=false}
 const vkey=v=>v.na+(v.tekst||'')+v.bod+(v.h||[]).join('.');
 const vlees=()=>{try{return JSON.parse(localStorage.getItem(ls('biedboek-vragen'))||'{}')}catch{return{}}},vzet=(v,g,mix)=>{const k=vkey(v),o=vlees();o[k]=g?1:0;try{localStorage.setItem(ls('biedboek-vragen'),JSON.stringify(o))}catch{}TG?.antwoord(code(k,5));const m=glees();const t=mix===1?0:mix?2:4;if(!(k in m&&m[k]>>1<t>>1)){m[k]=t+(g?1:0);try{localStorage.setItem(ls('biedboek-gemengd'),JSON.stringify(m))}catch{}TG?.antwoord('g'+code(k,5))}};
 // biedboek-vragen: het laatste antwoord per vraag, uit elke oefenvorm. biedboek-gemengd: hetzelfde, maar met de manier van oefenen: 0 of 1 (goed) bij door elkaar, 2 of 3 bij een thema of biedverloop, 4 of 5 bij gericht. Staat een vraag er niet in, dan is het antwoord van voor deze telling. Lichter oefenen verandert een zwaarder antwoord niet.
