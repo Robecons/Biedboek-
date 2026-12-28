@@ -238,9 +238,16 @@ const salles=()=>{const g=new Map(),had=new Set();for(const[c,l]of Object.entrie
 const vouw=t=>t.replace(/[♣♦]/g,'L').replace(/[♥♠]/g,'M'),verloop=v=>vouw(v.na||v.kop||'open'),soort=v=>verloop(v)+'|'+vouw(v.bod);
 // Alles door elkaar: elk soort biedverloop één keer, en wat al goed ging pas als de rest op is
 const gemengd=l=>{const o=vmix(),had=new Set(),a=[],b=[],c=[];for(const v of l){const k=verloop(v);if(o[vkey(v)]===1)c.push(v);else if(had.has(k))b.push(v);else{had.add(k);a.push(v)}}return[...a,...b,...c]};
+// Wie een conventie oefent, moet hem vooral echt gebruiken. NIET: de eerste keuzes waarbij je de conventie juist niet gebruikt; passen telt daar ook als niet gebruiken.
+const NIET={stayman:/^1SA > (?!2♣|\()/,jacoby:/^1SA > (?!2[♦♥]|\()|^2SA > (?!3[♦♥])/,minor:/^1SA > (?!2♠|2SA|\()/,niemeijer:/^[12]SA > (?!3♣|\()/,relay:/^1[♥♠] > (?!2[♣♦]|\()/,twoway:/ > 1SA > (?!2[♣♦])/,tweeklaver:/^(?!2♣)/,multi:/^(?!2♦)/,strict:/^(?!2[♥♠])/,raptor:/^\(1.\) > (?!1SA)/,infodbl:/^\(1.\) > (?!dbl)/,tweekleuren:/^\(1(.)\) > (?!2\1|2SA)/};
+const gebruikt=(c,k)=>!/(^|> )pas$/.test(k)&&!NIET[c]?.test(k);
+// Een ronde van n over één conventie: vier op de vijf gebruiken hem echt, de lastigste eerst. De rest is er om te herkennen wanneer je hem niet gebruikt. Binnen elk deel eerst fouten, dan nieuwe vragen, dan wat al goed ging.
+const conventieronde=(id,p,o,n)=>{const zwaar=v=>Math.max(1,...Object.values(tvan().v.get(vkey(v))||{})),st=v=>[0,2,1][o[vkey(v)]===undefined?2:o[vkey(v)]],orde=l=>[...l].sort((a,b)=>st(a)-st(b)||zwaar(b)-zwaar(a)),
+ wel=v=>v.kop||gebruikt(id,plus(v.na,v.bod)),W=orde(p.filter(wel)),N=orde(p.filter(v=>!wel(v))),nog=v=>st(v)<2,m=N.filter(nog).slice(0,Math.floor(n/5)),l=W.filter(nog).slice(0,n-m.length);
+ return[...new Set([...l,...m,...W,...N])].slice(0,n)};
 // n: aantal vragen, 99 = alle, -1 = alleen mijn fouten
 function startvb(id,n=aantal){if(id==='t:')return starttrain(n);if(id.startsWith('b:'))return startbundel(id.slice(2),n);const o=id.startsWith('s:')?vmix(3):vlees(),p=id?spreid(id.startsWith('s:')?situatievragen(id.slice(2)):poel(id)):gemengd(schud(tkeus==='met'||tkeus==='zij'?salles():C.flatMap(c=>{const o=vmix(),l=schud(poel(c.id));return[...l.filter(v=>o[vkey(v)]!==1),...l.filter(v=>o[vkey(v)]===1)].slice(0,5)}))),z=f=>p.filter(f);
- let l=n<0?z(v=>o[vkey(v)]===0):id?[...z(v=>o[vkey(v)]===0).slice(0,3),...z(v=>o[vkey(v)]===undefined),...z(v=>o[vkey(v)]===0).slice(3),...z(v=>o[vkey(v)]===1)]:p;l=schud(n<0||n===99?l:l.slice(0,n));if(!l.length)return meld('Hier zijn nu geen vragen voor.');
+ let l=n<0?z(v=>o[vkey(v)]===0):id&&n<99&&!id.startsWith('s:')&&BU?conventieronde(id,p,o,n):id?[...z(v=>o[vkey(v)]===0).slice(0,3),...z(v=>o[vkey(v)]===undefined),...z(v=>o[vkey(v)]===0).slice(3),...z(v=>o[vkey(v)]===1)]:p;l=schud(n<0||n===99?l:l.slice(0,n));if(!l.length)return meld('Hier zijn nu geen vragen voor.');
  sessie={soort:'vb',k:id,i:0,goed:0,keus:'',n,l:l.map(metkeus)};tab=T[2];teken();scrollTo(0,0)}
 function metkeus(v){if(v.o)return v;const g=(kind.get(v.na)||[]).filter(r=>r.bod!==v.bod&&(v.na?!zij(r.bod):r.groep===gr(v.bod))&&/^([1-7](♣|♦|♥|♠|SA)|pas|r?dbl)$/.test(r.bod)).map(r=>r.bod);if(!g.includes('pas')&&v.bod!=='pas'&&!v.na.includes('4SA'))g.push('pas');return{...v,o:[v.bod,...schud(g).slice(0,5)].sort((a,b)=>(a==='pas'?-1:rang(a))-(b==='pas'?-1:rang(b)))}}
 // Oefenbundels (bundels.json): per onderwerp een lijst sleutels van bestaande vragen. De vragen zelf staan alleen in vragen.json.
@@ -495,10 +502,20 @@ let spel={wat:'',n:10};try{spel={...spel,...JSON.parse(localStorage.getItem('bie
 const SPW={'':'Helemaal willekeurig',w:'Wij openen',z:ZT};
 const spelsoort=w=>{const g={};for(const[k,l]of Object.entries(RG.plek))for(const[t,o,c]of l){const id=w==='t:'+t?`t:${t}/${o}`:c&&w==='c:'+c?w:'';if(id)(g[id]??=[]).push(k)}return g};
 const spelnaam=w=>SPW[w]||(w[0]==='t'?BU?.bundels.find(b=>'t:'+b.id===w)?.titel:C.find(c=>'c:'+c.id===w)?.naam)||'';
+// Deelt per afspraak in het onderwerp. Vier op de vijf spellen: een bieding waarin die afspraak echt gebruikt wordt. Verder in de bieding heeft voorrang, en wat deze serie al langskwam niet.
+// Houdt het biedboek daar op, dan stopt het spel daar. lastig onthoudt wat niet te delen is, zodat de app daar niet steeds op wacht.
+const lastig=new Map(),mislukt=k=>lastig.set(k,(lastig.get(k)||0)+1);
 function deelspel(w,al){const m=new Map(),ok=k=>{if(!m.has(k))m.set(k,klopt(k));return m.get(k)};if(w in SPW)return RG.deel(ok,()=>true,false,4000,w==='w'||!w&&Math.random()<.67?['']:RG.Z);
- for(const[id,ks]of schud(Object.entries(spelsoort(w)))){const s=new Set(ks),voor=new Set(ks.flatMap(stappen)),raak=l=>stappen(l).some(k=>s.has(k)),Z=[...new Set(ks.map(k=>zijopen(k)?k.split(' > ')[0]:''))].filter(z=>!z||RG.Z.includes(z));let d=null;
-  for(let i=0;i<4;i++){const x=RG.deel(k=>ok(k)&&(voor.has(k)||raak(k)),raak,RG.stop.includes(id),1500,Z);if(!x)break;d=x;if(!al.includes(x.l))break}
-  if(d)return d}
+ const rest=[];
+ for(const[id,ks]of schud(Object.entries(spelsoort(w)))){const s=new Set(ks),voor=new Set(ks.flatMap(stappen)),raak=l=>stappen(l).some(k=>s.has(k)),start_=k=>zijopen(k)?k.split(' > ')[0]:'',Z=[...new Set(ks.map(start_))].filter(z=>!z||RG.Z.includes(z));
+  const vrij=()=>{let d=null;if(lastig.has(id))return d;for(let i=0;i<4;i++){const x=RG.deel(k=>ok(k)&&(voor.has(k)||raak(k)),raak,RG.stop.includes(id),1500,Z);if(!x)break;d=x;if(!al.includes(x.l))break}if(!d)mislukt(id);return d};
+  // Biedt alleen partner volgens de afspraak, dan draait de tafel een halve slag en ben jij aan zet
+  const eigen_=l=>stappen(l).slice(zijopen(l)?1:0),aanzet=d=>eigen_(d.l).some((k,i)=>i%2===d.jij&&s.has(k)&&!/pas$/.test(k))?d:{...d,jij:1-d.jij,h:[d.h[2],d.h[3],d.h[0],d.h[1]]};
+  const echt=alles=>{const conv=k=>RG.plek[k].find(x=>w[0]==='c'?x[2]===w.slice(2):`t:${x[0]}/${x[1]}`===id)?.[2],diep=k=>stappen(k).filter(x=>s.has(x)).length;
+   const doel=ks.filter(k=>Z.includes(start_(k))&&gebruikt(conv(k),k)&&(alles||!(lastig.get(k)>1)&&!al.slice(-9).some(l=>stappen(l).includes(k)))).map(k=>[k,Math.random()**(1/diep(k)**2)]).sort((a,b)=>b[1]-a[1]);
+   for(const[k]of doel.slice(0,6)){const x=RG.deel(l=>ok(l)&&(l===k||k.startsWith(l+' > ')||l.startsWith(k+' > ')),l=>stappen(l).includes(k)&&eigen_(l).length>1,true,alles?500:200,[start_(k)]);if(x)return aanzet(x);mislukt(k)}return null};
+  const d=Math.random()<.8?echt()||vrij():vrij()||echt();if(d)return d;rest.push(echt)}
+ for(const f of rest){const d=f(true);if(d)return d}
  return null}
 function partijblok(){if(!RG)return'';const u=uitslag(),opt=(k,n)=>`<option value="${k}"${spel.wat===k?' selected':''}>${esc(n)}</option>`,kan=w=>Object.keys(spelsoort(w)).length;
  return `<p class="dim">De app deelt steeds nieuwe spellen. Je ziet alleen je eigen hand. Jij biedt, partner biedt terug, tot de bieding klaar is. Daarna zie je alle handen.</p>
