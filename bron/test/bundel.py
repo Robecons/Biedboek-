@@ -64,6 +64,10 @@ with P() as p:
   # dezelfde voortgang bij conventie en bundel; oude voortgang blijft
   x=vid(V['stayman'][0]);g.evaluate(f"s=>localStorage.setItem('{SL}',s)",json.dumps({x:1}))
   g.reload();g.wait_for_selector('.tegel');g.click('#tab2');rij_(g,0);eis('1 van' in g.locator('.bdl').first.inner_text(),'bundel telt bestaande voortgang');rij_(g,1);eis(f'1/{50+sum(v.get("cv")=="stayman" for v in V["_tb"]+V["_bes"])}' in g.locator('[data-a=vb][data-k=stayman]').inner_text(),'conventie telt bestaande voortgang')
+  # een conventie: hooguit twee van de tien vragen waarbij je hem niet gebruikt
+  g.evaluate(f"localStorage.removeItem('{SL}')");rij_(g,1);g.click('[data-a=vb][data-k=twoway]')
+  while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')
+  x=g.evaluate(f"Object.keys(JSON.parse(localStorage.getItem('{SL}')))");nt=[vid(v) for v in V['twoway'] if v['na'].endswith('> 1SA') and v['bod'] not in('2♣','2♦')];eis(len(x)==10 and len(nt)>3 and sum(k in nt for k in x)<=2,('conventie echt gebruikt',x));g.click('[data-a=klaar]')
   # losse conventie, biedsituatie en alles door elkaar
   g.click('[data-a=vb][data-k=stayman]');n=0
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();eis(not g.locator('.onderw').count(),'los zonder onderwerp');g.click('[data-a=volg]');n+=1

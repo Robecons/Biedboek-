@@ -67,6 +67,8 @@ try:
     start('',40);r=serie(True,'',40);print('willekeurig:',len(set(r)),'verschillend van 40')
     eis(4<=sum(map(bool,zijn))<=26,('verdeling wij en zij',sum(map(bool,zijn))));g.click('[data-a=nogeens]');serie(False,'',40);g.click('[data-a=klaar]')
     for w in W[1:]: start(w,5);r=serie(True,w,5);print(w,r[:3]);g.click('[data-a=klaar]')
+    # een conventie: in de meeste spellen echt gebruikt (gemiddeld vier op de vijf), en niet steeds dezelfde bieding
+    start('c:twoway',30);r=serie(True,'c:twoway',30);x=[re.search(r'1SA > 2[♣♦]',l) for l in r];print('checkback:',sum(map(bool,x)),'van 30,',len(set(r)),'verschillend');eis(sum(map(bool,x))>=16 and len(set(r))>=10,('checkback echt gebruikt',r));g.click('[data-a=klaar]')
     start('z',30);r=serie(True,'z',30);print('zij openen:',len(set(r)),'verschillend van 30',r[:8]);g.click('[data-a=nogeens]');serie(False,'z',30);g.click('[data-a=klaar]')
     start('t:hoog',25);serie(False,'t:hoog',25);g.click('[data-a=klaar]')
     print(len(handen),'spellen gespeeld,',len(lijnen),'verschillende goede biedingen, waarvan',stil,'keer gestopt waar het biedboek ophoudt')
