@@ -187,8 +187,9 @@ Sinds 27 december 2026, op verzoek van de gebruiker:
 
 Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al kan. Er zijn geen eigen vragen of afspraken voor gemaakt.
 
-- `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
-- Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
+- `bundel.py` zet de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en het niveau van elke vraag (`n`) in `bundels.json`. Dat niveau is dat van de soort vraag (zie "Niveau per soort vraag"), voor een vraag in twee onderwerpen het hoogste. Veel onderwerpen hebben daardoor maar een of twee niveaus; een bewaard niveau dat een onderwerp niet meer heeft, telt als het dichtstbijzijnde lagere en blijft bewaard (`gepast`).
+- Per onderwerp een eigen niveau (Basis, Gevorderd, Expert), en los daarvan de status Beheerst. Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
+- Gaat het eigen niveau goed (16 van de laatste 20), dan komen onderwerpen op het niveau erboven eerder aan de beurt (`rijp`).
 - Tien vragen achter elkaar hebben liefst tien verschillende onderwerpen, niet die van de vorige ronde, hooguit twee uit hetzelfde thema en elk biedverloop één keer (♣ en ♦ tellen daarbij als gelijk, ♥ en ♠ ook: `soort` en `verloop` in `app.js`). Een fout beantwoorde vraag, of een andere hand met dezelfde afspraak, komt niet in dezelfde ronde terug. De volgende vraag wordt pas na het antwoord gekozen. De laatste zestig trainervragen staan in `biedboek-recent`. Een goed beantwoorde vraag komt pas terug als de andere op zijn, ook bij Alles door elkaar.
 - Het startniveau kiezen of aanpassen gebeurt op Oefenen en legt het niveau alleen vast; het start geen vragen (verzoek van de gebruiker, 28 december 2026). Zonder niveau is de startknop uit. De niveaus per onderwerp blijven staan (sinds 28 december 2026); het gekozen niveau geldt voor onderwerpen waar nog niets van bekend is.
 - Heeft een onderwerp geen trainerstand, dan berekent `uitantwoorden` het niveau uit de bewaarde antwoorden: vanaf 3 antwoorden op een moeilijkheid, en een niveau hoger bij minstens 80% goed. Dat wordt niet opgeslagen. Zijn het er te weinig, dan staat het onderwerp onder "Wel geoefend, nog te weinig voor een niveau".
@@ -199,22 +200,22 @@ Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al 
 
 ## Niveau per soort vraag
 
-Wens van de gebruiker (28 december 2026): persoon 1 geeft zelf aan wat Basis, Gevorderd, Expert of Beheerst is. De beginindeling van de app is het uitgangspunt. De app verschuift niets zelf (dat zat er kort in en is op verzoek weer weg). Persoon 2 mag de indeling zien, maar niet aanpassen.
+Wens van de gebruiker (28 december 2026): persoon 1 geeft zelf aan wat Basis, Gevorderd of Expert is. Dat is de moeilijkheid van een soort vraag. Beheerst is geen niveau maar persoonlijke voortgang. De beginindeling van de app is het uitgangspunt. De app verschuift niets zelf (dat zat er kort in en is op verzoek weer weg). Persoon 2 mag de indeling zien, maar niet aanpassen.
 
-- Elke soort vraag (`s` in `bundels.json`, uit `soorten.py`) heeft één niveau, voor beide partners. Het begin is het niveau waar de meeste vragen van die soort op staan; slemvragen uit `slem.py` en onderwerpen met één niveau in trap 3 beginnen op Gevorderd.
-- Beheerst geldt alleen voor persoon 1. Persoon 2 houdt dan de beginindeling (`indkeus`).
+- Elke soort vraag (`s` in `bundels.json`, uit `soorten.py`) heeft één niveau, voor beide partners. De beginindeling staat in de tabel `NIVEAU` in `soorten.py` en is op 28 december 2026 door de gebruiker goedgekeurd. Verander daar niets zonder akkoord. Een nieuwe soort moet er een niveau krijgen, anders stopt `bundel.py`. De verdeling hoeft niet naar een percentage toe.
+- Beheerst: de knop "Dit beheers ik", voor elke partner apart en zonder het niveau te veranderen. Op het toestel `biedboek-beheerst`, online `bh` in het eigen document; per soort wint de nieuwste. Een 4 in `biedboek-indeling` uit een eerdere versie telt als Beheerst van persoon 1.
 - Scherm "Indeling per niveau" (`T[6]`, onder Meer): alleen in de web-app met een persoonlijke link (`indzien`); aanpassen kan alleen persoon 1 (`beheer`, ook gecontroleerd in `indzet`).
 - Zonder iets te openen moet duidelijk zijn wat een soort is: per onderwerp een zin (`WAT` in `soorten.py`, in `bundels.json` als `wat`), per soort een naam die op zichzelf te begrijpen is, en een voorbeeld met het goede antwoord en de uitleg. `TYPISCH` kiest een gewoon voorbeeld als het eerste een uitzondering is. Zet er geen afspraken in die nergens anders staan.
 - "Download als pdf" (`indpdf`): de indeling van dat moment, op het toestel gemaakt door `indeling.js`, zonder namen.
 - Opslag op het toestel: `biedboek-indeling`. Online: `in` in het document van persoon 1; per soort wint de nieuwste. "Opnieuw beginnen" wist de keuzes niet. `biedboek-soort`, `biedboek-indeling-partner` en `ip` zijn van een eerdere versie en doen niets meer.
-- Bij het kiezen van vragen: `soortniveau(v)` geeft het niveau, `fris` laat Beheerst bijna altijd weg (wat onlangs fout ging blijft terugkomen). Het algemene niveau en de stand per onderwerp in de trainer bewegen wel mee: die gaan over de persoon, niet over de indeling.
+- Bij het kiezen van vragen: `soortniveau(k)` geeft het niveau, `vbeheerst(v)` of iemand de vraag beheerst; `fris` laat Beheerst bijna altijd weg (wat onlangs fout ging blijft terugkomen). Het algemene niveau en de stand per onderwerp in de trainer bewegen wel mee: die gaan over de persoon, niet over de indeling.
 - Test: `test/indeling.py`.
 
 ## Welk niveau?
 
 Wens van de gebruiker (28 december 2026): drie vinkjes bij Oefenen, Basis, Gevorderd en Expert, in elke combinatie. Ze gelden voor de trainer en voor zelf oefenen, en je krijgt alleen vragen van de aangevinkte niveaus. Er blijft altijd minstens één vinkje aan. Bewaard onder `biedboek-moeilijk` als cijfers (`23`), per persoon en per toestel; `alles` en `hoog` van de oudere keuzelijst blijven gelden. Zonder keuze staan ze alle drie aan, behalve voor persoon 1 van de persoonlijke links: Gevorderd en Expert.
 
-`opniv(lijst)` is de enige plek die filtert, op `vinkniveau(v)`: het niveau per soort vraag van wie oefent (zie hieronder). Beheerst heeft geen vinkje: zo'n vraag telt met zijn eigen moeilijkheid. Ook een eerdere fout komt alleen terug als zijn niveau aan staat. Zijn er te weinig vragen, dan is de ronde korter en staat dat erbij; de app vult nooit stil aan. Bij hele biedingen telt de moeilijkste afspraak in het spel; is zo'n spel na een paar keer delen niet te vinden, dan komt er een ander. Test: `test/moeilijk.py`.
+`opniv(lijst)` is de enige plek die filtert, op `vinkniveau(v)`: het niveau per soort vraag van wie oefent (zie hieronder). Beheerst heeft geen vinkje: zo'n vraag houdt het niveau van zijn soort. Ook een eerdere fout komt alleen terug als zijn niveau aan staat. Zijn er te weinig vragen, dan is de ronde korter en staat dat erbij; de app vult nooit stil aan. Bij hele biedingen telt de moeilijkste afspraak in het spel; is zo'n spel na een paar keer delen niet te vinden, dan komt er een ander. Met alleen Expert is dat bijna altijd zo; dat staat erbij. Test: `test/moeilijk.py`.
 
 ## Fouten komen in een volgende ronde terug
 
