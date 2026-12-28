@@ -24,7 +24,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `vorige.py` controleert de terugknop naar het vorige scherm, ook die van de browser, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
 
 ## Twee versies
 
@@ -147,6 +147,16 @@ Een eigen onderdeel in het menu bovenaan, "Beheersing" (`T[5]`, `oordeelscherm`)
 - Bij het openen van een persoonlijke link komt de naam uit de link in `biedboek-bijnaam`, ook als er al een naam stond. Wijzigen kan daarna via Meer, maar niet in de naam van je partner. Je eigen naam komt daarna uit `biedboek-bijnaam`, die van je partner uit de link. Namen gaan niet naar Firestore.
 - Opnieuw inrichten: Firebase-project met Firestore, projectnaam en web-sleutel in `STEL`, de regels plakken met de code van het paar.
 - `test/toegang.py` controleert dit, met `FIRESTORE_URL` ook tegen de Firestore-emulator.
+
+## Terug naar het vorige scherm
+
+Sinds 28 december 2026, op verzoek van de gebruiker. Bovenaan elk scherm staat "‹ Terug naar …"; de terugknop van browser en telefoon doet hetzelfde.
+
+- `teken()` roept `onthoud()` aan. Is het scherm veranderd (`gelijk`), dan komt het vorige in `PAD`, met scrollplek, zoektekst, open rijtje en open uitklapvakken. Een nieuw scherm hoeft niets te doen als het met de bestaande variabelen werkt en eerst `teken()` aanroept en dan pas scrolt. Heeft het een eigen variabele, zet die dan in `plaats`, `gelijk` en `naar`.
+- Elk scherm is ook een stap in de browser. `schuif()` houdt app en browser gelijk.
+- Bij oefenen is elke vraag en elk spel een stap. Een beantwoorde vraag toont het gegeven antwoord en telt niet opnieuw.
+- "Stoppen" en "Terug naar …" op de uitslag (`klaar`) gaan naar het scherm waar de ronde begon (`oorsprong`).
+- De knop "Terug naar de oefenvraag" blijft daarnaast bestaan voor wie verder kijkt in het biedboek.
 
 ## Uitkomen en signaleren niet oefenen
 
