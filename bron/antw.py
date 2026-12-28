@@ -76,7 +76,7 @@ def maaklijst():
     for h in hs:
       j+=1;seen.add(tuple(h.h));z=bank.anders(na,h,b);w=next(r[2] for r in P[na][1] if r[0]==b and r[1](h));w=w(h) if callable(w) else w
       if vl=='her2': w=f'Je hebt {h.p} pt. '+w
-      i=BOD.index(b);r=sorted({x[0] for x in P[na][1]}|{'pas'},key=lambda x:abs(BOD.index(x)-i));extra=[BOD[x] for x in sorted(range(len(BOD)),key=lambda x:abs(x-i)) if x>(BOD.index(na.split(' > ')[-1]))]
+      i=BOD.index(b);r=sorted({x[0] for x in P[na][1]}|{'pas'},key=lambda x:(abs(BOD.index(x)-i),BOD.index(x)));extra=[BOD[x] for x in sorted(range(len(BOD)),key=lambda x:abs(x-i)) if x>(BOD.index(na.split(' > ')[-1]))]
       o=list(dict.fromkeys(x for x in [b]+([z['bod']] if z else [])+(['pas'] if vl!='her2' or b=='1SA' else [])+r+extra))[:6 if len(r)>4 else 5]
       kw='' if vl!='spr3' else f' Je bent {"" if j%2 else "niet "}kwetsbaar.'
       uit.append({'na':na,'h':h.h,'bod':b,'waarom':w,'bij':BIJ[na.count('>')+1]+kw,**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':'antwpas' if vl=='spr3' else vl,'so':so})

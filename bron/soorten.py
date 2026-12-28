@@ -12,6 +12,10 @@ S={
 'open2sa':[('sa','Openen met 2SA','sa',A),('net','18 of 19 punten, maar geen 2SA','net',A)],
 'open3':[('open','Openen met 3♣, 3♦, 3♥ of 3♠','open',A)],
 'passen':[('pas','Te weinig punten om te openen','pas',A),('kwets','Zwakke hand met ♥ of ♠, maar kwetsbaar','kwets',A)],
+'naop':[('pas','Zij openen 1 in een kleur en je past','pas',A),('dbl','Zij openen 1 in een kleur en je doubleert','dbl',A),('volg','Zij openen 1 in een kleur en je volgt','volg',A)],
+'nazwak1':[('pas','Passen op hun zwakke 1SA','pas',A),('dbl','Hun zwakke 1SA doubleren','dbl',A),('volg','Volgen op hun zwakke 1SA met een vijfkaart','volg',A)],
+'nazwak2':[('pas','Passen op hun zwakke 2♦, 2♥ of 2♠','pas',A),('dbl','Hun zwakke 2♦, 2♥ of 2♠ doubleren met een sterke hand','dbl',A)],
+'navolg2':[('sa','Openaar biedt 1SA na hun 1♠','sa',A),('dbl','Supportdoublet na hun 2♣, 2♦ of 2♥','dbl',A)],
 'antwpas':[('pas','Te weinig punten om partner te antwoorden','pas',A),('net','Net genoeg punten om partner te antwoorden','net',A),('spr','Na 1♠: sprong naar 3♥ met een zeskaart ♥','spr',A)],
 'walsh2':[('hoog','Na 1♣ met minder dan 12 punten: ♥ of ♠ gaat voor langere ♦','hoog',A),('ruiten','Na 1♣ met 12 of meer punten: eerst de langere ♦','ruiten',A)],
 'her2':[('steun','Openaar steunt ♥ of ♠: naar 2, 3 of 4','steun',A),('eigen','Openaar herhaalt zijn zeskaart ♣ of ♦: naar 2 of 3','eigen',A),('sa','Openaar biedt 1SA of 2SA','sa',A),('tweede','Openaar biedt een tweede kleur','tweede',A)],
@@ -78,6 +82,10 @@ WAT={
 'open2sa':'2SA is een evenwichtige hand met 20-22 pt., soms met 19.',
 'open3':'Met een lange kleur en een zwakke hand maak je het de tegenpartij lastig.',
 'passen':'Niet elke hand is een opening. Wanneer pas je als eerste?',
+'naop':'Zij openen 1♣, 1♦, 1♥ of 1♠. Volgen doe je met een vijfkaart, doubleren met steun voor alle andere kleuren of met een sterke hand.',
+'nazwak1':'Na een zwakke 1SA van hen doubleer je vanaf 14 punten. Met een vijfkaart en 8-15 pt. volg je.',
+'nazwak2':'Zij openen zwak 2♦, 2♥ of 2♠. Een doublet belooft steun voor de andere kleuren of een sterke hand.',
+'navolg2':'Je opende, partner bood ♥ of ♠ en zij volgen. Met precies drie kaarten steun doubleer je.',
 'antwpas':'Een antwoord op 1 in een kleur vraagt minstens 6 punten. Met minder pas je, tenzij je steun hebt.',
 'walsh2':'Na 1♣ bied je met minder dan 12 punten eerst een vierkaart ♥ of ♠, ook als je ♦ langer zijn.',
 'her2':'Je opende 1♣ of 1♦ en partner bood 1♥ of 1♠. Met je tweede bod vertel je hoe sterk je bent.',
@@ -147,7 +155,8 @@ NIVEAU={i.split(':')[0]+'-'+k:n for n,t in {
  strict:open,antwoord gewoonopen:pas negatief:dbl,kleur sa1volg:sa steunlaag:steun support:kleur,dbl na1hoog:steun,dbl,sa,pas,kleur na1sa:dbl,kleur
  openaar:pas,kleur heropen:kleur infodbl:dbl,antwoord raptor:bied tweekleuren:cue,sa gewoonvolg:laag,hoog landy:bied,na2sa zwak2:dbl,kleur
  rkc:antwoord azen:antwoord open1:laag,hoog regel20:open,niet open1sa:sa,net open2sa:sa,net open3:open passen:pas,kwets
- antwpas:pas,net,spr walsh2:hoog,ruiten her2:steun,eigen,sa,tweede na1sa2:pas,kleur tr2sa:aan,spr zwakpas:klaver,hoog''',
+ antwpas:pas,net,spr walsh2:hoog,ruiten her2:steun,eigen,sa,tweede na1sa2:pas,kleur tr2sa:aan,spr zwakpas:klaver,hoog
+ naop:pas,dbl,volg nazwak1:pas,dbl,volg nazwak2:pas,dbl navolg2:sa,dbl''',
 2:'''stayman:verder,slot jacoby:verder minor:openaar niemeijer:verder sa2:laagrkc,niemeijerna,laagvraagslem tweehoog:vraag,verder kwant:vraag,openaar
  inverted:antwoord,dbl invertedna:openaar nasteun:antwoorder,openaar naopen:na1ruit trial:openaar,na2sa,nakleur relay:antwoord,dbl
  twoway:vraag,na2klaver,openaar,na2ruit checkback2:openaar vierde:openaar tweeklaver:tussen,na2sa multi:na2s,na2sa strict:na2sa gewoonopen:open

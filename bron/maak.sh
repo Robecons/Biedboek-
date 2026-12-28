@@ -13,6 +13,7 @@ python3 slem.py     # extra oefenvragen over slem: troefvrouw, heren, DOPI/ROPI 
 python3 openen.py   # extra oefenvragen over openen en passen
 python3 antw.py     # extra oefenvragen over het vervolg op onze opening: passen, antwoorden en openaars tweede bod
 python3 ronde1.py   # vragen die niet meer klopten na de besluiten van 28 december 2026
+python3 zijop.py    # extra oefenvragen over bieden na hun opening of volgbod: volgen, doubleren of passen
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te bieden
 python3 pdf.py      # biedsysteem.pdf met alle afspraken; alleen opnieuw als de inhoud is veranderd
