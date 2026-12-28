@@ -84,7 +84,7 @@ for kw in(0,1):
   P[f'#{kw}']=(lambda h:True,[(b,(lambda h,b=b,g=g:g(h,b)),(lambda h,b=b,kw=kw:waarom(b,kw,h))) for b in BOD])
 vl=lambda h:min(h.l)>=2 and h.q[2]>=3 and h.q[0]<=5
 M5=lambda h:max(h.S,h.H)==5
-# onderwerp, soort, bod, aantal, voorwaarde, kwetsbaar (None: om en om)
+# vl is het onderwerp in bundel.py, so de soort in soorten.py: onderwerp, soort, bod, aantal, voorwaarde, kwetsbaar (None: om en om)
 PLAN=[
  # openen met 1 in een kleur: 48
  ('open1','laag','1♣',5,lambda h:12<=h.p<=13 and vl(h) and h.C<4,None),('open1','laag','1♣',2,lambda h:h.p==18 and vl(h) and h.C<4,None),('open1','laag','1♣',7,lambda h:12<=h.p<=16 and h.C>=5 and h.D<4,None),
@@ -124,9 +124,9 @@ def maaklijst():
       # afleiders: het bod van de vergelijkingshand, dan buren die in de buurt van de hand liggen, dan de rest
       s=max('♠♥♦♣',key=h.n);buur=['pas','1'+s,'1SA','2'+s if s in '♥♠' else '3'+s,'2♦' if h.q[0]>=6 and s in '♥♠' else '2♣' if h.S>=4 and h.H>=4 else '1♣','1♦','2SA' if h.p>=17 else '3'+s if h.q[0]>=6 else '1♥','1♠','2♣']
       o=list(dict.fromkeys(x for x in [b]+([z['bod']] if z else [])+buur))[:6]
-      q={'na':'','h':h.h,'bod':b,'waarom':w,'bij':f'Jij mag als eerste bieden. Je bent {"" if kw else "niet "}kwetsbaar.',**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'ow':ow,'so':so}
+      q={'na':'','h':h.h,'bod':b,'waarom':w,'bij':f'Jij mag als eerste bieden. Je bent {"" if kw else "niet "}kwetsbaar.',**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':ow,'so':so}
       assert b in q['o'] and 4<=len(set(q['o']))==len(q['o']);uit.append(q);k+=1
-  for ow,(t,n) in OW.items(): assert sum(q['ow']==ow for q in uit)==n,(ow,sum(q['ow']==ow for q in uit))
+  for ow,(t,n) in OW.items(): assert sum(q['vl']==ow for q in uit)==n,(ow,sum(q['vl']==ow for q in uit))
   return uit
 if __name__=='__main__':
   U=json.load(open('vragen.json'));U.pop('_open',None);sl=lambda q:q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or [])

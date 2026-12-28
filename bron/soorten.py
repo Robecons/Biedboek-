@@ -5,6 +5,12 @@
 import re
 K='[♣♦♥♠]';L='[♣♦]';M='[♥♠]';A='.*'
 S={
+'open1':[('laag','Openen met 1♣ of 1♦','laag',A),('hoog','Openen met 1♥ of 1♠','hoog',A)],
+'regel20':[('open','De regel van 20 klopt: openen','open',A),('niet','De regel van 20 klopt net niet: passen of een zwakke 2','niet',A)],
+'open1sa':[('sa','Openen met 1SA','sa',A),('net','Net geen 1SA: wat open je dan?','net',A)],
+'open2sa':[('sa','Openen met 2SA','sa',A),('net','18 of 19 punten, maar geen 2SA','net',A)],
+'open3':[('open','Openen met 3♣, 3♦, 3♥ of 3♠','open',A)],
+'passen':[('pas','Te weinig punten om te openen','pas',A),('kwets','Zwakke hand met ♥ of ♠, maar kwetsbaar','kwets',A)],
 'stayman':[('vraag','Na 1SA: met welke hand bied je 2♣?','1SA',A),('openaar','Openaar antwoordt op 2♣','1SA > 2♣',A),('verder','Antwoorder gaat verder na 2♦, 2♥ of 2♠',f'1SA > 2♣ > 2{K}',A),('slot','Openaar beslist na de uitnodiging','1SA > 2♣ > 2.*',A)],
 'jacoby':[('vraag','Na 1SA: transfer naar ♥ of ♠','1SA',A),('dbl','Transfer nadat zij 1SA doubleren',r'1SA > \(dbl\)',A),('openaar','Openaar voert de transfer uit of springt','1SA > 2.',A),('verder','Antwoorder na de transfer: passen, uitnodigen of manche','1SA > 2. > 2.',A),('vraag2','Na 2SA: transfer naar ♥ of ♠','2SA',A),('openaar2','Na 2SA: openaar voert de transfer uit of springt','2SA > 3.',A)],
 'minor':[('vraag','Na 1SA: transfer naar ♣ of ♦','1SA',A),('dbl','Transfer naar ♣ of ♦ nadat zij 1SA doubleren',r'1SA > \(dbl\)',A),('openaar','Openaar laat zien of er goede steun is voor ♣ of ♦','1SA > 2.*',A)],
@@ -59,6 +65,12 @@ S={
 }
 # Per onderwerp in één zin waar het over gaat, voor wie de naam niets zegt. Staat onder de naam op hetzelfde scherm. Alleen wat al in de afspraken staat (conv.py, gen.py).
 WAT={
+'open1':'Je opent 1 in een kleur met 12 of meer punten. 1♥ en 1♠ beloven een vijfkaart, 1♦ een vierkaart, 1♣ kan al met twee kaarten.',
+'regel20':'Met minder dan 12 punten tel je je punten op bij de lengte van je twee langste kleuren. Is dat 20 of meer, dan open je.',
+'open1sa':'1SA is een evenwichtige hand met 14-17 pt.',
+'open2sa':'2SA is een evenwichtige hand met 20-22 pt., soms met 19.',
+'open3':'Met een lange kleur en een zwakke hand maak je het de tegenpartij lastig.',
+'passen':'Niet elke hand is een opening. Wanneer pas je als eerste?',
 'stayman':'Na 1SA vraagt 2♣ of openaar een vierkaart ♥ of ♠ heeft.',
 'jacoby':'Met een vijfkaart ♥ of ♠ bied je de kleur eronder, zodat openaar jouw kleur biedt.',
 'minor':'Na 1SA zijn 2♠ en 2SA transfers: je bent zwak en hebt een lange ♣ of ♦.',
@@ -118,7 +130,7 @@ TYPISCH={'stayman-vraag':'Een vierkaart hoog en 8-9','naopen-steun':'4 krt. steu
 def soorten(ow,q,n,trap):
   R=S.get(ow,[]);g={};bij=[]
   for i,(v,m) in enumerate(zip(q,n)):
-    kop=v.get('kop') or '';waar=v['na'] if v['na'] or not kop else v['vl'] if v.get('vl') in('vrouw vragen','troefvrouw','heren vragen','heren') else v['tekst'] if ow=='dopi' else kop
+    kop=v.get('kop') or '';waar=v['so'] if 'so' in v else v['na'] if v['na'] or not kop else v['vl'] if v.get('vl') in('vrouw vragen','troefvrouw','heren vragen','heren') else v['tekst'] if ow=='dopi' else kop
     k=next((r[0] for r in R if re.fullmatch(r[2],waar) and re.fullmatch(r[3],v['bod'])),None)
     assert k,('soorten.py: geen soort voor',ow,waar,v['bod'])
     bij.append(k)
@@ -129,6 +141,6 @@ def soorten(ow,q,n,trap):
     c=[sum(x[0]==j for x in l) for j in(1,2,3)];nu=1+c.index(max(c));e=[(i,v) for m,i,v in l if m==nu];ty=TYPISCH.get(ow+'-'+k,'');e.sort(key=lambda x:not (x[1].get('waarom') or '').startswith(ty));a=e[0][1];assert (a.get('waarom') or '').startswith(ty),('soorten.py: geen typisch voorbeeld',ow,k)
     # Het tweede voorbeeld liefst met een ander bod, en als het kan na een ander biedverloop
     e2=sorted(e[1:],key=lambda x:(x[1]['bod']==a['bod'],x[1]['na']==a['na']))[:1]
-    uit.append([ow+'-'+k,next(r[1] for r in R if r[0]==k and r[1]),c,max(nu,2) if any(v.get('vl') for _,_,v in l) or trap==3 and set(n)=={'1'} else nu,[i for i,_ in e[:1]+e2]])
+    uit.append([ow+'-'+k,next(r[1] for r in R if r[0]==k and r[1]),c,max(nu,2) if any(v.get('vl') and 'so' not in v for _,_,v in l) or trap==3 and set(n)=={'1'} else nu,[i for i,_ in e[:1]+e2]])
   volg=[x[0][len(ow)+1:] for x in uit];assert len(volg)<36
   return uit,''.join('-' if k=='elders' else '0123456789abcdefghijklmnopqrstuvwxyz'[volg.index(k)] for k in bij)

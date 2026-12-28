@@ -234,7 +234,7 @@ function vbform(c){const o=c.stap.flatMap(s=>stapr(s).map(r=>sl(r)));const w=vf.
  ${['Schoppen','Harten','Ruiten','Klaveren'].map((n,i)=>`<label for="v${i}">${n}</label><input id="v${i}" autocomplete="off" placeholder="${i?'':'bijvoorbeeld HV74, of leeg bij renonce'}" value="${esc(w['v'+i]||'')}">`).join('')}
  <label for="vw">Waarom?</label><textarea id="vw">${esc(w.vw||'')}</textarea><div class="act"><button class="knop vol">Opslaan</button><button type="button" class="knop" data-a="vbstop">Annuleer</button></div></form>`}
 // Alles door elkaar met tussenbod, of met hun opening: om en om uit elke biedsituatie, anders overheersen de grootste onderwerpen
-const salles=()=>{const g=new Map(),had=new Set();for(const[c,l]of Object.entries(VR||{}))for(const v of l)if(tbpast(v)&&!had.has(vkey(v))&&(v.kop||!vfout(v)&&!hoort(v)?.vs?.pt&&!hoort(v)?.voorstel)){had.add(vkey(v));const k=v.na||v.kop;(g.get(k)||g.set(k,[]).get(k)).push({...v,c:c[0]==='_'?v.cv||'':c})}return[...g.values()].flatMap(l=>schud(l).slice(0,3))};
+const salles=()=>{const g=new Map(),had=new Set();for(const[c,l]of Object.entries(VR||{}))for(const v of l)if(tbpast(v)&&!had.has(vkey(v))&&(v.kop||!vfout(v)&&!hoort(v)?.vs?.pt&&!hoort(v)?.voorstel)){had.add(vkey(v));const k=v.na||v.kop||v.vl;(g.get(k)||g.set(k,[]).get(k)).push({...v,c:c[0]==='_'?v.cv||'':c})}return[...g.values()].flatMap(l=>schud(l).slice(0,3))};
 // Vergelijkbaar: hetzelfde biedverloop, waarbij ♣ en ♦ en ook ♥ en ♠ als gelijk tellen. soort neemt het antwoord mee.
 const vouw=t=>t.replace(/[♣♦]/g,'L').replace(/[♥♠]/g,'M'),verloop=v=>vouw(v.na||v.vl||v.kop||'open'),soort=v=>verloop(v)+'|'+vouw(v.bod);
 // Alles door elkaar: elk soort biedverloop één keer, en wat al goed ging pas als de rest op is
