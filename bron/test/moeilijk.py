@@ -39,18 +39,19 @@ try:
         g.evaluate(WIS);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(150);g.click('#tab2')
         r,kop,m=g.evaluate(RONDE,[k,10]);x={y[1] for y in r};gezien|=x
         eis(x<={int(c) for c in w},('ander niveau',w,k,x));eis(len(r)==len({y[0] for y in r}),('dubbel',w,k))
-        if k in('t:','','b:sa','b:slem','b:tussen','jacoby','azen'): eis(len(r)==10,('tien',w,k,len(r)))
+        if k in('t:','','b:sa') or w!='3' and k in('b:slem','b:tussen'): eis(len(r)==10,('tien',w,k,len(r)))
         elif not r: eis('geen vragen op niveau' in m,('melding leeg',w,k,m))
         elif len(r)<10: eis('korter dan 10' in kop,('melding kort',w,k,len(r)))
     eis(gezien=={int(c) for c in w},('elk niveau komt voor',w,gezien))
   # te weinig: niet stil een ander niveau
   kies('1');r,_,m=g.evaluate(RONDE,['controles',10]);eis(not r and 'geen vragen op niveau Basis' in m,('leeg',len(r),m))
-  kies('3');r,kop,m=g.evaluate(RONDE,['multi',10]);eis(len(r)==7 and 'Hier zijn nu 7 geschikte vragen op niveau Expert' in kop,('kort',len(r),kop[:200]))
+  kies('3');r,kop,m=g.evaluate(RONDE,['s:2SA > 3♠ > 4♣',10]);eis(0<len(r)<10 and f'Hier zijn nu {len(r)} geschikte vragen op niveau Expert' in kop,('kort',len(r),kop[:200]))
   # een eerdere fout van een niveau dat uit staat, wacht tot het weer aan staat
   kies('1');g.evaluate(WIS);k=g.evaluate("()=>{const v=T.al().find(v=>T.niv(v)===3);localStorage.setItem('biedboek-fout',JSON.stringify([T.key(v)]));return T.key(v)}")
   r,_,_=g.evaluate(RONDE,['',10]);eis(k not in{y[0] for y in r} and k in g.evaluate("localStorage.getItem('biedboek-fout')"),'fout wacht')
   kies('3');r,_,_=g.evaluate(RONDE,['',10]);eis(k in{y[0] for y in r},'fout terug')
   for w in('1','2','3','23'):
-    kies(w);n,ms=g.evaluate("()=>{let n=0;const al=[],t=performance.now();for(let i=0;i<20;i++){const d=T.spel('',al);al.push(d.l);n+=T.past(d)}return[n,(performance.now()-t)/20]}");print('spellen',w,n,'van 20,',round(ms),'ms per spel');eis(n>=12,('spellen',w,n))
+    kies(w);n,ms=g.evaluate("()=>{let n=0;const al=[],t=performance.now();for(let i=0;i<20;i++){const d=T.spel('',al);al.push(d.l);n+=T.past(d)}return[n,(performance.now()-t)/20]}");print('spellen',w,n,'van 20,',round(ms),'ms per spel');eis(n>=12 or w=='3',('spellen',w,n))
+  kies('3');g.click('[data-a=od][data-k="4"]');eis('bijna geen hele spellen' in g.inner_text('main'),'melding hele spellen')
 finally: srv.kill()
 print('fout:',len(fout));raise SystemExit(bool(fout))

@@ -2,7 +2,7 @@
 # De indeling kijkt naar het biedverloop en het juiste bod van elke vraag, niet naar het lijstje waar de vraag in staat.
 import json,re
 from keuzes import stelsel
-from soorten import soorten,WAT
+from soorten import soorten,WAT,NIVEAU
 V=json.load(open('vragen.json'));REC={(r['na'],r['bod']):r for r in stelsel().values()}
 HP=dict(A=4,H=3,V=2,B=1)
 # Zelfde sleutel als vkey in app.js. Hieraan hangt ook de voortgang op het toestel: niet veranderen.
@@ -85,7 +85,7 @@ LEERPAD={1:'stayman jacoby gewoon1sa walsh gewoonlaag naopen major gewoonhoog na
  2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support navolg raptor tweekleuren landy zwak2 rkc azen kwant',
  3:'tweehoog checkback2 leb1sa leb1k na1hoog na1sa heropen tegenmulti controles slemzone dopi vrouw heren'}
 TRAP={i:t for t,l in LEERPAD.items() for i in l.split()}
-# Trainer: hoe moeilijk is een vraag binnen zijn onderwerp? Telt hoe ver de bieding al is, of zij tussenbieden, en of een kleine
+# Hoe lastig is een vraag binnen zijn onderwerp? Alleen om een gewoon voorbeeld bij elke soort te kiezen; het niveau staat in soorten.py. Telt hoe ver de bieding al is, of zij tussenbieden, en of een kleine
 # verandering in de hand tot een ander bod leidt. Daarna in drie groepen; een te kleine groep gaat bij de buren.
 def stappen(v): return v['na'].count(' > ')+bool(v['na'])
 def tussenin(v): return not v['na'].startswith('(') and any(b.startswith(('(','pas-pas')) for b in v['na'].split(' > '))
@@ -125,12 +125,19 @@ if __name__=='__main__':
   for b,titel,kort,ows in BUNDELS:
     print(titel);o=[]
     for i,naam,conv,f in ows:
-      q=[v for _,v in alle if f(v) and vid(v) not in af];l=[vid(v) for v in q];assert l,(b,i);nv=niveaus(q);so,sv=soorten(i,q,nv,TRAP[i])
+      q=[v for _,v in alle if f(v) and vid(v) not in af];l=[vid(v) for v in q];assert l,(b,i);nv=niveaus(q);so,sv=soorten(i,q,nv)
       for x in l: zit.setdefault(x,set()).add(b)
-      print(f'  {len(l):4} {naam} (trap {TRAP[i]}, per niveau {[nv.count(x) for x in sorted(set(nv))]})');o.append({'id':i,'naam':naam,'wat':WAT[i],'conv':conv,'trap':TRAP[i],'n':nv,'s':so,'sv':sv,'v':l})
+      print(f'  {len(l):4} {naam} (trap {TRAP[i]})');o.append({'id':i,'naam':naam,'wat':WAT[i],'conv':conv,'trap':TRAP[i],'s':so,'sv':sv,'v':l})
     uit.append({'id':b,'titel':titel,'kort':kort,'ow':o})
   rest=[(c,v['na'],v['bod']) for c,v in alle if vid(v) not in zit and vid(v) not in af];assert not rest,('zonder bundel',rest[:9])
   assert all(len(b)==1 for b in zit.values())
   for w,l in weg.items(): print(f'niet in een bundel: {len(l)} - {w}',sorted({(v["na"] or v["tekst"])+" > "+v["bod"] for v in l})[:12])
+  # n: het niveau per vraag, uit de soort. Hoort een vraag bij twee onderwerpen, dan telt het hoogste. De app rekent er eigen keuzes bij (tvan in app.js).
+  lv={};al=[o for b in uit for o in b['ow']]
+  for o in al:
+    for x,c in zip(o['v'],o['sv']):
+      if c!='-': lv[x]=max(lv.get(x,1),o['s'][int(c,36)][3])
+  for o in al: o['n']=''.join(str(lv[x]) for x in o['v'])
+  ids=[s[0] for o in al for s in o['s']];assert sorted(ids)==sorted(NIVEAU),('NIVEAU klopt niet',set(ids)^set(NIVEAU));print('soorten per niveau',[list(NIVEAU.values()).count(x) for x in(1,2,3)],'vragen',[list(lv.values()).count(x) for x in(1,2,3)])
   json.dump({'neutraal':NEUTRAAL,'bundels':uit},open('bundels.json','w'),ensure_ascii=False,separators=(',',':'))
   print(len(zit),'vragen in',len(uit),'bundels')
