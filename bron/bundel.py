@@ -15,6 +15,8 @@ def r(na,bod='.*'):  # vraag past als het biedverloop en het juiste bod allebei 
 def kop(k,t=''): return lambda v:v.get('kop')==k and t in v['tekst']
 steunlaag=lambda v:of(r(rf'1♣ > \(1{K}\)','[23]♣'),r(rf'1♦ > \(1{K}\)','[23]♦'))(v)
 def of(*f): return lambda v:any(g(v) for g in f)
+# Zonder de extra vragen uit slem.py, zodat dit onderwerp en ieders niveau erin gelijk blijven
+def oud(*f): return lambda v:v.get('vl')!='kwant' and of(*f)(v)
 # id, titel, omschrijving, onderwerpen: (id, naam na het antwoord, conventie voor de uitleg of None, regel)
 BUNDELS=[
 ('sa','Na onze SA-opening','Vragen naar een hoge kleur, transfers of gewoon SA, na 1SA en 2SA.',[
@@ -24,7 +26,8 @@ BUNDELS=[
  ('niemeijer','Niemeijer','niemeijer',of(r('[12]SA','3♣'),r('[12]SA > 3♣( > .*)?'))),
  ('sa2','Na onze 2SA-opening','sa2',r('2SA( > .*)?')),
  ('tweehoog','Tweekleurenhand met manchekracht',None,of(r('1SA','3[♦♥]'),r('1SA > 3[♦♥]( > .*)?'))),
- ('gewoon1sa','Geen conventie: passen of SA na 1SA',None,of(r('1SA','pas|[346]SA'),r('1SA > 4SA')))]),
+ ('gewoon1sa','Geen conventie: passen of SA na 1SA',None,oud(r('1SA','pas|[346]SA'),r('1SA > 4SA'))),
+ ('kwant','4SA als uitnodiging na 1SA','azen',of(r('1SA','[46]SA'),r('1SA > 4SA'),lambda v:v.get('vl')=='kwant'))]),
 ('laag','Na onze opening in een lage kleur','Antwoorden op 1♣ en 1♦, en hoe het daarna verdergaat.',[
  ('walsh','Walsh','walsh',r('1♣',f'1[♦♥♠]')),
  ('inverted','Inverted minors','inverted',of(r('1♣','[23]♣'),r('1♦','[23]♦'))),
@@ -72,12 +75,14 @@ BUNDELS=[
  ('controles','Controlebiedingen','controles',kop('Welke controle bied je?')),
  ('slemzone','Slemzone: hoe ver ga je?','controles',kop('Hoe ver ga je?')),
  ('rkc','RKC Blackwood 0314','rkc',r(r'4SA \(troef\)( > .*)?')),
- ('dopi','RKC met een tussenbod','rkc',lambda v:v.get('cv')=='rkc'),
- ('azen','Azen vragen bij SA','azen',r(r'4SA \(in SA\)( > .*)?'))])]
+ ('vrouw','Troefvrouw vragen na RKC','rkc',lambda v:v.get('vl') in('vrouw vragen','troefvrouw')),
+ ('dopi','RKC met een tussenbod','rkc',lambda v:v.get('vl')=='dopi'),
+ ('azen','Azen vragen bij SA','azen',r(r'4SA \(in SA\)( > .*)?')),
+ ('heren','Heren vragen bij SA','azen',lambda v:v.get('vl') in('heren vragen','heren'))])]
 # Trainer: in welke volgorde de onderwerpen aan bod komen. 1 = eerst, 3 = laatst. Elk onderwerp moet hier precies één keer staan.
 LEERPAD={1:'stayman jacoby gewoon1sa walsh gewoonlaag naopen major gewoonhoog na1s tweeklaver multi strict gewoonopen infodbl gewoonvolg',
- 2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support navolg raptor tweekleuren landy zwak2 rkc azen',
- 3:'tweehoog checkback2 leb1sa leb1k na1hoog na1sa heropen tegenmulti controles slemzone dopi'}
+ 2:'minor niemeijer sa2 inverted invertedna nasteun trial relay twoway vierde negatief sa1volg steunlaag openaar support navolg raptor tweekleuren landy zwak2 rkc azen kwant',
+ 3:'tweehoog checkback2 leb1sa leb1k na1hoog na1sa heropen tegenmulti controles slemzone dopi vrouw heren'}
 TRAP={i:t for t,l in LEERPAD.items() for i in l.split()}
 # Trainer: hoe moeilijk is een vraag binnen zijn onderwerp? Telt hoe ver de bieding al is, of zij tussenbieden, en of een kleine
 # verandering in de hand tot een ander bod leidt. Daarna in drie groepen; een te kleine groep gaat bij de buren.
@@ -90,7 +95,7 @@ def grens(v):
 KLEIN=6
 def niveaus(q):
   kort=min(map(stappen,q));al=all(map(tussenin,q))
-  p=[2*(stappen(v)-kort)+(tussenin(v) and not al)+grens(v) for v in q];g=[[],[],[]];n=0
+  p=[2*(stappen(v)-kort)+(tussenin(v) and not al)+grens(v)+v.get('zw',0) for v in q];g=[[],[],[]];n=0
   for x in sorted(set(p)): g[int(3*(n+p.count(x)/2)/len(q))].append(x);n+=p.count(x)
   g=[x for x in g if x];tel=lambda x:sum(y in x for y in p)
   while len(g)>1 and min(map(tel,g))<KLEIN:

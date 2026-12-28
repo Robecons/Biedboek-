@@ -67,7 +67,7 @@ try:
   for a,wil in(([(1,2,2)],'Wel geoefend'),([(1,3,3)],'Gevorderd' if mx>1 else 'Basis'),([(1,4,2)],'Basis'),([(1,4,4),(2,4,2)],'Gevorderd'),([(1,2,0)],'Basis'),([(mx,5,5)],'Beheerst')):
     q=kn(*a);begin({'biedboek-vragen':q,'biedboek-trainer':{'s':3,'o':{}}});g.click('[data-a=trainer]');g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
     waar=g.evaluate("n=>{const l=[...document.querySelectorAll('main li')].find(x=>x.textContent.startsWith(n)),u=l.parentElement;return (u.previousElementSibling||u.parentElement).textContent}",X['naam']);eis(waar.startswith(wil),('uit antwoorden',a,wil,waar[:60]));eis(ls('biedboek-vragen')==q and st()=={'s':3,'o':{}},'niets overschreven');smal('uit antwoorden')
-  begin({'biedboek-trainer':{'s':3,'o':{}},'biedboek-biedingen':{'2♣':5}});g.click('[data-a=trainer]');eis('Wel geoefend, nog te weinig voor een niveau (1)' in g.inner_text('main') and 'Nog niet aan de beurt geweest (47)' in g.inner_text('main'),'hele bieding is geoefend')
+  begin({'biedboek-trainer':{'s':3,'o':{}},'biedboek-biedingen':{'2♣':5}});g.click('[data-a=trainer]');eis('Wel geoefend, nog te weinig voor een niveau (1)' in g.inner_text('main') and f'Nog niet aan de beurt geweest ({len(OW)-1})' in g.inner_text('main'),'hele bieding is geoefend')
   # ervaren: moeilijk en uit alle trappen
   begin();start(3);r=[]
   for i in range(4):
@@ -80,16 +80,18 @@ try:
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]')
   eis('sa/stayman' in st()['o'],'andere oefening telt mee')
   # beheerst na vijf keer goed op het hoogste niveau; onderwerp met één fout komt eerst terug
-  begin({'biedboek-trainer':{'s':1,'o':{'slem/azen':{'n':1,'r':4},'slem/rkc':{'n':1,'r':-1}}}});g.click('[data-a=vb][data-k="t:"]');r=ronde(lambda i:True);eis(st()['o']['slem/azen'].get('b')==1,('beheerst',st()));eis('dit beheers je nu' in g.inner_text('main'),'melding beheerst');eis(sum('slem/rkc' in x[0] for x in r)==1,'eerdere fout komt aan bod')
-  # na een fout: drie vragen later een andere hand met dezelfde afspraak
-  begin();start(2);r=ronde(lambda i:i!=0);a,b=r[0],r[3];eis(not a[0] or not b[0] or set(a[0])&set(b[0]) and a[2]!=b[2] and [Q[a[2]][k] for k in('na','bod')]==[Q[b[2]][k] for k in('na','bod')],('na een fout',a,b))
+  begin({'biedboek-trainer':{'s':1,'o':{'slem/azen':{'n':1,'r':4},'slem/rkc':{'n':1,'r':-1}}},'biedboek-fout':[OW['slem/rkc']['v'][0],OW['slem/azen']['v'][0]]});g.click('[data-a=vb][data-k="t:"]');r=ronde(lambda i:True);eis(st()['o']['slem/azen'].get('b')==1,('beheerst',st()));eis('dit beheers je nu' in g.inner_text('main'),'melding beheerst');eis(sum('slem/rkc' in x[0] for x in r)>=1,'eerdere fout komt aan bod')
+  # wat fout ging, komt niet in dezelfde ronde terug, ook niet als andere hand met dezelfde afspraak, maar wel in de volgende
+  begin();start(2);r=ronde(lambda i:i not in(0,3));mis=[r[i][2] for i in(0,3) if r[i][0]];af=lambda x:Q[x].get('na') and (Q[x]['na'],Q[x]['bod'])
+  eis(len({x[2] for x in r})==10 and not any(af(x[2]) in[af(m) for m in mis if af(m)] for x in r if x[0] and x[2] not in mis),('zelfde ronde',mis));eis(set(mis)<=set(ls('biedboek-fout')),('lijst',mis,ls('biedboek-fout')))
+  g.click('[data-a=weer]');r2=ronde(lambda i:True);eis(set(mis)<={x[2] for x in r2},('volgende ronde',mis));eis(not set(mis)&set(ls('biedboek-fout')),('lijst leeg',ls('biedboek-fout')))
   # afwisseling: zonder fouten elk onderwerp en elk soort biedverloop één keer, en niets uit de vorige ronde
   vouw=lambda t:re.sub('[♥♠]','M',re.sub('[♣♦]','L',t));vl=lambda x:vouw(Q[x[2]]['na'] or Q[x[2]].get('kop') or 'open')
   begin();start(2);vorig=set();dub=0;goedv=set()
   for i in range(6):
     if i and i!=3: g.click('[data-a=weer]')
     if i==3: g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.click('#tab2');g.click('[data-a=vb][data-k="t:"]')
-    r=[x for x in ronde(lambda i:True) if x[0]];eis(not goedv&{x[2] for x in r},'goede vraag komt terug');goedv|={x[2] for x in r};nu={x[0][0] for x in r};eis(len(nu)>=9,('verschillende onderwerpen',len(nu)));eis(len(nu&vorig)<=1,('uit de vorige ronde',nu&vorig));dub+=len(r)-len({vl(x) for x in r});vorig=nu
+    terug_={o for k in ls('biedboek-fout') for o in OW if k in OW[o]['v']};r=[x for x in ronde(lambda i:True) if x[0]];eis(not goedv&{x[2] for x in r},'goede vraag komt terug');goedv|={x[2] for x in r};nu={x[0][0] for x in r};eis(len(nu)>=8,('verschillende onderwerpen',len(nu)));eis(len(nu&vorig-terug_)<=1,('uit de vorige ronde',nu&vorig));dub+=len(r)-len({vl(x) for x in r});vorig=nu
     eis(max(collections.Counter(x[0][0].split('/')[0] for x in r).values())<=3,'te veel uit een thema')
   eis(dub<=6,('zelfde biedverloop',dub))
   # uitkomen en signaleren: nergens te oefenen, wel bij Afspraken

@@ -24,7 +24,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `vorige.py` controleert de terugknop naar het vorige scherm, ook die van de browser, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `niveau.py` controleert het algemene niveau, `bewaard.py` of een update alles laat staan, `fouten.py` of fouten pas in een volgende ronde terugkomen, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `vorige.py` controleert de terugknop naar het vorige scherm, ook die van de browser, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
 
 ## Twee versies
 
@@ -188,13 +188,26 @@ Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al 
 
 - `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
 - Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
-- Tien vragen achter elkaar hebben liefst tien verschillende onderwerpen, niet die van de vorige ronde, hooguit twee uit hetzelfde thema en elk biedverloop één keer (♣ en ♦ tellen daarbij als gelijk, ♥ en ♠ ook: `soort` en `verloop` in `app.js`). Alleen na een fout komt drie vragen later een andere hand met dezelfde afspraak. De volgende vraag wordt pas na het antwoord gekozen. De laatste zestig trainervragen staan in `biedboek-recent`. Een goed beantwoorde vraag komt pas terug als de andere op zijn, ook bij Alles door elkaar.
+- Tien vragen achter elkaar hebben liefst tien verschillende onderwerpen, niet die van de vorige ronde, hooguit twee uit hetzelfde thema en elk biedverloop één keer (♣ en ♦ tellen daarbij als gelijk, ♥ en ♠ ook: `soort` en `verloop` in `app.js`). Een fout beantwoorde vraag, of een andere hand met dezelfde afspraak, komt niet in dezelfde ronde terug. De volgende vraag wordt pas na het antwoord gekozen. De laatste zestig trainervragen staan in `biedboek-recent`. Een goed beantwoorde vraag komt pas terug als de andere op zijn, ook bij Alles door elkaar.
 - Het startniveau kiezen of aanpassen gebeurt op Oefenen en legt het niveau alleen vast; het start geen vragen (verzoek van de gebruiker, 28 december 2026). Zonder niveau is de startknop uit. De niveaus per onderwerp blijven staan (sinds 28 december 2026); het gekozen niveau geldt voor onderwerpen waar nog niets van bekend is.
 - Heeft een onderwerp geen trainerstand, dan berekent `uitantwoorden` het niveau uit de bewaarde antwoorden: vanaf 3 antwoorden op een moeilijkheid, en een niveau hoger bij minstens 80% goed. Dat wordt niet opgeslagen. Zijn het er te weinig, dan staat het onderwerp onder "Wel geoefend, nog te weinig voor een niveau".
 - Het algemene niveau past zichzelf aan (verzoek van de gebruiker, 28 december 2026; grenzen gekozen door Claude). Per moeilijkheid bewaart `t.w` de laatste 20 antwoorden sinds de vorige wijziging. Aan het einde van een ronde of serie spellen kijkt `niveaucheck`: minstens 16 van de 20 goed op het niveau erboven is een niveau omhoog, minder dan 12 van de 20 goed op het eigen niveau of lager is een niveau terug. Vragen uit een conventie of één onderwerp, en herhalingen binnen een ronde, tellen hiervoor niet.
 - Het eindscherm meldt de wijziging, met de knop "Zet terug naar ...". Die knop staat ook op Oefenen (`t.van`). Na elke wijziging, ook terugzetten, begint `t.w` leeg, dus er zijn 20 nieuwe antwoorden nodig. De niveaus per onderwerp (`t.o`) blijven daarbij altijd staan. Test: `test/niveau.py`.
 - Antwoorden uit andere oefenvormen tellen mee zodra iemand een startniveau heeft gekozen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
 - `test/trainer.py` controleert dit.
+
+## Fouten komen in een volgende ronde terug
+
+Wens van de gebruiker (28 december 2026), voor alle manieren van oefenen. `biedboek-fout` onthoudt tot 60 fout beantwoorde vragen; goed beantwoord gaat een vraag eraf. Een ronde neemt er hooguit vier op de tien uit (`foutmax`), de nieuwste eerst. Bij hele biedingen bewaart `biedboek-foutspel` tot tien spellen die niet volgens het biedboek gingen; die komen met dezelfde handen terug in een volgende serie van dezelfde soort. Deze lijsten blijven per toestel. Test: `test/fouten.py`.
+
+## Slemvragen
+
+Wens van de gebruiker (28 december 2026): gewone antwoorden op een azenvraag weinig, DOPI/ROPI, troefvrouw vragen, heren vragen en 4SA als uitnodiging vaak. `slem.py` maakt daar extra vragen over (lijst `_slem`), alleen met bestaande afspraken. `vl` is het soort vraag, `zw` de zwaarte. In `app.js` regelen `WEINIG`, `VAAK` en `slemmix` hoe vaak ze komen. Hier ontbreekt een afspraak, dus er zijn geen vragen over:
+
+- 4SA direct na onze 2SA-opening, en wanneer 5SA kwantitatief is
+- het antwoord op de vraag naar de troefvrouw met drie heren
+- het antwoord op de vraag naar de troefvrouw als ♥ troef is en je ♠H wilt tonen, of als het antwoord op 4SA 5♦ was
+- DOPI/ROPI met 2 keycards na een doublet of na 5♣: welke stap is dan de eerste?
 
 ## Met of zonder tussenbiedingen
 
