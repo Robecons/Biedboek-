@@ -29,9 +29,9 @@ def over(g,w=''):
   g.wait_for_timeout(500);return g.inner_text('main')
 tel=lambda g:[int(x) for x in g.locator('.tel b').all_inner_texts()]
 def antwoord(g,k):
-  g.click('#tab5');d=g.locator('.weinig:not([open]) summary')
-  if d.count(): d.click()
-  g.click(f'[data-a=vb][data-k="b:{k}"]');n=0
+  g.click('#tab2')
+  if g.locator('[data-a=od][data-k="1"][aria-expanded=false]').count(): g.click('[data-a=od][data-k="1"]')
+  g.click(f'main [data-a=vb][data-k="{k.split("/")[1]}"]');n=0
   while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
   return n
 A={x:int(i<9) for i,x in enumerate(ow['sa/stayman'][:10])};K={x:int(i<3) for i,x in enumerate(ow['sa/stayman'][:12])}
@@ -39,10 +39,14 @@ try:
  with P() as p:
   b=p.chromium.launch()
   # zonder persoonlijke link gaat er niets naar buiten
-  g=toestel(b,False);net=[];g.on('request',lambda r:net.append(r.url));g.reload();g.wait_for_selector('.tegel');t=over(g);eis('persoonlijke link' in t and not g.locator('[data-a=wie]').count(),'zonder link alleen de plek om te plakken');eis(all(x.startswith(U) for x in net),('zonder link geen verkeer',net[-3:]))
+  g=toestel(b,False);net=[];g.on('request',lambda r:net.append(r.url));g.reload();g.wait_for_selector('.tegel');t=over(g);eis(not g.locator('#paar').is_visible() and g.text_content('#paar')=='','zonder link geen namen onder de titel');eis('persoonlijke link' in t and not g.locator('[data-a=wie]').count(),'zonder link alleen de plek om te plakken');eis(all(x.startswith(U) for x in net),('zonder link geen verkeer',net[-3:]))
   # ieder een eigen toestel; bestaande voortgang gaat mee
   a=toestel(b);zet(a,A);naar(a,link(1));eis('#' not in a.url,'link uit de adresbalk');eis(tel(a)==[] and lees(a)==A,'voortgang blijft')
-  k=toestel(b);zet(k,K);naar(k,link(2));t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('[data-a=vb]').count(),('ander',t[:200]))
+<<<<<<< HEAD
+  k=toestel(b);zet(k,K);naar(k,link(2));t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('main .waar').count() and k.locator('#niveau').count()==1,('ander',t[:200]))
+=======
+  k=toestel(b);zet(k,K);naar(k,link(2));eis(k.inner_text('#paar')=='Ruit en Klaver','namen onder de titel');t=over(k);eis('3 van 12 goed' in t,'eigen oordeel');t=over(k,'ander');eis('9 van 10 goed' in t and 'Ruit' in t and not k.locator('[data-a=vb]').count(),('ander',t[:200]))
+>>>>>>> origin/main
   eis(not k.locator('[data-a=wie][data-k=samen]').count() and '9 van 10 goed door elkaar' in t,'ander, zonder samen');eis(k.evaluate("(()=>{const n=document.querySelector('.deel.twee').getBoundingClientRect(),b=[...document.querySelectorAll('.deel.twee button')].map(x=>x.getBoundingClientRect());return b.length===2&&Math.abs(b[0].width-b[1].width)<1&&n.right-b[1].right<2})()"),'balk past om twee keuzes');k.set_viewport_size({'width':1100,'height':700});k.screenshot(path='/tmp/ander_breed.png');k.set_viewport_size({'width':320,'height':780})
   eis(k.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),'smal scherm');k.screenshot(path='/tmp/ander.png')
   naar(a,U);eis('3 van 12 goed' in over(a,'ander') and 'Klaver' in a.inner_text('main'),'andersom')
@@ -77,16 +81,17 @@ try:
   # niveaus van de trainer lopen gelijk op beide toestellen, ook na een nieuw startniveau en na opnieuw beginnen
   tr=lambda g:lees(g,'biedboek-trainer')
   def train(g):
-    naar(g,U);g.click('#tab2');g.click('[data-a=vb][data-k="t:"]');n=0
-    if g.locator('[data-a=tstart]').count(): g.click('[data-a=tstart][data-k="2"]')
+    naar(g,U);g.click('#tab2');n=0
+    if not tr(g): g.select_option('#kiesniv','2')
+    g.click('[data-a=vb][data-k="t:"]')
     while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
     g.wait_for_timeout(5200);return n
   eis(train(a)==10,'trainerronde');eis(len(tr(a)['o'])>3,'standen');naar(a2,U);eis(len(lees(a,'biedboek-gemengd'))>5 and lees(a2,'biedboek-gemengd')==lees(a,'biedboek-gemengd'),'gemengd op tweede toestel');eis(tr(a2)==tr(a),('trainer op tweede toestel',tr(a2)));train(a2);naar(a,U);eis(tr(a)==tr(a2),'trainer terug')
-  naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');a.click('[data-a=tstart][data-k="3"]');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']=={},('nieuw startniveau',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
+  naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');a.select_option('#kiesniv','3');a.click('[data-a=tstart]');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']=={},('nieuw startniveau',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
   naar(a,U);over(a);a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1500);naar(a2,U);eis(tr(a2)=={} and tr(a)=={},'trainer gewist');naar(a,U);eis(tr(a)=={},'trainer komt niet terug')
   # link plakken in de geinstalleerde app, en stoppen
   q=toestel(b);q.wait_for_selector('.tegel');q.wait_for_timeout(300);over(q);q.click('details:has(#toegangf) summary');q.fill('#tlink','kapot');q.click('#toegangf button');eis('niet compleet' in q.inner_text('#meld'),'kapotte link');q.fill('#tlink',link(2));q.click('#toegangf button');q.wait_for_timeout(1200);eis(lees(q)==K,'geplakt')
-  over(q);q.click('summary:text("Jouw toegang")');q.click('[data-a=toegangstop]');q.click('[data-a=toegangstop]');q.wait_for_timeout(700);over(q);eis(not q.locator('[data-a=wie]').count() and lees(q)==K,'gestopt, voortgang blijft')
+  over(q);q.click('summary:text("Jouw toegang")');q.click('[data-a=toegangstop]');q.click('[data-a=toegangstop]');q.wait_for_timeout(700);over(q);eis(not q.locator('[data-a=wie]').count() and lees(q)==K and not q.locator('#paar').is_visible(),'gestopt, voortgang blijft')
   # een nieuw toestel zonder naam neemt de naam uit de link; een naam die er al is, blijft
   z=toestel(b,naam=False);naar(z,link(2));eis(not z.locator('#naamf').count() and z.evaluate("localStorage.getItem('biedboek-bijnaam')")=='Klaver','naam uit de link')
   nm=lambda g:g.evaluate("localStorage.getItem('biedboek-bijnaam')");eis(nm(q)=='Klaver','link vervangt een oude naam')

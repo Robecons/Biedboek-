@@ -53,9 +53,10 @@ try:
     g.click('#gebruiker button');g.click(knop) if knop else terug(g,'browser');rust(g);assert g.evaluate('hier')==n and M(g)==t
   # Snel achter elkaar terug en weer verder: browser en app blijven gelijk
   g.evaluate("()=>{const k=s=>document.querySelector(s).click();k('#tab1');k('#tab5');k('#tab2');k('[data-a=stap]');k('[data-a=stap]');k('#tab5');k('[data-a=stap]');k('#tab2')}");g.wait_for_timeout(300);rust(g);terug(g,'browser');assert g.evaluate('tab')=='Biedverloop'
-  # Trainer: het gekozen startniveau is geen stap om naar terug te gaan
-  g=speler();g.click('#tab2');n=g.evaluate('hier');g.evaluate("trainopen()")
-  K(g,'[data-a=tstart]');rust(g);assert g.evaluate('PAD.every(p=>!p.start)') and g.evaluate('hier')<=n+1;g.evaluate("sessie?klaar(sessie):0");rust(g);assert g.locator('.zelf').count()
+  # Van Beheersing naar de plek bij Oefenen, en terug naar dezelfde plek in het overzicht
+  g=speler();g.click('#tab5');g.locator('details.weinig').evaluate('d=>d.open=true');l=g.locator('[data-a=waar]').nth(12);l.scroll_into_view_if_needed();y=Y(g);t=M(g);l.click();g.wait_for_timeout(500);rust(g);assert g.locator('.zelf').count();terug(g,'browser');assert M(g)==t and abs(Y(g)-y)<3,('overzicht',Y(g),y)
+  # Niveaus van de trainer
+  g.click('#tab2');n=g.evaluate('hier');g.select_option('#kiesniv','2');g.click('[data-a=trainer]');rust(g);assert g.evaluate('hier')==n+1;g.click('[data-a=tkies]');rust(g);terug(g,'app');assert 'Jouw niveau per onderwerp' in M(g);g.click('[data-a=klaar]');rust(g);assert g.locator('.zelf').count() and g.evaluate('hier')==n
   # Hele bieding: terug naar een vorig spel, en weer verder waar je was
   g.evaluate("()=>{if(od!==4){od=4;teken()}}");g.fill('#spelaantal','3');g.click('#spelform button')
   def spel(g):
