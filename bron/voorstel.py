@@ -368,7 +368,7 @@ def punten2(rows,OPEN):
   q='2SA > 3♠ > 4♣'
   # besloten op 26 december 2026: transfers, en ♣ met sleminteresse via 3♠
   tr=[S('2SA > 4'+a,aard=K,forcing=R1,pas='Nee',tekst=f'Transfer: 6 krt. {b} met sleminteresse. Vervolg: common sense.',verd=f'6 krt. {b}.',blijf=True) for a,b in(('♣','♦'),('♦','♥'),('♥','♠'))]+[weg('2SA > 4♠'),
-    S('2SA > 3♠',pt='zwak, of sleminteresse met ♣',tekst='5+ krt. ♣/♦, om in die kleur te spelen. Of een 6 krt. ♣ met sleminteresse.',vw='Na 4♣ vertelt je volgende bod welke hand je hebt.',blijf=True),
+    S('2SA > 3♠',pt='0-4, of 8+ met ♣',tekst='6 krt. ♣/♦ met 0-4 pt., om in die kleur te spelen. Of een 6 krt. ♣ met sleminteresse, vanaf 8 pt.',vw='Na 4♣ vertelt je volgende bod welke hand je hebt.\nMet 0-4 pt. en maar een 5 krt. ♣/♦ pas je op 2SA. Met 5-7 pt. ga je via 3♣ naar 3SA.',blijf=True),
     S(q,tekst='Verplicht. Zwak: partner past of biedt 4♦. Met ♣ en sleminteresse: 4♥ of 4SA.',blijf=True),
     N(q+' > 4♥','6 krt. ♣ met sleminteresse. Zegt niets over ♥.','8+','6 krt. ♣.',f=R1,aard=K,doel='Inviterend'),
     N(q+' > 4♥ > 4SA','Maximum: vraagt azen.','',f=R1,aard=K),N(q+' > 4♥ > 5♣','Minimum.','',doel='Eindbod'),N(q+' > 4♥ > 6♣','Maximum: klein slem.','',doel='Eindbod'),

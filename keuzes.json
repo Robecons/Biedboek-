@@ -1223,6 +1223,22 @@
      }
     },
     {
+     "k": "1♥ > (2♦) > 2♠",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
+     "k": "1♥ > (2♦) > 3♣",
+     "set": {
+      "forcing": "Niet forcing",
+      "pas": "Ja",
+      "doel": ""
+     }
+    },
+    {
      "k": "1♠ > (2♣) > 2♦",
      "set": {
       "forcing": "Niet forcing",
@@ -1475,9 +1491,9 @@
     {
      "k": "2SA > 3♠",
      "set": {
-      "pt": "zwak, of sleminteresse met ♣",
-      "tekst": "5+ krt. ♣/♦, om in die kleur te spelen. Of een 6 krt. ♣ met sleminteresse.",
-      "vw": "Na 4♣ vertelt je volgende bod welke hand je hebt.",
+      "pt": "0-4, of 8+ met ♣",
+      "tekst": "6 krt. ♣/♦ met 0-4 pt., om in die kleur te spelen. Of een 6 krt. ♣ met sleminteresse, vanaf 8 pt.",
+      "vw": "Na 4♣ vertelt je volgende bod welke hand je hebt.\nMet 0-4 pt. en maar een 5 krt. ♣/♦ pas je op 2SA. Met 5-7 pt. ga je via 3♣ naar 3SA.",
       "blijf": true
      }
     },

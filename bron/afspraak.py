@@ -112,8 +112,8 @@ def velden(rows):
     if not r['na'] and r['bod'] in('1♣','1♦','1♥','1♠'): r['pt']='12+, of lichter (regel van 20)'
   V['1♥']['tekst']='Minstens 5 krt. ♥. Openen met elke 12-punter, of lichter als de regel van 20 klopt.'
   V['1♠']['tekst']='Minstens 5 krt. ♠. Openen met elke 12-punter, of lichter als de regel van 20 klopt.'
-  V['1♣']['tekst']='Minstens 2 krt. ♣. Openen met elke 12-punter, of lichter als de regel van 20 klopt.'
-  V['1♦']['tekst']='Minstens 4 krt. ♦. Openen met elke 12-punter, of lichter als de regel van 20 klopt.'
+  V['1♣']['tekst']='Minstens 2 krt. ♣. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 in ♣ en ♦ open je altijd 1♦.'
+  V['1♦']['tekst']='Minstens 4 krt. ♦. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 in ♣ en ♦ open je altijd 1♦.'
   for M in '♥♠': V['1'+M]['uitz']=f'Met 6 krt. {M} en 9-11 pt. gaat 2♦ Multi voor. Met 10 pt. open je alleen als de regel van 20 klopt. Met een 7 krt. {M} en 9-11 pt. gaat 1{M} voor 3{M} als de regel van 20 klopt.'
   for x in '♣♦♥♠': V['1'+x]['vw']='Regel van 20: punten plus de lengte van je twee langste kleuren is minstens 20.'
   for r in rows:  # oude losse vragen gaan naar het register

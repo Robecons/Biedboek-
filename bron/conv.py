@@ -47,7 +47,7 @@ c('niemeijer',G,'Niemeijer','Sterk vragen naar 4- én 5-kaarten hoog.','Je hebt 
  ('1SA > 3♣','A5 HVB72 AB3 985','3♥',15,'2533','Jij bent openaar met een 5 krt. ♥.'),
  ('1SA > 3♣','HV84 A73 AB3 H85','3♦',17,'4333','Jij bent openaar: geen 5 krt., wel een 4 krt. hoog.'),
  ('1SA > 3♣ > 3♦','AB72 H5 V864 H93','3♥',13,'4243','Je hebt 4 krt. ♠, dus je biedt 3♥. Dit is de omgekeerde stap.')])
-c('sa2',G,'Na onze 2SA-opening','Weinig ruimte, dus elk bod telt.','Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.\n\nMet een 6-kaart en sleminteresse (vanaf 8 pt.) gebruik je een transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ begin je met 3♠. Openaar biedt verplicht 4♣ en daarna betekent 4♥: 6-kaart ♣ met sleminteresse. Dat zegt niets over ♥. Openaar biedt 5♣ met een minimum; met een maximum vraagt hij azen met 4SA of biedt hij 6♣. Die 4♥ kan vanaf 8 pt.; met minder pas je op 4♣. Wil je zelf al naar slem, dan bied je na 4♣ 4SA: RKC 0314 met ♣ als troef.\n\nMet een 6-kaart ♥ of ♠ en 8+ pt. bied je dus altijd 4♦ of 4♥, en niet 3♦ of 3♥.',
+c('sa2',G,'Na onze 2SA-opening','Weinig ruimte, dus elk bod telt.','Openaar heeft 20-22 pt. Let op: direct 3SA is niet gewoon om te spelen, maar toont 5 krt. ♠ en 4 krt. ♥. Met een vlakke hand ga je via 3♣ naar 3SA.\n\nMet een 6-kaart en sleminteresse (vanaf 8 pt.) gebruik je een transfer: 4♣ toont ♦, 4♦ toont ♥ en 4♥ toont ♠. Met ♣ begin je met 3♠. Dat bod heeft twee betekenissen: 0-4 pt. met een 6-kaart ♣ of ♦, of 8+ pt. met een 6-kaart ♣. Openaar biedt verplicht 4♣ en daarna betekent 4♥: 6-kaart ♣ met sleminteresse. Dat zegt niets over ♥. Openaar biedt 5♣ met een minimum; met een maximum vraagt hij azen met 4SA of biedt hij 6♣. Die 4♥ kan vanaf 8 pt. Met 0-4 pt. pas je op 4♣, of je biedt 4♦ als dat je kleur is. Met 5-7 pt. en een 6-kaart ♣ of ♦ bied je geen 3♠, maar ga je via 3♣ naar 3SA. Wil je zelf al naar slem, dan bied je na 4♣ 4SA: RKC 0314 met ♣ als troef.\n\nMet een 6-kaart ♥ of ♠ en 8+ pt. bied je dus altijd 4♦ of 4♥, en niet 3♦ of 3♥.',
  ['2SA','2SA > 3♣','2SA > 3♣ > 3♦','2SA > 3♠','2SA > 3♠ > 4♣','2SA > 3♠ > 4♣ > 4SA'],[
  ('2SA','84 632 B5 VT9742','3♠',3,'2326','Zwak met lange ♣: na 4♣ van openaar pas je.'),
  ('2SA','H75 V63 B862 B97','3♣',7,'3343','Vlakke hand: via 3♣ naar 3SA.'),
@@ -72,7 +72,7 @@ c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek 
  ('1♥ > 2♥','5 AHB84 AH3 T972','3♣',15,'1534','Jij bent openaar en hebt hulp nodig in ♣: long suit trial.'),
  ('1♥ > 2♥ > 3♣','A84 V973 8652 H5','4♥',9,'3442','Hooguit één verliezer in ♣: de manche.'),
  ('1♠ > 2♠ > 3♥','A763 HB2 92 T876','4♠',8,'4324','Twee verliezers in ♥, maar met de doubleton ♦ tel je 9 pt.: een maximum.')])
-c('relay',G,'2♣/2♦-relay na 1♥/1♠','Eén bod voor verschillende sterkere handen.','Vanaf 10-11 pt. begin je met 2♣ of 2♦. In de basis vraagt dat naar de andere hoge kleur. Met je volgende bod maak je duidelijk welke hand je hebt.',
+c('relay',G,'2♣/2♦-relay na 1♥/1♠','Eén bod voor verschillende sterkere handen.','Vanaf 10 pt. begin je met 2♣ of 2♦. In de basis vraagt dat naar de andere hoge kleur. Met je volgende bod maak je duidelijk welke hand je hebt.',
  ['1♥ :: 2♣ 2♦','1♥ > 2♣','1♠ :: 2♣ 2♦'],[
  ('1♥','HV74 85 A6 HB963','2♣',13,'4225','4 krt. ♠ en lange ♣: relay, op zoek naar de ♠-fit.'),
  ('1♠','V73 A5 HB864 V92','2♦',12,'3253','3 krt. ♠ en 11-12 pt.: eerst 2♦, later 3♠.')])
