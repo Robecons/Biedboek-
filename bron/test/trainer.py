@@ -61,7 +61,13 @@ try:
   g.click('[data-a=trainer]');smal('niveaus');eis(sum(int(x) for x in g.locator('.tel b').all_inner_texts())==len(na),'telling');g.screenshot(path='/tmp/tr-niv.png',full_page=True)
   # opnieuw kiezen: eerst niets kwijt
   t=st();eis(not g.locator('main [data-a=vb]').count(),'geen vragen starten bij de niveaus');g.click('[data-a=tkies]');eis(g.evaluate("document.activeElement.id")=='kiesniv' and st()==t,'aanpassen op Oefenen');smal('niveau aanpassen');eis('Inmiddels, per onderwerp' in g.inner_text('main'),'stand per onderwerp')
-  g.select_option('#kiesniv','3');eis(st()==t and 'Weet je het zeker?' in g.inner_text('main') and g.locator('[data-a=vb][data-k="t:"]').is_disabled(),'eerst vragen');smal('zeker');g.screenshot(path='/tmp/tr-oef.png');g.click('[data-a=tkiesnee]');eis(st()==t and g.input_value('#kiesniv')==str(t['s']),'toch niet');g.select_option('#kiesniv','3');g.click('[data-a=tstart]');eis(st()=={'s':3,'o':{}} and not g.locator('[data-a=keus]').count(),'nieuw niveau')
+  g.select_option('#kiesniv','3') if t['s']!=3 else None;n=st();eis(n['s']==3 and n['o']==t['o'] and 'w' not in n and not g.locator('[data-a=keus]').count() and 'blijven staan' in g.inner_text('#meld'),'nieuw niveau, onderwerpen blijven');smal('nieuw niveau');g.screenshot(path='/tmp/tr-oef.png')
+  # zonder trainerstand komt het niveau per onderwerp uit de bewaarde antwoorden; met te weinig antwoorden staat het apart
+  X=OW['sa/niemeijer'];kn=lambda *a:{x:int(i<gd) for m,n_,gd in a for i,x in enumerate([y for y,z in zip(X['v'],X['n']) if int(z)==m][:n_])};mx=int(max(X['n']))
+  for a,wil in(([(1,2,2)],'Wel geoefend'),([(1,3,3)],'Gevorderd' if mx>1 else 'Basis'),([(1,4,2)],'Basis'),([(1,4,4),(2,4,2)],'Gevorderd'),([(1,2,0)],'Basis'),([(mx,5,5)],'Beheerst')):
+    q=kn(*a);begin({'biedboek-vragen':q,'biedboek-trainer':{'s':3,'o':{}}});g.click('[data-a=trainer]');g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+    waar=g.evaluate("n=>{const l=[...document.querySelectorAll('main li')].find(x=>x.textContent.startsWith(n)),u=l.parentElement;return (u.previousElementSibling||u.parentElement).textContent}",X['naam']);eis(waar.startswith(wil),('uit antwoorden',a,wil,waar[:60]));eis(ls('biedboek-vragen')==q and st()=={'s':3,'o':{}},'niets overschreven');smal('uit antwoorden')
+  begin({'biedboek-trainer':{'s':3,'o':{}},'biedboek-biedingen':{'2♣':5}});g.click('[data-a=trainer]');eis('Wel geoefend, nog te weinig voor een niveau (1)' in g.inner_text('main') and 'Nog niet aan de beurt geweest (47)' in g.inner_text('main'),'hele bieding is geoefend')
   # ervaren: moeilijk en uit alle trappen
   begin();start(3);r=[]
   for i in range(4):

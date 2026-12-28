@@ -49,9 +49,9 @@ if(T)try{const k=sleutel('biedboek-bijnaam'),n=localStorage.getItem(k),[ik,p]=[T
 const tijd=()=>Math.floor(Date.now()/1e3);
 const nieuwst=(a,b)=>!b||a&&a[1]>=b[1]?a:b;
 const wk=()=>sleutel('biedboek-gewist'),gewist=()=>{try{return +localStorage.getItem(wk())||0}catch{return 0}};
-// Trainer: het laatst gekozen startniveau telt, en per onderwerp de nieuwste stand van daarna.
+// Trainer: het laatst gekozen niveau telt, en per onderwerp de nieuwste stand. Alleen opnieuw beginnen (w) laat standen vervallen.
 const trainer=(a,b,w)=>{const l=[a,b].filter(x=>x&&x.o&&(!w||(x.st||0)>w));if(!l.length)return null;const st=Math.max(...l.map(x=>x.st||0)),o={};
- for(const x of l)for(const[k,y]of Object.entries(x.o))if((y.t||0)>=st&&(!o[k]||(y.t||0)>(o[k].t||0)))o[k]=y;
+ for(const x of l)for(const[k,y]of Object.entries(x.o))if((!w||(y.t||0)>w)&&(!o[k]||(y.t||0)>(o[k].t||0)))o[k]=y;
  // Het algemene niveau beweegt mee: de laatste wijziging (nt) telt, en daarvan de nieuwste reeks antwoorden (w, met tijd wt).
  const{s,nt,wt,w:reeks,van}=l.filter(x=>(x.st||0)===st).reduce((p,x)=>(x.nt||0)>(p.nt||0)||(x.nt||0)===(p.nt||0)&&(x.wt||0)>(p.wt||0)?x:p);
  return JSON.parse(JSON.stringify({s,o,st:st||undefined,nt,wt,w:reeks,van}))};
