@@ -1,5 +1,6 @@
-# Draai vanuit de map bron, na maak.sh: controleert het scherm "Indeling per niveau". Alleen persoon 1 ziet het; de keuzes gaan mee naar een tweede toestel en verdwijnen nergens door.
+# Draai vanuit de map bron, na maak.sh: controleert het scherm "Indeling per niveau". Alleen persoon 1 past aan, persoon 2 kijkt mee; de keuzes gaan mee naar een tweede toestel en verdwijnen nergens door.
 import json,subprocess,time,sys,base64
+from pypdf import PdfReader
 from playwright.sync_api import sync_playwright as P
 U='http://localhost:8131/';srv=subprocess.Popen(['python3','-m','http.server','8131','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 AL=[s for b in json.load(open('bundels.json'))['bundels'] for o in b['ow'] for s in o['s']];fout=[];docs={};weg=False
@@ -18,13 +19,9 @@ def toestel(b,ik=0,breed=360):
   g.goto(link(ik) if ik else U);g.wait_for_selector('.tegel');g.wait_for_timeout(500);return g
 def open_(g): g.click('#meer');g.click('#tab6');g.wait_for_selector('#indkop')
 K=lambda g,p='':{k:v[0] for k,v in g.evaluate("p=>JSON.parse(localStorage.getItem('biedboek-indeling'+p)||'{}')",p).items()}
-so=lambda g,i:g.evaluate("i=>JSON.parse(localStorage.getItem('biedboek-soort')||'{}')[i]",i)
-# antwoorden op vragen van één soort: g goed, f fout, G goed bij gericht oefenen
+# de vragen van één soort
 BU=json.load(open('bundels.json'))['bundels'];V={v['na']+v.get('tekst','')+v['bod']+'.'.join(v.get('h') or []):v for l in json.load(open('vragen.json')).values() for v in l}
 van=lambda i:next([V[k] for k,c in zip(o['v'],o['sv']) if c==str(n)] for b in BU for o in b['ow'] for n,x in enumerate(o['s']) if x[0]==i)
-def antw(g,i,r):
-  l=van(i)
-  for n,x in enumerate(r): g.evaluate('([v,g,x])=>soortbij(v,g,x)',[l[n%len(l)],x!='f',x=='G'])
 kies=lambda g,i,n:g.click(f'#s-{i} [data-a=ind][data-n="{n}"]')
 aantal=lambda g:[int(x) for x in g.locator('.indtabs b').all_inner_texts()]
 maat=lambda g,w:eis(g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('main button')].every(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth+1)"),('past op het scherm',w))
@@ -32,13 +29,15 @@ try:
  eis(len({s[0] for s in AL})==len(AL),'dubbele id')
  with P() as p:
   b=p.chromium.launch()
-  for ik in (0,2):
+  for ik in (0,):
     g=toestel(b,ik);g.click('#meer');eis(not g.locator('#tab6').count() and 'Indeling' not in g.inner_text('body'),('niet te zien voor',ik))
     # ook niet via een bewaarde plek of een nagemaakte knop
     g.evaluate("()=>{const x=document.createElement('button');x.dataset.a='tab';x.dataset.k='6';document.body.append(x);x.click()}");eis(not g.locator('#indkop').count(),('niet te openen voor',ik))
   a=toestel(b,1);open_(a);n0=aantal(a);eis(n0[0]==len(AL) and sum(n0[1:])==len(AL) and n0[4]==0,('beginstand',n0));maat(a,360);a.screenshot(path='/tmp/ind1.png')
+  # zonder iets te openen: bij elke soort een eigen naam, een voorbeeld met het goede antwoord, en bij elk onderwerp waar het over gaat
+  a.click('[data-a=indtab][data-k="0"]');eis(a.locator('.soort').count()==len(AL)==len({s[1] for s in AL}),'alle soorten, elk een eigen naam');eis(a.evaluate("[...document.querySelectorAll('.soort')].every(e=>{const v=e.querySelector(':scope>.svb');return v&&v.offsetHeight>50&&/Voorbeeld\\. \\S/.test(v.innerText)&&/Goed: \\S/.test(v.innerText)&&!/undefined|null/.test(e.innerText)})"),'voorbeeld meteen zichtbaar');eis(a.evaluate("[...document.querySelectorAll('.indow')].every(e=>e.querySelector('.owat')?.innerText.length>20)"),'uitleg per onderwerp');maat(a,'alles');a.click('[data-a=indtab][data-k="1"]')
   kies(a,'stayman-vraag',3);eis(a.locator('#s-stayman-vraag .sz').inner_text()=='Expert' and aantal(a)[3]==n0[3]+1,'verplaatst en blijft staan');a.click('[data-a=indheel][data-k=jacoby]');a.click('[data-a=indo][data-k=jacoby][data-n="4"]')
-  eis(aantal(a)[4]==sum(s[0].startswith('jacoby-') for s in AL),'heel onderwerp');a.click('#s-stayman-vraag summary');a.wait_for_timeout(200);eis(a.locator('#s-stayman-vraag details .uit').count()==2,'voorbeelden');a.screenshot(path='/tmp/ind2.png')
+  eis(aantal(a)[4]==sum(s[0].startswith('jacoby-') for s in AL),'heel onderwerp');a.click('#s-stayman-vraag summary');a.wait_for_timeout(200);eis(a.locator('#s-stayman-vraag details .svb').count()==1,'tweede voorbeeld');a.screenshot(path='/tmp/ind2.png')
   a.wait_for_timeout(2200);eis('Alles is bewaard' in a.inner_text('#indkop'),a.inner_text('#indkop'));k=K(a);eis(len(k)==1+aantal(a)[4],k)
   # tweede toestel, terugzetten, en terug naar het eerste
   c=toestel(b,1);eis(K(c)==k,'tweede toestel');open_(c);c.click('[data-a=indtab][data-k="3"]');c.click('#s-stayman-vraag [data-n="0"]');c.wait_for_timeout(2200);a.reload();a.wait_for_selector('#app h2,.tegel');a.wait_for_timeout(700);eis(K(a)['stayman-vraag']==0,'terugzetten gaat mee')
@@ -46,20 +45,20 @@ try:
   weg=True;open_(a);a.click('[data-a=indtab][data-k="1"]');kies(a,'stayman-vraag',2);a.wait_for_timeout(1500);eis('Geen verbinding' in a.inner_text('#indkop'),'melding zonder verbinding');weg=False;a.reload();a.wait_for_timeout(1200);c.reload();c.wait_for_timeout(1200);eis(K(c)['stayman-vraag']==2,'later mee')
   # opnieuw beginnen wist de indeling niet, en antwoorden veranderen er niet door
   a.evaluate("localStorage.setItem('biedboek-vragen',JSON.stringify({x:1}))");a.click('#tab5');a.click('[data-a=wis]');a.click('[data-a=wisja]');a.wait_for_timeout(1200);eis(K(a)==K(c),'opnieuw beginnen laat de indeling staan')
-  # de partner krijgt er in de app niets van, en overschrijft niets
-  q=toestel(b,2);q.click('#tab5');q.click('[data-a=wie][data-k=ander]');q.wait_for_timeout(600);eis('Indeling' not in q.inner_text('body'),'partner');d=toestel(b,1);eis(K(d)==K(c),'na partner')
-  # verschuiven: steeds fout omhoog, steeds goed omlaag, na een eigen keuze opnieuw tellen
-  antw(d,'walsh-antwoord','fgf');eis(so(d,'walsh-antwoord')['n']==1,'twee fouten is nog niet genoeg');antw(d,'walsh-antwoord','f');eis(so(d,'walsh-antwoord')['n']==2,'drie van vier fout is omhoog')
-  antw(d,'walsh-antwoord','GGGGGG');eis(so(d,'walsh-antwoord')['n']==2,'gericht goed telt niet');antw(d,'walsh-antwoord','ggggg');eis(so(d,'walsh-antwoord')['n']==1,'vijf goed is omlaag');antw(d,'walsh-antwoord','ggggg');eis(so(d,'walsh-antwoord')['n']==4,'na Basis komt Beheerst');antw(d,'walsh-antwoord','ff');eis(so(d,'walsh-antwoord')['n']==1,'niet beheerst: terug')
-  open_(d);d.click('[data-a=indtab][data-k="0"]');eis('van Beheerst naar Basis' in d.inner_text('#s-walsh-antwoord'),d.inner_text('#s-walsh-antwoord'));d.screenshot(path='/tmp/ind4.png');kies(d,'walsh-antwoord',3);eis('Verschoven' not in d.inner_text('#s-walsh-antwoord'),'eigen keuze gaat voor');antw(d,'walsh-antwoord','ggggf');eis(so(d,'walsh-antwoord')['n']==3,'opnieuw tellen');antw(d,'walsh-antwoord','ggggg');eis(so(d,'walsh-antwoord')['n']==2,'app verschuift ook een eigen keuze')
-  d.click('[data-a=indtab][data-k="0"]');d.locator('#s-walsh-antwoord').scroll_into_view_if_needed();d.screenshot(path='/tmp/ind5.png');d.select_option('#indthema','*');eis(d.locator('.soort').count()==1 and 'Jouw keuze was Expert' in d.inner_text('.soort'),'lijst met wat verschoven is')
-  # per persoon: de keuze voor persoon 1 is het begin voor persoon 2, daarna los van elkaar
-  antw(q,'relay-antwoord','fff');q.evaluate("TOEGANG.straks()");q.wait_for_timeout(1800);d.select_option('#indthema','');d.click('[data-a=indwie][data-k="2"]');d.evaluate("TOEGANG.straks()");d.wait_for_timeout(1800);d.click('[data-a=indtab][data-k="0"]')
-  eis('Overgenomen' in d.inner_text('#s-stayman-vraag') and d.locator('#s-relay-antwoord .sn').inner_text()=='Gevorderd' and 'Verschoven' in d.inner_text('#s-relay-antwoord') and 'Beheerst' not in [d.locator('#s-jacoby-vraag .sn').inner_text()],'partner in het overzicht')
-  kies(d,'relay-antwoord',1);d.wait_for_timeout(1800);q.evaluate("TOEGANG.straks()");q.wait_for_timeout(1800);eis(K(q,'-partner')=={'relay-antwoord':1} and 'relay-antwoord' not in K(d),'keuze voor de partner komt aan')
-  antw(q,'relay-antwoord','f');eis((so(q,'relay-antwoord')['n'],so(q,'relay-antwoord')['w'])==(1,'0'),('partner telt opnieuw',so(q,'relay-antwoord')))
-  x=toestel(b);antw(x,'relay-antwoord','fff');eis(so(x,'relay-antwoord')['n']==2,'ook zonder persoonlijke link')
-  d.click('[data-a=indwie][data-k="1"]')
+  # de app verschuift zelf niets, hoe er ook geantwoord wordt, en de stand uit een eerdere versie telt niet meer
+  d=toestel(b,1);nv='(v)=>soortniveau(v)';l=van('walsh-antwoord');voor=[d.evaluate(nv,v) for v in l];k0=K(d)
+  d.evaluate("localStorage.setItem('biedboek-soort',JSON.stringify({'walsh-antwoord':{n:4,w:'',t:9e9,c:9e9,s:[1,4,9]}}))");d.evaluate("l=>{localStorage.setItem('biedboek-vragen',JSON.stringify(Object.fromEntries(l.map(k=>[k,0]))));localStorage.setItem('biedboek-fout',JSON.stringify(l))}",[k for k,v in V.items() if v in l]);d.reload();d.wait_for_timeout(1000)
+  eis([d.evaluate(nv,v) for v in l]==voor and K(d)==k0,'niets verschuift vanzelf')
+  # de partner ziet dezelfde indeling, zonder knoppen om iets te veranderen; Beheerst geldt alleen voor persoon 1
+  open_(d);d.click('[data-a=indtab][data-k="0"]');kies(d,'walsh-antwoord',3);kies(d,'relay-antwoord',4);d.wait_for_timeout(2200);k1=K(d);q=toestel(b,2);q.wait_for_timeout(900);open_(q);q.click('[data-a=indtab][data-k="0"]');maat(q,'partner')
+  eis('Expert (aangepast, was Basis)' in q.inner_text('#s-walsh-antwoord'),q.inner_text('#s-walsh-antwoord'));eis('Niveau: Basis' in q.inner_text('#s-relay-antwoord') and 'Beheerst' not in q.inner_text('#indkop'),'Beheerst niet voor de partner');eis(q.locator('.soort').count()==len(AL) and not q.locator('.seg,[data-a=ind],[data-a=indo],[data-a=indheel]').count(),'alleen kijken')
+  eis(q.evaluate(nv,l[0])==3 and d.evaluate(nv,l[0])==3 and d.evaluate(nv,van('relay-antwoord')[0])==4 and q.evaluate(nv,van('relay-antwoord')[0])<4,'vragen volgen de indeling')
+  q.evaluate("()=>{const x=document.createElement('button');x.dataset.a='ind';x.dataset.k='walsh-antwoord';x.dataset.n='1';document.body.append(x);x.click()}");eis(K(q)['walsh-antwoord']==3,'nagemaakte knop doet niets');q.evaluate('TOEGANG.straks()');q.wait_for_timeout(1800);d.reload();d.wait_for_timeout(1200);eis(K(d)==k1,'partner overschrijft niets')
+  # pdf: alle soorten, met de keuzes van nu en zonder namen
+  for g,wie,n in((d,1,len(AL)),(q,2,len(AL))):
+    if not g.locator('#indkop').count(): open_(g)
+    with g.expect_download() as x: g.click('[data-a=indpdf]')
+    x.value.save_as('/tmp/ind.pdf');P_=PdfReader('/tmp/ind.pdf');t='\n'.join(y.extract_text() for y in P_.pages);eis(x.value.suggested_filename.endswith('.pdf') and t.count('Goed:')==n,('pdf',wie,t.count('Goed:')));eis('aangepast, was Basis' in t and ('Beheerst' in t)==(wie==1) and 'Ruit' not in t and 'Klaver' not in t,('inhoud pdf',wie))
   # terugknop, thema en smal scherm
   d.click('#tab0');open_(d);d.select_option('#indthema','slem');eis(all(x.startswith('s-') for x in d.eval_on_selector_all('.soort','l=>l.map(x=>x.id)')) and d.locator('main h3').count()==1,'thema');d.click('[data-a=stap]');eis(not d.locator('#indkop').count(),'terug')
   for w in(320,1100):

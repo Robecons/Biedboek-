@@ -1,0 +1,24 @@
+// Maakt op het toestel een pdf van tekst, voor "Indeling per niveau". Gebruikt alleen de standaardletters die elke pdf-lezer heeft, dus er hoeft niets mee te worden gestuurd.
+// INDPDF(groepen, voettekst): elke groep is een lijst [stijl, tekst] die bij elkaar blijft op een bladzijde. **vet** in de tekst wordt vet.
+{
+const BR=[`278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584 350 556 350 222 556 333 1000 556 556 333 1000 667 333 1000 350 611 350 350 222 222 333 333 350 556 1000 333 1000 500 333 944 350 500 667 278 333 556 556 556 556 260 556 333 737 370 556 584 333 737 333 400 584 333 333 333 556 537 278 333 333 365 556 834 834 834 611 667 667 667 667 667 667 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 500 556 556 556 556 278 278 278 278 556 556 556 556 556 556 556 584 611 556 556 556 556 500 556 500`,`278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584 350 556 350 278 556 500 1000 556 556 333 1000 667 333 1000 350 611 350 350 278 278 500 500 350 556 1000 333 1000 556 333 944 350 500 667 278 333 556 556 556 556 280 556 333 737 370 556 584 333 737 333 400 584 333 333 333 611 556 278 333 333 365 556 834 834 834 611 722 722 722 722 722 722 1000 722 667 667 667 667 278 278 278 278 722 722 778 778 778 778 778 584 778 722 722 722 722 667 667 611 556 556 556 556 556 556 889 556 556 556 556 556 278 278 278 278 611 611 611 611 611 611 611 584 611 611 611 611 611 556 611 556`].map(t=>t.split(' ').map(Number)),TEKEN={'♣':[0xa8,776,'0 .5 .2'],'♦':[0xa9,595,'.8 .35 0'],'♥':[0xaa,694,'.75 .05 .15'],'♠':[0xab,626,'.1 .3 .7']};
+const WIN={'€':128,'…':133,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151},code=c=>WIN[c]||(c.charCodeAt(0)<256?c.charCodeAt(0):63);
+// letter, ruimte erboven, inspringen, vet, kleur
+const ST={titel:[22,0,0,1,'.07 .25 .48'],niveau:[18,22,0,1,'.07 .25 .48'],thema:[13,12,0,1,'.07 .25 .48'],onderwerp:[11.5,9,0,1,'0 0 0'],p:[10,2,0,0,'.25 .25 .25'],soort:[10,6,10,1,'0 0 0'],vb:[10,1,10,0,'.15 .15 .15']},B=595,H=842,M=48;
+const regels=([stijl,tekst])=>{const[g,,in_,vet,kleur]=ST[stijl],uit=[];let nu=[],x=0,v=vet;const max=B-2*M-in_;
+ for(const stuk of tekst.split(/(\*\*|\s+)/)){if(!stuk)continue;if(stuk==='**'){v=v?0:1;continue}
+  const spatie=/^\s+$/.test(stuk),d=[...stuk].map(c=>TEKEN[c]?{f:3,c:TEKEN[c][0],b:TEKEN[c][1],k:TEKEN[c][2]}:{f:v+1,c:code(c==='\n'?' ':c),b:BR[v][code(c==='\n'?' ':c)-32],k:kleur}),b=d.reduce((t,y)=>t+y.b*g/1000,0);
+  if(spatie&&!nu.length)continue;if(!spatie&&x+b>max&&nu.length){uit.push(nu);nu=[];x=0}nu.push(...d);x+=b}
+ if(nu.length)uit.push(nu);return uit};
+const zetregel=(l,g,x,y)=>{let s='',i=0;while(i<l.length){let j=i,b=0,h='';while(j<l.length&&l[j].f===l[i].f&&l[j].k===l[i].k){h+=l[j].c.toString(16).padStart(2,'0');b+=l[j].b*g/1000;j++}s+=`BT /F${l[i].f} ${g} Tf ${l[i].k} rg ${x.toFixed(2)} ${y.toFixed(2)} Td <${h}> Tj ET\n`;x+=b;i=j}return s};
+window.INDPDF=(groepen,voet)=>{const blad=[];let s='',y=H-M;
+ for(const gr of groepen){const r=gr.map(z=>[ST[z[0]],regels(z)]),hoog=r.reduce((t,[S,l])=>t+S[1]+l.length*S[0]*1.32,0);
+  if(y-hoog<M+14&&y<H-M){blad.push(s);s='';y=H-M}
+  for(const[S,l]of r){if(y<H-M)y-=S[1];for(const q of l){y-=S[0]*1.32;s+=zetregel(q,S[0],M+S[2],y+S[0]*.3)}}}
+ blad.push(s);
+ const vast=['<</Type/Catalog/Pages 2 0 R>>',`<</Type/Pages/Count ${blad.length}/Kids[${blad.map((_,i)=>`${6+2*i} 0 R`).join(' ')}]>>`,...['Helvetica/Encoding/WinAnsiEncoding','Helvetica-Bold/Encoding/WinAnsiEncoding','ZapfDingbats'].map(f=>`<</Type/Font/Subtype/Type1/BaseFont/${f}>>`)];
+ blad.forEach((t,i)=>{t+=zetregel(regels(['p',`${voet}, bladzijde ${i+1} van ${blad.length}`])[0],9,M,M-16);vast.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${B} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>>>/Contents ${7+2*i} 0 R>>`,`<</Length ${t.length}>>\nstream\n${t}endstream`)});
+ let p='%PDF-1.4\n';const plek=vast.map((o,i)=>{const n=p.length;p+=`${i+1} 0 obj\n${o}\nendobj\n`;return n}),x=p.length;
+ p+=`xref\n0 ${vast.length+1}\n0000000000 65535 f \n${plek.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${vast.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF\n`;
+ return new Blob([p],{type:'application/pdf'})};
+}

@@ -6,16 +6,16 @@ NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedbo
 src=open('../app.js').read().rstrip();assert src.endswith('}');src=src[:-1]+';window.T={start:startvb,S:()=>sessie,key:vkey,niv:vinkniveau,spel:nivspel,past:spelpast,al:()=>C.flatMap(c=>poel(c.id))}}'
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
-# Het niveau telt op het moment van kiezen, want een antwoord kan de soort laten verschuiven
+# Het niveau telt op het moment van kiezen
 RONDE="""([k,n])=>{T.start(k,n);const uit=[],vast=k==='t:'?null:(T.S()?.l||[]).map(T.niv);let kop='';while(document.querySelector('[data-a=keus]')){const S=T.S(),v=S.l[S.i],b=[...document.querySelectorAll('[data-a=keus]')];if(!S.i)kop=document.querySelector('main').innerText;uit.push([T.key(v),vast?vast[S.i]:T.niv(v)]);(b.find(e=>[].concat(v.bod).includes(e.dataset.k)&&Math.random()<.8)||b[0]).click();document.querySelector('[data-a=volg]').click()}document.querySelector('[data-a=klaar]')?.click();return[uit,kop,document.querySelector('#meld').textContent]}"""
-WIS="['biedboek-soort','biedboek-vragen','biedboek-gemengd','biedboek-fout'].forEach(k=>localStorage.removeItem(k))"
+WIS="['biedboek-vragen','biedboek-gemengd','biedboek-fout'].forEach(k=>localStorage.removeItem(k))"
 aan=lambda g:''.join(str(n) for n in(1,2,3) if g.is_checked('#nivv%d'%n))
 try:
  with P() as p:
   b=p.chromium.launch()
   def speler(toegang=0,oud=None):
     g=b.new_context(viewport={'width':320,'height':780},service_workers='block').new_page();g.add_init_script(NAAM);g.on('pageerror',lambda e:eis(False,'JS '+str(e)));g.route('**/app.js',lambda r:r.fulfill(body=src,content_type='text/javascript'))
-    if toegang: g.route('**/toegang.js',lambda r:r.fulfill(body="window.TOEGANG={ik:%d,namen:['Klaver','Ruit'],sleutel:k=>k,vanpartner:()=>false,tijd:()=>1,straks(){},ander:()=>({}),andertijd:()=>({}),andersoort:()=>({}),andertrainer:()=>null,stand:()=>'',kaart:()=>'',start(){},antwoord(){},ververs(){},wis(){}};"%toegang,content_type='text/javascript'))
+    if toegang: g.route('**/toegang.js',lambda r:r.fulfill(body="window.TOEGANG={ik:%d,namen:['Klaver','Ruit'],sleutel:k=>k,vanpartner:()=>false,tijd:()=>1,straks(){},ander:()=>({}),andertrainer:()=>null,stand:()=>'',kaart:()=>'',start(){},antwoord(){},ververs(){},wis(){}};"%toegang,content_type='text/javascript'))
     if oud: g.add_init_script("localStorage.getItem('biedboek-moeilijk')||localStorage.setItem('biedboek-moeilijk','%s')"%oud)
     g.goto(U);g.wait_for_selector('.tegel');g.wait_for_timeout(300);g.evaluate("localStorage.setItem('biedboek-trainer',JSON.stringify({s:3,o:{}}))");g.click('#tab2');return g
   for wie,oud,wil in((0,None,'123'),(1,None,'23'),(2,None,'123'),(1,'alles','123'),(2,'hoog','23')):
@@ -36,7 +36,6 @@ try:
     kies(w);gezien=set()
     for k in('t:','','b:sa','b:slem','b:tussen','jacoby','azen','s:1SA','s:1♥ > (2♣)'):
       for _ in range(2):
-        # elke ronde vers, anders schuiven soorten die steeds goed gaan omlaag
         g.evaluate(WIS);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(150);g.click('#tab2')
         r,kop,m=g.evaluate(RONDE,[k,10]);x={y[1] for y in r};gezien|=x
         eis(x<={int(c) for c in w},('ander niveau',w,k,x));eis(len(r)==len({y[0] for y in r}),('dubbel',w,k))
