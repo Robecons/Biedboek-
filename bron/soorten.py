@@ -58,7 +58,8 @@ S={
 'azen':[('antwoord','Antwoord op 4SA in SA: hoeveel azen?',r'4SA \(in SA\)',A)],
 }
 # Geeft (1) per soort [id, omschrijving, aantal vragen per moeilijkheid, moeilijkheid van de meeste vragen, plaats van twee voorbeelden in de vragenlijst] en (2) per vraag een teken: het nummer van de soort
-def soorten(ow,q,n):
+# Slemvragen uit slem.py, en onderwerpen met één niveau die pas laat aan bod komen (trap 3), beginnen minstens op Gevorderd: de moeilijkheid per vraag vergelijkt alleen binnen het onderwerp.
+def soorten(ow,q,n,trap):
   R=S.get(ow,[]);g={};bij=[]
   for i,(v,m) in enumerate(zip(q,n)):
     kop=v.get('kop') or '';waar=v['na'] if v['na'] or not kop else v['vl'] if v.get('vl') in('vrouw vragen','troefvrouw','heren vragen','heren') else v['tekst'] if ow=='dopi' else kop
@@ -72,6 +73,6 @@ def soorten(ow,q,n):
     c=[sum(x[0]==j for x in l) for j in(1,2,3)];nu=1+c.index(max(c));e=[(i,v) for m,i,v in l if m==nu];a=e[0][1]
     # Het tweede voorbeeld liefst met een ander bod, en als het kan na een ander biedverloop
     e2=sorted(e[1:],key=lambda x:(x[1]['bod']==a['bod'],x[1]['na']==a['na']))[:1]
-    uit.append([ow+'-'+k,next(r[1] for r in R if r[0]==k and r[1]),c,nu,[i for i,_ in e[:1]+e2]])
+    uit.append([ow+'-'+k,next(r[1] for r in R if r[0]==k and r[1]),c,max(nu,2) if any(v.get('vl') for _,_,v in l) or trap==3 and set(n)=={'1'} else nu,[i for i,_ in e[:1]+e2]])
   volg=[x[0][len(ow)+1:] for x in uit];assert len(volg)<36
   return uit,''.join('-' if k=='elders' else '0123456789abcdefghijklmnopqrstuvwxyz'[volg.index(k)] for k in bij)

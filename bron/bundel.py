@@ -125,7 +125,7 @@ if __name__=='__main__':
   for b,titel,kort,ows in BUNDELS:
     print(titel);o=[]
     for i,naam,conv,f in ows:
-      q=[v for _,v in alle if f(v) and vid(v) not in af];l=[vid(v) for v in q];assert l,(b,i);nv=niveaus(q);so,sv=soorten(i,q,nv)
+      q=[v for _,v in alle if f(v) and vid(v) not in af];l=[vid(v) for v in q];assert l,(b,i);nv=niveaus(q);so,sv=soorten(i,q,nv,TRAP[i])
       for x in l: zit.setdefault(x,set()).add(b)
       print(f'  {len(l):4} {naam} (trap {TRAP[i]}, per niveau {[nv.count(x) for x in sorted(set(nv))]})');o.append({'id':i,'naam':naam,'conv':conv,'trap':TRAP[i],'n':nv,'s':so,'sv':sv,'v':l})
     uit.append({'id':b,'titel':titel,'kort':kort,'ow':o})
