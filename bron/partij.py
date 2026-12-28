@@ -4,10 +4,11 @@ import json,random,re,sys
 import bank
 from besloten import openen as openen_,vlak12,derde   # vult de regels in bank.py aan met wat later is besloten
 from keuzes import stelsel
+from ronde1 import toepassen
 from zij import ZQ,ALIAS,OPENT,zstil
 from bank import P,REC,ANY,O,SU,RK,DECK,Hd,openhand,opening,owhy,no4,z2
 assert bank.NAKIJK is False;bank.NAKIJK=True   # openen met een 7 krt. en herwaarderen na 2♦ - 2♠ zoals besloten
-random.seed(20261226);derde()
+random.seed(20261226);derde();toepassen()
 # ---------- wat er geboden kan worden: het biedsysteem met de genomen keuzes
 SYS=stelsel()
 BOD=re.compile(r'([1-7](♣|♦|♥|♠|SA)|pas)$');wij=lambda k:all(BOD.match(b) for b in k.split(' > '))
@@ -32,7 +33,7 @@ for m in '♣♦':
     pas(s+' > 2♦ > 2SA > 3SA',f'Partner heeft maar 5 krt. {M} en jij geen 3 krt. steun: 3SA is de manche.')
 for m in '♣♦':
   a,b=f'1{m} > 1♥ > 1SA',f'1{m} > 1♥ > 1♠';rp=lambda h:5<=h.H<=6 and h.S<4 and max(h.D,h.C)<=4
-  zet(b,('2♥',lambda h:6<=h.p<=10,'5+ krt. ♥ en 6-10 pt.: 2♥, om te spelen.'),('2♣',lambda h:11<=h.p<=12,'5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣.'),('2♦',lambda h:13<=h.p<=17,'5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦.'),pre=rp)
+  zet(b,('2♥',lambda h:6<=h.p<=10 and h.H==5,'5 krt. ♥ en 6-10 pt.: 2♥, om te spelen.'),('2♣',lambda h:11<=h.p<=12,'5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣.'),('2♦',lambda h:13<=h.p<=17,'5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦.'),pre=rp)
   zet(b+' > 2♣',('2♦',ANY,'Verplicht antwoord op 2♣.'))
   zet(b+' > 2♦',('2♥',lambda h:h.H==3,'3 krt. ♥: de 5-3 fit is gevonden.'),('2SA',lambda h:h.H<3,'Geen 3 krt. ♥.'))
   Q[b+' > 2♦ > 2SA']=Q[a+' > 2♦ > 2SA'];Q[b+' > 2♣ > 2♦']=Q[a+' > 2♣ > 2♦']

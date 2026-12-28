@@ -1,7 +1,7 @@
 # Oefenvragen (lijst _open in vragen.json) over openen en passen: het dagelijkse werk dat in de andere lijsten bijna ontbrak.
 # Gevraagd door de gebruiker op 28 december 2026. Een eigen bestand met een eigen startgetal: zo blijven alle andere vragen en hun sleutels gelijk.
 # kan() geeft elke opening die volgens de afspraken past. Alleen handen waarbij er precies één overblijft worden een vraag. Weggelaten, omdat er geen duidelijke afspraak is:
-# 5-5 en 4-4 in ♣/♦, een lage kleur die langer is dan een vijfkaart hoog, een zwakke 6-kaart ♣/♦, kwetsbaar op 3-niveau, 2SA met 5 krt. hoog of 6 krt. laag, 14-17 pt. met 6-3-2-2 en een 6 krt. laag (1SA mag, 1♣/1♦ past ook) en alles wat sterk 2♣ of 2♦ kan zijn.
+# 5-5 in ♣/♦ (4-4 in ♣/♦ ontbreekt ook: dat is sinds 28 december 2026 altijd 1♦, maar deze vragen zijn van vlak daarvoor), een lage kleur die langer is dan een vijfkaart hoog, een zwakke 6-kaart ♣/♦, kwetsbaar op 3-niveau, 2SA met 5 krt. hoog of 6 krt. laag, 14-17 pt. met 6-3-2-2 en een 6 krt. laag (1SA mag, 1♣/1♦ past ook) en alles wat sterk 2♣ of 2♦ kan zijn.
 import json,random
 import bank
 from bank import P,Hd,HP,SU

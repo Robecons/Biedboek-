@@ -3,6 +3,7 @@
 # 'als' bij een vraag: de afspraak staat bij dat biedverloop zonder tussenbod (system on, of steun met fit).
 # 'cv' bij een vraag: de vraag telt ook mee bij het oefenen van die conventie.
 import json,random,re
+import bank
 from bank import P,pos,maak,openhand,Hd,REC,HP,SU,deal,kc,O,idx
 random.seed(20261226)
 ALS={};CV={}
@@ -32,8 +33,8 @@ for o,X in(('♥','♠'),('♥','♣'),('♥','♦'),('♠','♣'),('♠','♦')
   L+=[('2SA',lambda h,geen=geen,X=X:geen(h) and h.bal and h.st(X) and 11<=h.p<=12,f'11-12 pt., geen fit en dekking in {X}.'),
       ('3SA',lambda h,geen=geen,X=X:geen(h) and h.bal and h.st(X) and 13<=h.p<=15,f'13-15 pt., geen fit en dekking in {X}.')]
   for r in [r for (n,b),r in REC.items() if n==na and re.fullmatch('[23][♣♦♥♠]',b) and b[1] not in(o,X)]:
-    s=r['bod'][1];a,b=(8,11) if r['pt']=='8-11' else (10,15);assert r['pt'] in('8-11','10+'),r
-    L.append((r['bod'],lambda h,s=s,o=o,u=u,a=a,b=b,los5=los5:h.n(o)<3 and los5(h)==[s] and h.n(s)==5 and (not u or s==u or h.n(u)<4) and a<=h.p<=b,f'5 krt. {s} en {r["pt"]} pt., geen fit in {o}.'))
+    s=r['bod'][1];a,b=(8,11);assert r['pt']=='8-11',r;later=(na,r['bod']) in bank.LATER   # tot 28 december 2026: 10+ pt.
+    L.append((r['bod'],lambda h,s=s,o=o,u=u,a=a,b=b,los5=los5,later=later:h.n(o)<3 and los5(h)==[s] and h.n(s)==5 and (not u or s==u or h.n(u)<4) and (10 if later and not bank.DEC28 else a)<=h.p<=(15 if later and not bank.DEC28 else b),f'5 krt. {s} en {r["pt"]} pt., geen fit in {o}.'))
   # met fit de gewone antwoorden; de steunvragen na 1♠ - (2♥) staan in steunharten(), met een eigen startgetal
   if (o,X)!=('♠','♥'):
     z='Met fit gelden de gewone antwoorden. '
@@ -120,7 +121,7 @@ def maaklijst(n=4,alleen={}):
           assert not r.get('voorstel') and not r.get('vraag') and not (r.get('vs') or {}).get('pt'),('open',na,b)
           p=sum(HP.get(x,0) for s in q['h'] for x in s);m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'] or '')
           # 4♥/4♠ mag ook met 4+ krt. steun en 11-12 pt.
-          assert not m or a and b[0]=='4' or int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])),('buiten',na,b,p,r['pt'],q['h'])
+          assert not m or (na,b) in bank.LATER or a and b[0]=='4' or int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])),('buiten',na,b,p,r['pt'],q['h'])
         if 'pas-pas' in na: q['bij']='Jij bent de openaar.'
         if CV.get(na,{}).get(b): q['cv']=CV[na][b]
         assert b in q['o'] and len(set(q['o']))==len(q['o'])>=3

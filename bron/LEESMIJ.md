@@ -16,6 +16,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `keuzes.py`: leest de genomen keuzes uit `keuzes.json` en geeft het biedsysteem met die keuzes erin (`stelsel()`)
 - `besloten.py`: regels en oefenvragen (lijst `_bes`) bij de keuzes van 26 december 2026, met een eigen startgetal. Verandert ook wat `partij.py` en de voorbeeldhanden in `conv.py` volgen
 - `openen.py`: oefenvragen over openen en passen (lijst `_open`, eigen startgetal). `kan()` geeft elke opening die volgens de afspraken past; alleen handen met precies één passend bod worden een vraag. `vl` is het onderwerp, `so` de soort. Bovenin staat wat bewust ontbreekt
+- `ronde1.py`: zet de besluiten van 28 december 2026 aan (`toepassen()`, ook voor `partij.py`) en vervangt of verbetert de vragen die daardoor niet meer klopten
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
@@ -80,6 +81,13 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
 - Verandert een keuze de tekst of punten van een bestaand bod, zet er dan `blijf=True` bij als de oefenvragen nog kloppen. Anders laat de app ze weg. Een nieuw bod waarover oefenvragen bestaan, moet ook in de basis staan (`besluit.py`).
 - 1♦ - 2♣ - 2♠ mag ook met een sterke 3 krt. ♠ (zoals HBx), 6 krt. ♦ en minstens 15 pt. (besloten op 27 december 2026, na een melding). 3♦ en 3SA blijven bestaan, dus zulke handen worden niet getrokken; één oefenvraag laat 2♠ zien (`DRIE` in `besloten.py`). De grens voor "sterk" is niet afgesproken; de code laat voor de zekerheid elke 3 krt. ♠ met twee honneurs weg.
 - Na 1♥ - 1♠ met 3 krt. ♠ én een tweede kleur passen 2♠ en 2♣/2♦ allebei. Daar is nog geen voorrang afgesproken, dus er zijn geen vragen over. Ook 15-19 pt. met 3 krt. ♠ en een 6 krt. ♥ zijn nog niet afgesproken.
+- Besloten op 28 december 2026, eerste ronde. De regels staan achter `DEC28` in `bank.py`, `besloten.py` en `tussen.py`; `ronde1.py` zet ze aan en verbetert daarna alleen de vragen die niet meer klopten. Neem voor een volgend besluit over bestaande vragen dezelfde weg: oude regel laten staan voor het trekken, nieuwe regel achter een schakelaar.
+  - 4-4 in ♣ en ♦ opent altijd 1♦.
+  - 1♣/1♦ - 2♥/2♠ is 6-10 pt. met 6 krt. (was 6-11), ook na hun doublet. Met 11-12 pt. eerst 1♥/1♠ en na 1SA 2♣. De andere sprongen blijven 6-11 pt.
+  - De relay 2♣/2♦ na 1♥/1♠ kan vanaf 10 pt. met 4 krt. in de andere hoge kleur en 4+ krt. ♣/♦. Na 1♠ gaat dat met 10 pt. voor 1SA. 1♠ na 1♥ blijft 6-9 pt. De andere handen voor de relay houden hun eigen punten.
+  - 1♥ - (2♦) - 2♠/3♣ is 8-11 pt. met 5 krt., niet forcing (was 10+). Wat je met 12+ pt. en een eigen 5 krt. biedt, is nog niet afgesproken.
+  - 2SA - 3♠ zwak is 0-4 pt. met 6 krt. ♣/♦. Met 0-4 pt. en maar een 5 krt. pas je op 2SA, met 5-7 pt. ga je via 3♣ naar 3SA, met ♣ en 8+ pt. blijft 3♠ de weg naar slem.
+  - 1SA - pas is 0-7 pt. of een matige 8, zonder 5 krt. hoog. Wat matig is, bepaalt de speler zelf; daarom zijn er geen vragen met 8 pt.
 - Vul niets stilzwijgend aan. Wat niet in het Word-biedboek staat en niet is besloten, krijgt "(aangevuld)" of wordt een open punt met een voorstel.
 - Een keuze in de database gaat voor op de basistekst. Verander de `id` van een open punt daarom niet.
 - Zet geen persoonsnamen in de bestanden: de repository en de app zijn openbaar.

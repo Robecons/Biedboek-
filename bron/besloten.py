@@ -42,7 +42,7 @@ def openen(h,kw):
   if h.p in(18,19) and max(h.l)<7 and h.q[1]<6:
     if h.bal and h.p==19 and h.D<4 and max(h.S,h.H)<5: return '2SA'
     if max(h.S,h.H)>=5: return None if h.S==h.H else '1♠' if h.S>h.H else '1♥'
-    return '1♦' if h.D>h.C and h.D>=4 else '1♣' if h.C>h.D else None
+    return '1♦' if h.D>=4 and (h.D>h.C or bank.DEC28 and h.D==h.C) else '1♣' if h.C>h.D else None
   return bank.opening(h,kw)
 for m in '♣♦':
   for M in '♥♠':
@@ -108,8 +108,8 @@ def derde():
     n=f'1SA > {t} > 3{M}';e=P[n];P[n]=(lambda h,M=M,e=e:e[0](h) or h55(h) and h.n(M)==5 and h.p==9,)+tuple(e[1:])
   # 2SA - 3♠ - 4♣: ♣ met sleminteresse vanaf 8 pt.; 4SA is RKC met ♣ als troef. Vanaf hoeveel punten je zelf 4SA biedt is niet afgesproken
   k6=lambda h:h.C==6 and no4(h) and h.D<5
-  e=P['2SA'];P['2SA']=(lambda h,e=e:e[0](h) or k6(h) and 5<=h.p<=9,e[1]+(('3♠',lambda h:k6(h) and 5<=h.p<=9,lambda h:'6 krt. ♣: via 3♠. '+('Na 4♣ laat je met 4♥ je sleminteresse zien.' if h.p>=8 else 'Na 4♣ van openaar pas je.')),))+tuple(e[2:])
-  n='2SA > 3♠ > 4♣';e=P[n];P[n]=(lambda h,e=e:e[0](h) or k6(h) and 5<=h.p<=9,(('pas',lambda h:h.C>=6 and h.p<=7,'♣ is je lange kleur en je hebt geen 8 pt.: passen.'),('4♥',lambda h:k6(h) and h.p>=8,'6 krt. ♣ en 8+ pt.: 4♥ toont sleminteresse in ♣. Het zegt niets over ♥.'),*[r for r in e[1] if r[0]!='pas']))+tuple(e[2:])
+  e=P['2SA'];P['2SA']=(lambda h,e=e:e[0](h) or k6(h) and (8 if bank.DEC28 else 5)<=h.p<=9,e[1]+(('3♠',lambda h:k6(h) and (8 if bank.DEC28 else 5)<=h.p<=9,lambda h:'6 krt. ♣: via 3♠. '+('Na 4♣ laat je met 4♥ je sleminteresse zien.' if h.p>=8 else 'Na 4♣ van openaar pas je.')),))+tuple(e[2:])
+  n='2SA > 3♠ > 4♣';e=P[n];P[n]=(lambda h,e=e:e[0](h) or k6(h) and (8 if bank.DEC28 else 5)<=h.p<=9,(('pas',lambda h:h.C>=6 and h.p<=7,'♣ is je lange kleur en je hebt een zwakke hand: passen.'),('4♥',lambda h:k6(h) and h.p>=8,'6 krt. ♣ en 8+ pt.: 4♥ toont sleminteresse in ♣. Het zegt niets over ♥.'),*[r for r in e[1] if r[0]!='pas']))+tuple(e[2:])
   def rkc(b):
     def f(h):
       k=bank.kc(h,'♣');v='V' in h.k('♣');return k<5 and b==['5♣','5♦','5♠' if v else '5♥','5♣','5♦'][k]
@@ -163,7 +163,7 @@ if __name__=='__main__':
           q['o'].sort(key=lambda x:-1 if x=='pas' else int(x[0])*5+'♣♦♥♠S'.index(x[1]))
       r=S[na+' > '+b];m=re.match(r'(\d+)(?:-(\d+)|(\+))?$',r['pt'] or '');p=hwd(h) if bank.HERW.get(na)is hwd else h.p
       assert not r.get('voorstel') and not r.get('vraag') and not (r.get('vs') or {}).get('pt'),('open',na,b)
-      assert not m or int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])),('buiten',na,b,p,r['pt'])
+      assert not m or (na,b) in bank.LATER or int(m[1])<=p<=int(m[2] or(99 if m[3] else m[1])),('buiten',na,b,p,r['pt'])
       assert b in q['o'] and len(set(q['o']))==len(q['o'])>=2,q
       if cv: q['cv']=cv
       uit.append(q);tel+=1
