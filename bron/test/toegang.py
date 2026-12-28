@@ -83,7 +83,7 @@ try:
     while g.locator('[data-a=keus]').count(): g.locator('[data-a=keus]').first.click();g.click('[data-a=volg]');n+=1
     g.wait_for_timeout(5200);return n
   eis(train(a)==10,'trainerronde');eis(len(tr(a)['o'])>3,'standen');naar(a2,U);eis(len(lees(a,'biedboek-gemengd'))>5 and lees(a2,'biedboek-gemengd')==lees(a,'biedboek-gemengd'),'gemengd op tweede toestel');eis(tr(a2)==tr(a),('trainer op tweede toestel',tr(a2)));train(a2);naar(a,U);eis(tr(a)==tr(a2),'trainer terug')
-  naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');a.select_option('#kiesniv','3');a.click('[data-a=tstart]');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']=={},('nieuw startniveau',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
+  naar(a,U);a.click('#tab2');a.click('[data-a=trainer]');a.click('[data-a=tkies]');o_=tr(a)['o'];a.wait_for_timeout(1100);a.select_option('#kiesniv','3');a.wait_for_timeout(2500);naar(a2,U);eis(tr(a2)['s']==3 and tr(a2)['o']==o_ and len(o_)>3,('nieuw niveau, onderwerpen blijven',tr(a2)));eis(tr(k)=={},'trainer niet naar de ander')
   # een niveau dat zichzelf aanpast en het terugzetten gaan mee naar het tweede toestel; de partner ziet hetzelfde niveau in het overzicht
   a.evaluate("(()=>{const k='biedboek-trainer',t=JSON.parse(localStorage.getItem(k));t.w={1:'0'.repeat(20)};t.wt=Math.floor(Date.now()/1e3)+5;localStorage.setItem(k,JSON.stringify(t))})()");a.wait_for_timeout(1100);train(a);t=tr(a);eis(t['s']==2 and t['van']==3 and len(t['o'])>3,('aangepast',t));naar(a2,U);eis(tr(a2)==t,('aanpassing op tweede toestel',tr(a2)))
   naar(k,U);over(k,'ander');k.wait_for_timeout(500);eis(k.inner_text('#niveau h3')=='Niveau: Gevorderd',('niveau van de ander',k.inner_text('#niveau h3')))

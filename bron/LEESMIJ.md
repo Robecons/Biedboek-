@@ -142,11 +142,19 @@ Een eigen onderdeel in het menu bovenaan, "Beheersing" (`T[5]`, `oordeelscherm`)
 - Per persoon staat één document in Firestore (`paren/<code>/deel/1` en `/2`), versleuteld met AES-GCM. De code is sha256 van `biedboek-paar|<geheim>`. `firestore.rules` laat alleen die code toe.
 - Van elke vraag wint het nieuwste antwoord, ook tussen twee toestellen van dezelfde persoon. "Opnieuw beginnen" geldt voor alle toestellen van die persoon.
 - Antwoorden door elkaar gaan mee in dezelfde lijst, met een `g` voor de code van de vraag, en biedingen met partner met een `p` voor de code van de afspraak. Een toestel met een oudere versie laat ze ongemoeid.
-- De niveaus van de trainer gaan mee: per onderwerp wint de nieuwste stand (`t`), en een nieuw gekozen startniveau (`st`) wist oudere standen. Van het algemene niveau telt de laatste wijziging (`nt`) en daarvan de nieuwste reeks antwoorden (`wt`); een nieuw veld in de trainerstand moet ook in `trainer()` en `zelfde()` in `toegang.js`. Het totaal aantal gespeelde spellen blijft per toestel.
+- De niveaus van de trainer gaan mee: per onderwerp wint de nieuwste stand (`t`). Een ander gekozen niveau laat die standen staan; alleen "Opnieuw beginnen" laat ze vervallen. Van het algemene niveau telt de laatste wijziging (`nt`) en daarvan de nieuwste reeks antwoorden (`wt`); een nieuw veld in de trainerstand moet ook in `trainer()` en `zelfde()` in `toegang.js`. Het totaal aantal gespeelde spellen blijft per toestel.
 - Wie het eerst een link opent op een toestel, houdt de voortgang die er al stond. De ander krijgt daar een eigen plek (`-1` of `-2` achter de sleutel).
 - Bij het openen van een persoonlijke link komt de naam uit de link in `biedboek-bijnaam`, ook als er al een naam stond. Wijzigen kan daarna via Meer, maar niet in de naam van je partner. Je eigen naam komt daarna uit `biedboek-bijnaam`, die van je partner uit de link. Namen gaan niet naar Firestore.
 - Opnieuw inrichten: Firebase-project met Firestore, projectnaam en web-sleutel in `STEL`, de regels plakken met de code van het paar.
 - `test/toegang.py` controleert dit, met `FIRESTORE_URL` ook tegen de Firestore-emulator.
+
+## Een update zet niets op nul
+
+Vaste eis van de gebruiker (28 december 2026): na een update van de app staan alle antwoorden, het algemene niveau, de niveaus per onderwerp en de telling voor omhoog of terug er nog precies zo. Alleen "Opnieuw beginnen" wist iets.
+
+- Verander geen opslagsleutels (`biedboek-...`), vraagsleutels, onderwerp-id's in `bundels.json` of de betekenis van bestaande velden. Moet het toch, zet de oude gegevens dan eerst om, zonder iets weg te gooien.
+- Een nieuw veld mag ontbreken: de app moet met een oude stand gewoon verder kunnen, en die ook goed tonen.
+- `test/bewaard.py` opent de app met een vastgelegde stand van eind december 2026 en controleert dat alles blijft staan. Pas die stand niet aan om de test te laten slagen; voeg bij een nieuwe vorm een stand toe.
 
 ## Terug naar het vorige scherm
 
@@ -181,9 +189,10 @@ Bij Oefenen, "Trainen op jouw niveau". Kiest bestaande vragen bij wat iemand al 
 - `bundel.py` bepaalt twee dingen en zet ze in `bundels.json`: de volgorde van de onderwerpen (`LEERPAD`, `trap` 1 tot en met 3) en de moeilijkheid van elke vraag binnen zijn onderwerp (`niveaus()`, `n`). Moeilijker is: verder in de bieding, met een tussenbod, of een hand die met een kleine verandering een ander bod geeft. Onderwerpen waarin de vragen weinig verschillen, hebben maar een of twee niveaus.
 - Per onderwerp een eigen niveau (Basis, Gevorderd, Expert, Beheerst). Drie keer achter elkaar goed is omhoog, twee keer achter elkaar fout is terug, vijf keer goed op het hoogste niveau is beheerst (`TOP`, `TNEER` en `TKLAAR` in `app.js`).
 - Tien vragen achter elkaar hebben liefst tien verschillende onderwerpen, niet die van de vorige ronde, hooguit twee uit hetzelfde thema en elk biedverloop één keer (♣ en ♦ tellen daarbij als gelijk, ♥ en ♠ ook: `soort` en `verloop` in `app.js`). Alleen na een fout komt drie vragen later een andere hand met dezelfde afspraak. De volgende vraag wordt pas na het antwoord gekozen. De laatste zestig trainervragen staan in `biedboek-recent`. Een goed beantwoorde vraag komt pas terug als de andere op zijn, ook bij Alles door elkaar.
-- Het startniveau kiezen of aanpassen gebeurt op Oefenen en legt het niveau alleen vast; het start geen vragen (verzoek van de gebruiker, 28 december 2026). Zonder niveau is de startknop uit. Zijn er al niveaus per onderwerp, dan vraagt de app eerst om bevestiging, omdat die opnieuw beginnen.
+- Het startniveau kiezen of aanpassen gebeurt op Oefenen en legt het niveau alleen vast; het start geen vragen (verzoek van de gebruiker, 28 december 2026). Zonder niveau is de startknop uit. De niveaus per onderwerp blijven staan (sinds 28 december 2026); het gekozen niveau geldt voor onderwerpen waar nog niets van bekend is.
+- Heeft een onderwerp geen trainerstand, dan berekent `uitantwoorden` het niveau uit de bewaarde antwoorden: vanaf 3 antwoorden op een moeilijkheid, en een niveau hoger bij minstens 80% goed. Dat wordt niet opgeslagen. Zijn het er te weinig, dan staat het onderwerp onder "Wel geoefend, nog te weinig voor een niveau".
 - Het algemene niveau past zichzelf aan (verzoek van de gebruiker, 28 december 2026; grenzen gekozen door Claude). Per moeilijkheid bewaart `t.w` de laatste 20 antwoorden sinds de vorige wijziging. Aan het einde van een ronde of serie spellen kijkt `niveaucheck`: minstens 16 van de 20 goed op het niveau erboven is een niveau omhoog, minder dan 12 van de 20 goed op het eigen niveau of lager is een niveau terug. Vragen uit een conventie of één onderwerp, en herhalingen binnen een ronde, tellen hiervoor niet.
-- Het eindscherm meldt de wijziging, met de knop "Zet terug naar ...". Die knop staat ook op Oefenen (`t.van`). Na elke wijziging, ook terugzetten, begint `t.w` leeg, dus er zijn 20 nieuwe antwoorden nodig. De niveaus per onderwerp (`t.o`) blijven bij aanpassen en terugzetten staan; alleen zelf een ander niveau kiezen laat ze opnieuw beginnen, na bevestiging. Test: `test/niveau.py`.
+- Het eindscherm meldt de wijziging, met de knop "Zet terug naar ...". Die knop staat ook op Oefenen (`t.van`). Na elke wijziging, ook terugzetten, begint `t.w` leeg, dus er zijn 20 nieuwe antwoorden nodig. De niveaus per onderwerp (`t.o`) blijven daarbij altijd staan. Test: `test/niveau.py`.
 - Antwoorden uit andere oefenvormen tellen mee zodra iemand een startniveau heeft gekozen. De stand staat op het toestel onder `biedboek-trainer`. De trainer volgt de instelling voor tussenbiedingen.
 - `test/trainer.py` controleert dit.
 
