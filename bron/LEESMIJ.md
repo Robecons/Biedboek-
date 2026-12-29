@@ -264,6 +264,8 @@ Wens van de gebruiker (28 december 2026): drie vinkjes bij Oefenen, Basis, Gevor
 
 `opniv(lijst)` is de enige plek die filtert, op `vinkniveau(v)`: het niveau per soort vraag van wie oefent (zie hieronder). Beheerst heeft geen vinkje: zo'n vraag houdt het niveau van zijn soort. Ook een eerdere fout komt alleen terug als zijn niveau aan staat. Zijn er te weinig vragen, dan is de ronde korter en staat dat erbij; de app vult nooit stil aan. Bij hele biedingen telt de moeilijkste afspraak in het spel; is zo'n spel na een paar keer delen niet te vinden, dan komt er een ander. Met alleen Expert is dat bijna altijd zo; dat staat erbij. Test: `test/moeilijk.py`.
 
+Uitzondering (wens van de gebruiker, 29 december 2026): wie vanuit Afspraken of Biedverloop een onderdeel oefent, krijgt alle vragen over dat onderdeel, van alle niveaus om en om (`omenom`), ook wat Beheerst is en ongeacht de vinkjes. Zulke knoppen hebben `data-h`, de ronde heeft `S.heel`. De keuze "Welke biedingen?" telt daar wel. Per conventie en per biedverloop op de pagina Oefenen zelf volgen de vinkjes gewoon.
+
 ## Expert: Kies en verklaar en Mag je passen?
 Gekozen door de gebruiker op 29 december 2026, na een proefserie. Beide vormen staan bij Oefenen, Zelf oefenen, Expert, en alleen als Expert is aangevinkt.
 - Kies en verklaar: eerst het bod, dan de vraag waarom het verleidelijke andere bod niet klopt, met drie redenen. Bod en reden tellen apart; helemaal goed is alleen allebei goed. De hand volgt uit de regels van `bank.py`, de redenen zijn tekst in `expert.py`.
