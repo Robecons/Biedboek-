@@ -379,7 +379,7 @@ def punten2(rows,OPEN):
     if x['k'] in(q+' > 4♥',q+' > 4SA'):
       for a in('vsw','doel','aan'): V[x['k']].pop(a,None)
       V[x['k']].update(x['set'])
-  r=V['2SA > 4SA'];r.pop('vsw',None);r.pop('doel',None);r.update(forcing=R1,pas='Nee',aard=K);V['2SA > 5SA'].update(doel='Inviterend',vsw='Openaar past met een minimum.')   # besloten op 28 december 2026
+  r=V['2SA > 4SA'];r.pop('vsw',None);r.pop('doel',None);r.update(forcing=R1,pas='Nee',aard=K);V['2SA > 5SA'].update(doel='Inviterend',vsw='Openaar past met 19-21 pt.')   # besloten op 28 december 2026
   for b in('5♣','5♦','5♥','5♠'):   # antwoorden op RKC: alleen op 5♣, de troefkleur, kan partner passen
     r=V[q+' > 4SA > '+b];r.pop('vsw',None);r.pop('doel',None);r.update(forcing=NF if b=='5♣' else R1,pas='Ja' if b=='5♣' else 'Nee',aard=K)
   p=[N('2♣ > 2♥ > pas','Zwakke hand.','6-10'),N('2♣ > 2♠ > pas','Zwakke hand.','6-10')]

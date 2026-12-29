@@ -120,627 +120,788 @@ const f110=(h_,s_="♥")=>((gelijk(h_.n(s_),6)) && (h_.p>=8) && alle((()=>{const
 const f111=(h_,s_="♠")=>((gelijk(h_.n(s_),6)) && (h_.p>=8) && alle((()=>{const u=[];for(const x_ of "♠♥")if((!gelijk(x_,s_)))u.push((h_.n(x_)<4));return u})()));
 const f112=(h_)=>((gelijk(h_.C,6)) && f3(h_) && (h_.D<5));
 const f113=(h_,e_=[f102,[["pas",f103,"0-4 pt. zonder lange kleur: passen."],["3♣",f104,"5-9 pt. zonder 5 krt. hoog: via 3♣. Direct 3SA zou 5 krt. ♠ en 4 krt. ♥ tonen."],["3♦",f105,"5+ krt. ♥: Jacoby op 3-niveau, met elke kracht."],["3♥",f106,"5+ krt. ♠: Jacoby op 3-niveau, met elke kracht."],["3♠",f107,"0-4 pt. met een 6 krt. ♣ of ♦: partner biedt 4♣, jij past of corrigeert naar 4♦."],["3SA",f108,"Precies 5 krt. ♠ en 4 krt. ♥ met 5-9 pt."],["4♣",f109,"6 krt. ♦ en 8+ pt.: sleminteresse. Met 4♣ laat je openaar ♦ zien."],["4♦",f110,"6 krt. ♥ en 8+ pt.: sleminteresse. Met 4♦ laat je openaar ♥ zien."],["4♥",f111,"6 krt. ♠ en 8+ pt.: sleminteresse. Met 4♥ laat je openaar ♠ zien."]]])=>(op(e_,0)(h_) || (f112(h_) && ((waar(true)?8:5)<=h_.p && h_.p<=9)));
-const f114=(h_)=>(f112(h_) && ((waar(true)?8:5)<=h_.p && h_.p<=9));
-const f115=(h_)=>plus("6 krt. ♣: via 3♠. ",((h_.p>=8)?"Na 4♣ laat je met 4♥ je sleminteresse zien.":"Na 4♣ van openaar pas je."));
-const f116=(h_)=>(h_.C>=6);
-const f117=(h_)=>(h_.D>=6);
-const f118=(h_,e_=[f107,[["pas",f116,"♣ is je lange kleur: passen."],["4♦",f117,"♦ is je lange kleur: corrigeren."]]])=>(op(e_,0)(h_) || (f112(h_) && ((waar(true)?8:5)<=h_.p && h_.p<=9)));
-const f119=(h_)=>((h_.C>=6) && (h_.p<=7));
-const f120=(h_)=>(f112(h_) && (h_.p>=8));
-const f121=(h_)=>((gelijk(h_.H,4)) && (gelijk(h_.p,22)));
-const f122=(h_)=>!((gelijk(h_.H,4)) && (gelijk(h_.p,22)));
-const f123=(h_)=>((h_.p<=18) && (max(h_.l)<=7));
-const f124=(h_)=>(((4<=h_.H && h_.H<=5) || (waar(true) && (h_.H>=6) && (h_.p>=11))) && (h_.S<4) && (h_.p>=6) && !((h_.p>=12) && (h_.n("♦")>=5)));
-const f125=(h_)=>plus("4+ krt. ♥ en 6+ pt.",((h_.H>=6)?" De sprong naar 2♥ is hooguit 10 pt.":(((gelijk("♣","♣")) && (h_.D>h_.H))?" Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).":plus(plus(" Een hoge kleur gaat voor steun in ","♣")," of SA."))));
-const f126=(h_)=>(((4<=h_.S && h_.S<=5) || (waar(true) && (h_.S>=6) && (h_.p>=11))) && (h_.H<4) && (h_.p>=6) && !((h_.p>=12) && (h_.n("♦")>=5)));
-const f127=(h_)=>plus("4+ krt. ♠ en 6+ pt.",((h_.S>=6)?" De sprong naar 2♠ is hooguit 10 pt.":(((gelijk("♣","♣")) && (h_.D>h_.S))?" Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).":plus(plus(" Een hoge kleur gaat voor steun in ","♣")," of SA."))));
-const f128=(h_)=>((h_.H>=6) && (h_.S<4) && (6<=h_.p && h_.p<=(waar(true)?10:11)));
-const f129=(h_)=>((h_.S>=6) && (h_.H<4) && (6<=h_.p && h_.p<=(waar(true)?10:11)));
-const f130=(h_)=>((h_.p>=12) && (h_.D>=5) && (gelijk(max(h_.S,h_.H),4)) && (min(h_.S,h_.H)<4));
-const f131=(h_)=>((h_.p>=16) && f3(h_));
-const f132=(h_)=>((h_.D>=6) && f3(h_) && (6<=h_.p && h_.p<=11));
-const f133=(h_)=>(f3(h_) && (h_.C>=4) && (6<=h_.p && h_.p<=10));
-const f134=(h_)=>(f3(h_) && (h_.D<4) && (h_.C>=5) && (11<=h_.p && h_.p<=12));
-const f135=(h_)=>(f3(h_) && (h_.C>=5) && (h_.p<=5));
-const f136=(h_)=>(f3(h_) && h_.bal && (h_.C<=4) && (h_.D<=4) && (13<=h_.p && h_.p<=15));
-const f137=(h_,o_="♦")=>((gelijk(h_.S,h_.H) && gelijk(h_.H,4)) && (h_.p>=6) && !((h_.p>=12) && (h_.n(o_)>=5)));
-const f138=(h_)=>(f3(h_) && (6<=h_.p && h_.p<=10) && (4<=h_.D && h_.D<=5) && (h_.C<4));
-const f139=(h_)=>(f3(h_) && h_.bal && (h_.C<=4) && (11<=h_.p && h_.p<=12));
-const f140=(h_)=>(((4<=h_.H && h_.H<=5) || (waar(true) && (h_.H>=6) && (h_.p>=11))) && (h_.S<4) && (h_.p>=6) && !((h_.p>=12) && (h_.n("♣")>=5)));
-const f141=(h_)=>plus("4+ krt. ♥ en 6+ pt.",((h_.H>=6)?" De sprong naar 2♥ is hooguit 10 pt.":(((gelijk("♦","♣")) && (h_.D>h_.H))?" Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).":plus(plus(" Een hoge kleur gaat voor steun in ","♦")," of SA."))));
-const f142=(h_)=>(((4<=h_.S && h_.S<=5) || (waar(true) && (h_.S>=6) && (h_.p>=11))) && (h_.H<4) && (h_.p>=6) && !((h_.p>=12) && (h_.n("♣")>=5)));
-const f143=(h_)=>plus("4+ krt. ♠ en 6+ pt.",((h_.S>=6)?" De sprong naar 2♠ is hooguit 10 pt.":(((gelijk("♦","♣")) && (h_.D>h_.S))?" Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).":plus(plus(" Een hoge kleur gaat voor steun in ","♦")," of SA."))));
-const f144=(h_)=>((h_.C>=5) && f3(h_) && (h_.D<4) && (10<=h_.p && h_.p<=15));
-const f145=(h_)=>((h_.C>=5) && (h_.p>=12) && (gelijk(max(h_.S,h_.H),4)) && (min(h_.S,h_.H)<4));
-const f146=(h_)=>(f3(h_) && (h_.C<=5) && (6<=h_.p && h_.p<=10));
-const f147=(h_)=>(f3(h_) && (h_.D>=4) && (h_.C<5) && (11<=h_.p && h_.p<=12));
-const f148=(h_)=>(f3(h_) && (h_.D>=4) && (h_.p<=5));
-const f149=(h_)=>(f3(h_) && h_.bal && (h_.D<4) && (h_.C<=4) && (11<=h_.p && h_.p<=12));
-const f150=(h_)=>(f3(h_) && h_.bal && (h_.C<=4) && (h_.D<4) && (13<=h_.p && h_.p<=15));
-const f151=(h_,o_="♣")=>((gelijk(h_.S,h_.H) && gelijk(h_.H,4)) && (h_.p>=6) && !((h_.p>=12) && (h_.n(o_)>=5)));
-const f152=(h_)=>((h_.C>=6) && f3(h_) && (6<=h_.p && h_.p<=9));
-const f153=(h_)=>((h_.p>=12) && (max(h_.S,h_.H)<=4) && (h_.C>=4) && (h_.C>h_.D) && !waar(f42(h_)));
-const f154=(h_)=>(f153(h_) && (h_.p<=15));
-const f155=(h_)=>{return !((gelijk(h_.D,h_.C) && h_.C>=4) || ((gelijk(h_.p,19)) && h_.bal && (h_.D<4)));};
-const f156=(h_,f_=f154)=>(f155(h_) && f_(h_));
-const f157=(k_)=>{var n_=min(3,len(k_));var t_=((len(k_)>=3)?uniek(k_.slice(undefined,3)):uniek(k_));if((n_>=3)){return (3-len(snij(t_,uniek("AHV"))));}if((gelijk(n_,2))){return (2-len(snij(t_,uniek("AH"))));}return ((zit(k_,["","A"]))?0:1);};
-const f158=(h_,kw_)=>{var M_=((h_.S>h_.H)?"♠":"♥");var nodig_=(waar(kw_)?7:6);var zij_=(()=>{const u=[];for(const s_ of "♠♥♦♣")if((!gelijk(s_,M_)))u.push(h_.k(s_));return u})();var zeker_=plus((7-f157(h_.k(M_))),som((()=>{const u=[];for(const k_ of zij_)u.push(((zit("A",k_))?((zit("H",k_))?2:1):0));return u})()));var kans_=som((()=>{const u=[];for(const k_ of zij_)u.push(((len(k_)>1) && ((zit("H",k_)) || (zit("V",k_)))));return u})());return ((zeker_>=nodig_)?plus("3",M_):((plus(zeker_,kans_)<nodig_)?"pas":null));};
-const f159=(h_,kw_)=>{var [p_,S_,H_,D_,C_]=[h_.p,h_.S,h_.H,h_.D,h_.C];if((waar(true) && (gelijk(max(S_,H_),7)) && (min(S_,H_)<4) && (max(D_,C_)<5) && (5<=p_ && p_<=9) && !waar(h_.r20))){return f158(h_,kw_);}if((waar(true) && (max(S_,H_)>=7))){if(((gelijk(max(S_,H_),7)) && (min(S_,H_)<4) && (max(D_,C_)<5) && (9<=p_ && p_<=11))){if(waar(h_.r20)){return ((S_>H_)?"1♠":"1♥");}if((!waar(kw_) && !waar(true))){return ((S_>H_)?"3♠":"3♥");}}return null;}if(((6<=p_ && p_<=10) && (S_>=4) && (H_>=4) && (plus(S_,H_)<=9))){return "2♣";}if(((max(S_,H_)>=6) && (min(S_,H_)<4) && (9<=p_ && p_<=11) && (max(D_,C_)<5))){return "2♦";}if(((max(h_.l)>=7) || (p_>22) || (zit(p_,[18,19])))){return null;}if(waar(f42(h_))){return "1SA";}if(waar(f99(h_))){return "2SA";}if((p_>=20)){return null;}if(((p_>=12) || ((p_>=10) && h_.r20))){if((max(S_,H_)>=5)){return ((gelijk(S_,H_))?null:((S_>H_)?"1♠":"1♥"));}if(((D_>=4) && ((D_>C_) || (waar(true) && (gelijk(D_,C_)))))){return "1♦";}if((C_>D_)){return "1♣";}return null;}if(((max(S_,H_)>=5) && (min(S_,H_)<4) && (max(D_,C_)<5))){var M_=((S_>H_)?"♠":"♥");if((gelijk(max(S_,H_),5))){return (waar((waar(kw_)?(10<=p_ && p_<=11):(6<=p_ && p_<=11)))?plus("2",M_):((p_<=9)?"pas":null));}if((p_<=8)){return ((!waar(kw_) && (p_>=6))?plus("2",M_):((waar(kw_) || (p_<=3))?"pas":null));}return null;}if(((p_<=9) && (max(h_.l)<=5) && (max(S_,H_)<5))){return "pas";}return null;};
-const f160=(h_,kw_)=>{if(((zit(h_.p,[18,19])) && (max(h_.l)<7) && (op(h_.q,1)<6))){if(((h_.bal && (gelijk(h_.p,19)) && (h_.D<4) && (max(h_.S,h_.H)<5)) || (true && (gelijk(h_.p,19)) && f41(h_) && (gelijk(h_.C,6))))){return "2SA";}if((max(h_.S,h_.H)>=5)){return ((gelijk(h_.S,h_.H))?null:((h_.S>h_.H)?"1♠":"1♥"));}return (((h_.D>=4) && ((h_.D>h_.C) || (true && (gelijk(h_.D,h_.C)))))?"1♦":((h_.C>h_.D)?"1♣":null));}return f159(h_,kw_);};
-const f161=(h_,m_)=>{return ((!zit(f160(h_,0),["1SA","2SA"])) && !((gelijk(m_,"♣")) && (gelijk(h_.D,h_.C) && h_.C>=4)));};
-const f162=(h_,f_=f156,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f163=(h_)=>(h_.bal && (h_.p<=13) && h_.st("♥") && h_.st("♠"));
-const f164=(h_)=>(h_.st("♦") && (h_.nost("♥") || h_.nost("♠")) && (min(h_.l)>=2));
-const f165=(h_)=>(h_.st("♥") && alle((()=>{const u=[];for(const y_ of "♦♠")u.push(h_.nost(y_));return u})()) && (min(h_.l)>=2) && (h_.p<=15));
-const f166=(h_)=>(h_.st("♠") && alle((()=>{const u=[];for(const y_ of "♦♥")u.push(h_.nost(y_));return u})()) && (min(h_.l)>=2) && (h_.p<=15));
-const f167=(h_,s_)=>((h_.n(s_)<=1) && (14<=h_.p && h_.p<=15));
-const f168=(h_,s_="♦")=>f167(h_,s_);
-const f169=(h_,s_="♥")=>f167(h_,s_);
-const f170=(h_,s_="♠")=>f167(h_,s_);
-const f171=(h_)=>((h_.p>=12) && (max(h_.S,h_.H)<=4) && (h_.D>=4) && ((h_.D>h_.C) || (waar(true) && (gelijk(h_.D,h_.C)))) && !waar(f42(h_)));
-const f172=(h_)=>(f171(h_) && (h_.p<=15));
-const f173=(h_,f_=f172,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f174=(h_)=>(h_.st("♥") && h_.nost("♠") && (min(h_.l)>=2) && (h_.C<4));
-const f175=(h_)=>(h_.st("♠") && h_.nost("♥") && (min(h_.l)>=2) && (h_.C<4));
-const f176=(h_,s_="♥")=>(f167(h_,s_) && (h_.C<4));
-const f177=(h_,s_="♠")=>(f167(h_,s_) && (h_.C<4));
-const f178=(h_)=>(max(h_.l)<=7);
-const f179=(h_,M_="♥")=>((h_.n(M_)>=3) && (6<=h_.p && h_.p<=10));
-const f180=(h_,M_="♥")=>((h_.n(M_)>=4) && (h_.p<=5));
-const f181=(h_,M_="♥")=>((h_.n(M_)>=3) && (13<=h_.p && h_.p<=15));
-const f182=(h_,M_="♥")=>((h_.n(M_)>=4) && (11<=h_.p && h_.p<=12));
-const f183=(h_)=>((h_.n("♣")>=4) && (h_.n("♦")<4) && (((gelijk(h_.n("♠"),4)) && (h_.n("♥")<3) && ((waar(true)?10:11)<=h_.p && h_.p<=17)) || ((gelijk(h_.n("♥"),3)) && (11<=h_.p && h_.p<=12) && (h_.n("♠")<4)) || ((h_.n("♥")>=3) && (16<=h_.p && h_.p<=19) && (h_.n("♠")<4)) || ((h_.n("♣")>=6) && (12<=h_.p && h_.p<=17) && (h_.n("♥")<3) && (h_.n("♠")<4))));
-const f184=(h_)=>{if((h_.n("♥")>=3)){return ["Fit in ","♥"," met ",((h_.p<=12)?plus(plus(plus("11-12 pt.: eerst 2","♣"),", later 3"),"♥"):plus(plus(plus("16-19 pt.: eerst 2","♣"),", later 4"),"♥")),"."].join('');}if((gelijk(h_.n("♠"),4))){return ["4 krt. ","♣"," en 4 krt. ","♠"," met 10+ pt.: relay, op zoek naar een fit in ","♠","."].join('');}return ["6+ krt. ","♣"," en 12+ pt.: eerst 2","♣",", later herhaal je de kleur."].join('');};
-const f185=(h_)=>((h_.n("♦")>=4) && (h_.n("♣")<4) && (((gelijk(h_.n("♠"),4)) && (h_.n("♥")<3) && ((waar(true)?10:11)<=h_.p && h_.p<=17)) || ((gelijk(h_.n("♥"),3)) && (11<=h_.p && h_.p<=12) && (h_.n("♠")<4)) || ((h_.n("♥")>=3) && (16<=h_.p && h_.p<=19) && (h_.n("♠")<4)) || ((h_.n("♦")>=6) && (12<=h_.p && h_.p<=17) && (h_.n("♥")<3) && (h_.n("♠")<4))));
-const f186=(h_)=>{if((h_.n("♥")>=3)){return ["Fit in ","♥"," met ",((h_.p<=12)?plus(plus(plus("11-12 pt.: eerst 2","♦"),", later 3"),"♥"):plus(plus(plus("16-19 pt.: eerst 2","♦"),", later 4"),"♥")),"."].join('');}if((gelijk(h_.n("♠"),4))){return ["4 krt. ","♦"," en 4 krt. ","♠"," met 10+ pt.: relay, op zoek naar een fit in ","♠","."].join('');}return ["6+ krt. ","♦"," en 12+ pt.: eerst 2","♦",", later herhaal je de kleur."].join('');};
-const f187=(h_,M_="♥",o_="♠")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (11<=h_.p && h_.p<=12) && h_.bal);
-const f188=(h_,M_="♥",o_="♠")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (13<=h_.p && h_.p<=15) && h_.bal);
-const f189=(h_,M_="♥",o_="♠",m_="♣")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (h_.n(m_)>=6) && (8<=h_.p && h_.p<=11));
-const f190=(h_,M_="♥",o_="♠",m_="♦")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (h_.n(m_)>=6) && (8<=h_.p && h_.p<=11));
-const f191=(h_)=>((h_.H<3) && (h_.S>=4) && (6<=h_.p && h_.p<=9));
-const f192=(h_)=>((h_.H<3) && (h_.S>=5) && ((waar(true)?10:11)<=h_.p && h_.p<=15) && (max(h_.D,h_.C)<5));
-const f193=(h_)=>((h_.H<3) && (h_.S<4) && (max(h_.D,h_.C)<6) && (6<=h_.p && h_.p<=10));
-const f194=(h_,M_="♠")=>((h_.n(M_)>=3) && (6<=h_.p && h_.p<=10));
-const f195=(h_,M_="♠")=>((h_.n(M_)>=4) && (h_.p<=5));
-const f196=(h_,M_="♠")=>((h_.n(M_)>=3) && (13<=h_.p && h_.p<=15));
-const f197=(h_,M_="♠")=>((h_.n(M_)>=4) && (11<=h_.p && h_.p<=12));
-const f198=(h_)=>((h_.n("♣")>=4) && (h_.n("♦")<4) && (((gelijk(h_.n("♥"),4)) && (h_.n("♠")<3) && ((waar(true)?10:11)<=h_.p && h_.p<=17)) || ((gelijk(h_.n("♠"),3)) && (11<=h_.p && h_.p<=12) && (h_.n("♥")<4)) || ((h_.n("♠")>=3) && (16<=h_.p && h_.p<=19) && (h_.n("♥")<4)) || ((h_.n("♣")>=6) && (12<=h_.p && h_.p<=17) && (h_.n("♠")<3) && (h_.n("♥")<4))));
-const f199=(h_)=>{if((h_.n("♠")>=3)){return ["Fit in ","♠"," met ",((h_.p<=12)?plus(plus(plus("11-12 pt.: eerst 2","♣"),", later 3"),"♠"):plus(plus(plus("16-19 pt.: eerst 2","♣"),", later 4"),"♠")),"."].join('');}if((gelijk(h_.n("♥"),4))){return ["4 krt. ","♣"," en 4 krt. ","♥"," met 10+ pt.: relay, op zoek naar een fit in ","♥","."].join('');}return ["6+ krt. ","♣"," en 12+ pt.: eerst 2","♣",", later herhaal je de kleur."].join('');};
-const f200=(h_)=>((h_.n("♦")>=4) && (h_.n("♣")<4) && (((gelijk(h_.n("♥"),4)) && (h_.n("♠")<3) && ((waar(true)?10:11)<=h_.p && h_.p<=17)) || ((gelijk(h_.n("♠"),3)) && (11<=h_.p && h_.p<=12) && (h_.n("♥")<4)) || ((h_.n("♠")>=3) && (16<=h_.p && h_.p<=19) && (h_.n("♥")<4)) || ((h_.n("♦")>=6) && (12<=h_.p && h_.p<=17) && (h_.n("♠")<3) && (h_.n("♥")<4))));
-const f201=(h_)=>{if((h_.n("♠")>=3)){return ["Fit in ","♠"," met ",((h_.p<=12)?plus(plus(plus("11-12 pt.: eerst 2","♦"),", later 3"),"♠"):plus(plus(plus("16-19 pt.: eerst 2","♦"),", later 4"),"♠")),"."].join('');}if((gelijk(h_.n("♥"),4))){return ["4 krt. ","♦"," en 4 krt. ","♥"," met 10+ pt.: relay, op zoek naar een fit in ","♥","."].join('');}return ["6+ krt. ","♦"," en 12+ pt.: eerst 2","♦",", later herhaal je de kleur."].join('');};
-const f202=(h_,M_="♠",o_="♥")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (11<=h_.p && h_.p<=12) && h_.bal);
-const f203=(h_,M_="♠",o_="♥")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (13<=h_.p && h_.p<=15) && h_.bal);
-const f204=(h_,M_="♠",o_="♥",m_="♣")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (h_.n(m_)>=6) && (8<=h_.p && h_.p<=11));
-const f205=(h_,M_="♠",o_="♥",m_="♦")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (h_.n(m_)>=6) && (8<=h_.p && h_.p<=11));
-const f206=(h_)=>((h_.S<3) && (h_.H<=5) && (max(h_.D,h_.C)<6) && (6<=h_.p && h_.p<=10) && !(waar(true) && (gelijk(h_.p,10)) && (gelijk(h_.H,4))));
-const f207=(h_)=>((h_.S<3) && (gelijk(h_.H,6)) && (max(h_.D,h_.C)<5) && (8<=h_.p && h_.p<=9));
-const f208=(h_)=>((h_.S<3) && (h_.H>=5) && (10<=h_.p && h_.p<=15) && (max(h_.D,h_.C)<5));
-const f209=(h_)=>[h_.H," krt. ♥, 10+ pt. en geen fit in ♠."].join('');
-const f210=(h_,M_="♥",o_="♠")=>((h_.n(M_)>=5) && (h_.n(o_)<5) && (h_.r20 || (h_.p>=12)) && (h_.p>=10) && !waar(f42(h_)) && !((h_.n(M_)>=6) && (h_.p<=11)));
-const f211=(h_)=>plus(h_.p,som((()=>{const u=[];for(const x_ of h_.l)u.push(haal({[2]:1,[1]:2,[0]:3},x_,0));return u})()));
-const f212=(h_,M_="♥")=>(waar(true)?f211(h_):plus(plus(h_.p,som((()=>{const u=[];for(const [i_,x_] of genummerd(h_.l))if((!gelijk(op("♠♥♦♣",i_),M_)))u.push(haal({[0]:3,[1]:2},x_,0));return u})())),max(0,(h_.n(M_)-5))));
-const f213=(h_,hw_=f212)=>(11<=hw_(h_) && hw_(h_)<=(waar(true)?13:12));
-const f214=(h_,w_)=>{var n_=(()=>{const u=[];for(const [k_,a_] of [[2,"een doubleton"],[1,"een singleton"],[0,"een renonce"]])u.push([som((()=>{const u=[];for(const x_ of h_.l)u.push((gelijk(x_,k_)));return u})()),a_]);return u})();var t_=lijst((()=>{const u=[];for(const [c_,a_] of n_)if(waar(c_))u.push(op({[1]:a_,[2]:plus(a_.replaceAll("een ","twee "),"s"),[3]:plus(a_.replaceAll("een ","drie "),"s")},c_));return u})()).join(" en ");return plus((waar(t_)?["Je telt ",h_.p," pt. plus ",(f211(h_)-h_.p)," voor ",t_,", dus ",f211(h_)," pt. "].join(''):["Je hebt geen doubleton, singleton of renonce, dus het blijft ",h_.p," pt. "].join('')),w_);};
-const f215=(h_)=>f214(h_,["Met ",13," pt. is er geen manche in zicht: passen."].join(''));
-const f216=(h_,hw_=f212)=>((waar(true)?plus(13,1):13)<=hw_(h_) && hw_(h_)<=14);
-const f217=(h_,M_="♥")=>f214(h_,["Met 14 pt. bied je 3",M_,"."].join(''));
-const f218=(h_,oth_=["♣","♦","♠"],M_="♥")=>(()=>{const u=[];for(const s_ of ((gelijk(M_,"♥"))?"♠♣♦":oth_))if(((h_.n(s_)>=3) && (f157(h_.k(s_))>=2)))u.push(s_);return u})();
-const f219=(h_,l_)=>{var m_=max(plus((()=>{const u=[];for(const s_ of l_)u.push(h_.n(s_));return u})(),[0]));return (waar(true)?(()=>{const u=[];for(const s_ of l_)if((gelijk(h_.n(s_),m_)))u.push(s_);return u})().slice(undefined,1):l_);};
-const f220=(h_,alle_=f218)=>f219(h_,alle_(h_));
-const f221=(h_,hw_=f212,ts_=f220)=>((15<=hw_(h_) && hw_(h_)<=17) && !waar(ts_(h_)));
-const f222=(h_)=>f214(h_,"Met 15-17 pt. en geen kleur waarin je hulp nodig hebt is het 2SA: de generieke trial.");
-const f223=(h_,hw_=f212,ts_=f220,s_="♣")=>((15<=hw_(h_) && hw_(h_)<=17) && (gelijk(ts_(h_),[s_])));
-const f224=(s_,M_="♠")=>((gelijk(s_,"♠"))?"2♠":plus("3",s_));
-const f225=(h_,s_="♣",alle_=f218)=>f214(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus(["Met 15-17 pt. vraag je om hulp. "].join(''),((gelijk(tel((()=>{const u=[];for(const x_ of alle_(h_))u.push(h_.n(x_));return u})(),h_.n(s_)),1))?["Dat kan in meer kleuren: neem je langste, ",s_,"."].join(''):["Dat kan in kleuren die even lang zijn: neem het laagste bod, ",f224(s_),"."].join('')))));
-const f226=(h_,hw_=f212,ts_=f220,s_="♦")=>((15<=hw_(h_) && hw_(h_)<=17) && (gelijk(ts_(h_),[s_])));
-const f227=(h_,s_="♦",alle_=f218)=>f214(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus(["Met 15-17 pt. vraag je om hulp. "].join(''),((gelijk(tel((()=>{const u=[];for(const x_ of alle_(h_))u.push(h_.n(x_));return u})(),h_.n(s_)),1))?["Dat kan in meer kleuren: neem je langste, ",s_,"."].join(''):["Dat kan in kleuren die even lang zijn: neem het laagste bod, ",f224(s_),"."].join('')))));
-const f228=(h_,hw_=f212,ts_=f220,s_="♠")=>((15<=hw_(h_) && hw_(h_)<=17) && (gelijk(ts_(h_),[s_])));
-const f229=(h_,s_="♠",alle_=f218)=>f214(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus(["Met 15-17 pt. vraag je om hulp. "].join(''),((gelijk(tel((()=>{const u=[];for(const x_ of alle_(h_))u.push(h_.n(x_));return u})(),h_.n(s_)),1))?["Dat kan in meer kleuren: neem je langste, ",s_,"."].join(''):["Dat kan in kleuren die even lang zijn: neem het laagste bod, ",f224(s_),"."].join('')))));
-const f230=(h_)=>(f211(h_)>=18);
-const f231=(h_,M_="♥")=>f214(h_,["Vanaf 18 pt. bied je meteen 4",M_,"."].join(''));
-const f232=(h_)=>(waar(true)?f211(h_):h_.p);
-const f233=(h_)=>(f232(h_)<=8);
-const f234=(h_)=>f214(h_,"6-8 pt. is een minimum: afzwaaien.");
-const f235=(h_)=>(f232(h_)>=9);
-const f236=(h_)=>f214(h_,"Vanaf 9 pt. heb je een maximum: de manche.");
-const f237=(h_,s_="♣")=>(f157(h_.k(s_))<=1);
-const f238=(h_,s_="♣")=>((gelijk(f157(h_.k(s_)),2)) && (f232(h_)>=9));
-const f239=(h_,s_="♣")=>f214(h_,["Twee verliezers in ",s_,", maar vanaf 9 pt. heb je een maximum: toch de manche."].join(''));
-const f240=(h_,s_="♣")=>((gelijk(f157(h_.k(s_)),2)) && (f232(h_)<=8));
-const f241=(h_,s_="♣")=>f214(h_,["Twee verliezers in ",s_," en 6-8 pt. is een minimum: niet verder."].join(''));
-const f242=(h_,s_="♦")=>(f157(h_.k(s_))<=1);
-const f243=(h_,s_="♦")=>((gelijk(f157(h_.k(s_)),2)) && (f232(h_)>=9));
-const f244=(h_,s_="♦")=>f214(h_,["Twee verliezers in ",s_,", maar vanaf 9 pt. heb je een maximum: toch de manche."].join(''));
-const f245=(h_,s_="♦")=>((gelijk(f157(h_.k(s_)),2)) && (f232(h_)<=8));
-const f246=(h_,s_="♦")=>f214(h_,["Twee verliezers in ",s_," en 6-8 pt. is een minimum: niet verder."].join(''));
-const f247=(h_,s_="♠")=>(f157(h_.k(s_))<=1);
-const f248=(h_,s_="♠")=>((gelijk(f157(h_.k(s_)),2)) && (f232(h_)>=9));
-const f249=(h_,s_="♠")=>f214(h_,["Twee verliezers in ",s_,", maar vanaf 9 pt. heb je een maximum: toch de manche."].join(''));
-const f250=(h_,s_="♠")=>((gelijk(f157(h_.k(s_)),2)) && (f232(h_)<=8));
-const f251=(h_,s_="♠")=>f214(h_,["Twee verliezers in ",s_," en 6-8 pt. is een minimum: niet verder."].join(''));
-const f252=(h_,M_="♠",o_="♥")=>((h_.n(M_)>=5) && (h_.n(o_)<5) && (h_.r20 || (h_.p>=12)) && (h_.p>=10) && !waar(f42(h_)) && !((h_.n(M_)>=6) && (h_.p<=11)));
-const f253=(h_,M_="♠")=>(waar(true)?f211(h_):plus(plus(h_.p,som((()=>{const u=[];for(const [i_,x_] of genummerd(h_.l))if((!gelijk(op("♠♥♦♣",i_),M_)))u.push(haal({[0]:3,[1]:2},x_,0));return u})())),max(0,(h_.n(M_)-5))));
-const f254=(h_,hw_=f253)=>(11<=hw_(h_) && hw_(h_)<=(waar(true)?13:12));
-const f255=(h_,hw_=f253)=>((waar(true)?plus(13,1):13)<=hw_(h_) && hw_(h_)<=14);
-const f256=(h_,M_="♠")=>f214(h_,["Met 14 pt. bied je 3",M_,"."].join(''));
-const f257=(h_,oth_=["♣","♦","♥"],M_="♠")=>(()=>{const u=[];for(const s_ of ((gelijk(M_,"♥"))?"♠♣♦":oth_))if(((h_.n(s_)>=3) && (f157(h_.k(s_))>=2)))u.push(s_);return u})();
-const f258=(h_,alle_=f257)=>f219(h_,alle_(h_));
-const f259=(h_,hw_=f253,ts_=f258)=>((15<=hw_(h_) && hw_(h_)<=17) && !waar(ts_(h_)));
-const f260=(h_,hw_=f253,ts_=f258,s_="♣")=>((15<=hw_(h_) && hw_(h_)<=17) && (gelijk(ts_(h_),[s_])));
-const f261=(h_,s_="♣",alle_=f257)=>f214(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus(["Met 15-17 pt. vraag je om hulp. "].join(''),((gelijk(tel((()=>{const u=[];for(const x_ of alle_(h_))u.push(h_.n(x_));return u})(),h_.n(s_)),1))?["Dat kan in meer kleuren: neem je langste, ",s_,"."].join(''):["Dat kan in kleuren die even lang zijn: neem het laagste bod, ",f224(s_),"."].join('')))));
-const f262=(h_,hw_=f253,ts_=f258,s_="♦")=>((15<=hw_(h_) && hw_(h_)<=17) && (gelijk(ts_(h_),[s_])));
-const f263=(h_,s_="♦",alle_=f257)=>f214(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus(["Met 15-17 pt. vraag je om hulp. "].join(''),((gelijk(tel((()=>{const u=[];for(const x_ of alle_(h_))u.push(h_.n(x_));return u})(),h_.n(s_)),1))?["Dat kan in meer kleuren: neem je langste, ",s_,"."].join(''):["Dat kan in kleuren die even lang zijn: neem het laagste bod, ",f224(s_),"."].join('')))));
-const f264=(h_,hw_=f253,ts_=f258,s_="♥")=>((15<=hw_(h_) && hw_(h_)<=17) && (gelijk(ts_(h_),[s_])));
-const f265=(h_,s_="♥",alle_=f257)=>f214(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus(["Met 15-17 pt. vraag je om hulp. "].join(''),((gelijk(tel((()=>{const u=[];for(const x_ of alle_(h_))u.push(h_.n(x_));return u})(),h_.n(s_)),1))?["Dat kan in meer kleuren: neem je langste, ",s_,"."].join(''):["Dat kan in kleuren die even lang zijn: neem het laagste bod, ",f224(s_),"."].join('')))));
-const f266=(h_,M_="♠")=>f214(h_,["Vanaf 18 pt. bied je meteen 4",M_,"."].join(''));
-const f267=(h_,s_="♥")=>(f157(h_.k(s_))<=1);
-const f268=(h_,s_="♥")=>((gelijk(f157(h_.k(s_)),2)) && (f232(h_)>=9));
-const f269=(h_,s_="♥")=>f214(h_,["Twee verliezers in ",s_,", maar vanaf 9 pt. heb je een maximum: toch de manche."].join(''));
-const f270=(h_,s_="♥")=>((gelijk(f157(h_.k(s_)),2)) && (f232(h_)<=8));
-const f271=(h_,s_="♥")=>f214(h_,["Twee verliezers in ",s_," en 6-8 pt. is een minimum: niet verder."].join(''));
-const f272=(h_)=>true;
-const f273=(h_,M_="♥")=>((6<=h_.p && h_.p<=10) && !(waar(true) && (h_.n(M_)>=6)));
-const f274=(h_,M_="♥",o_="♠")=>((h_.n(M_)>=5) && (h_.n(o_)<4) && (max(h_.D,h_.C)<=5) && (max(h_.l)<=6));
-const f275=(h_,rp_=f274)=>rp_(h_);
-const f276=(h_,f_=f273,pre_=f275)=>(pre_(h_) && f_(h_));
-const f277=(h_)=>(11<=h_.p && h_.p<=12);
-const f278=(h_,f_=f277,pre_=f275)=>(pre_(h_) && f_(h_));
-const f279=(h_)=>(13<=h_.p && h_.p<=17);
-const f280=(h_,f_=f279,pre_=f275)=>(pre_(h_) && f_(h_));
-const f281=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),4)) && (h_.n(o_)<((gelijk(M_,"♥"))?5:4)) && (6<=h_.p && h_.p<=10) && (max(h_.D,h_.C)<6));
-const f282=(h_,rp_=f274)=>(rp_(h_) && (11<=h_.p && h_.p<=12));
-const f283=(h_,M_="♥")=>((h_.n(M_)>=6) && (h_.p>=11));
-const f284=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p>=11) && (max(h_.D,h_.C)<5));
-const f285=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (h_.C>=5));
-const f286=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (h_.D>=5));
-const f287=(h_,m_="♣",M_="♥")=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
-const f288=(h_,f_=f287)=>(f155(h_) && f_(h_));
-const f289=(h_,f_=f288,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f290=(h_,M_="♥")=>(gelijk(h_.n(M_),3));
-const f291=(h_,M_="♥")=>(h_.n(M_)<3);
-const f292=(h_,rp_=f274)=>(rp_(h_) && (13<=h_.p && h_.p<=17));
-const f293=(h_,M_="♥")=>(h_.n(M_)>=6);
-const f294=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (max(h_.D,h_.C)<5));
-const f295=(h_,m_="♣",M_="♥")=>(h_.bal && (18<=h_.p && h_.p<=19) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
-const f296=(h_,f_=f295)=>(f155(h_) && f_(h_));
-const f297=(h_,f_=f296,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f298=(h_)=>(gelijk(h_.H,3));
-const f299=(h_)=>(h_.H<3);
-const f300=(h_,M_="♠")=>((6<=h_.p && h_.p<=10) && !(waar(true) && (h_.n(M_)>=6)));
-const f301=(h_,M_="♠",o_="♥")=>((h_.n(M_)>=5) && (h_.n(o_)<4) && (max(h_.D,h_.C)<=5) && (max(h_.l)<=6));
-const f302=(h_,rp_=f301)=>rp_(h_);
-const f303=(h_,f_=f300,pre_=f302)=>(pre_(h_) && f_(h_));
-const f304=(h_,f_=f277,pre_=f302)=>(pre_(h_) && f_(h_));
-const f305=(h_,f_=f279,pre_=f302)=>(pre_(h_) && f_(h_));
-const f306=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),4)) && (h_.n(o_)<((gelijk(M_,"♥"))?5:4)) && (6<=h_.p && h_.p<=10) && (max(h_.D,h_.C)<6));
-const f307=(h_,rp_=f301)=>(rp_(h_) && (11<=h_.p && h_.p<=12));
-const f308=(h_,M_="♠")=>((h_.n(M_)>=6) && (h_.p>=11));
-const f309=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p>=11) && (max(h_.D,h_.C)<5));
-const f310=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (h_.C>=5));
-const f311=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (h_.D>=5));
-const f312=(h_,m_="♣",M_="♠")=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
-const f313=(h_,f_=f312)=>(f155(h_) && f_(h_));
-const f314=(h_,f_=f313,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f315=(h_,M_="♠")=>(gelijk(h_.n(M_),3));
-const f316=(h_,M_="♠")=>(h_.n(M_)<3);
-const f317=(h_,rp_=f301)=>(rp_(h_) && (13<=h_.p && h_.p<=17));
-const f318=(h_,M_="♠")=>(h_.n(M_)>=6);
-const f319=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (max(h_.D,h_.C)<5));
-const f320=(h_,m_="♣",M_="♠")=>(h_.bal && (18<=h_.p && h_.p<=19) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
-const f321=(h_,f_=f320)=>(f155(h_) && f_(h_));
-const f322=(h_,f_=f321,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f323=(h_)=>(gelijk(h_.S,3));
-const f324=(h_)=>((h_.S<3) && (gelijk(h_.H,4)));
-const f325=(h_)=>((h_.S<3) && (h_.H<4));
-const f326=(h_,m_="♦",M_="♥")=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
-const f327=(h_,f_=f326,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f328=(h_,m_="♦",M_="♥")=>(h_.bal && (18<=h_.p && h_.p<=19) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
-const f329=(h_,f_=f328,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f330=(h_,m_="♦",M_="♠")=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
-const f331=(h_,f_=f330,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f332=(h_,m_="♦",M_="♠")=>(h_.bal && (18<=h_.p && h_.p<=19) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
-const f333=(h_,f_=f332,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f334=(h_)=>((som((()=>{const u=[];for(const x_ of h_.l)u.push((x_>=5));return u})())<=1) && (h_.p<=19));
-const f335=(h_)=>(h_.p>=15);
-const f336=(h_)=>((h_.p<=13) && (h_.H>=3) && (h_.H>h_.S));
-const f337=(h_)=>((h_.p<=13) && (h_.S>=3) && (h_.S>h_.H));
-const f338=(h_)=>((h_.p<=13) && (gelijk(h_.S,h_.H)) && (max(h_.D,h_.C)<6));
-const f339=(h_)=>((h_.p<=13) && (h_.C>=6) && (max(h_.S,h_.H)<3));
-const f340=(h_)=>((h_.p<=13) && (h_.D>=6) && (max(h_.S,h_.H)<3));
-const f341=(h_)=>((6<=h_.p && h_.p<=10) && (h_.S>=4) && (h_.H>=4) && (plus(h_.S,h_.H)<=9));
-const f342=(h_)=>((h_.p<=8) && (gelijk(plus(h_.S,h_.H),9)));
-const f343=(h_)=>((h_.p<=8) && (gelijk(h_.S,h_.H)));
-const f344=(h_)=>((h_.p>=9) && (gelijk(h_.S,5)));
-const f345=(h_)=>((h_.p>=9) && (gelijk(h_.H,5)));
-const f346=(h_)=>((h_.p>=9) && (gelijk(h_.S,h_.H)));
-const f347=(h_)=>((max(h_.S,h_.H)<5) && (max(h_.l)<6));
-const f348=(h_)=>(h_.p<=(waar(true)?11:9));
-const f349=(h_)=>((10<=h_.p && h_.p<=13) && (h_.H<3));
-const f350=(h_)=>(((waar(true)?12:11)<=h_.p && h_.p<=13) && (h_.H>=3) && (h_.S<3));
-const f351=(h_)=>(15<=h_.p && h_.p<=19);
-const f352=(h_)=>((gelijk(max(h_.S,h_.H),6)) && (min(h_.S,h_.H)<4) && (9<=h_.p && h_.p<=11) && (max(h_.D,h_.C)<5));
-const f353=(h_)=>(gelijk(h_.H,6));
-const f354=(h_)=>(gelijk(h_.S,6));
-const f355=(h_)=>som((()=>{const u=[];for(const x_ of h_.l)u.push(haal((waar(false)?{[1]:2,[0]:3}:{[2]:1,[1]:2,[0]:3}),x_,0));return u})());
-const f356=(h_)=>plus(h_.p,(waar(true)?f355(h_):0));
-const f357=(h_)=>((gelijk(h_.H,6)) && (f356(h_)<=((waar(true) && !waar(false))?11:10)));
-const f358=(h_)=>{var n_=plus(h_.p,f355(h_));var w_=[];if((zit(0,h_.l))){var w_=plus(w_,["3 voor je renonce"]);}if((zit(1,h_.l))){var w_=plus(w_,["2 voor je singleton"]);}if((gelijk(op(h_.q,2),op(h_.q,3)) && gelijk(op(h_.q,3),2))){var w_=plus(w_,["2 voor je twee doubletons"]);}else{if((zit(2,h_.l))){var w_=plus(w_,["1 voor je doubleton"]);}}var t_=["Je telt ",h_.p," pt. plus ",lijst(w_).join(" en "),", dus ",n_," pt."].join('');return plus(["♥ is je kleur. ",t_," "].join(''),((n_<=11)?"Met 11 pt. na herwaardering bied je 3♥.":"Vanaf 12 pt. na herwaardering bied je 4♥."));};
-const f359=(h_)=>((gelijk(h_.H,6)) && (f356(h_)>((waar(true) && !waar(false))?11:10)));
-const f360=(h_)=>((gelijk(h_.H,6)) && (h_.p<=10));
-const f361=(h_)=>((gelijk(h_.S,6)) && (h_.p<=10));
-const f362=(h_)=>((gelijk(h_.S,6)) && (gelijk(h_.p,11)));
-const f363=(h_)=>((gelijk(h_.H,6)) && (gelijk(h_.p,11)));
-const f364=(h_,M_="♥")=>(((16<=h_.p && h_.p<=20) && (max(h_.l)<6) && ((gelijk(M_,"♥")) || (h_.S>=2))) || (h_.p<=13));
-const f365=(h_)=>(h_.p>=16);
-const f366=(h_,m_="♣",M_="♥",o_="♠")=>((h_.n(m_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13) && (h_.n(o_)<4));
-const f367=(h_,m_="♦",M_="♥",o_="♠")=>((h_.n(m_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13) && (h_.n(o_)<4));
-const f368=(h_,M_="♥",o_="♠")=>((h_.n(o_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13));
-const f369=(h_,M_="♥")=>((h_.n(M_)<=2) && (h_.p<=13) && (max((()=>{const u=[];for(const s_ of "♠♥♦♣")if((!gelijk(s_,M_)))u.push(h_.n(s_));return u})())<6));
-const f370=(h_,M_="♥",o_="♠")=>((h_.n(o_)<4) && (max(h_.D,h_.C)<5) && (((gelijk(h_.n(M_),5)) && (6<=h_.p && h_.p<=11) && !((h_.p>=10) && h_.r20)) || ((gelijk(h_.n(M_),6)) && (6<=h_.p && h_.p<=8))));
-const f371=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p<=8) && (h_.n(o_)<3));
-const f372=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p<=8) && (gelijk(h_.n(o_),3)));
-const f373=(h_,M_="♥")=>(gelijk(h_.n(M_),6));
-const f374=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p>=9) && (gelijk(h_.n(o_),3)));
-const f375=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p>=9) && (h_.n(o_)<3));
-const f376=(h_,M_="♠")=>(((16<=h_.p && h_.p<=20) && (max(h_.l)<6) && ((gelijk(M_,"♥")) || (h_.S>=2))) || (h_.p<=13));
-const f377=(h_,m_="♣",M_="♠",o_="♥")=>((h_.n(m_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13) && (h_.n(o_)<4));
-const f378=(h_,m_="♦",M_="♠",o_="♥")=>((h_.n(m_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13) && (h_.n(o_)<4));
-const f379=(h_,M_="♠",o_="♥")=>((h_.n(o_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13));
-const f380=(h_,M_="♠")=>((h_.n(M_)<=2) && (h_.p<=13) && (max((()=>{const u=[];for(const s_ of "♠♥♦♣")if((!gelijk(s_,M_)))u.push(h_.n(s_));return u})())<6));
-const f381=(h_,M_="♠",o_="♥")=>((h_.n(o_)<4) && (max(h_.D,h_.C)<5) && (((gelijk(h_.n(M_),5)) && (6<=h_.p && h_.p<=11) && !((h_.p>=10) && h_.r20)) || ((gelijk(h_.n(M_),6)) && (6<=h_.p && h_.p<=8))));
-const f382=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p<=8) && (h_.n(o_)<3));
-const f383=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p<=8) && (gelijk(h_.n(o_),3)));
-const f384=(h_,M_="♠")=>(gelijk(h_.n(M_),6));
-const f385=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p>=9) && (gelijk(h_.n(o_),3)));
-const f386=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p>=9) && (h_.n(o_)<3));
-const f387=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (10<=h_.p && h_.p<=14));
-const f388=(h_,o_="♠")=>(gelijk(h_.n(o_),4));
-const f389=(h_,m_="♣")=>(gelijk(h_.n(m_),5));
-const f390=(h_,m_="♦")=>(gelijk(h_.n(m_),5));
-const f391=(h_,M_="♥",e_=[f387,[["3SA",f388,"5 krt. ♥ en 4 krt. ♠ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f389,"5 krt. ♥ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f390,"5 krt. ♥ en 5 krt. ♦: die tweede kleur bied je nu."]]])=>(op(e_,0)(h_) || (f21(h_) && (gelijk(h_.n(M_),5)) && (gelijk(h_.p,9))));
-const f392=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (10<=h_.p && h_.p<=14));
-const f393=(h_,o_="♥")=>(gelijk(h_.n(o_),4));
-const f394=(h_,M_="♠",e_=[f392,[["3SA",f393,"5 krt. ♠ en 4 krt. ♥ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f389,"5 krt. ♠ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f390,"5 krt. ♠ en 5 krt. ♦: die tweede kleur bied je nu."],["4♥",f93,"5-5 in ♥ en ♠: na 3♥ en 3♠ bied je 4♥."]]])=>(op(e_,0)(h_) || (f21(h_) && (gelijk(h_.n(M_),5)) && (gelijk(h_.p,9))));
-const f395=(h_)=>((gelijk(f160(h_,0),"1♥")) && (h_.H<=6) && (h_.H>h_.S));
-const f396=(h_)=>((3<=h_.S && h_.S<=4) && (12<=h_.p && h_.p<=14));
-const f397=(h_)=>plus([h_.S," krt. ♠ en 12-14 pt.: 2♠."].join(''),((max(h_.D,h_.C)>=4)?" Steun gaat voor je tweede kleur.":""));
-const f398=(h_)=>((gelijk(h_.H,6)) && (h_.S<3) && (max(h_.D,h_.C)<4));
-const f399=(h_)=>(f398(h_) && (11<=h_.p && h_.p<=14));
-const f400=(h_)=>(f398(h_) && (15<=h_.p && h_.p<=17));
-const f401=(h_,m_)=>((h_.n(m_)>=4) && (h_.n(m_)>h_.n(((gelijk(m_,"♣"))?"♦":"♣"))) && (h_.S<=3) && !((gelijk(h_.S,3)) && ((h_.p<15) || (h_.p>17))));
-const f402=(h_,m_="♣")=>(f401(h_,m_) && (12<=h_.p && h_.p<=17));
-const f403=(h_,m_)=>plus(["5+ krt. ♥ en 4+ krt. ",m_," met 12-17 pt.: je tweede kleur."].join(''),((gelijk(h_.S,3))?" Met 3 krt. ♠ steun je alleen met 12-14 pt.":""));
-const f404=(h_,m_="♣")=>f403(h_,m_);
-const f405=(h_,m_="♦")=>(f401(h_,m_) && (12<=h_.p && h_.p<=17));
-const f406=(h_,m_="♦")=>f403(h_,m_);
-const f407=(h_)=>((gelijk(h_.H,5)) && h_.bal && (h_.S<=2) && (max(h_.D,h_.C)<4) && (h_.p<=13));
-const f408=(h_)=>((gelijk(h_.S,4)) && (15<=h_.p && h_.p<=17));
-const f409=(h_)=>((gelijk(h_.S,4)) && (18<=h_.p && h_.p<=19));
-const f410=(h_,m_)=>((h_.n(m_)>=4) && (h_.n(m_)>h_.n(((gelijk(m_,"♣"))?"♦":"♣"))) && (h_.S<3));
-const f411=(h_,m_="♣")=>(f410(h_,m_) && (18<=h_.p && h_.p<=19));
-const f412=(h_,m_="♦")=>(f410(h_,m_) && (18<=h_.p && h_.p<=19));
-const f413=(h_,m_="♣")=>(gelijk(f160(h_,0),plus("1",m_)));
-const f414=(h_,f_=f413)=>(f155(h_) && f_(h_));
-const f415=(h_,f_=f414,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f416=(h_)=>((gelijk(h_.D,h_.C) && gelijk(h_.C,3)) && (gelijk(max(h_.S,h_.H),4)) && (12<=h_.p && h_.p<=13));
-const f417=(h_,f_=f415)=>(f416(h_) || f_(h_));
-const f418=(h_,M_="♥")=>(gelijk(h_.n(M_),4));
-const f419=(h_,a_=12,b_=14,fit_=f418)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
-const f420=(h_,a_=15,b_=17,fit_=f418)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
-const f421=(h_,a_=18,b_=19,fit_=f418)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
-const f422=(h_,M_="♥")=>((h_.n(M_)<4) && !((gelijk(M_,"♥")) && (h_.S>=4)));
-const f423=(h_,geen_=f422)=>(geen_(h_) && h_.bal && (12<=h_.p && h_.p<=13));
-const f424=(h_,geen_=f422)=>(geen_(h_) && h_.bal && (18<=h_.p && h_.p<=19));
-const f425=(h_,m_="♣",geen_=f422)=>(geen_(h_) && (gelijk(h_.n(m_),6)) && (op(h_.q,1)<4));
-const f426=(h_,a_=11,c_=14,lang_=f425)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f427=(h_,a_=15,c_=17,lang_=f425)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f428=(h_,a_=18,c_=19,lang_=f425)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f429=(h_)=>((gelijk(h_.S,4)) && (h_.H<4) && (12<=h_.p && h_.p<=17));
-const f430=(h_)=>((gelijk(h_.S,4)) && (h_.H<4) && (18<=h_.p && h_.p<=19));
-const f431=(h_,geen_=f422)=>(geen_(h_) && (h_.C>=5) && (h_.D>=4) && (h_.C>h_.D) && (16<=h_.p && h_.p<=19));
-const f432=(h_,M_="♥")=>((gelijk(h_.n(M_),3)) && (min(h_.l)<=1) && (12<=h_.p && h_.p<=14));
-const f433=(h_,M_="♠")=>(gelijk(h_.n(M_),4));
-const f434=(h_,a_=12,b_=14,fit_=f433)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
-const f435=(h_,a_=15,b_=17,fit_=f433)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
-const f436=(h_,a_=18,b_=19,fit_=f433)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
-const f437=(h_,M_="♠")=>((h_.n(M_)<4) && !((gelijk(M_,"♥")) && (h_.S>=4)));
-const f438=(h_,geen_=f437)=>(geen_(h_) && h_.bal && (12<=h_.p && h_.p<=13));
-const f439=(h_,geen_=f437)=>(geen_(h_) && h_.bal && (18<=h_.p && h_.p<=19));
-const f440=(h_,m_="♣",geen_=f437)=>(geen_(h_) && (gelijk(h_.n(m_),6)) && (op(h_.q,1)<4));
-const f441=(h_,a_=11,c_=14,lang_=f440)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f442=(h_,a_=15,c_=17,lang_=f440)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f443=(h_,a_=18,c_=19,lang_=f440)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f444=(h_,geen_=f437)=>(geen_(h_) && (h_.C>=5) && (h_.D>=4) && (h_.C>h_.D) && (16<=h_.p && h_.p<=19));
-const f445=(h_,m_="♣")=>((h_.S<4) && (gelijk(h_.H,4)) && (h_.n(m_)>=5) && (16<=h_.p && h_.p<=19));
-const f446=(h_,M_="♠")=>((gelijk(h_.n(M_),3)) && (min(h_.l)<=1) && (12<=h_.p && h_.p<=14));
-const f447=(h_,m_="♦")=>(gelijk(f160(h_,0),plus("1",m_)));
-const f448=(h_,f_=f447,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f449=(h_,m_="♦",geen_=f422)=>(geen_(h_) && (gelijk(h_.n(m_),6)) && (op(h_.q,1)<4));
-const f450=(h_,a_=11,c_=14,lang_=f449)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f451=(h_,a_=15,c_=17,lang_=f449)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f452=(h_,a_=18,c_=19,lang_=f449)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f453=(h_,geen_=f422)=>(geen_(h_) && (h_.D>=5) && (h_.C>=4) && (12<=h_.p && h_.p<=17));
-const f454=(h_,m_="♦",geen_=f437)=>(geen_(h_) && (gelijk(h_.n(m_),6)) && (op(h_.q,1)<4));
-const f455=(h_,a_=11,c_=14,lang_=f454)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f456=(h_,a_=15,c_=17,lang_=f454)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f457=(h_,a_=18,c_=19,lang_=f454)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
-const f458=(h_,geen_=f437)=>(geen_(h_) && (h_.D>=5) && (h_.C>=4) && (12<=h_.p && h_.p<=17));
-const f459=(h_,m_="♦")=>((h_.S<4) && (gelijk(h_.H,4)) && (h_.n(m_)>=5) && (16<=h_.p && h_.p<=19));
-const f460=(h_)=>(gelijk(f160(h_,0),"1♣"));
-const f461=(h_,f_=f460)=>(f155(h_) && f_(h_));
-const f462=(h_,f_=f461,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f463=(h_,f_=f462)=>(f416(h_) || f_(h_));
-const f464=(h_,M_="♥")=>((gelijk(h_.n(M_),4)) && (h_.C>=5) && (16<=h_.p && h_.p<=19));
-const f465=(h_,M_="♠")=>((gelijk(h_.n(M_),4)) && (h_.C>=5) && (16<=h_.p && h_.p<=19));
-const f466=(h_)=>(h_.bal && (12<=h_.p && h_.p<=13));
-const f467=(h_)=>plus("Evenwichtig met 12-13 pt.: 1SA.",((gelijk(max(h_.S,h_.H),4))?" Je vierkaart hoog sla je over: partner heeft er meestal geen, en 1♥ of 1♠ is 16-19 pt.":""));
-const f468=(h_)=>((gelijk(h_.C,5)) && (min(h_.l)<=1) && (h_.D<4) && (11<=h_.p && h_.p<=15));
-const f469=(h_)=>((gelijk(h_.C,6)) && (11<=h_.p && h_.p<=15));
-const f470=(h_)=>((gelijk(h_.C,6)) && (15<=h_.p && h_.p<=17));
-const f471=(h_)=>((gelijk(h_.C,6)) && (18<=h_.p && h_.p<=19));
-const f472=(h_)=>(gelijk(f160(h_,0),"1♦"));
-const f473=(h_,f_=f472,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f474=(h_)=>((gelijk(h_.D,6)) && (11<=h_.p && h_.p<=14));
-const f475=(h_,M_="♥")=>((gelijk(h_.n(M_),4)) && (h_.D>=5) && (16<=h_.p && h_.p<=19));
-const f476=(h_,M_="♠")=>((gelijk(h_.n(M_),4)) && (h_.D>=5) && (16<=h_.p && h_.p<=19));
-const f477=(h_)=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<4));
-const f478=(h_)=>((gelijk(h_.D,6)) && (15<=h_.p && h_.p<=17));
-const f479=(h_)=>((gelijk(h_.D,6)) && (18<=h_.p && h_.p<=19));
-const f480=(h_)=>((gelijk(h_.D,6)) && (gelijk(h_.S,3)) && (15<=h_.p && h_.p<=19) && (som((()=>{const u=[];for(const k_ of "AHVB")u.push((zit(k_,h_.k("♠"))));return u})())>=2) && (h_.H<4));
-const f481=(h_)=>(h_.H>=h_.S);
-const f482=(h_)=>((gelijk(h_.S,h_.H))?"4-4 in de hoge kleuren: dan bied je altijd 2♥.":"♥ is je langste hoge kleur.");
-const f483=(h_)=>(h_.S>h_.H);
-const f484=(na_,h_)=>false;
-const f485=(na_,h_)=>{var e_=op(P,na_);if((!waar(op(e_,0)(h_)) || f484(na_,h_))){return null;}var ok_=(()=>{const u=[];for(const r_ of op(e_,1))if(waar(op(r_,1)(h_)))u.push(op(r_,0));return u})();return ((gelijk(len(ok_),1))?ok_.pop():null);};
-const f486=(h_,m_="♣",M_="♥")=>((h_.n(M_)>=4) && (f211(h_)<=16) && (gelijk(f485(plus("1",m_),h_),plus("1",M_))));
-const f487=(h_)=>(f211(h_)<=10);
-const f488=(h_)=>f214(h_,"T/m 10 pt. pas je.");
-const f489=(h_)=>(11<=f211(h_) && f211(h_)<=12);
-const f490=(h_,M_="♥")=>f214(h_,["Met 11-12 pt. nodig je uit met 3",M_,"."].join(''));
-const f491=(h_)=>(f211(h_)>=13);
-const f492=(h_,M_="♥")=>f214(h_,["Vanaf 13 pt. bied je 4",M_,"."].join(''));
-const f493=(h_,m_="♣",M_="♥")=>((gelijk(h_.n(M_),4)) && (12<=h_.p && h_.p<=14) && ((gelijk(f159(h_,false),plus("1",m_))) || ((gelijk(m_,"♣")) && f416(h_))));
-const f494=(h_,f_=f493)=>(f155(h_) && f_(h_));
-const f495=(h_,f_=f494,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f496=(h_)=>(gelijk(f211(h_),12));
-const f497=(h_)=>f214(h_,"Met 12 pt. heb je een minimum en pas je.");
-const f498=(h_,M_="♥")=>f214(h_,["Vanaf 13 pt. neem je de uitnodiging aan met 4",M_,"."].join(''));
-const f499=(h_,m_="♣",M_="♠")=>((h_.n(M_)>=4) && (f211(h_)<=16) && (gelijk(f485(plus("1",m_),h_),plus("1",M_))));
-const f500=(h_,M_="♠")=>f214(h_,["Met 11-12 pt. nodig je uit met 3",M_,"."].join(''));
-const f501=(h_,M_="♠")=>f214(h_,["Vanaf 13 pt. bied je 4",M_,"."].join(''));
-const f502=(h_,m_="♣",M_="♠")=>((gelijk(h_.n(M_),4)) && (12<=h_.p && h_.p<=14) && ((gelijk(f159(h_,false),plus("1",m_))) || ((gelijk(m_,"♣")) && f416(h_))));
-const f503=(h_,f_=f502)=>(f155(h_) && f_(h_));
-const f504=(h_,f_=f503,m_="♣")=>(f161(h_,m_) && f_(h_));
-const f505=(h_,M_="♠")=>f214(h_,["Vanaf 13 pt. neem je de uitnodiging aan met 4",M_,"."].join(''));
-const f506=(h_,m_="♦",M_="♥")=>((h_.n(M_)>=4) && (f211(h_)<=16) && (gelijk(f485(plus("1",m_),h_),plus("1",M_))));
-const f507=(h_,m_="♦",M_="♥")=>((gelijk(h_.n(M_),4)) && (12<=h_.p && h_.p<=14) && ((gelijk(f159(h_,false),plus("1",m_))) || ((gelijk(m_,"♣")) && f416(h_))));
-const f508=(h_,f_=f507,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f509=(h_,m_="♦",M_="♠")=>((h_.n(M_)>=4) && (f211(h_)<=16) && (gelijk(f485(plus("1",m_),h_),plus("1",M_))));
-const f510=(h_,m_="♦",M_="♠")=>((gelijk(h_.n(M_),4)) && (12<=h_.p && h_.p<=14) && ((gelijk(f159(h_,false),plus("1",m_))) || ((gelijk(m_,"♣")) && f416(h_))));
-const f511=(h_,f_=f510,m_="♦")=>(f161(h_,m_) && f_(h_));
-const f512=(h_,t_)=>{return plus(som((()=>{const u=[];for(const x_ of h_.h)u.push((zit("A",x_)));return u})()),(zit("H",h_.k(t_))));};
-const f513=(h_)=>{var k_=f512(h_,"♣");var v_=(zit("V",h_.k("♣")));return ((k_<5) && (gelijk("5♣",op(["5♣","5♦",(waar(v_)?"5♠":"5♥"),"5♣","5♦"],k_))));};
-const f514=(h_)=>{var k_=f512(h_,"♣");var a_=som((()=>{const u=[];for(const x_ of h_.h)u.push((zit("A",x_)));return u})());return plus(plus(plus(["RKC met ♣ als troef: ",a_," ",((gelijk(a_,1))?"aas":"azen")].join(''),((zit("H",h_.k("♣")))?" en ♣H":", geen ♣H")),[", dus ",k_," keycard",((gelijk(k_,1))?"":"s"),"."].join('')),((gelijk(k_,2))?[" Met twee keycards vertel je ook over ♣V: die heb je ",((zit("V",h_.k("♣")))?"wel":"niet"),"."].join(''):" 5♣ is 0 of 3, 5♦ is 1 of 4."));};
-const f515=(h_)=>{var k_=f512(h_,"♣");var v_=(zit("V",h_.k("♣")));return ((k_<5) && (gelijk("5♦",op(["5♣","5♦",(waar(v_)?"5♠":"5♥"),"5♣","5♦"],k_))));};
-const f516=(h_)=>{var k_=f512(h_,"♣");var v_=(zit("V",h_.k("♣")));return ((k_<5) && (gelijk("5♥",op(["5♣","5♦",(waar(v_)?"5♠":"5♥"),"5♣","5♦"],k_))));};
-const f517=(h_)=>{var k_=f512(h_,"♣");var v_=(zit("V",h_.k("♣")));return ((k_<5) && (gelijk("5♠",op(["5♣","5♦",(waar(v_)?"5♠":"5♥"),"5♣","5♦"],k_))));};
-const f518=(h_,M_="♥")=>((h_.p>=12) && (gelijk(f160(h_,0),plus("1",M_))) && (h_.n(M_)<=6) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<=4) && (op(h_.q,1)<5));
-const f519=(h_)=>(h_.bal && (h_.p<=13));
-const f520=(h_,an_=["♣","♦"])=>(()=>{const u=[];for(const s_ of an_)if(((h_.n(s_)>=4) && (gelijk(h_.n(s_),max((()=>{const u=[];for(const x_ of an_)u.push(h_.n(x_));return u})())))))u.push(s_);return u})();
-const f521=(h_,s_="♣",M_="♥",lang_=f520)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
-const f522=(h_,s_="♦",M_="♥",lang_=f520)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
-const f523=(h_,M_="♥",an_=["♣","♦"])=>((gelijk(h_.n(M_),6)) && alle((()=>{const u=[];for(const s_ of an_)u.push((h_.n(s_)<4));return u})()));
-const f524=(h_,een6_=f523)=>(een6_(h_) && (h_.p<=14));
-const f525=(h_,een6_=f523)=>(een6_(h_) && (15<=h_.p && h_.p<=17));
-const f526=(h_)=>(h_.bal && (18<=h_.p && h_.p<=19));
-const f527=(h_,s_="♣",M_="♥",lang_=f520)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
-const f528=(h_,s_="♦",M_="♥",lang_=f520)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
-const f529=(h_,M_="♠")=>((h_.p>=12) && (gelijk(f160(h_,0),plus("1",M_))) && (h_.n(M_)<=6) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<=4) && (op(h_.q,1)<5));
-const f530=(h_,an_=["♣","♦","♥"])=>(()=>{const u=[];for(const s_ of an_)if(((h_.n(s_)>=4) && (gelijk(h_.n(s_),max((()=>{const u=[];for(const x_ of an_)u.push(h_.n(x_));return u})())))))u.push(s_);return u})();
-const f531=(h_,s_="♣",M_="♠",lang_=f530)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
-const f532=(h_,s_="♦",M_="♠",lang_=f530)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
-const f533=(h_,s_="♥",M_="♠",lang_=f530)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
-const f534=(h_,M_="♠",an_=["♣","♦","♥"])=>((gelijk(h_.n(M_),6)) && alle((()=>{const u=[];for(const s_ of an_)u.push((h_.n(s_)<4));return u})()));
-const f535=(h_,een6_=f534)=>(een6_(h_) && (h_.p<=14));
-const f536=(h_,een6_=f534)=>(een6_(h_) && (15<=h_.p && h_.p<=17));
-const f537=(h_,s_="♣",M_="♠",lang_=f530)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
-const f538=(h_,s_="♦",M_="♠",lang_=f530)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
-const f539=(h_,s_="♥",M_="♠",lang_=f530)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
-const f540=(h_)=>((5<=h_.H && h_.H<=6) && (h_.S<4) && (max(h_.D,h_.C)<=4));
-const f541=(h_,rp_=f540)=>(rp_(h_) || ((gelijk(h_.H,4)) && (h_.S<4) && (6<=h_.p && h_.p<=10)));
-const f542=(h_)=>((6<=h_.p && h_.p<=10) && (gelijk(h_.H,4)));
-const f543=(h_)=>((6<=h_.p && h_.p<=10) && (gelijk(h_.H,5)));
-const f544=(h_)=>(8<=h_.p && h_.p<=9);
-const f545=(h_,M_="♥")=>(h_.n(M_)>=3);
-const f546=(h_,M_="♠")=>(h_.n(M_)>=3);
-const f547=(h_,M_="♠")=>(h_.n(M_)<4);
-const f548=(h_,M_="♥")=>(h_.n(M_)<4);
-const f549=(h_)=>((gelijk(h_.S,4)) && (gelijk(h_.p,22)));
-const f550=(h_)=>!((gelijk(h_.S,4)) && (gelijk(h_.p,22)));
-const f551=(h_)=>(h_.p<=9);
-const f552=(h_,rest_=["♦","♥","♠"],s_="♣")=>((11<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(s_)<=2));
-const f553=(h_,rest_=["♦","♥","♠"])=>((17<=h_.p && h_.p<=20) && (gelijk(som((()=>{const u=[];for(const x_ of rest_)u.push((h_.n(x_)>=5));return u})()),1)) && (max(h_.l)<=6));
-const f554=(h_,un_=["♥","♠"],mn_=["♦"])=>((10<=h_.p && h_.p<=15) && een((()=>{const u=[];for(const M_ of un_)u.push((gelijk(h_.n(M_),4)));return u})()) && een((()=>{const u=[];for(const m_ of mn_)u.push((h_.n(m_)>=5));return u})()) && alle((()=>{const u=[];for(const M_ of un_)u.push((h_.n(M_)<5));return u})()));
-const f555=(h_)=>((h_.S>=4) && (h_.H>=4) && (plus(h_.S,h_.H)<=9) && (6<=h_.p && h_.p<=10));
-const f556=(h_)=>((h_.S>=5) && (h_.H>=5) && (8<=h_.p && h_.p<=11));
-const f557=(h_,x_="♦",rest_=["♦","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f558=(h_,x_="♥",rest_=["♦","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f559=(h_,x_="♠",rest_=["♦","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f560=(h_)=>((16<=h_.p && h_.p<=20) && h_.bal);
-const f561=(h_,rest_=["♣","♥","♠"],s_="♦")=>((11<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(s_)<=2));
-const f562=(h_,rest_=["♣","♥","♠"])=>((17<=h_.p && h_.p<=20) && (gelijk(som((()=>{const u=[];for(const x_ of rest_)u.push((h_.n(x_)>=5));return u})()),1)) && (max(h_.l)<=6));
-const f563=(h_,un_=["♥","♠"],mn_=["♣"])=>((10<=h_.p && h_.p<=15) && een((()=>{const u=[];for(const M_ of un_)u.push((gelijk(h_.n(M_),4)));return u})()) && een((()=>{const u=[];for(const m_ of mn_)u.push((h_.n(m_)>=5));return u})()) && alle((()=>{const u=[];for(const M_ of un_)u.push((h_.n(M_)<5));return u})()));
-const f564=(h_,x_="♣",rest_=["♣","♥","♠"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f565=(h_,x_="♥",rest_=["♣","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f566=(h_,x_="♠",rest_=["♣","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f567=(h_,rest_=["♣","♦","♠"],s_="♥")=>((11<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(s_)<=2));
-const f568=(h_,rest_=["♣","♦","♠"])=>((17<=h_.p && h_.p<=20) && (gelijk(som((()=>{const u=[];for(const x_ of rest_)u.push((h_.n(x_)>=5));return u})()),1)) && (max(h_.l)<=6));
-const f569=(h_,un_=["♠"],mn_=["♣","♦"])=>((10<=h_.p && h_.p<=15) && een((()=>{const u=[];for(const M_ of un_)u.push((gelijk(h_.n(M_),4)));return u})()) && een((()=>{const u=[];for(const m_ of mn_)u.push((h_.n(m_)>=5));return u})()) && alle((()=>{const u=[];for(const M_ of un_)u.push((h_.n(M_)<5));return u})()));
-const f570=(h_,o_="♠",r_=[6,10])=>((h_.n(o_)>=5) && (max(h_.C,h_.D)>=5) && (op(r_,0)<=h_.p && h_.p<=op(r_,1)));
-const f571=(h_)=>((h_.C>=5) && (h_.D>=5) && (8<=h_.p && h_.p<=11));
-const f572=(h_,x_="♣",rest_=["♣","♦","♠"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f573=(h_,x_="♦",rest_=["♣","♦","♠"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f574=(h_,x_="♠",rest_=["♣","♦","♠"],un_=["♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f575=(h_,rest_=["♣","♦","♥"],s_="♠")=>((11<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(s_)<=2));
-const f576=(h_,rest_=["♣","♦","♥"])=>((17<=h_.p && h_.p<=20) && (gelijk(som((()=>{const u=[];for(const x_ of rest_)u.push((h_.n(x_)>=5));return u})()),1)) && (max(h_.l)<=6));
-const f577=(h_,un_=["♥"],mn_=["♣","♦"])=>((10<=h_.p && h_.p<=15) && een((()=>{const u=[];for(const M_ of un_)u.push((gelijk(h_.n(M_),4)));return u})()) && een((()=>{const u=[];for(const m_ of mn_)u.push((h_.n(m_)>=5));return u})()) && alle((()=>{const u=[];for(const M_ of un_)u.push((h_.n(M_)<5));return u})()));
-const f578=(h_,o_="♥",r_=[8,11])=>((h_.n(o_)>=5) && (max(h_.C,h_.D)>=5) && (op(r_,0)<=h_.p && h_.p<=op(r_,1)));
-const f579=(h_,x_="♣",rest_=["♣","♦","♥"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f580=(h_,x_="♦",rest_=["♣","♦","♥"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f581=(h_,x_="♥",rest_=["♣","♦","♥"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
-const f582=(h_)=>((h_.S>=4) && (h_.H>=4) && (plus(h_.S,h_.H)<=9) && (10<=h_.p && h_.p<=15));
-const f583=(h_)=>((max(h_.S,h_.H)>=6) && (min(h_.S,h_.H)<4) && (max(h_.D,h_.C)<5) && (10<=h_.p && h_.p<=15));
-const f584=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<4) && (max(h_.C,h_.D)>=4) && (10<=h_.p && h_.p<=15));
-const f585=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<4) && (max(h_.C,h_.D)>=4) && (10<=h_.p && h_.p<=15));
-const f586=(h_)=>((h_.C>=5) && (h_.D>=5) && (10<=h_.p && h_.p<=15));
-const f587=(h_)=>((16<=h_.p && h_.p<=18) && h_.bal);
-const f588=(h_)=>((11<=h_.p && h_.p<=15) && h_.bal && (max(h_.S,h_.H)<5) && !(gelijk(h_.S,h_.H) && gelijk(h_.H,4)));
-const f589=(h_,rest_=["♣","♥","♠"],X_="♦")=>((13<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(X_)<=2));
-const f590=(h_)=>((16<=h_.p && h_.p<=18) && h_.bal && (max(h_.S,h_.H)<5));
-const f591=(h_,x_="♣",rest_=["♣","♥","♠"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
-const f592=(h_)=>som((()=>{const u=[];for(const k_ of h_.h)u.push(f157(k_));return u})());
-const f593=(h_,a_=["♥","♠"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f592(h_)<=5)));
-const f594=(h_,M_)=>(len(snij(uniek(h_.k(M_)),uniek("AHV")))>=2);
-const f595=(h_,x_="♥",rest_=["♣","♥","♠"])=>(alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && f594(h_,x_));
-const f596=(h_,x_="♥",kort_=f595)=>(kort_(h_) && (gelijk(h_.n(x_),5)) && (10<=h_.p && h_.p<=15));
-const f597=(h_,x_="♥",kort_=f595)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (10<=h_.p && h_.p<=11));
-const f598=(h_,x_="♥",kort_=f595)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (12<=h_.p && h_.p<=15));
-const f599=(h_,x_="♠",rest_=["♣","♥","♠"])=>(alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && f594(h_,x_));
-const f600=(h_,x_="♠",kort_=f599)=>(kort_(h_) && (gelijk(h_.n(x_),5)) && (10<=h_.p && h_.p<=15));
-const f601=(h_,x_="♠",kort_=f599)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (10<=h_.p && h_.p<=11));
-const f602=(h_,x_="♠",kort_=f599)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (12<=h_.p && h_.p<=15));
-const f603=(h_,rest_=["♣","♦","♠"],X_="♥")=>((13<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(X_)<=2));
-const f604=(h_,x_="♣",rest_=["♣","♦","♠"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
-const f605=(h_,x_="♦",rest_=["♣","♦","♠"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
-const f606=(h_,a_=["♣","♠"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f592(h_)<=5)));
-const f607=(h_,a_=["♦","♠"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f592(h_)<=5)));
-const f608=(h_,a_=["♣","♦"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f592(h_)<=5)));
-const f609=(h_,x_="♠",rest_=["♣","♦","♠"])=>(alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && f594(h_,x_));
-const f610=(h_,x_="♠",kort_=f609)=>(kort_(h_) && (gelijk(h_.n(x_),5)) && (10<=h_.p && h_.p<=15));
-const f611=(h_,x_="♠",kort_=f609)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (10<=h_.p && h_.p<=11));
-const f612=(h_,x_="♠",kort_=f609)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (12<=h_.p && h_.p<=15));
-const f613=(h_,rest_=["♣","♦","♥"],X_="♠")=>((13<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(X_)<=2));
-const f614=(h_,x_="♣",rest_=["♣","♦","♥"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
-const f615=(h_,x_="♦",rest_=["♣","♦","♥"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
-const f616=(h_,x_="♥",rest_=["♣","♦","♥"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
-const f617=(h_,a_=["♣","♥"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f592(h_)<=5)));
-const f618=(h_,a_=["♦","♥"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f592(h_)<=5)));
-const f619=(h_,s_="♣")=>((h_.n(s_)<5) && (max(h_.l)<=5));
-const f620=(h_,x_,A_=["♦","♥","♠"])=>((h_.n(x_)>=4) && alle((()=>{const u=[];for(const y_ of A_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<h_.n(x_)));return u})()));
-const f621=(h_,x_="♦",lang_=f620)=>((h_.p<=7) && lang_(h_,x_));
-const f622=(h_,x_="♥",lang_=f620)=>((h_.p<=7) && lang_(h_,x_));
-const f623=(h_,x_="♠",lang_=f620)=>((h_.p<=7) && lang_(h_,x_));
-const f624=(h_,s_="♦")=>((h_.n(s_)<5) && (max(h_.l)<=5));
-const f625=(h_,x_,A_=["♣","♥","♠"])=>((h_.n(x_)>=4) && alle((()=>{const u=[];for(const y_ of A_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<h_.n(x_)));return u})()));
-const f626=(h_,x_="♣",lang_=f625)=>((h_.p<=7) && lang_(h_,x_));
-const f627=(h_,x_="♥",lang_=f625)=>((h_.p<=7) && lang_(h_,x_));
-const f628=(h_,x_="♠",lang_=f625)=>((h_.p<=7) && lang_(h_,x_));
-const f629=(h_,s_="♥")=>((h_.n(s_)<5) && (max(h_.l)<=5));
-const f630=(h_,x_,A_=["♣","♦","♠"])=>((h_.n(x_)>=4) && alle((()=>{const u=[];for(const y_ of A_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<h_.n(x_)));return u})()));
-const f631=(h_,x_="♣",lang_=f630)=>((h_.p<=7) && lang_(h_,x_));
-const f632=(h_,x_="♦",lang_=f630)=>((h_.p<=7) && lang_(h_,x_));
-const f633=(h_,x_="♠",lang_=f630)=>((h_.p<=7) && lang_(h_,x_));
-const f634=(h_,s_="♠")=>((h_.n(s_)<5) && (max(h_.l)<=5));
-const f635=(h_,x_,A_=["♣","♦","♥"])=>((h_.n(x_)>=4) && alle((()=>{const u=[];for(const y_ of A_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<h_.n(x_)));return u})()));
-const f636=(h_,x_="♣",lang_=f635)=>((h_.p<=7) && lang_(h_,x_));
-const f637=(h_,x_="♦",lang_=f635)=>((h_.p<=7) && lang_(h_,x_));
-const f638=(h_,x_="♥",lang_=f635)=>((h_.p<=7) && lang_(h_,x_));
-const f639=(h_)=>(max(h_.l)<=6);
-const f640=(h_,y_="♦")=>((h_.p<=7) && (h_.n(y_)<=3));
-const f641=(h_,y_="♥")=>((h_.p<=7) && (h_.n(y_)<=3));
-const f642=(h_,y_="♠")=>((h_.p<=7) && (h_.n(y_)<=3));
-const f643=(h_,m_="♦")=>((h_.p<=7) && (h_.n(m_)>=3) && (max(h_.S,h_.H)<=3));
-const f644=(h_,m_="♦")=>((h_.p<=7) && (h_.n(m_)<=2) && (min(h_.S,h_.H)>=4));
-const f645=(h_,m_="♣")=>((h_.p<=7) && (h_.n(m_)>=3) && (max(h_.S,h_.H)<=3));
-const f646=(h_,m_="♣")=>((h_.p<=7) && (h_.n(m_)<=2) && (min(h_.S,h_.H)>=4));
-const f647=(h_)=>((h_.C>=5) && (h_.D<5));
-const f648=(h_)=>((h_.D>=5) && (h_.C<5));
-const f649=(h_,M_="♠")=>((h_.p<=7) && (h_.n(M_)>=4));
-const f650=(h_,M_="♠")=>((h_.p<=7) && (h_.n(M_)<=2) && (min(h_.C,h_.D)>=3));
-const f651=(h_,M_="♥")=>((h_.p<=7) && (h_.n(M_)>=4));
-const f652=(h_,M_="♥")=>((h_.p<=7) && (h_.n(M_)<=2) && (min(h_.C,h_.D)>=3));
-const f653=(h_)=>((h_.p<=7) && (h_.H>=3) && (h_.H>h_.S));
-const f654=(h_)=>((h_.p<=7) && (h_.S>=3) && (h_.S>h_.H));
-const f655=(h_)=>((h_.p<=7) && (gelijk(h_.S,h_.H)));
-const f656=(h_)=>((8<=h_.p && h_.p<=11) && (h_.H>=4) && (h_.H>h_.S));
-const f657=(h_)=>((8<=h_.p && h_.p<=11) && (h_.S>=4) && (h_.S>h_.H));
-const f658=(h_)=>(h_.H>h_.S);
-const f659=(h_)=>((h_.p<=7) || ((8<=h_.p && h_.p<=11) && (h_.H<=2)));
-const f660=(h_)=>plus("2♥: partner past met ♥ of verbetert naar 2♠.",((h_.p>=8)?" Met 2♠ zou je kansen op de manche in ♥ beloven, en daar heb je geen steun.":""));
-const f661=(h_)=>((8<=h_.p && h_.p<=11) && (h_.H>=3) && (h_.S<=2));
-const f662=(h_)=>(12<=h_.p && h_.p<=15);
-const f663=(h_)=>(h_.H>=6);
-const f664=(h_)=>(h_.S>=6);
-const f665=(h_,M_="♥")=>(((2<=h_.n(M_) && h_.n(M_)<4) && (h_.p<=9)) || ((h_.n(M_)>=4) && (h_.p<=5)));
-const f666=(h_,M_="♥")=>(((gelijk(h_.n(M_),3)) && (h_.p>=6))?["Voor 3",M_," heb je een 4 krt. nodig: je speelt 2",M_,"."].join(''):["Te zwak om verder te gaan: je speelt 2",M_,"."].join(''));
-const f667=(h_,M_="♥")=>((h_.n(M_)>=4) && (6<=h_.p && h_.p<=9));
-const f668=(h_,M_="♥")=>((h_.n(M_)<=2) && (10<=h_.p && h_.p<=14));
-const f669=(h_,M_="♥")=>((h_.n(M_)<=1) && (min(h_.C,h_.D)>=3) && (h_.p<=9));
-const f670=(h_)=>((h_.C>=4) && (h_.D<4));
-const f671=(h_)=>((h_.D>=4) && (h_.C<4));
-const f672=(h_,M_="♠")=>(((2<=h_.n(M_) && h_.n(M_)<4) && (h_.p<=9)) || ((h_.n(M_)>=4) && (h_.p<=5)));
-const f673=(h_,M_="♠")=>(((gelijk(h_.n(M_),3)) && (h_.p>=6))?["Voor 3",M_," heb je een 4 krt. nodig: je speelt 2",M_,"."].join(''):["Te zwak om verder te gaan: je speelt 2",M_,"."].join(''));
-const f674=(h_,M_="♠")=>((h_.n(M_)>=4) && (6<=h_.p && h_.p<=9));
-const f675=(h_,M_="♠")=>((h_.n(M_)<=2) && (10<=h_.p && h_.p<=14));
-const f676=(h_,M_="♠")=>((h_.n(M_)<=1) && (min(h_.C,h_.D)>=3) && (h_.p<=9));
-const f677=(h_)=>((max(h_.l)<=6) && (h_.p<=11));
-const f678=(h_)=>(h_.C>h_.D);
-const f679=(h_)=>(h_.D>h_.C);
-const f680=(h_,X_="♦")=>((h_.n(X_)<=4) && (max(h_.l)<=6));
-const f681=(h_,rest_=["♣","♥","♠"])=>(()=>{const u=[];for(const x_ of rest_)if((h_.n(x_)>=4))u.push(x_);return u})();
-const f682=(h_,x_="♥",l4_=f681)=>((h_.p<=7) && (gelijk(l4_(h_),[x_])));
-const f683=(h_,x_="♠",l4_=f681)=>((h_.p<=7) && (gelijk(l4_(h_),[x_])));
-const f684=(h_,l4_=f681,X_="♦")=>((h_.p<=7) && (gelijk(len(l4_(h_)),1)) && ((x=>"♣♦♥♠".indexOf(x))(op(l4_(h_),0))<(x=>"♣♦♥♠".indexOf(x))(X_)));
-const f685=(h_,x_="♣",l4_=f681)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f686=(h_,x_="♥",l4_=f681)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f687=(h_,x_="♠",l4_=f681)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f688=(h_,X_="♦")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (max(h_.S,h_.H)<((!gelijk(X_,"♦"))?4:4)));
-const f689=(h_,X_="♦")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.nost(X_) && (max(h_.S,h_.H)<4));
-const f690=(h_,x_,rest_=["♣","♥","♠"])=>(gelijk((()=>{const u=[];for(const y_ of rest_)if((h_.n(y_)>=4))u.push(y_);return u})(),[x_]));
-const f691=(h_,een4_=f690)=>((h_.p<=7) && een4_(h_,"♣"));
-const f692=(h_,X_="♦",y_="♥")=>((11<=h_.p && h_.p<=13) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
-const f693=(h_,X_="♦",y_="♥")=>((14<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
-const f694=(h_,X_="♦",y_="♠")=>((11<=h_.p && h_.p<=13) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
-const f695=(h_,X_="♦",y_="♠")=>((14<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
-const f696=(h_,X_="♥")=>((h_.n(X_)<=4) && (max(h_.l)<=6));
-const f697=(h_,rest_=["♣","♦","♠"])=>(()=>{const u=[];for(const x_ of rest_)if((h_.n(x_)>=4))u.push(x_);return u})();
-const f698=(h_,x_="♠",l4_=f697)=>((h_.p<=7) && (gelijk(l4_(h_),[x_])));
-const f699=(h_,l4_=f697,X_="♥")=>((h_.p<=7) && (gelijk(len(l4_(h_)),1)) && ((x=>"♣♦♥♠".indexOf(x))(op(l4_(h_),0))<(x=>"♣♦♥♠".indexOf(x))(X_)));
-const f700=(h_,x_="♣",l4_=f697)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f701=(h_,x_="♦",l4_=f697)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f702=(h_,x_="♠",l4_=f697)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f703=(h_,X_="♥")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (max(h_.S,h_.H)<((!gelijk(X_,"♦"))?4:4)));
-const f704=(h_,X_="♥")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.nost(X_) && (max(h_.S,h_.H)<4));
-const f705=(h_,x_,rest_=["♣","♦","♠"])=>(gelijk((()=>{const u=[];for(const y_ of rest_)if((h_.n(y_)>=4))u.push(y_);return u})(),[x_]));
-const f706=(h_,een4_=f705)=>((h_.p<=7) && een4_(h_,"♣"));
-const f707=(h_,x_="♦",een4_=f705)=>((h_.p<=7) && een4_(h_,x_));
-const f708=(h_,X_="♥",y_="♠")=>((11<=h_.p && h_.p<=13) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
-const f709=(h_,X_="♥",y_="♠")=>((14<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
-const f710=(h_,X_="♠")=>((h_.n(X_)<=4) && (max(h_.l)<=6));
-const f711=(h_,rest_=["♣","♦","♥"])=>(()=>{const u=[];for(const x_ of rest_)if((h_.n(x_)>=4))u.push(x_);return u})();
-const f712=(h_,l4_=f711,X_="♠")=>((h_.p<=7) && (gelijk(len(l4_(h_)),1)) && ((x=>"♣♦♥♠".indexOf(x))(op(l4_(h_),0))<(x=>"♣♦♥♠".indexOf(x))(X_)));
-const f713=(h_,x_="♣",l4_=f711)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f714=(h_,x_="♦",l4_=f711)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f715=(h_,x_="♥",l4_=f711)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
-const f716=(h_,X_="♠")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (max(h_.S,h_.H)<((!gelijk(X_,"♦"))?4:4)));
-const f717=(h_,X_="♠")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.nost(X_) && (max(h_.S,h_.H)<4));
-const f718=(h_,x_,rest_=["♣","♦","♥"])=>(gelijk((()=>{const u=[];for(const y_ of rest_)if((h_.n(y_)>=4))u.push(y_);return u})(),[x_]));
-const f719=(h_,een4_=f718)=>((h_.p<=7) && een4_(h_,"♣"));
-const f720=(h_,x_="♦",een4_=f718)=>((h_.p<=7) && een4_(h_,x_));
-const f721=(h_,x_="♥",een4_=f718)=>((h_.p<=7) && een4_(h_,x_));
-const f722=(h_,kw_)=>(waar(f416(h_))?"1♣":f160(h_,kw_));
-const f723=(b_,kw_)=>{var w_=(h_)=>{if((zit(b_,{"2♣":"6-10 pt. met 4/4 of 5/4 in de hoge kleuren: zwakke 2♣.","2♦":"6 krt. hoog en 9-11 pt.: Multi. Dat gaat voor de regel van 20.","1SA":"Evenwichtig met 14-17 pt.","2SA":"Evenwichtig met 20-22 pt.","1♠":"5+ krt. ♠ en genoeg om te openen (12 pt. of de regel van 20).","1♥":"5+ krt. ♥ en genoeg om te openen (12 pt. of de regel van 20).","1♦":"Geen 5 krt. hoog en niet geschikt voor 1SA: 1♦ met 4+ krt. ♦.","1♣":"Geen 5 krt. hoog en niet geschikt voor 1SA: 1♣."}))){return op({"2♣":"6-10 pt. met 4/4 of 5/4 in de hoge kleuren: zwakke 2♣.","2♦":"6 krt. hoog en 9-11 pt.: Multi. Dat gaat voor de regel van 20.","1SA":"Evenwichtig met 14-17 pt.","2SA":"Evenwichtig met 20-22 pt.","1♠":"5+ krt. ♠ en genoeg om te openen (12 pt. of de regel van 20).","1♥":"5+ krt. ♥ en genoeg om te openen (12 pt. of de regel van 20).","1♦":"Geen 5 krt. hoog en niet geschikt voor 1SA: 1♦ met 4+ krt. ♦.","1♣":"Geen 5 krt. hoog en niet geschikt voor 1SA: 1♣."},b_);}if((gelijk(b_,"pas"))){if((gelijk(max(h_.S,h_.H),7))){return ["7 krt., maar te weinig slagen: voor 3♥ of 3♠ heb je er ",(waar(kw_)?"kwetsbaar 7":"niet kwetsbaar 6")," nodig. Je past."].join('');}if((waar(kw_) && (max(h_.S,h_.H)>=5) && (h_.p>=6))){return "Kwetsbaar moet een 2♥/2♠-opening 10-11 pt. met een 5 krt. zijn. Hier pas je dus.";}return "Geen openingskracht en geen hand voor een zwakke opening: passen.";}if((gelijk(op(b_,0),"3"))){return ["7 krt. ",op(b_,1)," en ",h_.p," pt.: preventief ",b_,". Je hebt zelf ",(waar(kw_)?"7 slagen, en die heb je kwetsbaar ook nodig":"minstens 6 slagen, genoeg als je niet kwetsbaar bent"),"."].join('');}var n_=max(h_.S,h_.H);return plus([n_," krt. ",op(b_,1)," en ",h_.p," pt.: Zwakke 2♥/2♠."].join(''),(waar(kw_)?" Kwetsbaar is dat 10-11 pt. met precies een 5 krt.":" Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt."));};return w_;};
-const f724=(h_)=>((h_.p<=11) && !waar(h_.r20) && (max(h_.l)<=((h_.p>=6)?5:6)) && !((h_.p>=9) && (max(h_.S,h_.H)>=5)));
-const f725=(h_,s_="♣",a_="♦")=>((12<=h_.p && h_.p<=14) && (max(h_.S,h_.H)<5) && (max(h_.l)<=5) && (h_.n(s_)>=((gelijk(s_,"♣"))?3:4)) && (h_.n(s_)>h_.n(a_)));
-const f726=(h_,s_="♦",a_="♣")=>((12<=h_.p && h_.p<=14) && (max(h_.S,h_.H)<5) && (max(h_.l)<=5) && (h_.n(s_)>=((gelijk(s_,"♣"))?3:4)) && (h_.n(s_)>h_.n(a_)));
-const f727=(h_,s_="♥")=>((12<=h_.p && h_.p<=15) && (gelijk(h_.n(s_),5)) && (max((()=>{const u=[];for(const x_ of "♠♥♦♣")if((!gelijk(x_,s_)))u.push(h_.n(x_));return u})())<=4));
-const f728=(h_,s_="♠")=>((12<=h_.p && h_.p<=15) && (gelijk(h_.n(s_),5)) && (max((()=>{const u=[];for(const x_ of "♠♥♦♣")if((!gelijk(x_,s_)))u.push(h_.n(x_));return u})())<=4));
-const f729=(h_)=>((15<=h_.p && h_.p<=17) && h_.bal && (max(h_.S,h_.H)<5));
-const f730=(h_,s_="♦")=>((6<=h_.p && h_.p<=10) && (gelijk(h_.n(s_),6)) && alle((()=>{const u=[];for(const M_ of "♥♠")if((!gelijk(M_,s_)))u.push((h_.n(M_)<4));return u})()));
-const f731=(h_,s_="♥")=>((6<=h_.p && h_.p<=10) && (gelijk(h_.n(s_),6)) && alle((()=>{const u=[];for(const M_ of "♥♠")if((!gelijk(M_,s_)))u.push((h_.n(M_)<4));return u})()));
-const f732=(h_,s_="♠")=>((6<=h_.p && h_.p<=10) && (gelijk(h_.n(s_),6)) && alle((()=>{const u=[];for(const M_ of "♥♠")if((!gelijk(M_,s_)))u.push((h_.n(M_)<4));return u})()));
-const f733=(h_,z_)=>((h_.p<=8) && (max(h_.l)<=5) && ((zit("SA",z_)) || (h_.n(op(z_,2))<=2)));
-const openen=f722,owhy=f723,openhand=f484,stil=f724,OPENT={"(1♣)":f725,"(1♦)":f726,"(1♥)":f727,"(1♠)":f728,"(1SA sterk)":f729,"(2♦ zwak)":f730,"(2♥)":f731,"(2♠)":f732},zstil=f733,als={"(1♣) > dbl > 1♦": "(1♣) > dbl > zonder sprong", "(1♣) > dbl > 2♦": "(1♣) > dbl > met sprong", "(1♣) > dbl > 1♥": "(1♣) > dbl > zonder sprong", "(1♣) > dbl > 2♥": "(1♣) > dbl > met sprong", "(1♣) > dbl > 1♠": "(1♣) > dbl > zonder sprong", "(1♣) > dbl > 2♠": "(1♣) > dbl > met sprong", "(1♣) > dbl > 2♣": "(1♣) > dbl > cuebid", "(1♦) > dbl > 2♣": "(1♦) > dbl > zonder sprong", "(1♦) > dbl > 3♣": "(1♦) > dbl > met sprong", "(1♦) > dbl > 1♥": "(1♦) > dbl > zonder sprong", "(1♦) > dbl > 2♥": "(1♦) > dbl > met sprong", "(1♦) > dbl > 1♠": "(1♦) > dbl > zonder sprong", "(1♦) > dbl > 2♠": "(1♦) > dbl > met sprong", "(1♦) > dbl > 2♦": "(1♦) > dbl > cuebid", "(1♥) > dbl > 2♣": "(1♥) > dbl > zonder sprong", "(1♥) > dbl > 3♣": "(1♥) > dbl > met sprong", "(1♥) > dbl > 2♦": "(1♥) > dbl > zonder sprong", "(1♥) > dbl > 3♦": "(1♥) > dbl > met sprong", "(1♥) > dbl > 1♠": "(1♥) > dbl > zonder sprong", "(1♥) > dbl > 2♠": "(1♥) > dbl > met sprong", "(1♥) > dbl > 2♥": "(1♥) > dbl > cuebid", "(1♠) > dbl > 2♣": "(1♠) > dbl > zonder sprong", "(1♠) > dbl > 3♣": "(1♠) > dbl > met sprong", "(1♠) > dbl > 2♦": "(1♠) > dbl > zonder sprong", "(1♠) > dbl > 3♦": "(1♠) > dbl > met sprong", "(1♠) > dbl > 2♥": "(1♠) > dbl > zonder sprong", "(1♠) > dbl > 3♥": "(1♠) > dbl > met sprong", "(1♠) > dbl > 2♠": "(1♠) > dbl > cuebid", "(1♣) > 1♦ > 2♦": "(1♣) > 1♦ > steun", "(1♣) > 1♦ > 2♣": "(1♣) > 1♦ > cuebid", "(1♣) > 1♦ > 1♥": "(1♣) > 1♦ > nieuwe kleur", "(1♣) > 1♦ > 1♠": "(1♣) > 1♦ > nieuwe kleur", "(1♣) > 1♥ > 2♥": "(1♣) > 1♥ > steun", "(1♣) > 1♥ > 2♣": "(1♣) > 1♥ > cuebid", "(1♣) > 1♥ > 2♦": "(1♣) > 1♥ > nieuwe kleur", "(1♣) > 1♥ > 1♠": "(1♣) > 1♥ > nieuwe kleur", "(1♣) > 1♠ > 2♠": "(1♣) > 1♠ > steun", "(1♣) > 1♠ > 2♣": "(1♣) > 1♠ > cuebid", "(1♣) > 1♠ > 2♦": "(1♣) > 1♠ > nieuwe kleur", "(1♣) > 1♠ > 2♥": "(1♣) > 1♠ > nieuwe kleur", "(1♦) > 1♥ > 2♥": "(1♦) > 1♥ > steun", "(1♦) > 1♥ > 2♦": "(1♦) > 1♥ > cuebid", "(1♦) > 1♥ > 2♣": "(1♦) > 1♥ > nieuwe kleur", "(1♦) > 1♥ > 1♠": "(1♦) > 1♥ > nieuwe kleur", "(1♦) > 1♠ > 2♠": "(1♦) > 1♠ > steun", "(1♦) > 1♠ > 2♦": "(1♦) > 1♠ > cuebid", "(1♦) > 1♠ > 2♣": "(1♦) > 1♠ > nieuwe kleur", "(1♦) > 1♠ > 2♥": "(1♦) > 1♠ > nieuwe kleur", "(1♥) > 1♠ > 2♠": "(1♥) > 1♠ > steun", "(1♥) > 1♠ > 2♥": "(1♥) > 1♠ > cuebid", "(1♥) > 1♠ > 2♣": "(1♥) > 1♠ > nieuwe kleur", "(1♥) > 1♠ > 2♦": "(1♥) > 1♠ > nieuwe kleur", "(1♣) > 1SA > 2♦": "(1♣) > 1SA > bekende kleur", "(1♣) > 1SA > 2♥": "(1♣) > 1SA > onbekende kleur", "(1♣) > 1SA > 2♣": "(1♣) > 1SA > cuebid", "(1♦) > 1SA > 2♣": "(1♦) > 1SA > bekende kleur", "(1♦) > 1SA > 2♥": "(1♦) > 1SA > onbekende kleur", "(1♦) > 1SA > 2♦": "(1♦) > 1SA > cuebid", "(1♥) > 1SA > 2♠": "(1♥) > 1SA > bekende kleur", "(1♥) > 1SA > 2♣": "(1♥) > 1SA > onbekende kleur", "(1♥) > 1SA > 2♥": "(1♥) > 1SA > cuebid", "(1♠) > 1SA > 2♥": "(1♠) > 1SA > bekende kleur", "(1♠) > 1SA > 2♣": "(1♠) > 1SA > onbekende kleur", "(1♠) > 1SA > 2♠": "(1♠) > 1SA > cuebid", "(2♦ zwak) > 2♥ > 3♥": "(2♦ zwak) > 2♥ > steun", "(2♦ zwak) > 2♥ > 3♦": "(2♦ zwak) > 2♥ > cuebid", "(2♦ zwak) > 2♥ > 3♣": "(2♦ zwak) > 2♥ > nieuwe kleur", "(2♦ zwak) > 2♥ > 2♠": "(2♦ zwak) > 2♥ > nieuwe kleur", "(2♦ zwak) > 2♠ > 3♠": "(2♦ zwak) > 2♠ > steun", "(2♦ zwak) > 2♠ > 3♦": "(2♦ zwak) > 2♠ > cuebid", "(2♦ zwak) > 2♠ > 3♣": "(2♦ zwak) > 2♠ > nieuwe kleur", "(2♦ zwak) > 2♠ > 3♥": "(2♦ zwak) > 2♠ > nieuwe kleur", "(2♥) > dbl > 2SA > 3♣ > 3♦": "(2♥) > dbl > 2SA > 3♣ > beste kleur", "(2♥) > 2♠ > 3♠": "(2♥) > 2♠ > steun", "(2♥) > 2♠ > 3♥": "(2♥) > 2♠ > cuebid", "(2♥) > 2♠ > 3♣": "(2♥) > 2♠ > nieuwe kleur", "(2♥) > 2♠ > 3♦": "(2♥) > 2♠ > nieuwe kleur", "(2♠) > dbl > 2SA > 3♣ > 3♦": "(2♠) > dbl > 2SA > 3♣ > beste kleur", "(2♠) > dbl > 2SA > 3♣ > 3♥": "(2♠) > dbl > 2SA > 3♣ > beste kleur"};
+const f114=(h_)=>(h_.bal && f3(h_) && (max(h_.D,h_.C)<=5));
+const f115=(h_,f_=f113,vl_=f114)=>(f_(h_) || (vl_(h_) && (10<=h_.p && h_.p<=15)));
+const f116=(h_,f_=f103,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f117=(h_,f_=f104,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f118=(h_,f_=f105,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f119=(h_,f_=f106,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f120=(h_,f_=f107,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f121=(h_,f_=f108,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f122=(h_,f_=f109,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f123=(h_,f_=f110,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f124=(h_,f_=f111,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f125=(h_)=>(f112(h_) && ((waar(true)?8:5)<=h_.p && h_.p<=9));
+const f126=(h_,f_=f125,vl_=f114)=>(!(vl_(h_) && (h_.p>=10)) && f_(h_));
+const f127=(h_)=>plus("6 krt. ♣: via 3♠. ",((h_.p>=8)?"Na 4♣ laat je met 4♥ je sleminteresse zien.":"Na 4♣ van openaar pas je."));
+const f128=(h_,vl_=f114)=>(vl_(h_) && (10<=h_.p && h_.p<=11));
+const f129=(h_,vl_=f114)=>(vl_(h_) && (h_.p>=12));
+const f130=(h_)=>(h_.C>=6);
+const f131=(h_)=>(h_.D>=6);
+const f132=(h_,e_=[f107,[["pas",f130,"♣ is je lange kleur: passen."],["4♦",f131,"♦ is je lange kleur: corrigeren."]]])=>(op(e_,0)(h_) || (f112(h_) && ((waar(true)?8:5)<=h_.p && h_.p<=9)));
+const f133=(h_)=>((h_.C>=6) && (h_.p<=7));
+const f134=(h_)=>(f112(h_) && (h_.p>=8));
+const f135=(h_)=>((gelijk(h_.H,4)) && (gelijk(h_.p,22)));
+const f136=(h_)=>!((gelijk(h_.H,4)) && (gelijk(h_.p,22)));
+const f137=(h_)=>((h_.p<=18) && (max(h_.l)<=7));
+const f138=(h_)=>(((4<=h_.H && h_.H<=5) || (waar(true) && (h_.H>=6) && (h_.p>=11))) && (h_.S<4) && (h_.p>=6) && !((h_.p>=12) && (h_.n("♦")>=5)));
+const f139=(h_)=>plus("4+ krt. ♥ en 6+ pt.",((h_.H>=6)?" De sprong naar 2♥ is hooguit 10 pt.":(((gelijk("♣","♣")) && (h_.D>h_.H))?" Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).":plus(plus(" Een hoge kleur gaat voor steun in ","♣")," of SA."))));
+const f140=(h_)=>(((4<=h_.S && h_.S<=5) || (waar(true) && (h_.S>=6) && (h_.p>=11))) && (h_.H<4) && (h_.p>=6) && !((h_.p>=12) && (h_.n("♦")>=5)));
+const f141=(h_)=>plus("4+ krt. ♠ en 6+ pt.",((h_.S>=6)?" De sprong naar 2♠ is hooguit 10 pt.":(((gelijk("♣","♣")) && (h_.D>h_.S))?" Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).":plus(plus(" Een hoge kleur gaat voor steun in ","♣")," of SA."))));
+const f142=(h_)=>((h_.H>=6) && (h_.S<4) && (6<=h_.p && h_.p<=(waar(true)?10:11)));
+const f143=(h_)=>((h_.S>=6) && (h_.H<4) && (6<=h_.p && h_.p<=(waar(true)?10:11)));
+const f144=(h_)=>((h_.p>=12) && (h_.D>=5) && (gelijk(max(h_.S,h_.H),4)) && (min(h_.S,h_.H)<4));
+const f145=(h_)=>((h_.p>=16) && f3(h_));
+const f146=(h_)=>((h_.D>=6) && f3(h_) && (6<=h_.p && h_.p<=11));
+const f147=(h_)=>(f3(h_) && (h_.C>=4) && (6<=h_.p && h_.p<=10));
+const f148=(h_)=>(f3(h_) && (h_.D<4) && (h_.C>=5) && (11<=h_.p && h_.p<=12));
+const f149=(h_)=>(f3(h_) && (h_.C>=5) && (h_.p<=5));
+const f150=(h_)=>(f3(h_) && h_.bal && (h_.C<=4) && (h_.D<=4) && (13<=h_.p && h_.p<=15));
+const f151=(h_,o_="♦")=>((gelijk(h_.S,h_.H) && gelijk(h_.H,4)) && (h_.p>=6) && !((h_.p>=12) && (h_.n(o_)>=5)));
+const f152=(h_)=>(f3(h_) && (6<=h_.p && h_.p<=10) && (4<=h_.D && h_.D<=5) && (h_.C<4));
+const f153=(h_)=>(f3(h_) && h_.bal && (h_.C<=4) && (11<=h_.p && h_.p<=12));
+const f154=(h_)=>((h_.p<=5) && (max(h_.l)<=5) && (op(h_.q,1)<5));
+const f155=(h_)=>(f154(h_) && (h_.C<5) && f3(h_));
+const f156=(h_)=>[h_.p," pt. is te weinig om te antwoorden: passen. Voor 1♦ heb je minstens 6 pt. nodig."].join('');
+const f157=(h_,m_="♣")=>((h_.p<=5) && (gelijk(max(h_.S,h_.H),6)) && (op(h_.q,1)<5) && (h_.n(m_)<4));
+const f158=(h_)=>[h_.p," pt. is te weinig om te antwoorden, ook met een 6 krt.: passen. De sprong naar 2♥ of 2♠ is 6-10 pt."].join('');
+const f159=(h_)=>(((4<=h_.H && h_.H<=5) || (waar(true) && (h_.H>=6) && (h_.p>=11))) && (h_.S<4) && (h_.p>=6) && !((h_.p>=12) && (h_.n("♣")>=5)));
+const f160=(h_)=>plus("4+ krt. ♥ en 6+ pt.",((h_.H>=6)?" De sprong naar 2♥ is hooguit 10 pt.":(((gelijk("♦","♣")) && (h_.D>h_.H))?" Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).":plus(plus(" Een hoge kleur gaat voor steun in ","♦")," of SA."))));
+const f161=(h_)=>(((4<=h_.S && h_.S<=5) || (waar(true) && (h_.S>=6) && (h_.p>=11))) && (h_.H<4) && (h_.p>=6) && !((h_.p>=12) && (h_.n("♣")>=5)));
+const f162=(h_)=>plus("4+ krt. ♠ en 6+ pt.",((h_.S>=6)?" De sprong naar 2♠ is hooguit 10 pt.":(((gelijk("♦","♣")) && (h_.D>h_.S))?" Je ♦ zijn langer, maar onder 12 pt. gaat de hoge kleur voor (Walsh).":plus(plus(" Een hoge kleur gaat voor steun in ","♦")," of SA."))));
+const f163=(h_)=>((h_.C>=5) && f3(h_) && (h_.D<4) && (10<=h_.p && h_.p<=15));
+const f164=(h_)=>((h_.C>=5) && (h_.p>=12) && (gelijk(max(h_.S,h_.H),4)) && (min(h_.S,h_.H)<4));
+const f165=(h_)=>(f3(h_) && (h_.C<=5) && (6<=h_.p && h_.p<=10));
+const f166=(h_)=>(f3(h_) && (h_.D>=4) && (h_.C<5) && (11<=h_.p && h_.p<=12));
+const f167=(h_)=>(f3(h_) && (h_.D>=4) && (h_.p<=5));
+const f168=(h_)=>(f3(h_) && h_.bal && (h_.D<4) && (h_.C<=4) && (11<=h_.p && h_.p<=12));
+const f169=(h_)=>(f3(h_) && h_.bal && (h_.C<=4) && (h_.D<4) && (13<=h_.p && h_.p<=15));
+const f170=(h_,o_="♣")=>((gelijk(h_.S,h_.H) && gelijk(h_.H,4)) && (h_.p>=6) && !((h_.p>=12) && (h_.n(o_)>=5)));
+const f171=(h_)=>((h_.C>=6) && f3(h_) && (6<=h_.p && h_.p<=9));
+const f172=(h_,m_="♦")=>((h_.p<=5) && (gelijk(max(h_.S,h_.H),6)) && (op(h_.q,1)<5) && (h_.n(m_)<4));
+const f173=(h_)=>((h_.p>=12) && (max(h_.S,h_.H)<=4) && (h_.C>=4) && (h_.C>h_.D) && !waar(f42(h_)));
+const f174=(h_)=>(f173(h_) && (h_.p<=15));
+const f175=(h_)=>{return !((gelijk(h_.D,h_.C) && h_.C>=4) || ((gelijk(h_.p,19)) && h_.bal && (h_.D<4)));};
+const f176=(h_,f_=f174)=>(f175(h_) && f_(h_));
+const f177=(k_)=>{var n_=min(3,len(k_));var t_=((len(k_)>=3)?uniek(k_.slice(undefined,3)):uniek(k_));if((n_>=3)){return (3-len(snij(t_,uniek("AHV"))));}if((gelijk(n_,2))){return (2-len(snij(t_,uniek("AH"))));}return ((zit(k_,["","A"]))?0:1);};
+const f178=(h_,kw_)=>{var M_=((h_.S>h_.H)?"♠":"♥");var nodig_=(waar(kw_)?7:6);var zij_=(()=>{const u=[];for(const s_ of "♠♥♦♣")if((!gelijk(s_,M_)))u.push(h_.k(s_));return u})();var zeker_=plus((7-f177(h_.k(M_))),som((()=>{const u=[];for(const k_ of zij_)u.push(((zit("A",k_))?((zit("H",k_))?2:1):0));return u})()));var kans_=som((()=>{const u=[];for(const k_ of zij_)u.push(((len(k_)>1) && ((zit("H",k_)) || (zit("V",k_)))));return u})());return ((zeker_>=nodig_)?plus("3",M_):((plus(zeker_,kans_)<nodig_)?"pas":null));};
+const f179=(h_,kw_)=>{var [p_,S_,H_,D_,C_]=[h_.p,h_.S,h_.H,h_.D,h_.C];if((waar(true) && (gelijk(max(S_,H_),7)) && (gelijk(h_.q,[7,2,2,2])) && (gelijk(p_,10)))){return f178(h_,kw_);}if((waar(true) && (gelijk(max(S_,H_),6)) && (gelijk(max(D_,C_),5)) && (gelijk(p_,9)))){return ((S_>H_)?"1♠":"1♥");}if((waar(true) && (gelijk(max(S_,H_),7)) && (min(S_,H_)<4) && (max(D_,C_)<5) && (5<=p_ && p_<=9) && !waar(h_.r20))){return f178(h_,kw_);}if((waar(true) && (max(S_,H_)>=7))){if(((gelijk(max(S_,H_),7)) && (min(S_,H_)<4) && (max(D_,C_)<5) && (9<=p_ && p_<=11))){if(waar(h_.r20)){return ((S_>H_)?"1♠":"1♥");}if((!waar(kw_) && !waar(true))){return ((S_>H_)?"3♠":"3♥");}}return null;}if(((6<=p_ && p_<=10) && (S_>=4) && (H_>=4) && (plus(S_,H_)<=9))){return "2♣";}if(((max(S_,H_)>=6) && (min(S_,H_)<4) && (9<=p_ && p_<=11) && (max(D_,C_)<5))){return "2♦";}if(((max(h_.l)>=7) || (p_>22) || (zit(p_,[18,19])))){return null;}if(waar(f42(h_))){return "1SA";}if(waar(f99(h_))){return "2SA";}if((p_>=20)){return null;}if(((p_>=12) || ((p_>=10) && h_.r20))){if((max(S_,H_)>=5)){return ((gelijk(S_,H_))?(waar(true)?"1♠":null):((S_>H_)?"1♠":"1♥"));}if(((D_>=4) && ((D_>C_) || (waar(true) && (gelijk(D_,C_)))))){return "1♦";}if((C_>D_)){return "1♣";}return null;}if(((max(S_,H_)>=5) && (min(S_,H_)<4) && (max(D_,C_)<5))){var M_=((S_>H_)?"♠":"♥");if((gelijk(max(S_,H_),5))){return (waar((waar(kw_)?(10<=p_ && p_<=11):(6<=p_ && p_<=11)))?plus("2",M_):((p_<=9)?"pas":null));}if((p_<=8)){return ((!waar(kw_) && (p_>=6))?plus("2",M_):((waar(kw_) || (p_<=3))?"pas":null));}return null;}if(((p_<=9) && (max(h_.l)<=5) && (max(S_,H_)<5))){return "pas";}return null;};
+const f180=(h_,kw_)=>{if(((zit(h_.p,[18,19])) && (max(h_.l)<7) && (op(h_.q,1)<6))){if(((h_.bal && (gelijk(h_.p,19)) && (h_.D<4) && (max(h_.S,h_.H)<5)) || (true && (gelijk(h_.p,19)) && f41(h_) && (gelijk(h_.C,6))))){return "2SA";}if((max(h_.S,h_.H)>=5)){return ((gelijk(h_.S,h_.H))?(waar(true)?"1♠":null):((h_.S>h_.H)?"1♠":"1♥"));}return (((h_.D>=4) && ((h_.D>h_.C) || (true && (gelijk(h_.D,h_.C)))))?"1♦":((h_.C>h_.D)?"1♣":null));}return f179(h_,kw_);};
+const f181=(h_,m_)=>{return ((!zit(f180(h_,0),["1SA","2SA"])) && !((gelijk(m_,"♣")) && (gelijk(h_.D,h_.C) && h_.C>=4)));};
+const f182=(h_,f_=f176,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f183=(h_,f_=f182,m_="♣")=>(f_(h_) || ((10<=h_.p && h_.p<=11) && (min(h_.l)<=1) && (gelijk(f180(h_,0),plus("1",m_)))));
+const f184=(h_)=>(h_.bal && (h_.p<=13) && h_.st("♥") && h_.st("♠"));
+const f185=(h_)=>(h_.st("♦") && (h_.nost("♥") || h_.nost("♠")) && (min(h_.l)>=2));
+const f186=(h_)=>(h_.st("♥") && alle((()=>{const u=[];for(const y_ of "♦♠")u.push(h_.nost(y_));return u})()) && (min(h_.l)>=2) && (h_.p<=15));
+const f187=(h_)=>(h_.st("♠") && alle((()=>{const u=[];for(const y_ of "♦♥")u.push(h_.nost(y_));return u})()) && (min(h_.l)>=2) && (h_.p<=15));
+const f188=(h_)=>plus(h_.p,som((()=>{const u=[];for(const x_ of h_.l)u.push(haal({[2]:1,[1]:2,[0]:3},x_,0));return u})()));
+const f189=(h_,M_,n_)=>max(0,(plus(h_.n(M_),n_)-8));
+const f190=(h_,M_,n_)=>plus(f188(h_),f189(h_,M_,n_));
+const f191=(h_,m_="♣",n_=5)=>f190(h_,m_,n_);
+const f192=(h_,s_="♦",T_=f191,m_="♣")=>((h_.n(s_)<=1) && (14<=T_(h_) && T_(h_)<=15) && (max(h_.S,h_.H)<=4) && ((gelijk(m_,"♣")) || (h_.C<4)));
+const f193=(h_,w_,x_=0)=>{var n_=(()=>{const u=[];for(const [k_,a_] of [[2,"een doubleton"],[1,"een singleton"],[0,"een renonce"]])u.push([som((()=>{const u=[];for(const x_ of h_.l)u.push((gelijk(x_,k_)));return u})()),a_]);return u})();var t_=lijst((()=>{const u=[];for(const [c_,a_] of n_)if(waar(c_))u.push(op({[1]:a_,[2]:plus(a_.replaceAll("een ","twee "),"s"),[3]:plus(a_.replaceAll("een ","drie "),"s")},c_));return u})()).join(" en ");if(waar(x_)){var u_=plus([x_," voor "].join(''),((gelijk(x_,1))?"je extra troef":"je extra troeven"));return plus(plus(plus(plus(["Je telt ",h_.p," pt. plus "].join(''),(waar(t_)?[(f188(h_)-h_.p)," voor ",t_," en "].join(''):"")),u_),[", dus ",plus(f188(h_),x_)," pt. "].join('')),w_);}return plus((waar(t_)?["Je telt ",h_.p," pt. plus ",(f188(h_)-h_.p)," voor ",t_,", dus ",f188(h_)," pt. "].join(''):["Je hebt geen doubleton, singleton of renonce, dus het blijft ",h_.p," pt. "].join('')),w_);};
+const f194=(h_,s_="♦",m_="♣",n_=5)=>f193(h_,["Met 14-15 pt. en een singleton of renonce ",s_," is het 3",s_,": splinter."].join(''),f189(h_,m_,n_));
+const f195=(h_,s_="♥",T_=f191,m_="♣")=>((h_.n(s_)<=1) && (14<=T_(h_) && T_(h_)<=15) && (max(h_.S,h_.H)<=4) && ((gelijk(m_,"♣")) || (h_.C<4)));
+const f196=(h_,s_="♥",m_="♣",n_=5)=>f193(h_,["Met 14-15 pt. en een singleton of renonce ",s_," is het 3",s_,": splinter."].join(''),f189(h_,m_,n_));
+const f197=(h_,s_="♠",T_=f191,m_="♣")=>((h_.n(s_)<=1) && (14<=T_(h_) && T_(h_)<=15) && (max(h_.S,h_.H)<=4) && ((gelijk(m_,"♣")) || (h_.C<4)));
+const f198=(h_,s_="♠",m_="♣",n_=5)=>f193(h_,["Met 14-15 pt. en een singleton of renonce ",s_," is het 3",s_,": splinter."].join(''),f189(h_,m_,n_));
+const f199=(h_)=>((h_.p>=12) && (max(h_.S,h_.H)<=4) && (h_.D>=4) && ((h_.D>h_.C) || (waar(true) && (gelijk(h_.D,h_.C)))) && !waar(f42(h_)));
+const f200=(h_)=>(f199(h_) && (h_.p<=15));
+const f201=(h_,f_=f200,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f202=(h_,f_=f201,m_="♦")=>(f_(h_) || ((10<=h_.p && h_.p<=11) && (min(h_.l)<=1) && (gelijk(f180(h_,0),plus("1",m_)))));
+const f203=(h_)=>(h_.st("♥") && h_.nost("♠") && (min(h_.l)>=2) && (h_.C<4));
+const f204=(h_)=>(h_.st("♠") && h_.nost("♥") && (min(h_.l)>=2) && (h_.C<4));
+const f205=(h_,m_="♦",n_=4)=>f190(h_,m_,n_);
+const f206=(h_,s_="♥",T_=f205,m_="♦")=>((h_.n(s_)<=1) && (14<=T_(h_) && T_(h_)<=15) && (max(h_.S,h_.H)<=4) && ((gelijk(m_,"♣")) || (h_.C<4)));
+const f207=(h_,s_="♥",m_="♦",n_=4)=>f193(h_,["Met 14-15 pt. en een singleton of renonce ",s_," is het 3",s_,": splinter."].join(''),f189(h_,m_,n_));
+const f208=(h_,s_="♠",T_=f205,m_="♦")=>((h_.n(s_)<=1) && (14<=T_(h_) && T_(h_)<=15) && (max(h_.S,h_.H)<=4) && ((gelijk(m_,"♣")) || (h_.C<4)));
+const f209=(h_,s_="♠",m_="♦",n_=4)=>f193(h_,["Met 14-15 pt. en een singleton of renonce ",s_," is het 3",s_,": splinter."].join(''),f189(h_,m_,n_));
+const f210=(h_)=>(max(h_.l)<=7);
+const f211=(h_)=>((h_.n("♣")>=4) && (h_.n("♦")<4) && (((gelijk(h_.n("♠"),4)) && (h_.n("♥")<3) && ((waar(true)?10:11)<=h_.p && h_.p<=17)) || ((gelijk(h_.n("♥"),3)) && (11<=h_.p && h_.p<=12) && (h_.n("♠")<4)) || ((h_.n("♥")>=3) && (16<=h_.p && h_.p<=19) && (h_.n("♠")<4)) || ((h_.n("♣")>=6) && (12<=h_.p && h_.p<=17) && (h_.n("♥")<3) && (h_.n("♠")<4))));
+const f212=(h_,f_=f211,M_="♥")=>((h_.n(M_)<3) && f_(h_));
+const f213=(h_)=>{if((h_.n("♥")>=3)){return ["Fit in ","♥"," met ",((h_.p<=12)?plus(plus(plus("11-12 pt.: eerst 2","♣"),", later 3"),"♥"):plus(plus(plus("16-19 pt.: eerst 2","♣"),", later 4"),"♥")),"."].join('');}if((gelijk(h_.n("♠"),4))){return ["4 krt. ","♣"," en 4 krt. ","♠"," met 10+ pt.: relay, op zoek naar een fit in ","♠","."].join('');}return ["6+ krt. ","♣"," en 12+ pt.: eerst 2","♣",", later herhaal je de kleur."].join('');};
+const f214=(h_)=>((h_.n("♦")>=4) && (h_.n("♣")<4) && (((gelijk(h_.n("♠"),4)) && (h_.n("♥")<3) && ((waar(true)?10:11)<=h_.p && h_.p<=17)) || ((gelijk(h_.n("♥"),3)) && (11<=h_.p && h_.p<=12) && (h_.n("♠")<4)) || ((h_.n("♥")>=3) && (16<=h_.p && h_.p<=19) && (h_.n("♠")<4)) || ((h_.n("♦")>=6) && (12<=h_.p && h_.p<=17) && (h_.n("♥")<3) && (h_.n("♠")<4))));
+const f215=(h_,f_=f214,M_="♥")=>((h_.n(M_)<3) && f_(h_));
+const f216=(h_)=>{if((h_.n("♥")>=3)){return ["Fit in ","♥"," met ",((h_.p<=12)?plus(plus(plus("11-12 pt.: eerst 2","♦"),", later 3"),"♥"):plus(plus(plus("16-19 pt.: eerst 2","♦"),", later 4"),"♥")),"."].join('');}if((gelijk(h_.n("♠"),4))){return ["4 krt. ","♦"," en 4 krt. ","♠"," met 10+ pt.: relay, op zoek naar een fit in ","♠","."].join('');}return ["6+ krt. ","♦"," en 12+ pt.: eerst 2","♦",", later herhaal je de kleur."].join('');};
+const f217=(h_,M_="♥",o_="♠")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (11<=h_.p && h_.p<=12) && h_.bal);
+const f218=(h_,M_="♥",o_="♠")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (13<=h_.p && h_.p<=15) && h_.bal);
+const f219=(h_,M_="♥",o_="♠",m_="♣")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (h_.n(m_)>=6) && (8<=h_.p && h_.p<=11));
+const f220=(h_,M_="♥",o_="♠",m_="♦")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (h_.n(m_)>=6) && (8<=h_.p && h_.p<=11));
+const f221=(h_)=>((h_.H<3) && (h_.S>=4) && (6<=h_.p && h_.p<=9));
+const f222=(h_)=>((h_.H<3) && (h_.S>=5) && ((waar(true)?10:11)<=h_.p && h_.p<=15) && (max(h_.D,h_.C)<5));
+const f223=(h_)=>((h_.H<3) && (h_.S<4) && (max(h_.D,h_.C)<6) && (6<=h_.p && h_.p<=10));
+const f224=(h_,M_="♥")=>f190(h_,M_,5);
+const f225=(h_,M_="♥",T_=f224)=>((h_.n(M_)>=3) && (6<=T_(h_) && T_(h_)<=10));
+const f226=(h_)=>f193(h_,"Steun in ♥ met 6-10 pt.: 2♥.",f189(h_,"♥",5));
+const f227=(h_,M_="♥")=>((h_.n(M_)>=4) && (h_.p<=5));
+const f228=(h_,M_="♥",T_=f224)=>((h_.n(M_)>=3) && (13<=T_(h_) && T_(h_)<=15));
+const f229=(h_)=>f193(h_,"Met steun en 13-15 pt. bied je direct de manche.",f189(h_,"♥",5));
+const f230=(h_,M_="♥",m_="♣",x_="♦",o_="♠",T_=f224)=>((h_.n(M_)>=3) && (h_.n(m_)>=4) && (h_.n(x_)<4) && (h_.n(o_)<4) && ((11<=T_(h_) && T_(h_)<=12) || (16<=T_(h_) && T_(h_)<=19)));
+const f231=(h_,M_="♥",m_="♣",T_=f224)=>f193(h_,((T_(h_)<=12)?["Met steun en 11-12 pt. bied je eerst 2",m_," en daarna 3",M_,"."].join(''):["Met steun en 16-19 pt. bied je eerst 2",m_," en daarna 4",M_,"."].join('')),f189(h_,M_,5));
+const f232=(h_,M_="♥",m_="♦",x_="♣",o_="♠",T_=f224)=>((h_.n(M_)>=3) && (h_.n(m_)>=4) && (h_.n(x_)<4) && (h_.n(o_)<4) && ((11<=T_(h_) && T_(h_)<=12) || (16<=T_(h_) && T_(h_)<=19)));
+const f233=(h_,M_="♥",m_="♦",T_=f224)=>f193(h_,((T_(h_)<=12)?["Met steun en 11-12 pt. bied je eerst 2",m_," en daarna 3",M_,"."].join(''):["Met steun en 16-19 pt. bied je eerst 2",m_," en daarna 4",M_,"."].join('')),f189(h_,M_,5));
+const f234=(h_)=>((h_.n("♣")>=4) && (h_.n("♦")<4) && (((gelijk(h_.n("♥"),4)) && (h_.n("♠")<3) && ((waar(true)?10:11)<=h_.p && h_.p<=17)) || ((gelijk(h_.n("♠"),3)) && (11<=h_.p && h_.p<=12) && (h_.n("♥")<4)) || ((h_.n("♠")>=3) && (16<=h_.p && h_.p<=19) && (h_.n("♥")<4)) || ((h_.n("♣")>=6) && (12<=h_.p && h_.p<=17) && (h_.n("♠")<3) && (h_.n("♥")<4))));
+const f235=(h_,f_=f234,M_="♠")=>((h_.n(M_)<3) && f_(h_));
+const f236=(h_)=>{if((h_.n("♠")>=3)){return ["Fit in ","♠"," met ",((h_.p<=12)?plus(plus(plus("11-12 pt.: eerst 2","♣"),", later 3"),"♠"):plus(plus(plus("16-19 pt.: eerst 2","♣"),", later 4"),"♠")),"."].join('');}if((gelijk(h_.n("♥"),4))){return ["4 krt. ","♣"," en 4 krt. ","♥"," met 10+ pt.: relay, op zoek naar een fit in ","♥","."].join('');}return ["6+ krt. ","♣"," en 12+ pt.: eerst 2","♣",", later herhaal je de kleur."].join('');};
+const f237=(h_)=>((h_.n("♦")>=4) && (h_.n("♣")<4) && (((gelijk(h_.n("♥"),4)) && (h_.n("♠")<3) && ((waar(true)?10:11)<=h_.p && h_.p<=17)) || ((gelijk(h_.n("♠"),3)) && (11<=h_.p && h_.p<=12) && (h_.n("♥")<4)) || ((h_.n("♠")>=3) && (16<=h_.p && h_.p<=19) && (h_.n("♥")<4)) || ((h_.n("♦")>=6) && (12<=h_.p && h_.p<=17) && (h_.n("♠")<3) && (h_.n("♥")<4))));
+const f238=(h_,f_=f237,M_="♠")=>((h_.n(M_)<3) && f_(h_));
+const f239=(h_)=>{if((h_.n("♠")>=3)){return ["Fit in ","♠"," met ",((h_.p<=12)?plus(plus(plus("11-12 pt.: eerst 2","♦"),", later 3"),"♠"):plus(plus(plus("16-19 pt.: eerst 2","♦"),", later 4"),"♠")),"."].join('');}if((gelijk(h_.n("♥"),4))){return ["4 krt. ","♦"," en 4 krt. ","♥"," met 10+ pt.: relay, op zoek naar een fit in ","♥","."].join('');}return ["6+ krt. ","♦"," en 12+ pt.: eerst 2","♦",", later herhaal je de kleur."].join('');};
+const f240=(h_,M_="♠",o_="♥")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (11<=h_.p && h_.p<=12) && h_.bal);
+const f241=(h_,M_="♠",o_="♥")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (13<=h_.p && h_.p<=15) && h_.bal);
+const f242=(h_,M_="♠",o_="♥",m_="♣")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (h_.n(m_)>=6) && (8<=h_.p && h_.p<=11));
+const f243=(h_,M_="♠",o_="♥",m_="♦")=>((h_.n(M_)<3) && (h_.n(o_)<4) && (h_.n(m_)>=6) && (8<=h_.p && h_.p<=11));
+const f244=(h_)=>((h_.S<3) && (h_.H<=5) && (max(h_.D,h_.C)<6) && (6<=h_.p && h_.p<=10) && !(waar(true) && (gelijk(h_.p,10)) && (gelijk(h_.H,4))));
+const f245=(h_)=>((h_.S<3) && (gelijk(h_.H,6)) && (max(h_.D,h_.C)<5) && (8<=h_.p && h_.p<=9));
+const f246=(h_)=>((h_.S<3) && (h_.H>=5) && (10<=h_.p && h_.p<=15) && (max(h_.D,h_.C)<5));
+const f247=(h_)=>[h_.H," krt. ♥, 10+ pt. en geen fit in ♠."].join('');
+const f248=(h_,M_="♠")=>f190(h_,M_,5);
+const f249=(h_,M_="♠",T_=f248)=>((h_.n(M_)>=3) && (6<=T_(h_) && T_(h_)<=10));
+const f250=(h_)=>f193(h_,"Steun in ♠ met 6-10 pt.: 2♠.",f189(h_,"♠",5));
+const f251=(h_,M_="♠")=>((h_.n(M_)>=4) && (h_.p<=5));
+const f252=(h_,M_="♠",T_=f248)=>((h_.n(M_)>=3) && (13<=T_(h_) && T_(h_)<=15));
+const f253=(h_)=>f193(h_,"Met steun en 13-15 pt. bied je direct de manche.",f189(h_,"♠",5));
+const f254=(h_,M_="♠",m_="♣",x_="♦",o_="♥",T_=f248)=>((h_.n(M_)>=3) && (h_.n(m_)>=4) && (h_.n(x_)<4) && (h_.n(o_)<4) && ((11<=T_(h_) && T_(h_)<=12) || (16<=T_(h_) && T_(h_)<=19)));
+const f255=(h_,M_="♠",m_="♣",T_=f248)=>f193(h_,((T_(h_)<=12)?["Met steun en 11-12 pt. bied je eerst 2",m_," en daarna 3",M_,"."].join(''):["Met steun en 16-19 pt. bied je eerst 2",m_," en daarna 4",M_,"."].join('')),f189(h_,M_,5));
+const f256=(h_,M_="♠",m_="♦",x_="♣",o_="♥",T_=f248)=>((h_.n(M_)>=3) && (h_.n(m_)>=4) && (h_.n(x_)<4) && (h_.n(o_)<4) && ((11<=T_(h_) && T_(h_)<=12) || (16<=T_(h_) && T_(h_)<=19)));
+const f257=(h_,M_="♠",m_="♦",T_=f248)=>f193(h_,((T_(h_)<=12)?["Met steun en 11-12 pt. bied je eerst 2",m_," en daarna 3",M_,"."].join(''):["Met steun en 16-19 pt. bied je eerst 2",m_," en daarna 4",M_,"."].join('')),f189(h_,M_,5));
+const f258=(h_,M_="♥",o_="♠")=>((h_.n(M_)>=5) && (h_.n(o_)<5) && (h_.r20 || (h_.p>=12)) && (h_.p>=10) && !waar(f42(h_)) && !((h_.n(M_)>=6) && (h_.p<=11)));
+const f259=(h_,M_="♥")=>f190(h_,M_,3);
+const f260=(h_,T_=f259)=>(T_(h_)<=13);
+const f261=(h_)=>f193(h_,"Met 13 pt. is er geen manche in zicht: passen.",f189(h_,"♥",3));
+const f262=(h_,T_=f259)=>(gelijk(T_(h_),14));
+const f263=(h_)=>f193(h_,"Met 14 pt. bied je 3♥.",f189(h_,"♥",3));
+const f264=(h_,L_="♠♣♦")=>(()=>{const u=[];for(const s_ of L_)if(((h_.n(s_)>=3) && (f177(h_.k(s_))>=2)))u.push(s_);return u})();
+const f265=(h_,alle_=f264)=>{var l_=alle_(h_);var m_=max(plus((()=>{const u=[];for(const s_ of l_)u.push(h_.n(s_));return u})(),[0]));return (()=>{const u=[];for(const s_ of l_)if((gelijk(h_.n(s_),m_)))u.push(s_);return u})().slice(undefined,1);};
+const f266=(h_,T_=f259,ts_=f265)=>((15<=T_(h_) && T_(h_)<=17) && !waar(ts_(h_)));
+const f267=(h_)=>f193(h_,"Met 15-17 pt. en geen kleur waarin je hulp nodig hebt is het 2SA: de generieke trial.",f189(h_,"♥",3));
+const f268=(h_,T_=f259,ts_=f265,s_="♣")=>((15<=T_(h_) && T_(h_)<=17) && (gelijk(ts_(h_),[s_])));
+const f269=(h_,s_="♣",alle_=f264,M_="♥")=>f193(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus("Met 15-17 pt. vraag je om hulp. Dat kan in meer kleuren: neem je langste",((gelijk(len((()=>{const u=[];for(const x_ of alle_(h_))if((gelijk(h_.n(x_),h_.n(s_))))u.push(x_);return u})()),1))?[", dus ",s_,"."].join(''):[", en bij gelijke lengte het laagste bod, dus ",s_,"."].join('')))),f189(h_,M_,3));
+const f270=(h_,T_=f259,ts_=f265,s_="♦")=>((15<=T_(h_) && T_(h_)<=17) && (gelijk(ts_(h_),[s_])));
+const f271=(h_,s_="♦",alle_=f264,M_="♥")=>f193(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus("Met 15-17 pt. vraag je om hulp. Dat kan in meer kleuren: neem je langste",((gelijk(len((()=>{const u=[];for(const x_ of alle_(h_))if((gelijk(h_.n(x_),h_.n(s_))))u.push(x_);return u})()),1))?[", dus ",s_,"."].join(''):[", en bij gelijke lengte het laagste bod, dus ",s_,"."].join('')))),f189(h_,M_,3));
+const f272=(h_,T_=f259,ts_=f265,s_="♠")=>((15<=T_(h_) && T_(h_)<=17) && (gelijk(ts_(h_),[s_])));
+const f273=(h_,s_="♠",alle_=f264,M_="♥")=>f193(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus("Met 15-17 pt. vraag je om hulp. Dat kan in meer kleuren: neem je langste",((gelijk(len((()=>{const u=[];for(const x_ of alle_(h_))if((gelijk(h_.n(x_),h_.n(s_))))u.push(x_);return u})()),1))?[", dus ",s_,"."].join(''):[", en bij gelijke lengte het laagste bod, dus ",s_,"."].join('')))),f189(h_,M_,3));
+const f274=(h_,T_=f259)=>(T_(h_)>=18);
+const f275=(h_)=>f193(h_,"Vanaf 18 pt. bied je meteen 4♥.",f189(h_,"♥",3));
+const f276=(h_,M_="♥",A_=f224)=>((h_.n(M_)>=3) && (6<=A_(h_) && A_(h_)<=10));
+const f277=(h_,A_=f224)=>(A_(h_)<=8);
+const f278=(h_)=>f193(h_,"6-8 pt. is een minimum: afzwaaien.",f189(h_,"♥",5));
+const f279=(h_,A_=f224)=>(A_(h_)>=9);
+const f280=(h_)=>f193(h_,"Vanaf 9 pt. heb je een maximum: de manche.",f189(h_,"♥",5));
+const f281=(h_,s_="♣")=>(f177(h_.k(s_))<=1);
+const f282=(h_,s_="♣",A_=f224)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)>=9));
+const f283=(h_)=>f193(h_,"Twee verliezers in ♣, maar vanaf 9 pt. heb je een maximum: toch de manche.",f189(h_,"♥",5));
+const f284=(h_,s_="♣",A_=f224)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)<=8));
+const f285=(h_)=>f193(h_,"Twee verliezers in ♣ en 6-8 pt. is een minimum: niet verder.",f189(h_,"♥",5));
+const f286=(h_,s_="♦")=>(f177(h_.k(s_))<=1);
+const f287=(h_,s_="♦",A_=f224)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)>=9));
+const f288=(h_)=>f193(h_,"Twee verliezers in ♦, maar vanaf 9 pt. heb je een maximum: toch de manche.",f189(h_,"♥",5));
+const f289=(h_,s_="♦",A_=f224)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)<=8));
+const f290=(h_)=>f193(h_,"Twee verliezers in ♦ en 6-8 pt. is een minimum: niet verder.",f189(h_,"♥",5));
+const f291=(h_,s_="♠")=>(f177(h_.k(s_))<=1);
+const f292=(h_,s_="♠",A_=f224)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)>=9));
+const f293=(h_)=>f193(h_,"Twee verliezers in ♠, maar vanaf 9 pt. heb je een maximum: toch de manche.",f189(h_,"♥",5));
+const f294=(h_,s_="♠",A_=f224)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)<=8));
+const f295=(h_)=>f193(h_,"Twee verliezers in ♠ en 6-8 pt. is een minimum: niet verder.",f189(h_,"♥",5));
+const f296=(h_,M_="♠",o_="♥")=>((h_.n(M_)>=5) && (h_.n(o_)<5) && (h_.r20 || (h_.p>=12)) && (h_.p>=10) && !waar(f42(h_)) && !((h_.n(M_)>=6) && (h_.p<=11)));
+const f297=(h_,M_="♠")=>f190(h_,M_,3);
+const f298=(h_,T_=f297)=>(T_(h_)<=13);
+const f299=(h_)=>f193(h_,"Met 13 pt. is er geen manche in zicht: passen.",f189(h_,"♠",3));
+const f300=(h_,T_=f297)=>(gelijk(T_(h_),14));
+const f301=(h_)=>f193(h_,"Met 14 pt. bied je 3♠.",f189(h_,"♠",3));
+const f302=(h_,L_="♣♦♥")=>(()=>{const u=[];for(const s_ of L_)if(((h_.n(s_)>=3) && (f177(h_.k(s_))>=2)))u.push(s_);return u})();
+const f303=(h_,alle_=f302)=>{var l_=alle_(h_);var m_=max(plus((()=>{const u=[];for(const s_ of l_)u.push(h_.n(s_));return u})(),[0]));return (()=>{const u=[];for(const s_ of l_)if((gelijk(h_.n(s_),m_)))u.push(s_);return u})().slice(undefined,1);};
+const f304=(h_,T_=f297,ts_=f303)=>((15<=T_(h_) && T_(h_)<=17) && !waar(ts_(h_)));
+const f305=(h_)=>f193(h_,"Met 15-17 pt. en geen kleur waarin je hulp nodig hebt is het 2SA: de generieke trial.",f189(h_,"♠",3));
+const f306=(h_,T_=f297,ts_=f303,s_="♣")=>((15<=T_(h_) && T_(h_)<=17) && (gelijk(ts_(h_),[s_])));
+const f307=(h_,s_="♣",alle_=f302,M_="♠")=>f193(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus("Met 15-17 pt. vraag je om hulp. Dat kan in meer kleuren: neem je langste",((gelijk(len((()=>{const u=[];for(const x_ of alle_(h_))if((gelijk(h_.n(x_),h_.n(s_))))u.push(x_);return u})()),1))?[", dus ",s_,"."].join(''):[", en bij gelijke lengte het laagste bod, dus ",s_,"."].join('')))),f189(h_,M_,3));
+const f308=(h_,T_=f297,ts_=f303,s_="♦")=>((15<=T_(h_) && T_(h_)<=17) && (gelijk(ts_(h_),[s_])));
+const f309=(h_,s_="♦",alle_=f302,M_="♠")=>f193(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus("Met 15-17 pt. vraag je om hulp. Dat kan in meer kleuren: neem je langste",((gelijk(len((()=>{const u=[];for(const x_ of alle_(h_))if((gelijk(h_.n(x_),h_.n(s_))))u.push(x_);return u})()),1))?[", dus ",s_,"."].join(''):[", en bij gelijke lengte het laagste bod, dus ",s_,"."].join('')))),f189(h_,M_,3));
+const f310=(h_,T_=f297,ts_=f303,s_="♥")=>((15<=T_(h_) && T_(h_)<=17) && (gelijk(ts_(h_),[s_])));
+const f311=(h_,s_="♥",alle_=f302,M_="♠")=>f193(h_,((gelijk(len(alle_(h_)),1))?["Met 15-17 pt. en 2 of 3 verliezers in ",s_," vraag je daar om hulp."].join(''):plus("Met 15-17 pt. vraag je om hulp. Dat kan in meer kleuren: neem je langste",((gelijk(len((()=>{const u=[];for(const x_ of alle_(h_))if((gelijk(h_.n(x_),h_.n(s_))))u.push(x_);return u})()),1))?[", dus ",s_,"."].join(''):[", en bij gelijke lengte het laagste bod, dus ",s_,"."].join('')))),f189(h_,M_,3));
+const f312=(h_,T_=f297)=>(T_(h_)>=18);
+const f313=(h_)=>f193(h_,"Vanaf 18 pt. bied je meteen 4♠.",f189(h_,"♠",3));
+const f314=(h_,M_="♠",A_=f248)=>((h_.n(M_)>=3) && (6<=A_(h_) && A_(h_)<=10));
+const f315=(h_,A_=f248)=>(A_(h_)<=8);
+const f316=(h_)=>f193(h_,"6-8 pt. is een minimum: afzwaaien.",f189(h_,"♠",5));
+const f317=(h_,A_=f248)=>(A_(h_)>=9);
+const f318=(h_)=>f193(h_,"Vanaf 9 pt. heb je een maximum: de manche.",f189(h_,"♠",5));
+const f319=(h_,s_="♣",A_=f248)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)>=9));
+const f320=(h_)=>f193(h_,"Twee verliezers in ♣, maar vanaf 9 pt. heb je een maximum: toch de manche.",f189(h_,"♠",5));
+const f321=(h_,s_="♣",A_=f248)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)<=8));
+const f322=(h_)=>f193(h_,"Twee verliezers in ♣ en 6-8 pt. is een minimum: niet verder.",f189(h_,"♠",5));
+const f323=(h_,s_="♦",A_=f248)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)>=9));
+const f324=(h_)=>f193(h_,"Twee verliezers in ♦, maar vanaf 9 pt. heb je een maximum: toch de manche.",f189(h_,"♠",5));
+const f325=(h_,s_="♦",A_=f248)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)<=8));
+const f326=(h_)=>f193(h_,"Twee verliezers in ♦ en 6-8 pt. is een minimum: niet verder.",f189(h_,"♠",5));
+const f327=(h_,s_="♥")=>(f177(h_.k(s_))<=1);
+const f328=(h_,s_="♥",A_=f248)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)>=9));
+const f329=(h_)=>f193(h_,"Twee verliezers in ♥, maar vanaf 9 pt. heb je een maximum: toch de manche.",f189(h_,"♠",5));
+const f330=(h_,s_="♥",A_=f248)=>((gelijk(f177(h_.k(s_)),2)) && (A_(h_)<=8));
+const f331=(h_)=>f193(h_,"Twee verliezers in ♥ en 6-8 pt. is een minimum: niet verder.",f189(h_,"♠",5));
+const f332=(h_)=>true;
+const f333=(h_,M_="♥")=>((6<=h_.p && h_.p<=10) && !(waar(true) && (h_.n(M_)>=6)));
+const f334=(h_,M_="♥",o_="♠")=>((h_.n(M_)>=5) && (h_.n(o_)<4) && (max(h_.D,h_.C)<=5) && (max(h_.l)<=6));
+const f335=(h_,rp_=f334)=>rp_(h_);
+const f336=(h_,f_=f333,pre_=f335)=>(pre_(h_) && f_(h_));
+const f337=(h_)=>(11<=h_.p && h_.p<=12);
+const f338=(h_,f_=f337,pre_=f335)=>(pre_(h_) && f_(h_));
+const f339=(h_)=>(13<=h_.p && h_.p<=17);
+const f340=(h_,f_=f339,pre_=f335)=>(pre_(h_) && f_(h_));
+const f341=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),4)) && (h_.n(o_)<((gelijk(M_,"♥"))?5:4)) && (6<=h_.p && h_.p<=10) && (max(h_.D,h_.C)<6));
+const f342=(h_,rp_=f334)=>(rp_(h_) && (11<=h_.p && h_.p<=12));
+const f343=(h_,M_="♥")=>((h_.n(M_)>=6) && (h_.p>=11));
+const f344=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p>=11) && (max(h_.D,h_.C)<5));
+const f345=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (h_.C>=5));
+const f346=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (h_.D>=5));
+const f347=(h_,m_="♣",M_="♥")=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
+const f348=(h_,f_=f347)=>(f175(h_) && f_(h_));
+const f349=(h_,f_=f348,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f350=(h_,M_="♥")=>(gelijk(h_.n(M_),3));
+const f351=(h_,M_="♥")=>(h_.n(M_)<3);
+const f352=(h_,rp_=f334)=>(rp_(h_) && (13<=h_.p && h_.p<=17));
+const f353=(h_,M_="♥")=>(h_.n(M_)>=6);
+const f354=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (max(h_.D,h_.C)<5));
+const f355=(h_,m_="♣",M_="♥")=>(h_.bal && (18<=h_.p && h_.p<=19) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
+const f356=(h_,f_=f355)=>(f175(h_) && f_(h_));
+const f357=(h_,f_=f356,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f358=(h_)=>(gelijk(h_.H,3));
+const f359=(h_)=>(h_.H<3);
+const f360=(h_,M_="♠")=>((6<=h_.p && h_.p<=10) && !(waar(true) && (h_.n(M_)>=6)));
+const f361=(h_,M_="♠",o_="♥")=>((h_.n(M_)>=5) && (h_.n(o_)<4) && (max(h_.D,h_.C)<=5) && (max(h_.l)<=6));
+const f362=(h_,rp_=f361)=>rp_(h_);
+const f363=(h_,f_=f360,pre_=f362)=>(pre_(h_) && f_(h_));
+const f364=(h_,f_=f337,pre_=f362)=>(pre_(h_) && f_(h_));
+const f365=(h_,f_=f339,pre_=f362)=>(pre_(h_) && f_(h_));
+const f366=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),4)) && (h_.n(o_)<((gelijk(M_,"♥"))?5:4)) && (6<=h_.p && h_.p<=10) && (max(h_.D,h_.C)<6));
+const f367=(h_,rp_=f361)=>(rp_(h_) && (11<=h_.p && h_.p<=12));
+const f368=(h_,M_="♠")=>((h_.n(M_)>=6) && (h_.p>=11));
+const f369=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p>=11) && (max(h_.D,h_.C)<5));
+const f370=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (h_.C>=5));
+const f371=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (h_.D>=5));
+const f372=(h_,m_="♣",M_="♠")=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
+const f373=(h_,f_=f372)=>(f175(h_) && f_(h_));
+const f374=(h_,f_=f373,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f375=(h_,M_="♠")=>(gelijk(h_.n(M_),3));
+const f376=(h_,M_="♠")=>(h_.n(M_)<3);
+const f377=(h_,rp_=f361)=>(rp_(h_) && (13<=h_.p && h_.p<=17));
+const f378=(h_,M_="♠")=>(h_.n(M_)>=6);
+const f379=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (max(h_.D,h_.C)<5));
+const f380=(h_,m_="♣",M_="♠")=>(h_.bal && (18<=h_.p && h_.p<=19) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
+const f381=(h_,f_=f380)=>(f175(h_) && f_(h_));
+const f382=(h_,f_=f381,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f383=(h_)=>(gelijk(h_.S,3));
+const f384=(h_)=>((h_.S<3) && (gelijk(h_.H,4)));
+const f385=(h_)=>((h_.S<3) && (h_.H<4));
+const f386=(h_,m_="♦",M_="♥")=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
+const f387=(h_,f_=f386,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f388=(h_,m_="♦",M_="♥")=>(h_.bal && (18<=h_.p && h_.p<=19) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
+const f389=(h_,f_=f388,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f390=(h_,m_="♦",M_="♠")=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
+const f391=(h_,f_=f390,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f392=(h_,m_="♦",M_="♠")=>(h_.bal && (18<=h_.p && h_.p<=19) && (max(h_.S,h_.H)<=4) && (h_.n(M_)<4) && !((gelijk(M_,"♥")) && (gelijk(h_.S,4))) && ((gelijk(m_,"♣"))?((h_.C>=3) && (h_.C>=h_.D)):((h_.D>=4) && (h_.D>=h_.C))));
+const f393=(h_,f_=f392,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f394=(h_)=>((som((()=>{const u=[];for(const x_ of h_.l)u.push((x_>=5));return u})())<=1) && (h_.p<=19));
+const f395=(h_)=>(h_.p>=15);
+const f396=(h_)=>((h_.p<=13) && (h_.H>=3) && (h_.H>h_.S));
+const f397=(h_)=>((h_.p<=13) && (h_.S>=3) && (h_.S>h_.H));
+const f398=(h_)=>((h_.p<=13) && (gelijk(h_.S,h_.H)) && (max(h_.D,h_.C)<6));
+const f399=(h_)=>((h_.p<=13) && (h_.C>=6) && (max(h_.S,h_.H)<3));
+const f400=(h_)=>((h_.p<=13) && (h_.D>=6) && (max(h_.S,h_.H)<3));
+const f401=(h_)=>((6<=h_.p && h_.p<=10) && (h_.S>=4) && (h_.H>=4) && (plus(h_.S,h_.H)<=9));
+const f402=(h_)=>((h_.p<=8) && (gelijk(plus(h_.S,h_.H),9)));
+const f403=(h_)=>((h_.p<=8) && (gelijk(h_.S,h_.H)));
+const f404=(h_)=>((h_.p>=9) && (gelijk(h_.S,5)));
+const f405=(h_)=>((h_.p>=9) && (gelijk(h_.H,5)));
+const f406=(h_)=>((h_.p>=9) && (gelijk(h_.S,h_.H)));
+const f407=(h_)=>((max(h_.S,h_.H)<5) && (max(h_.l)<6));
+const f408=(h_)=>(h_.p<=(waar(true)?11:9));
+const f409=(h_)=>((10<=h_.p && h_.p<=13) && (h_.H<3));
+const f410=(h_)=>(((waar(true)?12:11)<=h_.p && h_.p<=13) && (h_.H>=3) && (h_.S<3));
+const f411=(h_)=>(15<=h_.p && h_.p<=19);
+const f412=(h_)=>((gelijk(max(h_.S,h_.H),6)) && (min(h_.S,h_.H)<4) && (9<=h_.p && h_.p<=11) && (max(h_.D,h_.C)<5));
+const f413=(h_)=>(gelijk(h_.H,6));
+const f414=(h_)=>(gelijk(h_.S,6));
+const f415=(h_)=>plus("♥ is je kleur. ",f193(h_,"Vanaf 12 pt. bied je 4♥, en dat heb je hier altijd.",1));
+const f416=(h_)=>((gelijk(h_.H,6)) && (h_.p<=10));
+const f417=(h_)=>((gelijk(h_.S,6)) && (h_.p<=10));
+const f418=(h_)=>((gelijk(h_.S,6)) && (gelijk(h_.p,11)));
+const f419=(h_)=>((gelijk(h_.H,6)) && (gelijk(h_.p,11)));
+const f420=(h_,M_="♥")=>(((16<=h_.p && h_.p<=20) && (max(h_.l)<6) && ((gelijk(M_,"♥")) || (h_.S>=2))) || (h_.p<=13));
+const f421=(h_)=>(h_.p>=16);
+const f422=(h_,m_="♣",M_="♥",o_="♠")=>((h_.n(m_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13) && (h_.n(o_)<4));
+const f423=(h_,m_="♦",M_="♥",o_="♠")=>((h_.n(m_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13) && (h_.n(o_)<4));
+const f424=(h_,M_="♥",o_="♠")=>((h_.n(o_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13));
+const f425=(h_,M_="♥")=>((h_.n(M_)<=2) && (h_.p<=13) && (max((()=>{const u=[];for(const s_ of "♠♥♦♣")if((!gelijk(s_,M_)))u.push(h_.n(s_));return u})())<6));
+const f426=(h_,M_="♥",o_="♠")=>((h_.n(o_)<4) && (max(h_.D,h_.C)<5) && (((gelijk(h_.n(M_),5)) && (6<=h_.p && h_.p<=11) && !((h_.p>=10) && h_.r20)) || ((gelijk(h_.n(M_),6)) && (6<=h_.p && h_.p<=8))));
+const f427=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p<=8) && (h_.n(o_)<3));
+const f428=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p<=8) && (gelijk(h_.n(o_),3)));
+const f429=(h_,M_="♥")=>(gelijk(h_.n(M_),6));
+const f430=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p>=9) && (gelijk(h_.n(o_),3)));
+const f431=(h_,M_="♥",o_="♠")=>((gelijk(h_.n(M_),5)) && (h_.p>=9) && (h_.n(o_)<3));
+const f432=(h_,M_="♠")=>(((16<=h_.p && h_.p<=20) && (max(h_.l)<6) && ((gelijk(M_,"♥")) || (h_.S>=2))) || (h_.p<=13));
+const f433=(h_,m_="♣",M_="♠",o_="♥")=>((h_.n(m_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13) && (h_.n(o_)<4));
+const f434=(h_,m_="♦",M_="♠",o_="♥")=>((h_.n(m_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13) && (h_.n(o_)<4));
+const f435=(h_,M_="♠",o_="♥")=>((h_.n(o_)>=6) && (h_.n(M_)<=1) && (7<=h_.p && h_.p<=13));
+const f436=(h_,M_="♠")=>((h_.n(M_)<=2) && (h_.p<=13) && (max((()=>{const u=[];for(const s_ of "♠♥♦♣")if((!gelijk(s_,M_)))u.push(h_.n(s_));return u})())<6));
+const f437=(h_,M_="♠",o_="♥")=>((h_.n(o_)<4) && (max(h_.D,h_.C)<5) && (((gelijk(h_.n(M_),5)) && (6<=h_.p && h_.p<=11) && !((h_.p>=10) && h_.r20)) || ((gelijk(h_.n(M_),6)) && (6<=h_.p && h_.p<=8))));
+const f438=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p<=8) && (h_.n(o_)<3));
+const f439=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p<=8) && (gelijk(h_.n(o_),3)));
+const f440=(h_,M_="♠")=>(gelijk(h_.n(M_),6));
+const f441=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p>=9) && (gelijk(h_.n(o_),3)));
+const f442=(h_,M_="♠",o_="♥")=>((gelijk(h_.n(M_),5)) && (h_.p>=9) && (h_.n(o_)<3));
+const f443=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (10<=h_.p && h_.p<=14));
+const f444=(h_,o_="♠")=>(gelijk(h_.n(o_),4));
+const f445=(h_,m_="♣")=>(gelijk(h_.n(m_),5));
+const f446=(h_,m_="♦")=>(gelijk(h_.n(m_),5));
+const f447=(h_,M_="♥",e_=[f443,[["3SA",f444,"5 krt. ♥ en 4 krt. ♠ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f445,"5 krt. ♥ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f446,"5 krt. ♥ en 5 krt. ♦: die tweede kleur bied je nu."]]])=>(op(e_,0)(h_) || (f21(h_) && (gelijk(h_.n(M_),5)) && (gelijk(h_.p,9))));
+const f448=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (10<=h_.p && h_.p<=14));
+const f449=(h_,o_="♥")=>(gelijk(h_.n(o_),4));
+const f450=(h_,M_="♠",e_=[f448,[["3SA",f449,"5 krt. ♠ en 4 krt. ♥ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f445,"5 krt. ♠ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f446,"5 krt. ♠ en 5 krt. ♦: die tweede kleur bied je nu."],["4♥",f93,"5-5 in ♥ en ♠: na 3♥ en 3♠ bied je 4♥."]]])=>(op(e_,0)(h_) || (f21(h_) && (gelijk(h_.n(M_),5)) && (gelijk(h_.p,9))));
+const f451=(h_)=>((gelijk(f180(h_,0),"1♥")) && (h_.H<=6) && (h_.H>h_.S));
+const f452=(h_)=>((3<=h_.S && h_.S<=4) && (12<=h_.p && h_.p<=14));
+const f453=(h_)=>plus([h_.S," krt. ♠ en 12-14 pt.: 2♠."].join(''),((max(h_.D,h_.C)>=4)?" Steun gaat voor je tweede kleur.":""));
+const f454=(h_)=>((gelijk(h_.H,6)) && (h_.S<3) && (max(h_.D,h_.C)<4));
+const f455=(h_)=>(f454(h_) && (11<=h_.p && h_.p<=14));
+const f456=(h_)=>(f454(h_) && (15<=h_.p && h_.p<=17));
+const f457=(h_,m_)=>((h_.n(m_)>=4) && (h_.n(m_)>h_.n(((gelijk(m_,"♣"))?"♦":"♣"))) && (h_.S<=3) && !((gelijk(h_.S,3)) && ((h_.p<15) || (h_.p>17))));
+const f458=(h_,m_="♣")=>(f457(h_,m_) && (12<=h_.p && h_.p<=17));
+const f459=(h_,m_)=>plus(["5+ krt. ♥ en 4+ krt. ",m_," met 12-17 pt.: je tweede kleur."].join(''),((gelijk(h_.S,3))?" Met 3 krt. ♠ steun je alleen met 12-14 pt.":""));
+const f460=(h_,m_="♣")=>f459(h_,m_);
+const f461=(h_,m_="♦")=>(f457(h_,m_) && (12<=h_.p && h_.p<=17));
+const f462=(h_,m_="♦")=>f459(h_,m_);
+const f463=(h_)=>((gelijk(h_.H,5)) && h_.bal && (h_.S<=2) && (max(h_.D,h_.C)<4) && (h_.p<=13));
+const f464=(h_)=>((gelijk(h_.S,4)) && (15<=h_.p && h_.p<=17));
+const f465=(h_)=>((gelijk(h_.S,4)) && (18<=h_.p && h_.p<=19));
+const f466=(h_,m_)=>((h_.n(m_)>=4) && (h_.n(m_)>h_.n(((gelijk(m_,"♣"))?"♦":"♣"))) && (h_.S<3));
+const f467=(h_,m_="♣")=>(f466(h_,m_) && (18<=h_.p && h_.p<=19));
+const f468=(h_,m_="♦")=>(f466(h_,m_) && (18<=h_.p && h_.p<=19));
+const f469=(h_,m_="♣")=>(gelijk(f180(h_,0),plus("1",m_)));
+const f470=(h_,f_=f469)=>(f175(h_) && f_(h_));
+const f471=(h_,f_=f470,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f472=(h_)=>((gelijk(h_.D,h_.C) && gelijk(h_.C,3)) && (gelijk(max(h_.S,h_.H),4)) && (12<=h_.p && h_.p<=13));
+const f473=(h_,f_=f471)=>(f472(h_) || f_(h_));
+const f474=(h_,M_="♥")=>(gelijk(h_.n(M_),4));
+const f475=(h_,a_=12,b_=14,fit_=f474)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
+const f476=(h_,a_=15,b_=17,fit_=f474)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
+const f477=(h_,a_=18,b_=19,fit_=f474)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
+const f478=(h_,M_="♥")=>((h_.n(M_)<4) && !((gelijk(M_,"♥")) && (h_.S>=4)));
+const f479=(h_,geen_=f478)=>(geen_(h_) && h_.bal && (12<=h_.p && h_.p<=13));
+const f480=(h_,geen_=f478)=>(geen_(h_) && h_.bal && (18<=h_.p && h_.p<=19));
+const f481=(h_,m_="♣",geen_=f478)=>(geen_(h_) && (gelijk(h_.n(m_),6)) && (op(h_.q,1)<4));
+const f482=(h_,a_=11,c_=14,lang_=f481)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f483=(h_,a_=15,c_=17,lang_=f481)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f484=(h_,a_=18,c_=19,lang_=f481)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f485=(h_)=>((gelijk(h_.S,4)) && (h_.H<4) && (12<=h_.p && h_.p<=17));
+const f486=(h_)=>((gelijk(h_.S,4)) && (h_.H<4) && (18<=h_.p && h_.p<=19));
+const f487=(h_,geen_=f478)=>(geen_(h_) && (h_.C>=5) && (h_.D>=4) && (h_.C>h_.D) && (16<=h_.p && h_.p<=19));
+const f488=(h_,M_="♥")=>((gelijk(h_.n(M_),3)) && (min(h_.l)<=1) && (12<=h_.p && h_.p<=14));
+const f489=(h_,M_="♠")=>(gelijk(h_.n(M_),4));
+const f490=(h_,a_=12,b_=14,fit_=f489)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
+const f491=(h_,a_=15,b_=17,fit_=f489)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
+const f492=(h_,a_=18,b_=19,fit_=f489)=>(fit_(h_) && (a_<=h_.p && h_.p<=b_));
+const f493=(h_,M_="♠")=>((h_.n(M_)<4) && !((gelijk(M_,"♥")) && (h_.S>=4)));
+const f494=(h_,geen_=f493)=>(geen_(h_) && h_.bal && (12<=h_.p && h_.p<=13));
+const f495=(h_,geen_=f493)=>(geen_(h_) && h_.bal && (18<=h_.p && h_.p<=19));
+const f496=(h_,m_="♣",geen_=f493)=>(geen_(h_) && (gelijk(h_.n(m_),6)) && (op(h_.q,1)<4));
+const f497=(h_,a_=11,c_=14,lang_=f496)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f498=(h_,a_=15,c_=17,lang_=f496)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f499=(h_,a_=18,c_=19,lang_=f496)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f500=(h_,geen_=f493)=>(geen_(h_) && (h_.C>=5) && (h_.D>=4) && (h_.C>h_.D) && (16<=h_.p && h_.p<=19));
+const f501=(h_,m_="♣")=>((h_.S<4) && (gelijk(h_.H,4)) && (h_.n(m_)>=5) && (16<=h_.p && h_.p<=19));
+const f502=(h_,M_="♠")=>((gelijk(h_.n(M_),3)) && (min(h_.l)<=1) && (12<=h_.p && h_.p<=14));
+const f503=(h_,m_="♦")=>(gelijk(f180(h_,0),plus("1",m_)));
+const f504=(h_,f_=f503,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f505=(h_,m_="♦",geen_=f478)=>(geen_(h_) && (gelijk(h_.n(m_),6)) && (op(h_.q,1)<4));
+const f506=(h_,a_=11,c_=14,lang_=f505)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f507=(h_,a_=15,c_=17,lang_=f505)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f508=(h_,a_=18,c_=19,lang_=f505)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f509=(h_,geen_=f478)=>(geen_(h_) && (h_.D>=5) && (h_.C>=4) && (12<=h_.p && h_.p<=17));
+const f510=(h_,m_="♦",geen_=f493)=>(geen_(h_) && (gelijk(h_.n(m_),6)) && (op(h_.q,1)<4));
+const f511=(h_,a_=11,c_=14,lang_=f510)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f512=(h_,a_=15,c_=17,lang_=f510)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f513=(h_,a_=18,c_=19,lang_=f510)=>(lang_(h_) && (a_<=h_.p && h_.p<=c_));
+const f514=(h_,geen_=f493)=>(geen_(h_) && (h_.D>=5) && (h_.C>=4) && (12<=h_.p && h_.p<=17));
+const f515=(h_,m_="♦")=>((h_.S<4) && (gelijk(h_.H,4)) && (h_.n(m_)>=5) && (16<=h_.p && h_.p<=19));
+const f516=(h_)=>(gelijk(f180(h_,0),"1♣"));
+const f517=(h_,f_=f516)=>(f175(h_) && f_(h_));
+const f518=(h_,f_=f517,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f519=(h_,f_=f518)=>(f472(h_) || f_(h_));
+const f520=(h_,M_="♥")=>((gelijk(h_.n(M_),4)) && (h_.C>=5) && (16<=h_.p && h_.p<=19));
+const f521=(h_,M_="♠")=>((gelijk(h_.n(M_),4)) && (h_.C>=5) && (16<=h_.p && h_.p<=19));
+const f522=(h_)=>(h_.bal && (12<=h_.p && h_.p<=13));
+const f523=(h_)=>plus("Evenwichtig met 12-13 pt.: 1SA.",((gelijk(max(h_.S,h_.H),4))?" Je vierkaart hoog sla je over: partner heeft er meestal geen, en 1♥ of 1♠ is 16-19 pt.":""));
+const f524=(h_)=>((gelijk(h_.C,5)) && (min(h_.l)<=1) && (h_.D<4) && (11<=h_.p && h_.p<=15));
+const f525=(h_)=>((gelijk(h_.C,6)) && (11<=h_.p && h_.p<=15));
+const f526=(h_)=>((gelijk(h_.C,6)) && (15<=h_.p && h_.p<=17));
+const f527=(h_)=>((gelijk(h_.C,6)) && (18<=h_.p && h_.p<=19));
+const f528=(h_)=>(gelijk(f180(h_,0),"1♦"));
+const f529=(h_,f_=f528,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f530=(h_)=>((gelijk(h_.D,6)) && (11<=h_.p && h_.p<=14));
+const f531=(h_,M_="♥")=>((gelijk(h_.n(M_),4)) && (h_.D>=5) && (16<=h_.p && h_.p<=19));
+const f532=(h_,M_="♠")=>((gelijk(h_.n(M_),4)) && (h_.D>=5) && (16<=h_.p && h_.p<=19));
+const f533=(h_)=>(h_.bal && (12<=h_.p && h_.p<=13) && (max(h_.S,h_.H)<4));
+const f534=(h_)=>((gelijk(h_.D,6)) && (15<=h_.p && h_.p<=17));
+const f535=(h_)=>((gelijk(h_.D,6)) && (18<=h_.p && h_.p<=19));
+const f536=(h_)=>((gelijk(h_.D,6)) && (gelijk(h_.S,3)) && (15<=h_.p && h_.p<=19) && (som((()=>{const u=[];for(const k_ of "AHVB")u.push((zit(k_,h_.k("♠"))));return u})())>=2) && (h_.H<4));
+const f537=(h_)=>(h_.H>=h_.S);
+const f538=(h_)=>((gelijk(h_.S,h_.H))?"4-4 in de hoge kleuren: dan bied je altijd 2♥.":"♥ is je langste hoge kleur.");
+const f539=(h_)=>(h_.S>h_.H);
+const f540=(na_,h_)=>false;
+const f541=(na_,h_)=>{var e_=op(P,na_);if((!waar(op(e_,0)(h_)) || f540(na_,h_))){return null;}var ok_=(()=>{const u=[];for(const r_ of op(e_,1))if(waar(op(r_,1)(h_)))u.push(op(r_,0));return u})();return ((gelijk(len(ok_),1))?ok_.pop():null);};
+const f542=(h_,m_="♣",M_="♥")=>((h_.n(M_)>=4) && (f188(h_)<=16) && (gelijk(f541(plus("1",m_),h_),plus("1",M_))));
+const f543=(t_)=>((t_<=10)?0:((t_<=12)?1:2));
+const f544=(h_,f_=f542,M_="♥",vak_=f543)=>(f_(h_) && (gelijk(vak_(f188(h_)),vak_((plus(f188(h_),h_.n(M_))-4)))));
+const f545=(h_)=>(f188(h_)<=10);
+const f546=(h_)=>f193(h_,"T/m 10 pt. pas je.");
+const f547=(h_)=>(11<=f188(h_) && f188(h_)<=12);
+const f548=(h_,M_="♥")=>f193(h_,["Met 11-12 pt. nodig je uit met 3",M_,"."].join(''));
+const f549=(h_)=>(f188(h_)>=13);
+const f550=(h_,M_="♥")=>f193(h_,["Vanaf 13 pt. bied je 4",M_,"."].join(''));
+const f551=(h_,m_="♣",M_="♥")=>((gelijk(h_.n(M_),4)) && (12<=h_.p && h_.p<=14) && ((gelijk(f179(h_,false),plus("1",m_))) || ((gelijk(m_,"♣")) && f472(h_))));
+const f552=(h_,f_=f551)=>(f175(h_) && f_(h_));
+const f553=(h_,f_=f552,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f554=(h_)=>(gelijk(f188(h_),12));
+const f555=(h_)=>f193(h_,"Met 12 pt. heb je een minimum en pas je.");
+const f556=(h_,M_="♥")=>f193(h_,["Vanaf 13 pt. neem je de uitnodiging aan met 4",M_,"."].join(''));
+const f557=(h_,m_="♣",M_="♠")=>((h_.n(M_)>=4) && (f188(h_)<=16) && (gelijk(f541(plus("1",m_),h_),plus("1",M_))));
+const f558=(h_,f_=f557,M_="♠",vak_=f543)=>(f_(h_) && (gelijk(vak_(f188(h_)),vak_((plus(f188(h_),h_.n(M_))-4)))));
+const f559=(h_,M_="♠")=>f193(h_,["Met 11-12 pt. nodig je uit met 3",M_,"."].join(''));
+const f560=(h_,M_="♠")=>f193(h_,["Vanaf 13 pt. bied je 4",M_,"."].join(''));
+const f561=(h_,m_="♣",M_="♠")=>((gelijk(h_.n(M_),4)) && (12<=h_.p && h_.p<=14) && ((gelijk(f179(h_,false),plus("1",m_))) || ((gelijk(m_,"♣")) && f472(h_))));
+const f562=(h_,f_=f561)=>(f175(h_) && f_(h_));
+const f563=(h_,f_=f562,m_="♣")=>(f181(h_,m_) && f_(h_));
+const f564=(h_,M_="♠")=>f193(h_,["Vanaf 13 pt. neem je de uitnodiging aan met 4",M_,"."].join(''));
+const f565=(h_,m_="♦",M_="♥")=>((h_.n(M_)>=4) && (f188(h_)<=16) && (gelijk(f541(plus("1",m_),h_),plus("1",M_))));
+const f566=(h_,f_=f565,M_="♥",vak_=f543)=>(f_(h_) && (gelijk(vak_(f188(h_)),vak_((plus(f188(h_),h_.n(M_))-4)))));
+const f567=(h_,m_="♦",M_="♥")=>((gelijk(h_.n(M_),4)) && (12<=h_.p && h_.p<=14) && ((gelijk(f179(h_,false),plus("1",m_))) || ((gelijk(m_,"♣")) && f472(h_))));
+const f568=(h_,f_=f567,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f569=(h_,m_="♦",M_="♠")=>((h_.n(M_)>=4) && (f188(h_)<=16) && (gelijk(f541(plus("1",m_),h_),plus("1",M_))));
+const f570=(h_,f_=f569,M_="♠",vak_=f543)=>(f_(h_) && (gelijk(vak_(f188(h_)),vak_((plus(f188(h_),h_.n(M_))-4)))));
+const f571=(h_,m_="♦",M_="♠")=>((gelijk(h_.n(M_),4)) && (12<=h_.p && h_.p<=14) && ((gelijk(f179(h_,false),plus("1",m_))) || ((gelijk(m_,"♣")) && f472(h_))));
+const f572=(h_,f_=f571,m_="♦")=>(f181(h_,m_) && f_(h_));
+const f573=(h_,t_)=>{return plus(som((()=>{const u=[];for(const x_ of h_.h)u.push((zit("A",x_)));return u})()),(zit("H",h_.k(t_))));};
+const f574=(h_)=>{var k_=f573(h_,"♣");var v_=(zit("V",h_.k("♣")));return ((k_<5) && (gelijk("5♣",op(["5♣","5♦",(waar(v_)?"5♠":"5♥"),"5♣","5♦"],k_))));};
+const f575=(h_)=>{var k_=f573(h_,"♣");var a_=som((()=>{const u=[];for(const x_ of h_.h)u.push((zit("A",x_)));return u})());return plus(plus(plus(["RKC met ♣ als troef: ",a_," ",((gelijk(a_,1))?"aas":"azen")].join(''),((zit("H",h_.k("♣")))?" en ♣H":", geen ♣H")),[", dus ",k_," keycard",((gelijk(k_,1))?"":"s"),"."].join('')),((gelijk(k_,2))?[" Met twee keycards vertel je ook over ♣V: die heb je ",((zit("V",h_.k("♣")))?"wel":"niet"),"."].join(''):" 5♣ is 0 of 3, 5♦ is 1 of 4."));};
+const f576=(h_)=>{var k_=f573(h_,"♣");var v_=(zit("V",h_.k("♣")));return ((k_<5) && (gelijk("5♦",op(["5♣","5♦",(waar(v_)?"5♠":"5♥"),"5♣","5♦"],k_))));};
+const f577=(h_)=>{var k_=f573(h_,"♣");var v_=(zit("V",h_.k("♣")));return ((k_<5) && (gelijk("5♥",op(["5♣","5♦",(waar(v_)?"5♠":"5♥"),"5♣","5♦"],k_))));};
+const f578=(h_)=>{var k_=f573(h_,"♣");var v_=(zit("V",h_.k("♣")));return ((k_<5) && (gelijk("5♠",op(["5♣","5♦",(waar(v_)?"5♠":"5♥"),"5♣","5♦"],k_))));};
+const f579=(h_,M_="♥")=>((h_.p>=12) && (gelijk(f180(h_,0),plus("1",M_))) && (h_.n(M_)<=6) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<=4) && (op(h_.q,1)<5));
+const f580=(h_)=>(h_.bal && (h_.p<=13));
+const f581=(h_,an_=["♣","♦"])=>(()=>{const u=[];for(const s_ of an_)if(((h_.n(s_)>=4) && (gelijk(h_.n(s_),max((()=>{const u=[];for(const x_ of an_)u.push(h_.n(x_));return u})())))))u.push(s_);return u})();
+const f582=(h_,s_="♣",M_="♥",lang_=f581)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
+const f583=(h_,s_="♦",M_="♥",lang_=f581)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
+const f584=(h_,M_="♥",an_=["♣","♦"])=>((gelijk(h_.n(M_),6)) && alle((()=>{const u=[];for(const s_ of an_)u.push((h_.n(s_)<4));return u})()));
+const f585=(h_,een6_=f584)=>(een6_(h_) && (h_.p<=14));
+const f586=(h_,een6_=f584)=>(een6_(h_) && (15<=h_.p && h_.p<=17));
+const f587=(h_)=>(h_.bal && (18<=h_.p && h_.p<=19));
+const f588=(h_,s_="♣",M_="♥",lang_=f581)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
+const f589=(h_,s_="♦",M_="♥",lang_=f581)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
+const f590=(h_,M_="♠")=>((h_.p>=12) && (gelijk(f180(h_,0),plus("1",M_))) && (h_.n(M_)<=6) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<=4) && (op(h_.q,1)<5));
+const f591=(h_,an_=["♣","♦","♥"])=>(()=>{const u=[];for(const s_ of an_)if(((h_.n(s_)>=4) && (gelijk(h_.n(s_),max((()=>{const u=[];for(const x_ of an_)u.push(h_.n(x_));return u})())))))u.push(s_);return u})();
+const f592=(h_,s_="♣",M_="♠",lang_=f591)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
+const f593=(h_,s_="♦",M_="♠",lang_=f591)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
+const f594=(h_,s_="♥",M_="♠",lang_=f591)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (h_.p<=17));
+const f595=(h_,M_="♠",an_=["♣","♦","♥"])=>((gelijk(h_.n(M_),6)) && alle((()=>{const u=[];for(const s_ of an_)u.push((h_.n(s_)<4));return u})()));
+const f596=(h_,een6_=f595)=>(een6_(h_) && (h_.p<=14));
+const f597=(h_,een6_=f595)=>(een6_(h_) && (15<=h_.p && h_.p<=17));
+const f598=(h_,s_="♣",M_="♠",lang_=f591)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
+const f599=(h_,s_="♦",M_="♠",lang_=f591)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
+const f600=(h_,s_="♥",M_="♠",lang_=f591)=>((gelijk(h_.n(M_),5)) && (gelijk(lang_(h_),[s_])) && (18<=h_.p && h_.p<=19));
+const f601=(h_,m_="♣")=>((gelijk(f541(plus("1",m_),h_),"1♥")) && (gelijk(h_.H,4)) && (h_.S<4) && (h_.p<=10) && (max(h_.D,h_.C)<6));
+const f602=(h_,m_="♣")=>((gelijk(f541(plus("1",m_),h_),"1♥")) && (h_.S>=4));
+const f603=(h_,f_=f601,S4_=f602)=>(f_(h_) || S4_(h_));
+const f604=(h_)=>((5<=h_.H && h_.H<=6) && (h_.S<4) && (max(h_.D,h_.C)<=4));
+const f605=(h_,f_=f603,rp_=f604)=>(rp_(h_) || f_(h_));
+const f606=(h_,f_=f332)=>((h_.S<4) && f_(h_));
+const f607=(h_)=>[h_.p," pt., 4 krt. ♥ en geen 4 krt. ♠: 1SA. Dat is 6-10 pt. Op 1♠ pas je niet."].join('');
+const f608=(h_)=>f190(h_,"♠",4);
+const f609=(h_,T_=f608)=>((h_.S>=4) && (T_(h_)<=10));
+const f610=(h_)=>f193(h_,"4 krt. ♠ en 6-10 pt.: 2♠.",f189(h_,"♠",4));
+const f611=(h_,T_=f608)=>((h_.S>=4) && (11<=T_(h_) && T_(h_)<=12));
+const f612=(h_)=>f193(h_,"4 krt. ♠ en 11-12 pt.: 3♠ nodigt uit.",f189(h_,"♠",4));
+const f613=(h_,T_=f608)=>((h_.S>=4) && (13<=T_(h_) && T_(h_)<=17));
+const f614=(h_)=>f193(h_,"4 krt. ♠ en 13+ pt.: 4♠.",f189(h_,"♠",4));
+const f615=(h_,rp_=f604)=>(rp_(h_) && (6<=h_.p && h_.p<=10) && (gelijk(h_.H,5)));
+const f616=(h_,rp_=f604)=>(rp_(h_) && (11<=h_.p && h_.p<=12));
+const f617=(h_,rp_=f604)=>(rp_(h_) && (13<=h_.p && h_.p<=17));
+const f618=(h_,m_="♦")=>((gelijk(f541(plus("1",m_),h_),"1♥")) && (gelijk(h_.H,4)) && (h_.S<4) && (h_.p<=10) && (max(h_.D,h_.C)<6));
+const f619=(h_,m_="♦")=>((gelijk(f541(plus("1",m_),h_),"1♥")) && (h_.S>=4));
+const f620=(h_,f_=f618,S4_=f619)=>(f_(h_) || S4_(h_));
+const f621=(h_,f_=f620,rp_=f604)=>(rp_(h_) || f_(h_));
+const f622=(h_,m_="♣",M_="♥")=>((h_.p>=12) && (gelijk(f180(h_,0),plus("1",m_))) && (h_.n(M_)>=3));
+const f623=(h_,M_="♥")=>f190(h_,M_,6);
+const f624=(h_,T_=f623)=>(T_(h_)<=14);
+const f625=(h_)=>f193(h_,"T/m 14 pt. pas je.",f189(h_,"♥",6));
+const f626=(h_,T_=f623)=>(15<=T_(h_) && T_(h_)<=17);
+const f627=(h_)=>f193(h_,"Met 15-17 pt. nodig je uit met 3♥.",f189(h_,"♥",6));
+const f628=(h_,T_=f623)=>(T_(h_)>=18);
+const f629=(h_)=>f193(h_,"Vanaf 18 pt. bied je 4♥.",f189(h_,"♥",6));
+const f630=(h_,m_="♣",M_="♥")=>((gelijk(f541(plus("1",m_),h_),plus("2",M_))) && ((h_.p>=9) || (f188(h_)<=8)));
+const f631=(h_)=>(h_.p<=8);
+const f632=(h_)=>(h_.p>=9);
+const f633=(h_,m_="♣",M_="♠")=>((h_.p>=12) && (gelijk(f180(h_,0),plus("1",m_))) && (h_.n(M_)>=3));
+const f634=(h_,M_="♠")=>f190(h_,M_,6);
+const f635=(h_,T_=f634)=>(T_(h_)<=14);
+const f636=(h_)=>f193(h_,"T/m 14 pt. pas je.",f189(h_,"♠",6));
+const f637=(h_,T_=f634)=>(15<=T_(h_) && T_(h_)<=17);
+const f638=(h_)=>f193(h_,"Met 15-17 pt. nodig je uit met 3♠.",f189(h_,"♠",6));
+const f639=(h_,T_=f634)=>(T_(h_)>=18);
+const f640=(h_)=>f193(h_,"Vanaf 18 pt. bied je 4♠.",f189(h_,"♠",6));
+const f641=(h_,m_="♣",M_="♠")=>((gelijk(f541(plus("1",m_),h_),plus("2",M_))) && ((h_.p>=9) || (f188(h_)<=8)));
+const f642=(h_,m_="♦",M_="♥")=>((h_.p>=12) && (gelijk(f180(h_,0),plus("1",m_))) && (h_.n(M_)>=3));
+const f643=(h_,m_="♦",M_="♥")=>((gelijk(f541(plus("1",m_),h_),plus("2",M_))) && ((h_.p>=9) || (f188(h_)<=8)));
+const f644=(h_,m_="♦",M_="♠")=>((h_.p>=12) && (gelijk(f180(h_,0),plus("1",m_))) && (h_.n(M_)>=3));
+const f645=(h_,m_="♦",M_="♠")=>((gelijk(f541(plus("1",m_),h_),plus("2",M_))) && ((h_.p>=9) || (f188(h_)<=8)));
+const f646=(h_,M_="♥")=>(gelijk(f541(plus("1",M_),h_),"1SA"));
+const f647=(h_,s_="♣")=>((h_.n(s_)>=4) && (h_.p<=8));
+const f648=(h_,s_="♣",M_="♥")=>((gelijk(h_.n(M_),2)) && (h_.n(s_)<=3) && (h_.p<=8));
+const f649=(h_,s_="♣")=>((h_.n(s_)<=3) && (h_.p>=9));
+const f650=(h_,s_="♦")=>((h_.n(s_)>=4) && (h_.p<=8));
+const f651=(h_,s_="♦",M_="♥")=>((gelijk(h_.n(M_),2)) && (h_.n(s_)<=3) && (h_.p<=8));
+const f652=(h_,s_="♦")=>((h_.n(s_)<=3) && (h_.p>=9));
+const f653=(h_,M_="♠")=>(gelijk(f541(plus("1",M_),h_),"1SA"));
+const f654=(h_,s_="♣",M_="♠")=>((gelijk(h_.n(M_),2)) && (h_.n(s_)<=3) && (h_.p<=8));
+const f655=(h_,s_="♦",M_="♠")=>((gelijk(h_.n(M_),2)) && (h_.n(s_)<=3) && (h_.p<=8));
+const f656=(h_,s_="♥")=>((h_.n(s_)>=4) && (h_.p<=8));
+const f657=(h_,s_="♥",M_="♠")=>((gelijk(h_.n(M_),2)) && (h_.n(s_)<=3) && (h_.p<=8));
+const f658=(h_,s_="♥")=>((h_.n(s_)<=3) && (h_.p>=9));
+const f659=(h_,o_="♣")=>(gelijk(f541(plus("1",o_),h_),"1SA"));
+const f660=(h_)=>(gelijk(h_.p,6));
+const f661=(h_)=>(h_.p>=7);
+const f662=(h_)=>[h_.p," pt. tegenover 18-19: 3SA. Passen doe je alleen met 6 pt."].join('');
+const f663=(h_,o_="♦")=>(gelijk(f541(plus("1",o_),h_),"1SA"));
+const f664=(h_,o_="♥")=>(gelijk(f541(plus("1",o_),h_),"1SA"));
+const f665=(h_,o_="♠")=>(gelijk(f541(plus("1",o_),h_),"1SA"));
+const f666=(h_,m_="♣")=>((h_.p>=12) && (gelijk(f180(h_,0),plus("1",m_))));
+const f667=(h_,m_="♣")=>(()=>{const u=[];for(const s_ of "♣♦♥♠")if(((!gelijk(s_,m_)) && (h_.n(s_)>=4)))u.push(s_);return u})();
+const f668=(h_,m_="♣",vier_=f667)=>((gelijk(h_.n(m_),6)) && !waar(vier_(h_)));
+const f669=(h_,zes_=f668)=>(zes_(h_) && (h_.p<=14));
+const f670=(h_,zes_=f668)=>(zes_(h_) && (15<=h_.p && h_.p<=17));
+const f671=(h_,s_="♦",m_="♣",vier_=f667)=>((h_.n(m_)>=5) && (h_.n(m_)>h_.n(s_)) && (gelijk(vier_(h_),[s_])) && (16<=h_.p && h_.p<=19));
+const f672=(h_,s_="♥",m_="♣",vier_=f667)=>((h_.n(m_)>=5) && (h_.n(m_)>h_.n(s_)) && (gelijk(vier_(h_),[s_])) && (16<=h_.p && h_.p<=19));
+const f673=(h_,s_="♠",m_="♣",vier_=f667)=>((h_.n(m_)>=5) && (h_.n(m_)>h_.n(s_)) && (gelijk(vier_(h_),[s_])) && (16<=h_.p && h_.p<=19));
+const f674=(h_,m_="♣")=>((12<=h_.p && h_.p<=17) && h_.bal && (gelijk(f180(h_,0),plus("1",m_))));
+const f675=(h_)=>(h_.p<=12);
+const f676=(h_)=>(h_.p>=13);
+const f677=(h_,m_="♣",M_="♥")=>((gelijk(f541(plus("1",m_),h_),plus("1",M_))) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<=4) && (h_.n(m_)<=3));
+const f678=(h_,M_="♥")=>((h_.p<=10) && (h_.n(M_)<=5));
+const f679=(h_)=>(h_.bal && (11<=h_.p && h_.p<=12));
+const f680=(h_)=>(h_.bal && (13<=h_.p && h_.p<=15));
+const f681=(h_,m_="♣",M_="♥")=>((h_.p>=12) && (gelijk(h_.n(m_),6)) && (gelijk(f541(["1",m_," > 1",M_].join(''),h_),plus("2",m_))));
+const f682=(h_,m_="♣",M_="♠")=>((gelijk(f541(plus("1",m_),h_),plus("1",M_))) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<=4) && (h_.n(m_)<=3));
+const f683=(h_,M_="♠")=>((h_.p<=10) && (h_.n(M_)<=5));
+const f684=(h_,m_="♣",M_="♠")=>((h_.p>=12) && (gelijk(h_.n(m_),6)) && (gelijk(f541(["1",m_," > 1",M_].join(''),h_),plus("2",m_))));
+const f685=(h_,m_="♣")=>((h_.p>=12) && (gelijk(f541(["1",m_," > 1♥"].join(''),h_),"1♠")) && (h_.n(m_)<=5) && (op(h_.q,1)<5));
+const f686=(h_)=>[h_.p," pt.: passen. Vanaf 16 pt. nodig je uit met 2SA."].join('');
+const f687=(h_)=>(16<=h_.p && h_.p<=17);
+const f688=(h_,n_="1♣ > 1♥ > 1♠")=>(gelijk(f541(n_,h_),"1SA"));
+const f689=(h_,m_="♦")=>((h_.p>=12) && (gelijk(f180(h_,0),plus("1",m_))));
+const f690=(h_,m_="♦")=>(()=>{const u=[];for(const s_ of "♣♦♥♠")if(((!gelijk(s_,m_)) && (h_.n(s_)>=4)))u.push(s_);return u})();
+const f691=(h_,m_="♦",vier_=f690)=>((gelijk(h_.n(m_),6)) && !waar(vier_(h_)));
+const f692=(h_,zes_=f691)=>(zes_(h_) && (h_.p<=14));
+const f693=(h_,zes_=f691)=>(zes_(h_) && (15<=h_.p && h_.p<=17));
+const f694=(h_,s_="♥",m_="♦",vier_=f690)=>((h_.n(m_)>=5) && (h_.n(m_)>h_.n(s_)) && (gelijk(vier_(h_),[s_])) && (16<=h_.p && h_.p<=19));
+const f695=(h_,s_="♠",m_="♦",vier_=f690)=>((h_.n(m_)>=5) && (h_.n(m_)>h_.n(s_)) && (gelijk(vier_(h_),[s_])) && (16<=h_.p && h_.p<=19));
+const f696=(h_,m_="♦")=>((12<=h_.p && h_.p<=17) && h_.bal && (gelijk(f180(h_,0),plus("1",m_))));
+const f697=(h_,m_="♦",M_="♥")=>((gelijk(f541(plus("1",m_),h_),plus("1",M_))) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<=4) && (h_.n(m_)<=3));
+const f698=(h_,m_="♦",M_="♥")=>((h_.p>=12) && (gelijk(h_.n(m_),6)) && (gelijk(f541(["1",m_," > 1",M_].join(''),h_),plus("2",m_))));
+const f699=(h_,m_="♦",M_="♠")=>((gelijk(f541(plus("1",m_),h_),plus("1",M_))) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<=4) && (h_.n(m_)<=3));
+const f700=(h_,m_="♦",M_="♠")=>((h_.p>=12) && (gelijk(h_.n(m_),6)) && (gelijk(f541(["1",m_," > 1",M_].join(''),h_),plus("2",m_))));
+const f701=(h_,m_="♦")=>((h_.p>=12) && (gelijk(f541(["1",m_," > 1♥"].join(''),h_),"1♠")) && (h_.n(m_)<=5) && (op(h_.q,1)<5));
+const f702=(h_,n_="1♦ > 1♥ > 1♠")=>(gelijk(f541(n_,h_),"1SA"));
+const f703=(h_)=>(h_.p<=21);
+const f704=(h_)=>(gelijk(h_.p,22));
+const f705=(h_)=>(8<=h_.p && h_.p<=9);
+const f706=(h_,M_="♥")=>(h_.n(M_)>=3);
+const f707=(h_,M_="♠")=>(h_.n(M_)>=3);
+const f708=(h_,M_="♠")=>(h_.n(M_)<4);
+const f709=(h_,M_="♥")=>(h_.n(M_)<4);
+const f710=(h_)=>((gelijk(h_.S,4)) && (gelijk(h_.p,22)));
+const f711=(h_)=>!((gelijk(h_.S,4)) && (gelijk(h_.p,22)));
+const f712=(h_)=>(h_.p<=9);
+const f713=(h_,rest_=["♦","♥","♠"],s_="♣")=>((11<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(s_)<=2));
+const f714=(h_,rest_=["♦","♥","♠"])=>((17<=h_.p && h_.p<=20) && (gelijk(som((()=>{const u=[];for(const x_ of rest_)u.push((h_.n(x_)>=5));return u})()),1)) && (max(h_.l)<=6));
+const f715=(h_,un_=["♥","♠"],mn_=["♦"])=>((10<=h_.p && h_.p<=15) && een((()=>{const u=[];for(const M_ of un_)u.push((gelijk(h_.n(M_),4)));return u})()) && een((()=>{const u=[];for(const m_ of mn_)u.push((h_.n(m_)>=5));return u})()) && alle((()=>{const u=[];for(const M_ of un_)u.push((h_.n(M_)<5));return u})()));
+const f716=(h_)=>((h_.S>=4) && (h_.H>=4) && (plus(h_.S,h_.H)<=9) && (6<=h_.p && h_.p<=10));
+const f717=(h_)=>((h_.S>=5) && (h_.H>=5) && (8<=h_.p && h_.p<=11));
+const f718=(h_,x_="♦",rest_=["♦","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f719=(h_,x_="♥",rest_=["♦","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f720=(h_,x_="♠",rest_=["♦","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f721=(h_)=>((16<=h_.p && h_.p<=20) && h_.bal);
+const f722=(h_,rest_=["♣","♥","♠"],s_="♦")=>((11<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(s_)<=2));
+const f723=(h_,rest_=["♣","♥","♠"])=>((17<=h_.p && h_.p<=20) && (gelijk(som((()=>{const u=[];for(const x_ of rest_)u.push((h_.n(x_)>=5));return u})()),1)) && (max(h_.l)<=6));
+const f724=(h_,un_=["♥","♠"],mn_=["♣"])=>((10<=h_.p && h_.p<=15) && een((()=>{const u=[];for(const M_ of un_)u.push((gelijk(h_.n(M_),4)));return u})()) && een((()=>{const u=[];for(const m_ of mn_)u.push((h_.n(m_)>=5));return u})()) && alle((()=>{const u=[];for(const M_ of un_)u.push((h_.n(M_)<5));return u})()));
+const f725=(h_,x_="♣",rest_=["♣","♥","♠"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f726=(h_,x_="♥",rest_=["♣","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f727=(h_,x_="♠",rest_=["♣","♥","♠"],un_=["♥","♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f728=(h_,rest_=["♣","♦","♠"],s_="♥")=>((11<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(s_)<=2));
+const f729=(h_,rest_=["♣","♦","♠"])=>((17<=h_.p && h_.p<=20) && (gelijk(som((()=>{const u=[];for(const x_ of rest_)u.push((h_.n(x_)>=5));return u})()),1)) && (max(h_.l)<=6));
+const f730=(h_,un_=["♠"],mn_=["♣","♦"])=>((10<=h_.p && h_.p<=15) && een((()=>{const u=[];for(const M_ of un_)u.push((gelijk(h_.n(M_),4)));return u})()) && een((()=>{const u=[];for(const m_ of mn_)u.push((h_.n(m_)>=5));return u})()) && alle((()=>{const u=[];for(const M_ of un_)u.push((h_.n(M_)<5));return u})()));
+const f731=(h_,o_="♠",r_=[6,10])=>((h_.n(o_)>=5) && (max(h_.C,h_.D)>=5) && (op(r_,0)<=h_.p && h_.p<=op(r_,1)));
+const f732=(h_)=>((h_.C>=5) && (h_.D>=5) && (8<=h_.p && h_.p<=11));
+const f733=(h_,x_="♣",rest_=["♣","♦","♠"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f734=(h_,x_="♦",rest_=["♣","♦","♠"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f735=(h_,x_="♠",rest_=["♣","♦","♠"],un_=["♠"])=>((11<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f736=(h_,rest_=["♣","♦","♥"],s_="♠")=>((11<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(s_)<=2));
+const f737=(h_,rest_=["♣","♦","♥"])=>((17<=h_.p && h_.p<=20) && (gelijk(som((()=>{const u=[];for(const x_ of rest_)u.push((h_.n(x_)>=5));return u})()),1)) && (max(h_.l)<=6));
+const f738=(h_,un_=["♥"],mn_=["♣","♦"])=>((10<=h_.p && h_.p<=15) && een((()=>{const u=[];for(const M_ of un_)u.push((gelijk(h_.n(M_),4)));return u})()) && een((()=>{const u=[];for(const m_ of mn_)u.push((h_.n(m_)>=5));return u})()) && alle((()=>{const u=[];for(const M_ of un_)u.push((h_.n(M_)<5));return u})()));
+const f739=(h_,o_="♥",r_=[8,11])=>((h_.n(o_)>=5) && (max(h_.C,h_.D)>=5) && (op(r_,0)<=h_.p && h_.p<=op(r_,1)));
+const f740=(h_,x_="♣",rest_=["♣","♦","♥"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f741=(h_,x_="♦",rest_=["♣","♦","♥"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f742=(h_,x_="♥",rest_=["♣","♦","♥"])=>((10<=h_.p && h_.p<=15) && (h_.n(x_)>=5) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()));
+const f743=(h_)=>((h_.S>=4) && (h_.H>=4) && (plus(h_.S,h_.H)<=9) && (10<=h_.p && h_.p<=15));
+const f744=(h_)=>((max(h_.S,h_.H)>=6) && (min(h_.S,h_.H)<4) && (max(h_.D,h_.C)<5) && (10<=h_.p && h_.p<=15));
+const f745=(h_,M_="♥")=>((gelijk(h_.n(M_),5)) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<4) && (max(h_.C,h_.D)>=4) && (10<=h_.p && h_.p<=15));
+const f746=(h_,M_="♠")=>((gelijk(h_.n(M_),5)) && (h_.n(op({"♥":"♠","♠":"♥"},M_))<4) && (max(h_.C,h_.D)>=4) && (10<=h_.p && h_.p<=15));
+const f747=(h_)=>((h_.C>=5) && (h_.D>=5) && (10<=h_.p && h_.p<=15));
+const f748=(h_)=>((16<=h_.p && h_.p<=18) && h_.bal);
+const f749=(h_)=>((11<=h_.p && h_.p<=15) && h_.bal && (max(h_.S,h_.H)<5) && !(gelijk(h_.S,h_.H) && gelijk(h_.H,4)));
+const f750=(h_,rest_=["♣","♥","♠"],X_="♦")=>((13<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(X_)<=2));
+const f751=(h_)=>((16<=h_.p && h_.p<=18) && h_.bal && (max(h_.S,h_.H)<5));
+const f752=(h_,x_="♣",rest_=["♣","♥","♠"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
+const f753=(h_)=>som((()=>{const u=[];for(const k_ of h_.h)u.push(f177(k_));return u})());
+const f754=(h_,a_=["♥","♠"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f753(h_)<=5)));
+const f755=(h_,M_)=>(len(snij(uniek(h_.k(M_)),uniek("AHV")))>=2);
+const f756=(h_,x_="♥",rest_=["♣","♥","♠"])=>(alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && f755(h_,x_));
+const f757=(h_,x_="♥",kort_=f756)=>(kort_(h_) && (gelijk(h_.n(x_),5)) && (10<=h_.p && h_.p<=15));
+const f758=(h_,x_="♥",kort_=f756)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (10<=h_.p && h_.p<=11));
+const f759=(h_,x_="♥",kort_=f756)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (12<=h_.p && h_.p<=15));
+const f760=(h_,x_="♠",rest_=["♣","♥","♠"])=>(alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && f755(h_,x_));
+const f761=(h_,x_="♠",kort_=f760)=>(kort_(h_) && (gelijk(h_.n(x_),5)) && (10<=h_.p && h_.p<=15));
+const f762=(h_,x_="♠",kort_=f760)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (10<=h_.p && h_.p<=11));
+const f763=(h_,x_="♠",kort_=f760)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (12<=h_.p && h_.p<=15));
+const f764=(h_,rest_=["♣","♦","♠"],X_="♥")=>((13<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(X_)<=2));
+const f765=(h_,x_="♣",rest_=["♣","♦","♠"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
+const f766=(h_,x_="♦",rest_=["♣","♦","♠"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
+const f767=(h_,a_=["♣","♠"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f753(h_)<=5)));
+const f768=(h_,a_=["♦","♠"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f753(h_)<=5)));
+const f769=(h_,a_=["♣","♦"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f753(h_)<=5)));
+const f770=(h_,x_="♠",rest_=["♣","♦","♠"])=>(alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && f755(h_,x_));
+const f771=(h_,x_="♠",kort_=f770)=>(kort_(h_) && (gelijk(h_.n(x_),5)) && (10<=h_.p && h_.p<=15));
+const f772=(h_,x_="♠",kort_=f770)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (10<=h_.p && h_.p<=11));
+const f773=(h_,x_="♠",kort_=f770)=>(kort_(h_) && (gelijk(h_.n(x_),6)) && (12<=h_.p && h_.p<=15));
+const f774=(h_,rest_=["♣","♦","♥"],X_="♠")=>((13<=h_.p && h_.p<=15) && alle((()=>{const u=[];for(const x_ of rest_)u.push((3<=h_.n(x_) && h_.n(x_)<=4));return u})()) && (h_.n(X_)<=2));
+const f775=(h_,x_="♣",rest_=["♣","♦","♥"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
+const f776=(h_,x_="♦",rest_=["♣","♦","♥"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
+const f777=(h_,x_="♥",rest_=["♣","♦","♥"])=>((12<=h_.p && h_.p<=15) && (h_.n(x_)>=6) && alle((()=>{const u=[];for(const y_ of rest_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<4));return u})()) && (len(snij(uniek(h_.k(x_)),uniek("AHV")))>=2));
+const f778=(h_,a_=["♣","♥"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f753(h_)<=5)));
+const f779=(h_,a_=["♦","♥"])=>((14<=h_.p && h_.p<=18) && alle((()=>{const u=[];for(const x_ of a_)u.push((h_.n(x_)>=5));return u})()) && (!waar(true) || (f753(h_)<=5)));
+const f780=(h_,s_="♣")=>((h_.n(s_)<5) && (max(h_.l)<=5));
+const f781=(h_,x_,A_=["♦","♥","♠"])=>((h_.n(x_)>=4) && alle((()=>{const u=[];for(const y_ of A_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<h_.n(x_)));return u})()));
+const f782=(h_,x_="♦",lang_=f781)=>((h_.p<=7) && lang_(h_,x_));
+const f783=(h_,x_="♥",lang_=f781)=>((h_.p<=7) && lang_(h_,x_));
+const f784=(h_,x_="♠",lang_=f781)=>((h_.p<=7) && lang_(h_,x_));
+const f785=(h_,s_="♦")=>((h_.n(s_)<5) && (max(h_.l)<=5));
+const f786=(h_,x_,A_=["♣","♥","♠"])=>((h_.n(x_)>=4) && alle((()=>{const u=[];for(const y_ of A_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<h_.n(x_)));return u})()));
+const f787=(h_,x_="♣",lang_=f786)=>((h_.p<=7) && lang_(h_,x_));
+const f788=(h_,x_="♥",lang_=f786)=>((h_.p<=7) && lang_(h_,x_));
+const f789=(h_,x_="♠",lang_=f786)=>((h_.p<=7) && lang_(h_,x_));
+const f790=(h_,s_="♥")=>((h_.n(s_)<5) && (max(h_.l)<=5));
+const f791=(h_,x_,A_=["♣","♦","♠"])=>((h_.n(x_)>=4) && alle((()=>{const u=[];for(const y_ of A_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<h_.n(x_)));return u})()));
+const f792=(h_,x_="♣",lang_=f791)=>((h_.p<=7) && lang_(h_,x_));
+const f793=(h_,x_="♦",lang_=f791)=>((h_.p<=7) && lang_(h_,x_));
+const f794=(h_,x_="♠",lang_=f791)=>((h_.p<=7) && lang_(h_,x_));
+const f795=(h_,s_="♠")=>((h_.n(s_)<5) && (max(h_.l)<=5));
+const f796=(h_,x_,A_=["♣","♦","♥"])=>((h_.n(x_)>=4) && alle((()=>{const u=[];for(const y_ of A_)if((!gelijk(y_,x_)))u.push((h_.n(y_)<h_.n(x_)));return u})()));
+const f797=(h_,x_="♣",lang_=f796)=>((h_.p<=7) && lang_(h_,x_));
+const f798=(h_,x_="♦",lang_=f796)=>((h_.p<=7) && lang_(h_,x_));
+const f799=(h_,x_="♥",lang_=f796)=>((h_.p<=7) && lang_(h_,x_));
+const f800=(h_)=>(max(h_.l)<=6);
+const f801=(h_,y_="♦")=>((h_.p<=7) && (h_.n(y_)<=3));
+const f802=(h_,y_="♥")=>((h_.p<=7) && (h_.n(y_)<=3));
+const f803=(h_,y_="♠")=>((h_.p<=7) && (h_.n(y_)<=3));
+const f804=(h_,m_="♦")=>((h_.p<=7) && (h_.n(m_)>=3) && (max(h_.S,h_.H)<=3));
+const f805=(h_,m_="♦")=>((h_.p<=7) && (h_.n(m_)<=2) && (min(h_.S,h_.H)>=4));
+const f806=(h_,m_="♣")=>((h_.p<=7) && (h_.n(m_)>=3) && (max(h_.S,h_.H)<=3));
+const f807=(h_,m_="♣")=>((h_.p<=7) && (h_.n(m_)<=2) && (min(h_.S,h_.H)>=4));
+const f808=(h_)=>((h_.C>=5) && (h_.D<5));
+const f809=(h_)=>((h_.D>=5) && (h_.C<5));
+const f810=(h_,M_="♠")=>((h_.p<=7) && (h_.n(M_)>=4));
+const f811=(h_,M_="♠")=>((h_.p<=7) && (h_.n(M_)<=2) && (min(h_.C,h_.D)>=3));
+const f812=(h_,M_="♥")=>((h_.p<=7) && (h_.n(M_)>=4));
+const f813=(h_,M_="♥")=>((h_.p<=7) && (h_.n(M_)<=2) && (min(h_.C,h_.D)>=3));
+const f814=(h_)=>((h_.p<=7) && (h_.H>=3) && (h_.H>h_.S));
+const f815=(h_)=>((h_.p<=7) && (h_.S>=3) && (h_.S>h_.H));
+const f816=(h_)=>((h_.p<=7) && (gelijk(h_.S,h_.H)));
+const f817=(h_)=>((8<=h_.p && h_.p<=11) && (h_.H>=4) && (h_.H>h_.S));
+const f818=(h_)=>((8<=h_.p && h_.p<=11) && (h_.S>=4) && (h_.S>h_.H));
+const f819=(h_)=>(h_.H>h_.S);
+const f820=(h_)=>((h_.p<=7) || ((8<=h_.p && h_.p<=11) && (h_.H<=2)));
+const f821=(h_)=>plus("2♥: partner past met ♥ of verbetert naar 2♠.",((h_.p>=8)?" Met 2♠ zou je kansen op de manche in ♥ beloven, en daar heb je geen steun.":""));
+const f822=(h_)=>((8<=h_.p && h_.p<=11) && (h_.H>=3) && (h_.S<=2));
+const f823=(h_)=>(12<=h_.p && h_.p<=15);
+const f824=(h_)=>(h_.H>=6);
+const f825=(h_)=>(h_.S>=6);
+const f826=(h_,M_="♥")=>(((2<=h_.n(M_) && h_.n(M_)<4) && (h_.p<=9)) || ((h_.n(M_)>=4) && (h_.p<=5)));
+const f827=(h_,M_="♥")=>(((gelijk(h_.n(M_),3)) && (h_.p>=6))?["Voor 3",M_," heb je een 4 krt. nodig: je speelt 2",M_,"."].join(''):["Te zwak om verder te gaan: je speelt 2",M_,"."].join(''));
+const f828=(h_,M_="♥")=>((h_.n(M_)>=4) && (6<=h_.p && h_.p<=9));
+const f829=(h_,M_="♥")=>((h_.n(M_)<=2) && (10<=h_.p && h_.p<=14));
+const f830=(h_,M_="♥")=>((h_.n(M_)<=1) && (min(h_.C,h_.D)>=3) && (h_.p<=9));
+const f831=(h_)=>((h_.C>=4) && (h_.D<4));
+const f832=(h_)=>((h_.D>=4) && (h_.C<4));
+const f833=(h_,M_="♠")=>(((2<=h_.n(M_) && h_.n(M_)<4) && (h_.p<=9)) || ((h_.n(M_)>=4) && (h_.p<=5)));
+const f834=(h_,M_="♠")=>(((gelijk(h_.n(M_),3)) && (h_.p>=6))?["Voor 3",M_," heb je een 4 krt. nodig: je speelt 2",M_,"."].join(''):["Te zwak om verder te gaan: je speelt 2",M_,"."].join(''));
+const f835=(h_,M_="♠")=>((h_.n(M_)>=4) && (6<=h_.p && h_.p<=9));
+const f836=(h_,M_="♠")=>((h_.n(M_)<=2) && (10<=h_.p && h_.p<=14));
+const f837=(h_,M_="♠")=>((h_.n(M_)<=1) && (min(h_.C,h_.D)>=3) && (h_.p<=9));
+const f838=(h_)=>((max(h_.l)<=6) && (h_.p<=11));
+const f839=(h_)=>(h_.C>h_.D);
+const f840=(h_)=>(h_.D>h_.C);
+const f841=(h_,X_="♦")=>((h_.n(X_)<=4) && (max(h_.l)<=6));
+const f842=(h_,rest_=["♣","♥","♠"])=>(()=>{const u=[];for(const x_ of rest_)if((h_.n(x_)>=4))u.push(x_);return u})();
+const f843=(h_,x_="♥",l4_=f842)=>((h_.p<=7) && (gelijk(l4_(h_),[x_])));
+const f844=(h_,x_="♠",l4_=f842)=>((h_.p<=7) && (gelijk(l4_(h_),[x_])));
+const f845=(h_,l4_=f842,X_="♦")=>((h_.p<=7) && (gelijk(len(l4_(h_)),1)) && ((x=>"♣♦♥♠".indexOf(x))(op(l4_(h_),0))<(x=>"♣♦♥♠".indexOf(x))(X_)));
+const f846=(h_,x_="♣",l4_=f842)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f847=(h_,x_="♥",l4_=f842)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f848=(h_,x_="♠",l4_=f842)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f849=(h_,X_="♦")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (max(h_.S,h_.H)<((!gelijk(X_,"♦"))?4:4)));
+const f850=(h_,X_="♦")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.nost(X_) && (max(h_.S,h_.H)<4));
+const f851=(h_,x_,rest_=["♣","♥","♠"])=>(gelijk((()=>{const u=[];for(const y_ of rest_)if((h_.n(y_)>=4))u.push(y_);return u})(),[x_]));
+const f852=(h_,een4_=f851)=>((h_.p<=7) && een4_(h_,"♣"));
+const f853=(h_,X_="♦",y_="♥")=>((11<=h_.p && h_.p<=13) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
+const f854=(h_,X_="♦",y_="♥")=>((14<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
+const f855=(h_,X_="♦",y_="♠")=>((11<=h_.p && h_.p<=13) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
+const f856=(h_,X_="♦",y_="♠")=>((14<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
+const f857=(h_,X_="♥")=>((h_.n(X_)<=4) && (max(h_.l)<=6));
+const f858=(h_,rest_=["♣","♦","♠"])=>(()=>{const u=[];for(const x_ of rest_)if((h_.n(x_)>=4))u.push(x_);return u})();
+const f859=(h_,x_="♠",l4_=f858)=>((h_.p<=7) && (gelijk(l4_(h_),[x_])));
+const f860=(h_,l4_=f858,X_="♥")=>((h_.p<=7) && (gelijk(len(l4_(h_)),1)) && ((x=>"♣♦♥♠".indexOf(x))(op(l4_(h_),0))<(x=>"♣♦♥♠".indexOf(x))(X_)));
+const f861=(h_,x_="♣",l4_=f858)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f862=(h_,x_="♦",l4_=f858)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f863=(h_,x_="♠",l4_=f858)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f864=(h_,X_="♥")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (max(h_.S,h_.H)<((!gelijk(X_,"♦"))?4:4)));
+const f865=(h_,X_="♥")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.nost(X_) && (max(h_.S,h_.H)<4));
+const f866=(h_,x_,rest_=["♣","♦","♠"])=>(gelijk((()=>{const u=[];for(const y_ of rest_)if((h_.n(y_)>=4))u.push(y_);return u})(),[x_]));
+const f867=(h_,een4_=f866)=>((h_.p<=7) && een4_(h_,"♣"));
+const f868=(h_,x_="♦",een4_=f866)=>((h_.p<=7) && een4_(h_,x_));
+const f869=(h_,X_="♥",y_="♠")=>((11<=h_.p && h_.p<=13) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
+const f870=(h_,X_="♥",y_="♠")=>((14<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (h_.n(y_)<=2) && (max(h_.l)<5));
+const f871=(h_,X_="♠")=>((h_.n(X_)<=4) && (max(h_.l)<=6));
+const f872=(h_,rest_=["♣","♦","♥"])=>(()=>{const u=[];for(const x_ of rest_)if((h_.n(x_)>=4))u.push(x_);return u})();
+const f873=(h_,l4_=f872,X_="♠")=>((h_.p<=7) && (gelijk(len(l4_(h_)),1)) && ((x=>"♣♦♥♠".indexOf(x))(op(l4_(h_),0))<(x=>"♣♦♥♠".indexOf(x))(X_)));
+const f874=(h_,x_="♣",l4_=f872)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f875=(h_,x_="♦",l4_=f872)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f876=(h_,x_="♥",l4_=f872)=>((8<=h_.p && h_.p<=11) && (gelijk(l4_(h_),[x_])));
+const f877=(h_,X_="♠")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.st(X_) && (max(h_.S,h_.H)<((!gelijk(X_,"♦"))?4:4)));
+const f878=(h_,X_="♠")=>((12<=h_.p && h_.p<=15) && h_.bal && h_.nost(X_) && (max(h_.S,h_.H)<4));
+const f879=(h_,x_,rest_=["♣","♦","♥"])=>(gelijk((()=>{const u=[];for(const y_ of rest_)if((h_.n(y_)>=4))u.push(y_);return u})(),[x_]));
+const f880=(h_,een4_=f879)=>((h_.p<=7) && een4_(h_,"♣"));
+const f881=(h_,x_="♦",een4_=f879)=>((h_.p<=7) && een4_(h_,x_));
+const f882=(h_,x_="♥",een4_=f879)=>((h_.p<=7) && een4_(h_,x_));
+const f883=(h_,kw_)=>(waar(f472(h_))?"1♣":f180(h_,kw_));
+const f884=(b_,kw_)=>{var w_=(h_)=>{if((zit(b_,{"2♣":"6-10 pt. met 4/4 of 5/4 in de hoge kleuren: zwakke 2♣.","2♦":"6 krt. hoog en 9-11 pt.: Multi. Dat gaat voor de regel van 20.","1SA":"Evenwichtig met 14-17 pt.","2SA":"Evenwichtig met 20-22 pt.","1♠":"5+ krt. ♠ en genoeg om te openen (12 pt. of de regel van 20).","1♥":"5+ krt. ♥ en genoeg om te openen (12 pt. of de regel van 20).","1♦":"Geen 5 krt. hoog en niet geschikt voor 1SA: 1♦ met 4+ krt. ♦.","1♣":"Geen 5 krt. hoog en niet geschikt voor 1SA: 1♣."}))){return op({"2♣":"6-10 pt. met 4/4 of 5/4 in de hoge kleuren: zwakke 2♣.","2♦":"6 krt. hoog en 9-11 pt.: Multi. Dat gaat voor de regel van 20.","1SA":"Evenwichtig met 14-17 pt.","2SA":"Evenwichtig met 20-22 pt.","1♠":"5+ krt. ♠ en genoeg om te openen (12 pt. of de regel van 20).","1♥":"5+ krt. ♥ en genoeg om te openen (12 pt. of de regel van 20).","1♦":"Geen 5 krt. hoog en niet geschikt voor 1SA: 1♦ met 4+ krt. ♦.","1♣":"Geen 5 krt. hoog en niet geschikt voor 1SA: 1♣."},b_);}if((gelijk(b_,"pas"))){if((gelijk(max(h_.S,h_.H),7))){return ["7 krt., maar te weinig slagen: voor 3♥ of 3♠ heb je er ",(waar(kw_)?"kwetsbaar 7":"niet kwetsbaar 6")," nodig. Je past."].join('');}if((waar(kw_) && (max(h_.S,h_.H)>=5) && (h_.p>=6))){return "Kwetsbaar moet een 2♥/2♠-opening 10-11 pt. met een 5 krt. zijn. Hier pas je dus.";}return "Geen openingskracht en geen hand voor een zwakke opening: passen.";}if((gelijk(op(b_,0),"3"))){return ["7 krt. ",op(b_,1)," en ",h_.p," pt.: preventief ",b_,". Je hebt zelf ",(waar(kw_)?"7 slagen, en die heb je kwetsbaar ook nodig":"minstens 6 slagen, genoeg als je niet kwetsbaar bent"),"."].join('');}var n_=max(h_.S,h_.H);return plus([n_," krt. ",op(b_,1)," en ",h_.p," pt.: Zwakke 2♥/2♠."].join(''),(waar(kw_)?" Kwetsbaar is dat 10-11 pt. met precies een 5 krt.":" Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt."));};return w_;};
+const f885=(h_)=>((h_.p<=11) && !waar(h_.r20) && (max(h_.l)<=((h_.p>=6)?5:6)) && !((h_.p>=9) && (max(h_.S,h_.H)>=5)));
+const f886=(h_,s_="♣",a_="♦")=>((12<=h_.p && h_.p<=14) && (max(h_.S,h_.H)<5) && (max(h_.l)<=5) && (h_.n(s_)>=((gelijk(s_,"♣"))?3:4)) && (h_.n(s_)>h_.n(a_)));
+const f887=(h_,s_="♦",a_="♣")=>((12<=h_.p && h_.p<=14) && (max(h_.S,h_.H)<5) && (max(h_.l)<=5) && (h_.n(s_)>=((gelijk(s_,"♣"))?3:4)) && (h_.n(s_)>h_.n(a_)));
+const f888=(h_,s_="♥")=>((12<=h_.p && h_.p<=15) && (gelijk(h_.n(s_),5)) && (max((()=>{const u=[];for(const x_ of "♠♥♦♣")if((!gelijk(x_,s_)))u.push(h_.n(x_));return u})())<=4));
+const f889=(h_,s_="♠")=>((12<=h_.p && h_.p<=15) && (gelijk(h_.n(s_),5)) && (max((()=>{const u=[];for(const x_ of "♠♥♦♣")if((!gelijk(x_,s_)))u.push(h_.n(x_));return u})())<=4));
+const f890=(h_)=>((15<=h_.p && h_.p<=17) && h_.bal && (max(h_.S,h_.H)<5));
+const f891=(h_,s_="♦")=>((6<=h_.p && h_.p<=10) && (gelijk(h_.n(s_),6)) && alle((()=>{const u=[];for(const M_ of "♥♠")if((!gelijk(M_,s_)))u.push((h_.n(M_)<4));return u})()));
+const f892=(h_,s_="♥")=>((6<=h_.p && h_.p<=10) && (gelijk(h_.n(s_),6)) && alle((()=>{const u=[];for(const M_ of "♥♠")if((!gelijk(M_,s_)))u.push((h_.n(M_)<4));return u})()));
+const f893=(h_,s_="♠")=>((6<=h_.p && h_.p<=10) && (gelijk(h_.n(s_),6)) && alle((()=>{const u=[];for(const M_ of "♥♠")if((!gelijk(M_,s_)))u.push((h_.n(M_)<4));return u})()));
+const f894=(h_,z_)=>((h_.p<=8) && (max(h_.l)<=5) && ((zit("SA",z_)) || (h_.n(op(z_,2))<=2)));
+const openen=f883,owhy=f884,openhand=f540,stil=f885,OPENT={"(1♣)":f886,"(1♦)":f887,"(1♥)":f888,"(1♠)":f889,"(1SA sterk)":f890,"(2♦ zwak)":f891,"(2♥)":f892,"(2♠)":f893},zstil=f894,als={"(1♣) > dbl > 1♦": "(1♣) > dbl > zonder sprong", "(1♣) > dbl > 2♦": "(1♣) > dbl > met sprong", "(1♣) > dbl > 1♥": "(1♣) > dbl > zonder sprong", "(1♣) > dbl > 2♥": "(1♣) > dbl > met sprong", "(1♣) > dbl > 1♠": "(1♣) > dbl > zonder sprong", "(1♣) > dbl > 2♠": "(1♣) > dbl > met sprong", "(1♣) > dbl > 2♣": "(1♣) > dbl > cuebid", "(1♦) > dbl > 2♣": "(1♦) > dbl > zonder sprong", "(1♦) > dbl > 3♣": "(1♦) > dbl > met sprong", "(1♦) > dbl > 1♥": "(1♦) > dbl > zonder sprong", "(1♦) > dbl > 2♥": "(1♦) > dbl > met sprong", "(1♦) > dbl > 1♠": "(1♦) > dbl > zonder sprong", "(1♦) > dbl > 2♠": "(1♦) > dbl > met sprong", "(1♦) > dbl > 2♦": "(1♦) > dbl > cuebid", "(1♥) > dbl > 2♣": "(1♥) > dbl > zonder sprong", "(1♥) > dbl > 3♣": "(1♥) > dbl > met sprong", "(1♥) > dbl > 2♦": "(1♥) > dbl > zonder sprong", "(1♥) > dbl > 3♦": "(1♥) > dbl > met sprong", "(1♥) > dbl > 1♠": "(1♥) > dbl > zonder sprong", "(1♥) > dbl > 2♠": "(1♥) > dbl > met sprong", "(1♥) > dbl > 2♥": "(1♥) > dbl > cuebid", "(1♠) > dbl > 2♣": "(1♠) > dbl > zonder sprong", "(1♠) > dbl > 3♣": "(1♠) > dbl > met sprong", "(1♠) > dbl > 2♦": "(1♠) > dbl > zonder sprong", "(1♠) > dbl > 3♦": "(1♠) > dbl > met sprong", "(1♠) > dbl > 2♥": "(1♠) > dbl > zonder sprong", "(1♠) > dbl > 3♥": "(1♠) > dbl > met sprong", "(1♠) > dbl > 2♠": "(1♠) > dbl > cuebid", "(1♣) > 1♦ > 2♦": "(1♣) > 1♦ > steun", "(1♣) > 1♦ > 2♣": "(1♣) > 1♦ > cuebid", "(1♣) > 1♦ > 1♥": "(1♣) > 1♦ > nieuwe kleur", "(1♣) > 1♦ > 1♠": "(1♣) > 1♦ > nieuwe kleur", "(1♣) > 1♥ > 2♥": "(1♣) > 1♥ > steun", "(1♣) > 1♥ > 2♣": "(1♣) > 1♥ > cuebid", "(1♣) > 1♥ > 2♦": "(1♣) > 1♥ > nieuwe kleur", "(1♣) > 1♥ > 1♠": "(1♣) > 1♥ > nieuwe kleur", "(1♣) > 1♠ > 2♠": "(1♣) > 1♠ > steun", "(1♣) > 1♠ > 2♣": "(1♣) > 1♠ > cuebid", "(1♣) > 1♠ > 2♦": "(1♣) > 1♠ > nieuwe kleur", "(1♣) > 1♠ > 2♥": "(1♣) > 1♠ > nieuwe kleur", "(1♦) > 1♥ > 2♥": "(1♦) > 1♥ > steun", "(1♦) > 1♥ > 2♦": "(1♦) > 1♥ > cuebid", "(1♦) > 1♥ > 2♣": "(1♦) > 1♥ > nieuwe kleur", "(1♦) > 1♥ > 1♠": "(1♦) > 1♥ > nieuwe kleur", "(1♦) > 1♠ > 2♠": "(1♦) > 1♠ > steun", "(1♦) > 1♠ > 2♦": "(1♦) > 1♠ > cuebid", "(1♦) > 1♠ > 2♣": "(1♦) > 1♠ > nieuwe kleur", "(1♦) > 1♠ > 2♥": "(1♦) > 1♠ > nieuwe kleur", "(1♥) > 1♠ > 2♠": "(1♥) > 1♠ > steun", "(1♥) > 1♠ > 2♥": "(1♥) > 1♠ > cuebid", "(1♥) > 1♠ > 2♣": "(1♥) > 1♠ > nieuwe kleur", "(1♥) > 1♠ > 2♦": "(1♥) > 1♠ > nieuwe kleur", "(1♣) > 1SA > 2♦": "(1♣) > 1SA > bekende kleur", "(1♣) > 1SA > 2♥": "(1♣) > 1SA > onbekende kleur", "(1♣) > 1SA > 2♣": "(1♣) > 1SA > cuebid", "(1♦) > 1SA > 2♣": "(1♦) > 1SA > bekende kleur", "(1♦) > 1SA > 2♥": "(1♦) > 1SA > onbekende kleur", "(1♦) > 1SA > 2♦": "(1♦) > 1SA > cuebid", "(1♥) > 1SA > 2♠": "(1♥) > 1SA > bekende kleur", "(1♥) > 1SA > 2♣": "(1♥) > 1SA > onbekende kleur", "(1♥) > 1SA > 2♥": "(1♥) > 1SA > cuebid", "(1♠) > 1SA > 2♥": "(1♠) > 1SA > bekende kleur", "(1♠) > 1SA > 2♣": "(1♠) > 1SA > onbekende kleur", "(1♠) > 1SA > 2♠": "(1♠) > 1SA > cuebid", "(2♦ zwak) > 2♥ > 3♥": "(2♦ zwak) > 2♥ > steun", "(2♦ zwak) > 2♥ > 3♦": "(2♦ zwak) > 2♥ > cuebid", "(2♦ zwak) > 2♥ > 3♣": "(2♦ zwak) > 2♥ > nieuwe kleur", "(2♦ zwak) > 2♥ > 2♠": "(2♦ zwak) > 2♥ > nieuwe kleur", "(2♦ zwak) > 2♠ > 3♠": "(2♦ zwak) > 2♠ > steun", "(2♦ zwak) > 2♠ > 3♦": "(2♦ zwak) > 2♠ > cuebid", "(2♦ zwak) > 2♠ > 3♣": "(2♦ zwak) > 2♠ > nieuwe kleur", "(2♦ zwak) > 2♠ > 3♥": "(2♦ zwak) > 2♠ > nieuwe kleur", "(2♥) > dbl > 2SA > 3♣ > 3♦": "(2♥) > dbl > 2SA > 3♣ > beste kleur", "(2♥) > 2♠ > 3♠": "(2♥) > 2♠ > steun", "(2♥) > 2♠ > 3♥": "(2♥) > 2♠ > cuebid", "(2♥) > 2♠ > 3♣": "(2♥) > 2♠ > nieuwe kleur", "(2♥) > 2♠ > 3♦": "(2♥) > 2♠ > nieuwe kleur", "(2♠) > dbl > 2SA > 3♣ > 3♦": "(2♠) > dbl > 2SA > 3♣ > beste kleur", "(2♠) > dbl > 2SA > 3♣ > 3♥": "(2♠) > dbl > 2SA > 3♣ > beste kleur"};
 const P={"1SA":[f22,[["2♣",f23,"Een vierkaart hoog en 8-9 pt.: Stayman. Vanaf 10 pt. zou je 3♣ bieden."],["2♣",f24,"Geen vierkaart hoog, wel 9 pt.: inviteren gaat via 2♣ en daarna 2SA."],["2♣",f25,"Zwakke 4-4-4-1: Garbage Stayman. Je past op elk antwoord op 2-niveau."],["2♦",f26,"Een 5+ krt. ♥: Jacoby. Je biedt de kleur eronder, met elke kracht."],["2♥",f27,"Een 5+ krt. ♠: Jacoby. Je biedt de kleur eronder, met elke kracht."],["2♠",f28,"Zwak met een 6 krt. ♣: transfer. Je speelt liever in ♣ dan in SA."],["2SA",f29,"Zwak met een 6 krt. ♦: 2SA is de transfer voor ♦."],["3♣",f30,"Een vierkaart hoog en 10+ pt.: altijd Niemeijer. 2♣ is hooguit 9 pt."],["3♦",f31,"5 krt. ♥ met 4 krt. ♠ en manchekracht: 3♦, daarna 3SA om de 5-4 te tonen."],["3♥",f32,"5 krt. ♠ met 4 krt. ♥ en manchekracht: 3♥, daarna 3SA om de 5-4 te tonen."],["pas",f33,"Te zwak om iets te vragen en geen lange kleur: passen."],["2♣",f34,"5-4 in ♥ en ♠ en hooguit 9 pt.: eerst 2♣. Vanaf 10 pt. bied je 3♦ of 3♥."],["3SA",f35,"11-15 pt. zonder vierkaart hoog: gewoon 3SA."],["4SA",f36,"Vlak met 16-17 pt.: 4SA nodigt uit voor 6SA. Het vraagt geen azen."],["6SA",f37,"Vlak met 18+ pt.: samen heb je minstens 32 pt., dus 6SA."],["3♦",f38,"5-5 met ♥ en 9+ pt.: 3♦. Je tweede kleur bied je daarna."],["3♥",f39,f40]]],
 "1SA > 2♣":[f42,[["3♣",f43,"5 krt. ♥ met 14-15 pt.: 3♣."],["3♥",f44,"5 krt. ♥ met 16-17 pt.: 3♥."],["3♦",f45,"5 krt. ♠ met 14-15 pt.: 3♦."],["3♠",f46,"5 krt. ♠ met 16-17 pt.: 3♠."],["2♥",f47,"4 krt. ♥. Heb je er ook 4 krt. ♠ bij, dan bied je toch eerst 2♥."],["2♠",f48,"4 krt. ♠ en geen 4 krt. ♥."],["2♦",f49,"Geen vierkaart hoog: 2♦."]]],
 "1SA > 2♣ > 2♦":[f50,[["pas",f6,"Zwakke 4-4-4-1: je was alleen op de vlucht uit 1SA, dus je past."],["2♥",f51,"Zwak met 5 krt. ♥: om te spelen."],["2♠",f52,"Zwak met 5 krt. ♠: om te spelen."],["2SA",f53,"8-9 pt. en geen fit gevonden: inviteren met 2SA."],["3♥",f54,"8-9 pt. met 5 krt. ♥ en 4 krt. in de andere hoge kleur: inviterend."],["3♠",f55,"8-9 pt. met 5 krt. ♠ en 4 krt. in de andere hoge kleur: inviterend."]]],
@@ -760,79 +921,115 @@ const P={"1SA":[f22,[["2♣",f23,"Een vierkaart hoog en 8-9 pt.: Stayman. Vanaf 
 "1SA > 3♣ > 3♦":[f96,[["3♥",f48,"Je hebt 4 krt. ♠. Je biedt de kleur die je níet hebt, dus 3♥."],["3♠",f97,"Je hebt 4 krt. ♥. Je biedt de kleur die je níet hebt, dus 3♠."],["4♦",f98,"Allebei de hoge kleuren: partner mag kiezen."],["3SA",f3,"Geen vierkaart hoog: 3SA."]]],
 "2SA > 3♣":[f99,[["3♥",f93,"5 krt. ♥: die toon je meteen."],["3♠",f94,"5 krt. ♠: die toon je meteen."],["3♦",f95,"Geen 5 krt. hoog, wel minstens één 4 krt. hoog."],["3SA",f3,"Geen 4 of 5 krt. hoog."]]],
 "2SA > 3♣ > 3♦":[f100,[["3♥",f48,"Je hebt 4 krt. ♠. Je biedt de kleur die je níet hebt, dus 3♥."],["3♠",f97,"Je hebt 4 krt. ♥. Je biedt de kleur die je níet hebt, dus 3♠."],["4♦",f98,"Allebei de hoge kleuren: partner mag kiezen."],["3SA",f3,"Geen vierkaart hoog: 3SA."]]],
-"2SA":[f113,[["pas",f103,"0-4 pt. zonder lange kleur: passen."],["3♣",f104,"5-9 pt. zonder 5 krt. hoog: via 3♣. Direct 3SA zou 5 krt. ♠ en 4 krt. ♥ tonen."],["3♦",f105,"5+ krt. ♥: Jacoby op 3-niveau, met elke kracht."],["3♥",f106,"5+ krt. ♠: Jacoby op 3-niveau, met elke kracht."],["3♠",f107,"0-4 pt. met een 6 krt. ♣ of ♦: partner biedt 4♣, jij past of corrigeert naar 4♦."],["3SA",f108,"Precies 5 krt. ♠ en 4 krt. ♥ met 5-9 pt."],["4♣",f109,"6 krt. ♦ en 8+ pt.: sleminteresse. Met 4♣ laat je openaar ♦ zien."],["4♦",f110,"6 krt. ♥ en 8+ pt.: sleminteresse. Met 4♦ laat je openaar ♥ zien."],["4♥",f111,"6 krt. ♠ en 8+ pt.: sleminteresse. Met 4♥ laat je openaar ♠ zien."],["3♠",f114,f115]]],
-"2SA > 3♠ > 4♣":[f118,[["pas",f119,"♣ is je lange kleur en je hebt een zwakke hand: passen."],["4♥",f120,"6 krt. ♣ en 8+ pt.: 4♥ toont sleminteresse in ♣. Het zegt niets over ♥."],["4♦",f117,"♦ is je lange kleur: corrigeren."]]],
-"2SA > 3♦":[f99,[["4♥",f121,"4 krt. ♥ en 22 pt.: sprong."],["3♥",f122,"Gewoon de transfer aannemen."]]],
-"1♣":[f123,[["1♥",f124,f125],["1♠",f126,f127],["2♥",f128,"6 krt. ♥ en 6-10 pt.: sprong."],["2♠",f129,"6 krt. ♠ en 6-10 pt.: sprong."],["1♦",f130,"12+ pt., 5+ krt. ♦ en een vierkaart hoog: mancheforcing beginnen met 1♦."],["1♦",f131,"16+ pt. zonder vierkaart hoog: 1♦, mancheforcing."],["2♦",f132,"6 krt. ♦ en 6-11 pt.: sprong."],["1SA",f133,"4+ krt. ♣, geen vierkaart hoog en 6-10 pt.: 1SA."],["2♣",f134,"5+ krt. ♣ en 11-12 pt.: de enkele verhoging is de sterke."],["3♣",f135,"5+ krt. ♣ en 0-5 pt.: de sprong is de zwakke."],["3SA",f136,"Evenwichtig, 13-15 pt. en geen vierkaart hoog."],["1♥",f137,"4-4 in ♥ en ♠: dan bied je altijd eerst 1♥."],["1♦",f138,"Geen vierkaart hoog en 6-11 pt.: 1♦."],["2SA",f139,"Evenwichtig, 11-12 pt. en geen vierkaart hoog."]]],
-"1♦":[f123,[["1♥",f140,f141],["1♠",f142,f143],["2♥",f128,"6 krt. ♥ en 6-10 pt.: sprong."],["2♠",f129,"6 krt. ♠ en 6-10 pt.: sprong."],["2♣",f144,"5+ krt. ♣, 10+ pt. en geen andere vierkaart."],["2♣",f145,"12+ pt. met 5+ krt. ♣ en een vierkaart hoog: mancheforcing beginnen met 2♣."],["1SA",f146,"6-10 pt. en geen vierkaart hoog. Ook met 4 krt. ♦ mee."],["2♦",f147,"4+ krt. ♦ en 11-12 pt.: de enkele verhoging is de sterke."],["3♦",f148,"4+ krt. ♦ en 0-5 pt.: de sprong is de zwakke."],["2SA",f149,"Evenwichtig, 11-12 pt., geen vierkaart hoog en geen ♦-steun."],["3SA",f150,"Evenwichtig, 13-15 pt. en geen vierkaart hoog."],["1♥",f151,"4-4 in ♥ en ♠: dan bied je altijd eerst 1♥."],["3♣",f152,"6 krt. ♣ en 6-9 pt.: sprong. Vanaf 10 pt. bied je 2♣."]]],
-"1♣ > 2♣":[f162,[["2SA",f163,"Gebalanceerd minimum met ♥ en ♠ allebei gestopt."],["2♦",f164,"Je hebt een ♦-stop, maar niet allebei de hoge kleuren gestopt."],["2♥",f165,"Wel een ♥-stop, geen stop in ♦ en ♠."],["2♠",f166,"Wel een ♠-stop, geen stop in ♦ en ♥."],["3♦",f168,"14-15 pt. met een singleton of renonce ♦: splinter."],["3♥",f169,"14-15 pt. met een singleton of renonce ♥: splinter."],["3♠",f170,"14-15 pt. met een singleton of renonce ♠: splinter."]]],
-"1♦ > 2♦":[f173,[["2SA",f163,"Gebalanceerd minimum met ♥ en ♠ allebei gestopt."],["2♥",f174,"Wel een ♥-stop, geen ♠-stop."],["2♠",f175,"Wel een ♠-stop, geen ♥-stop."],["3♥",f176,"14-15 pt. met een singleton of renonce ♥: splinter."],["3♠",f177,"14-15 pt. met een singleton of renonce ♠: splinter."]]],
-"1♥":[f178,[["2♥",f179,"3+ krt. ♥ en 6-10 pt.: de enkele verhoging."],["3♥",f180,"4+ krt. ♥ en 0-5 pt.: preëmptief."],["4♥",f181,"3+ krt. ♥ en 13-15 pt.: direct de manche."],["4♥",f182,"4+ krt. ♥ en 11-12 pt.: direct de manche."],["2♣",f183,f184],["2♦",f185,f186],["2SA",f187,"Geen fit, evenwichtig en 11-12 pt."],["3SA",f188,"Geen fit, evenwichtig en 13-15 pt."],["3♣",f189,"6 krt. ♣ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["3♦",f190,"6 krt. ♦ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["1♠",f191,"4+ krt. ♠ en geen fit in ♥."],["2♠",f192,"5+ krt. ♠, 10+ pt. en geen fit: sprong naar 2♠."],["1SA",f193,"6-10 pt., geen fit en geen 4 krt. ♠."]]],
-"1♠":[f178,[["2♠",f194,"3+ krt. ♠ en 6-10 pt.: de enkele verhoging."],["3♠",f195,"4+ krt. ♠ en 0-5 pt.: preëmptief."],["4♠",f196,"3+ krt. ♠ en 13-15 pt.: direct de manche."],["4♠",f197,"4+ krt. ♠ en 11-12 pt.: direct de manche."],["2♣",f198,f199],["2♦",f200,f201],["2SA",f202,"Geen fit, evenwichtig en 11-12 pt."],["3SA",f203,"Geen fit, evenwichtig en 13-15 pt."],["3♣",f204,"6 krt. ♣ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["3♦",f205,"6 krt. ♦ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["1SA",f206,"6-10 pt. en geen fit in ♠."],["3♥",f207,"6 krt. ♥, geen steun in ♠ en 6-9 pt.: de sprong naar 3♥. Kwetsbaar is dat 8-9 pt. Vanaf 10 pt. bied je 2♥."],["2♥",f208,f209]]],
-"1♥ > 2♥":[f210,[["pas",f213,f215],["3♥",f216,f217],["2SA",f221,f222],["3♣",f223,f225],["3♦",f226,f227],["2♠",f228,f229],["4♥",f230,f231]]],
-"1♥ > 2♥ > 2SA":[f179,[["3♥",f233,f234],["4♥",f235,f236]]],
-"1♥ > 2♥ > 3♣":[f179,[["4♥",f237,"Hooguit één verliezer in ♣: precies de hulp die partner zoekt, dus de manche."],["4♥",f238,f239],["3♥",f240,f241]]],
-"1♥ > 2♥ > 3♦":[f179,[["4♥",f242,"Hooguit één verliezer in ♦: precies de hulp die partner zoekt, dus de manche."],["4♥",f243,f244],["3♥",f245,f246]]],
-"1♥ > 2♥ > 2♠":[f179,[["4♥",f247,"Hooguit één verliezer in ♠: precies de hulp die partner zoekt, dus de manche."],["4♥",f248,f249],["3♥",f250,f251]]],
-"1♠ > 2♠":[f252,[["pas",f254,f215],["3♠",f255,f256],["2SA",f259,f222],["3♣",f260,f261],["3♦",f262,f263],["3♥",f264,f265],["4♠",f230,f266]]],
-"1♠ > 2♠ > 2SA":[f194,[["3♠",f233,f234],["4♠",f235,f236]]],
-"1♠ > 2♠ > 3♣":[f194,[["4♠",f237,"Hooguit één verliezer in ♣: precies de hulp die partner zoekt, dus de manche."],["4♠",f238,f239],["3♠",f240,f241]]],
-"1♠ > 2♠ > 3♦":[f194,[["4♠",f242,"Hooguit één verliezer in ♦: precies de hulp die partner zoekt, dus de manche."],["4♠",f243,f244],["3♠",f245,f246]]],
-"1♠ > 2♠ > 3♥":[f194,[["4♠",f267,"Hooguit één verliezer in ♥: precies de hulp die partner zoekt, dus de manche."],["4♠",f268,f269],["3♠",f270,f271]]],
-"1♣ > 1♥ > 1SA":[f275,[["2♥",f273,"5 krt. ♥ en 6-10 pt.: gewoon 2♥, om te spelen."],["2♣",f277,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f279,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."]]],
-"1♣ > 1♥ > 1SA > 2♣ > 2♦":[f282,[["2♥",f283,"6+ krt. ♥ en 11-12 pt."],["2SA",f284,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f285,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f286,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]]],
-"1♣ > 1♥ > 1SA > 2♦":[f289,[["2♥",f290,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f291,"Geen 3 krt. ♥."]]],
-"1♣ > 1♥ > 1SA > 2♦ > 2SA":[f292,[["3♥",f293,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f294,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f285,"5-5 in ♥ en ♣."],["3♦",f286,"5-5 in ♥ en ♦."]]],
-"1♣ > 1♥ > 2SA > 3♣":[f297,[["3♥",f298,"3 krt. ♥: laten zien."],["3♦",f299,"Geen 3 krt. ♥: 3♦."]]],
-"1♣ > 1♠ > 1SA":[f302,[["2♠",f300,"5 krt. ♠ en 6-10 pt.: gewoon 2♠, om te spelen."],["2♣",f277,"5+ krt. ♠ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f279,"5+ krt. ♠ en 13+ pt.: mancheforcing, dus 2♦."]]],
-"1♣ > 1♠ > 1SA > 2♣ > 2♦":[f307,[["2♠",f308,"6+ krt. ♠ en 11-12 pt."],["2SA",f309,"Precies 5 krt. ♠ en 11-12 pt."],["3♣",f310,"5-5 in ♠ en ♣ met 11-12 pt.: inviterend."],["3♦",f311,"5-5 in ♠ en ♦ met 11-12 pt.: inviterend."]]],
-"1♣ > 1♠ > 1SA > 2♦":[f314,[["2♠",f315,"3 krt. ♠: de 5-3 fit is gevonden."],["2SA",f316,"Geen 3 krt. ♠."]]],
-"1♣ > 1♠ > 1SA > 2♦ > 2SA":[f317,[["3♠",f318,"6+ krt. ♠: nog steeds een mogelijke fit."],["3SA",f319,"Maar 5 krt. ♠ en geen tweede vijfkaart: 3SA."],["3♣",f310,"5-5 in ♠ en ♣."],["3♦",f311,"5-5 in ♠ en ♦."]]],
-"1♣ > 1♠ > 2SA > 3♣":[f322,[["3♠",f323,"3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij."],["3♥",f324,"Geen 3 krt. ♠, wel 4 krt. ♥."],["3♦",f325,"Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦."]]],
-"1♦ > 1♥ > 1SA":[f275,[["2♥",f273,"5 krt. ♥ en 6-10 pt.: gewoon 2♥, om te spelen."],["2♣",f277,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f279,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."]]],
-"1♦ > 1♥ > 1SA > 2♣ > 2♦":[f282,[["2♥",f283,"6+ krt. ♥ en 11-12 pt."],["2SA",f284,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f285,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f286,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]]],
-"1♦ > 1♥ > 1SA > 2♦":[f327,[["2♥",f290,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f291,"Geen 3 krt. ♥."]]],
-"1♦ > 1♥ > 1SA > 2♦ > 2SA":[f292,[["3♥",f293,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f294,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f285,"5-5 in ♥ en ♣."],["3♦",f286,"5-5 in ♥ en ♦."]]],
-"1♦ > 1♥ > 2SA > 3♣":[f329,[["3♥",f298,"3 krt. ♥: laten zien."],["3♦",f299,"Geen 3 krt. ♥: 3♦."]]],
-"1♦ > 1♠ > 1SA":[f302,[["2♠",f300,"5 krt. ♠ en 6-10 pt.: gewoon 2♠, om te spelen."],["2♣",f277,"5+ krt. ♠ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f279,"5+ krt. ♠ en 13+ pt.: mancheforcing, dus 2♦."]]],
-"1♦ > 1♠ > 1SA > 2♣ > 2♦":[f307,[["2♠",f308,"6+ krt. ♠ en 11-12 pt."],["2SA",f309,"Precies 5 krt. ♠ en 11-12 pt."],["3♣",f310,"5-5 in ♠ en ♣ met 11-12 pt.: inviterend."],["3♦",f311,"5-5 in ♠ en ♦ met 11-12 pt.: inviterend."]]],
-"1♦ > 1♠ > 1SA > 2♦":[f331,[["2♠",f315,"3 krt. ♠: de 5-3 fit is gevonden."],["2SA",f316,"Geen 3 krt. ♠."]]],
-"1♦ > 1♠ > 1SA > 2♦ > 2SA":[f317,[["3♠",f318,"6+ krt. ♠: nog steeds een mogelijke fit."],["3SA",f319,"Maar 5 krt. ♠ en geen tweede vijfkaart: 3SA."],["3♣",f310,"5-5 in ♠ en ♣."],["3♦",f311,"5-5 in ♠ en ♦."]]],
-"1♦ > 1♠ > 2SA > 3♣":[f333,[["3♠",f323,"3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij."],["3♥",f324,"Geen 3 krt. ♠, wel 4 krt. ♥."],["3♦",f325,"Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦."]]],
-"2♣":[f334,[["2SA",f335,"15+ pt.: vragen naar verdeling en kracht."],["2♥",f336,"Voorkeur voor ♥, met minstens 3 kaarten."],["2♠",f337,"Voorkeur voor ♠, met minstens 3 kaarten."],["2♦",f338,"Geen voorkeur tussen ♥ en ♠: laat openaar kiezen."],["3♣",f339,"6 krt. ♣ en geen steun: om te spelen."],["3♦",f340,"6 krt. ♦ en geen steun: om te spelen."]]],
-"2♣ > 2SA":[f341,[["3♣",f342,"6-8 pt. met 5/4 hoog."],["3♦",f343,"6-8 pt. met 4/4 hoog."],["3♥",f344,"9-10 pt. met 5 krt. ♠ en 4 krt. ♥."],["3♠",f345,"9-10 pt. met 4 krt. ♠ en 5 krt. ♥."],["3SA",f346,"9-10 pt. met 4/4 hoog."]]],
-"2♦":[f347,[["2♥",f348,"Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is."],["2♥",f349,"Geen steun in ♥ en geen 15+ pt.: gewoon 2♥ als vraag."],["2♠",f350,"Steun in ♥ en 12-14 pt.: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen."],["2SA",f351,"15+ pt.: vragen naar kleur en kracht."]]],
-"2♦ > 2♥":[f352,[["pas",f353,"♥ is je kleur: passen."],["2♠",f354,"♠ is je kleur: corrigeren."]]],
-"2♦ > 2♠":[f352,[["pas",f354,"♠ is je kleur: passen."],["3♥",f357,f358],["4♥",f359,f358]]],
-"2♦ > 2SA":[f352,[["3♣",f360,"6 krt. ♥ met 9-10 pt."],["3♦",f361,"6 krt. ♠ met 9-10 pt."],["3♥",f362,"6 krt. ♠ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt."],["3♠",f363,"6 krt. ♥ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt."]]],
-"2♥":[f364,[["2SA",f365,"15+ pt.: vragen naar kracht en verdeling."],["3♣",f366,"6+ krt. ♣ en hooguit 1 krt. ♥: om te spelen."],["3♦",f367,"6+ krt. ♦ en hooguit 1 krt. ♥: om te spelen."],["2♠",f368,"6+ krt. ♠ en hooguit 1 krt. ♥: om te spelen."]]],
-"2♥ > 2SA":[f370,[["3♣",f371,"5 krt. ♥, 6-8 pt. en geen 3 krt. ♠."],["3♦",f372,"5 krt. ♥, 6-8 pt. en 3 krt. ♠."],["3♥",f373,"6 krt. ♥ en 6-8 pt."],["3♠",f374,"5 krt. ♥, 9-11 pt. en 3 krt. ♠."],["3SA",f375,"5 krt. ♥, 9-11 pt. en geen 3 krt. ♠."]]],
-"2♠":[f376,[["2SA",f365,"15+ pt.: vragen naar kracht en verdeling."],["3♣",f377,"6+ krt. ♣ en hooguit 1 krt. ♠: om te spelen."],["3♦",f378,"6+ krt. ♦ en hooguit 1 krt. ♠: om te spelen."],["3♥",f379,"6+ krt. ♥ en hooguit 1 krt. ♠: om te spelen."]]],
-"2♠ > 2SA":[f381,[["3♣",f382,"5 krt. ♠, 6-8 pt. en geen 3 krt. ♥."],["3♦",f383,"5 krt. ♠, 6-8 pt. en 3 krt. ♥."],["3♠",f384,"6 krt. ♠ en 6-8 pt."],["3♥",f385,"5 krt. ♠, 9-11 pt. en 3 krt. ♥."],["3SA",f386,"5 krt. ♠, 9-11 pt. en geen 3 krt. ♥."]]],
-"1SA > 3♦":[f42,[["3♥",f272,"Verplicht: je biedt de volgende kleur."]]],
-"1SA > 3♦ > 3♥":[f391,[["3SA",f388,"5 krt. ♥ en 4 krt. ♠ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f389,"5 krt. ♥ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f390,"5 krt. ♥ en 5 krt. ♦: die tweede kleur bied je nu."]]],
-"1SA > 3♥":[f42,[["3♠",f272,"Verplicht: je biedt de volgende kleur."]]],
-"1SA > 3♥ > 3♠":[f394,[["3SA",f393,"5 krt. ♠ en 4 krt. ♥ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f389,"5 krt. ♠ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f390,"5 krt. ♠ en 5 krt. ♦: die tweede kleur bied je nu."],["4♥",f93,"5-5 in ♥ en ♠: na 3♥ en 3♠ bied je 4♥."]]],
-"1SA > 4SA":[f42,[["pas",f63,"14-15 pt. is een minimum: passen."],["6SA",f365,"16-17 pt. is een maximum: 6SA."]]],
-"1♥ > 1♠":[f395,[["2♠",f396,f397],["2♥",f399,"6 krt. ♥, geen steun in ♠ en 11-14 pt.: 2♥."],["3♥",f400,"6 krt. ♥, geen steun in ♠ en 15-17 pt.: 3♥. Partner mag passen."],["2♣",f402,f404],["2♦",f405,f406],["1SA",f407,"12-13 pt., vlak, hooguit 2 krt. ♠ en geen tweede kleur: 1SA."],["3♠",f408,"4 krt. ♠ en 15-17 pt.: steunen met een sprong."],["4♠",f409,"4 krt. ♠ en 18-19 pt.: direct de manche."],["3♣",f411,"5+ krt. ♥ en 4+ krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f412,"5+ krt. ♥ en 4+ krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]]],
-"1♣ > 1♥":[f415,[["2♥",f419,"4 krt. steun in ♥ en 12-14 pt."],["3♥",f420,"4 krt. steun in ♥ en 15-17 pt."],["4♥",f421,"4 krt. steun in ♥ en 18-19 pt."],["1SA",f423,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f424,"Evenwichtig met 18-19 pt.: 2SA."],["2♣",f426,"6 krt. ♣ en 11-14 pt."],["3♣",f427,"6 krt. ♣ en 15-17 pt."],["3SA",f428,"6 krt. ♣ en 18-19 pt."],["1♠",f429,"4 krt. ♠ en geen 4 krt. ♥: 1♠."],["2♠",f430,"4 krt. ♠ en 18-19 pt.: sprong naar 2♠."],["2♦",f431,"Langere ♣ dan ♦ en 16-19 pt.: reverse."],["2♥",f432,"3 krt. ♥ met een singleton of renonce en 12-14 pt.: ook dan steun je."]]],
-"1♣ > 1♠":[f415,[["2♠",f434,"4 krt. steun in ♠ en 12-14 pt."],["3♠",f435,"4 krt. steun in ♠ en 15-17 pt."],["4♠",f436,"4 krt. steun in ♠ en 18-19 pt."],["1SA",f438,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f439,"Evenwichtig met 18-19 pt.: 2SA."],["2♣",f441,"6 krt. ♣ en 11-14 pt."],["3♣",f442,"6 krt. ♣ en 15-17 pt."],["3SA",f443,"6 krt. ♣ en 18-19 pt."],["2♦",f444,"Langere ♣ dan ♦ en 16-19 pt.: reverse."],["2♥",f445,"5 krt. ♣, 4 krt. ♥ en 16-19 pt.: reverse."],["2♠",f446,"3 krt. ♠ met een singleton of renonce en 12-14 pt.: ook dan steun je."]]],
-"1♦ > 1♥":[f448,[["2♥",f419,"4 krt. steun in ♥ en 12-14 pt."],["3♥",f420,"4 krt. steun in ♥ en 15-17 pt."],["4♥",f421,"4 krt. steun in ♥ en 18-19 pt."],["1SA",f423,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f424,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f450,"6 krt. ♦ en 11-14 pt."],["3♦",f451,"6 krt. ♦ en 15-17 pt."],["3SA",f452,"6 krt. ♦ en 18-19 pt."],["1♠",f429,"4 krt. ♠ en geen 4 krt. ♥: 1♠."],["2♠",f430,"4 krt. ♠ en 18-19 pt.: sprong naar 2♠."],["2♣",f453,"5 krt. ♦ en 4 krt. ♣: je tweede kleur."],["2♥",f432,"3 krt. ♥ met een singleton of renonce en 12-14 pt.: ook dan steun je."]]],
-"1♦ > 1♠":[f448,[["2♠",f434,"4 krt. steun in ♠ en 12-14 pt."],["3♠",f435,"4 krt. steun in ♠ en 15-17 pt."],["4♠",f436,"4 krt. steun in ♠ en 18-19 pt."],["1SA",f438,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f439,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f455,"6 krt. ♦ en 11-14 pt."],["3♦",f456,"6 krt. ♦ en 15-17 pt."],["3SA",f457,"6 krt. ♦ en 18-19 pt."],["2♣",f458,"5 krt. ♦ en 4 krt. ♣: je tweede kleur."],["2♥",f459,"5 krt. ♦, 4 krt. ♥ en 16-19 pt.: reverse."],["2♠",f446,"3 krt. ♠ met een singleton of renonce en 12-14 pt.: ook dan steun je."]]],
-"1♣ > 1♦":[f462,[["1♥",f464,"4 krt. ♥, minstens 5 krt. ♣ en 16-19 pt.: forcing."],["1♠",f465,"4 krt. ♠, minstens 5 krt. ♣ en 16-19 pt.: forcing."],["1SA",f466,f467],["2♣",f468,"5 krt. ♣ met een singleton of renonce en 11-15 pt.: 2♣."],["2♣",f469,"6 krt. ♣ en 11-15 pt.: 2♣."],["3♣",f470,"6 krt. ♣ en 15-17 pt.: 3♣."],["3SA",f471,"6 krt. ♣ en 18-19 pt.: 3SA."]]],
-"1♦ > 2♣":[f473,[["2♦",f474,"6 krt. ♦ en 11-14 pt.: 2♦."],["2♥",f475,"4 krt. ♥, langere ♦ en 16-19 pt.: reverse, rondeforcing."],["2♠",f476,"4 krt. ♠, langere ♦ en 16-19 pt.: reverse, rondeforcing."],["2SA",f477,"Evenwichtig met 12-13 pt.: 2SA. Partner mag passen."],["3♦",f478,"6 krt. ♦ en 15-17 pt.: 3♦, mancheforcing."],["3SA",f479,"6 krt. ♦ en 18-19 pt.: 3SA."],["2♠",f480,"6 krt. ♦, een sterke 3 krt. ♠ en minstens 15 pt.: 2♠, rondeforcing. Heeft partner dekking in ♥, dan kan het nog 3SA worden."]]],
-"2♣ > 2♦":[f341,[["2♥",f481,f482],["2♠",f483,"♠ is je langste hoge kleur."]]],
-"1♣ > 1♥ > 2♥":[f486,[["pas",f487,f488],["3♥",f489,f490],["4♥",f491,f492]]],
-"1♣ > 1♥ > 2♥ > 3♥":[f495,[["pas",f496,f497],["4♥",f491,f498]]],
-"1♣ > 1♠ > 2♠":[f499,[["pas",f487,f488],["3♠",f489,f500],["4♠",f491,f501]]],
-"1♣ > 1♠ > 2♠ > 3♠":[f504,[["pas",f496,f497],["4♠",f491,f505]]],
-"1♦ > 1♥ > 2♥":[f506,[["pas",f487,f488],["3♥",f489,f490],["4♥",f491,f492]]],
-"1♦ > 1♥ > 2♥ > 3♥":[f508,[["pas",f496,f497],["4♥",f491,f498]]],
-"1♦ > 1♠ > 2♠":[f509,[["pas",f487,f488],["3♠",f489,f500],["4♠",f491,f501]]],
-"1♦ > 1♠ > 2♠ > 3♠":[f511,[["pas",f496,f497],["4♠",f491,f505]]],
-"2SA > 3♠ > 4♣ > 4SA":[f99,[["5♣",f513,f514],["5♦",f515,f514],["5♥",f516,f514],["5♠",f517,f514]]],
-"1♥ > 1SA":[f518,[["pas",f519,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f521,"5 krt. ♥ en 4 krt. ♣ met 12-17 pt.: je tweede kleur."],["2♦",f522,"5 krt. ♥ en 4 krt. ♦ met 12-17 pt.: je tweede kleur."],["2♥",f524,"6 krt. ♥ en 11-14 pt.: 2♥."],["3♥",f525,"6 krt. ♥ en 15-17 pt.: 3♥."],["2SA",f526,"Evenwichtig met 18-19 pt.: 2SA."],["3♣",f527,"5 krt. ♥ en 4 krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f528,"5 krt. ♥ en 4 krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]]],
-"1♠ > 1SA":[f529,[["pas",f519,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f531,"5 krt. ♠ en 4 krt. ♣ met 12-17 pt.: je tweede kleur."],["2♦",f532,"5 krt. ♠ en 4 krt. ♦ met 12-17 pt.: je tweede kleur."],["2♥",f533,"5 krt. ♠ en 4 krt. ♥ met 12-17 pt.: je tweede kleur."],["2♠",f535,"6 krt. ♠ en 11-14 pt.: 2♠."],["3♠",f536,"6 krt. ♠ en 15-17 pt.: 3♠."],["2SA",f526,"Evenwichtig met 18-19 pt.: 2SA."],["3♣",f537,"5 krt. ♠ en 4 krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f538,"5 krt. ♠ en 4 krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♥",f539,"5 krt. ♠ en 4 krt. ♥ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]]]};
+"2SA":[f115,[["pas",f116,"0-4 pt. zonder lange kleur: passen."],["3♣",f117,"5-9 pt. zonder 5 krt. hoog: via 3♣. Direct 3SA zou 5 krt. ♠ en 4 krt. ♥ tonen."],["3♦",f118,"5+ krt. ♥: Jacoby op 3-niveau, met elke kracht."],["3♥",f119,"5+ krt. ♠: Jacoby op 3-niveau, met elke kracht."],["3♠",f120,"0-4 pt. met een 6 krt. ♣ of ♦: partner biedt 4♣, jij past of corrigeert naar 4♦."],["3SA",f121,"Precies 5 krt. ♠ en 4 krt. ♥ met 5-9 pt."],["4♣",f122,"6 krt. ♦ en 8+ pt.: sleminteresse. Met 4♣ laat je openaar ♦ zien."],["4♦",f123,"6 krt. ♥ en 8+ pt.: sleminteresse. Met 4♦ laat je openaar ♥ zien."],["4♥",f124,"6 krt. ♠ en 8+ pt.: sleminteresse. Met 4♥ laat je openaar ♠ zien."],["3♠",f126,f127],["5SA",f128,"Evenwichtig met 10-11 pt.: 5SA nodigt uit voor 6SA."],["4SA",f129,"Evenwichtig met 12+ pt.: eerst azen vragen met 4SA. Daarna bied je 6SA, tenzij er twee azen ontbreken."]]],
+"2SA > 3♠ > 4♣":[f132,[["pas",f133,"♣ is je lange kleur en je hebt een zwakke hand: passen."],["4♥",f134,"6 krt. ♣ en 8+ pt.: 4♥ toont sleminteresse in ♣. Het zegt niets over ♥."],["4♦",f131,"♦ is je lange kleur: corrigeren."]]],
+"2SA > 3♦":[f99,[["4♥",f135,"4 krt. ♥ en 22 pt.: sprong."],["3♥",f136,"Gewoon de transfer aannemen."]]],
+"1♣":[f137,[["1♥",f138,f139],["1♠",f140,f141],["2♥",f142,"6 krt. ♥ en 6-10 pt.: sprong."],["2♠",f143,"6 krt. ♠ en 6-10 pt.: sprong."],["1♦",f144,"12+ pt., 5+ krt. ♦ en een vierkaart hoog: mancheforcing beginnen met 1♦."],["1♦",f145,"16+ pt. zonder vierkaart hoog: 1♦, mancheforcing."],["2♦",f146,"6 krt. ♦ en 6-11 pt.: sprong."],["1SA",f147,"4+ krt. ♣, geen vierkaart hoog en 6-10 pt.: 1SA."],["2♣",f148,"5+ krt. ♣ en 11-12 pt.: de enkele verhoging is de sterke."],["3♣",f149,"5+ krt. ♣ en 0-5 pt.: de sprong is de zwakke."],["3SA",f150,"Evenwichtig, 13-15 pt. en geen vierkaart hoog."],["1♥",f151,"4-4 in ♥ en ♠: dan bied je altijd eerst 1♥."],["1♦",f152,"Geen vierkaart hoog en 6-11 pt.: 1♦."],["2SA",f153,"Evenwichtig, 11-12 pt. en geen vierkaart hoog."],["pas",f155,f156],["pas",f157,f158]]],
+"1♦":[f137,[["1♥",f159,f160],["1♠",f161,f162],["2♥",f142,"6 krt. ♥ en 6-10 pt.: sprong."],["2♠",f143,"6 krt. ♠ en 6-10 pt.: sprong."],["2♣",f163,"5+ krt. ♣, 10+ pt. en geen andere vierkaart."],["2♣",f164,"12+ pt. met 5+ krt. ♣ en een vierkaart hoog: mancheforcing beginnen met 2♣."],["1SA",f165,"6-10 pt. en geen vierkaart hoog. Ook met 4 krt. ♦ mee."],["2♦",f166,"4+ krt. ♦ en 11-12 pt.: de enkele verhoging is de sterke."],["3♦",f167,"4+ krt. ♦ en 0-5 pt.: de sprong is de zwakke."],["2SA",f168,"Evenwichtig, 11-12 pt., geen vierkaart hoog en geen ♦-steun."],["3SA",f169,"Evenwichtig, 13-15 pt. en geen vierkaart hoog."],["1♥",f170,"4-4 in ♥ en ♠: dan bied je altijd eerst 1♥."],["3♣",f171,"6 krt. ♣ en 6-9 pt.: sprong. Vanaf 10 pt. bied je 2♣."],["pas",f172,f158]]],
+"1♣ > 2♣":[f183,[["2SA",f184,"Gebalanceerd minimum met ♥ en ♠ allebei gestopt."],["2♦",f185,"Je hebt een ♦-stop, maar niet allebei de hoge kleuren gestopt."],["2♥",f186,"Wel een ♥-stop, geen stop in ♦ en ♠."],["2♠",f187,"Wel een ♠-stop, geen stop in ♦ en ♥."],["3♦",f192,f194],["3♥",f195,f196],["3♠",f197,f198]]],
+"1♦ > 2♦":[f202,[["2SA",f184,"Gebalanceerd minimum met ♥ en ♠ allebei gestopt."],["2♥",f203,"Wel een ♥-stop, geen ♠-stop."],["2♠",f204,"Wel een ♠-stop, geen ♥-stop."],["3♥",f206,f207],["3♠",f208,f209]]],
+"1♥":[f210,[["2♣",f212,f213],["2♦",f215,f216],["2SA",f217,"Geen fit, evenwichtig en 11-12 pt."],["3SA",f218,"Geen fit, evenwichtig en 13-15 pt."],["3♣",f219,"6 krt. ♣ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["3♦",f220,"6 krt. ♦ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["1♠",f221,"4+ krt. ♠ en geen fit in ♥."],["2♠",f222,"5+ krt. ♠, 10+ pt. en geen fit: sprong naar 2♠."],["1SA",f223,"6-10 pt., geen fit en geen 4 krt. ♠."],["2♥",f225,f226],["3♥",f227,"4+ krt. ♥ en 0-5 pt.: preëmptief."],["4♥",f228,f229],["2♣",f230,f231],["2♦",f232,f233]]],
+"1♠":[f210,[["2♣",f235,f236],["2♦",f238,f239],["2SA",f240,"Geen fit, evenwichtig en 11-12 pt."],["3SA",f241,"Geen fit, evenwichtig en 13-15 pt."],["3♣",f242,"6 krt. ♣ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["3♦",f243,"6 krt. ♦ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["1SA",f244,"6-10 pt. en geen fit in ♠."],["3♥",f245,"6 krt. ♥, geen steun in ♠ en 6-9 pt.: de sprong naar 3♥. Kwetsbaar is dat 8-9 pt. Vanaf 10 pt. bied je 2♥."],["2♥",f246,f247],["2♠",f249,f250],["3♠",f251,"4+ krt. ♠ en 0-5 pt.: preëmptief."],["4♠",f252,f253],["2♣",f254,f255],["2♦",f256,f257]]],
+"1♥ > 2♥":[f258,[["pas",f260,f261],["3♥",f262,f263],["2SA",f266,f267],["3♣",f268,f269],["3♦",f270,f271],["2♠",f272,f273],["4♥",f274,f275]]],
+"1♥ > 2♥ > 2SA":[f276,[["3♥",f277,f278],["4♥",f279,f280]]],
+"1♥ > 2♥ > 3♣":[f276,[["4♥",f281,"Hooguit één verliezer in ♣: precies de hulp die partner zoekt, dus de manche."],["4♥",f282,f283],["3♥",f284,f285]]],
+"1♥ > 2♥ > 3♦":[f276,[["4♥",f286,"Hooguit één verliezer in ♦: precies de hulp die partner zoekt, dus de manche."],["4♥",f287,f288],["3♥",f289,f290]]],
+"1♥ > 2♥ > 2♠":[f276,[["4♥",f291,"Hooguit één verliezer in ♠: precies de hulp die partner zoekt, dus de manche."],["4♥",f292,f293],["3♥",f294,f295]]],
+"1♠ > 2♠":[f296,[["pas",f298,f299],["3♠",f300,f301],["2SA",f304,f305],["3♣",f306,f307],["3♦",f308,f309],["3♥",f310,f311],["4♠",f312,f313]]],
+"1♠ > 2♠ > 2SA":[f314,[["3♠",f315,f316],["4♠",f317,f318]]],
+"1♠ > 2♠ > 3♣":[f314,[["4♠",f281,"Hooguit één verliezer in ♣: precies de hulp die partner zoekt, dus de manche."],["4♠",f319,f320],["3♠",f321,f322]]],
+"1♠ > 2♠ > 3♦":[f314,[["4♠",f286,"Hooguit één verliezer in ♦: precies de hulp die partner zoekt, dus de manche."],["4♠",f323,f324],["3♠",f325,f326]]],
+"1♠ > 2♠ > 3♥":[f314,[["4♠",f327,"Hooguit één verliezer in ♥: precies de hulp die partner zoekt, dus de manche."],["4♠",f328,f329],["3♠",f330,f331]]],
+"1♣ > 1♥ > 1SA":[f335,[["2♥",f333,"5 krt. ♥ en 6-10 pt.: gewoon 2♥, om te spelen."],["2♣",f337,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f339,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."]]],
+"1♣ > 1♥ > 1SA > 2♣ > 2♦":[f342,[["2♥",f343,"6+ krt. ♥ en 11-12 pt."],["2SA",f344,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f345,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f346,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]]],
+"1♣ > 1♥ > 1SA > 2♦":[f349,[["2♥",f350,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f351,"Geen 3 krt. ♥."]]],
+"1♣ > 1♥ > 1SA > 2♦ > 2SA":[f352,[["3♥",f353,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f354,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f345,"5-5 in ♥ en ♣."],["3♦",f346,"5-5 in ♥ en ♦."]]],
+"1♣ > 1♥ > 2SA > 3♣":[f357,[["3♥",f358,"3 krt. ♥: laten zien."],["3♦",f359,"Geen 3 krt. ♥: 3♦."]]],
+"1♣ > 1♠ > 1SA":[f362,[["2♠",f360,"5 krt. ♠ en 6-10 pt.: gewoon 2♠, om te spelen."],["2♣",f337,"5+ krt. ♠ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f339,"5+ krt. ♠ en 13+ pt.: mancheforcing, dus 2♦."]]],
+"1♣ > 1♠ > 1SA > 2♣ > 2♦":[f367,[["2♠",f368,"6+ krt. ♠ en 11-12 pt."],["2SA",f369,"Precies 5 krt. ♠ en 11-12 pt."],["3♣",f370,"5-5 in ♠ en ♣ met 11-12 pt.: inviterend."],["3♦",f371,"5-5 in ♠ en ♦ met 11-12 pt.: inviterend."]]],
+"1♣ > 1♠ > 1SA > 2♦":[f374,[["2♠",f375,"3 krt. ♠: de 5-3 fit is gevonden."],["2SA",f376,"Geen 3 krt. ♠."]]],
+"1♣ > 1♠ > 1SA > 2♦ > 2SA":[f377,[["3♠",f378,"6+ krt. ♠: nog steeds een mogelijke fit."],["3SA",f379,"Maar 5 krt. ♠ en geen tweede vijfkaart: 3SA."],["3♣",f370,"5-5 in ♠ en ♣."],["3♦",f371,"5-5 in ♠ en ♦."]]],
+"1♣ > 1♠ > 2SA > 3♣":[f382,[["3♠",f383,"3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij."],["3♥",f384,"Geen 3 krt. ♠, wel 4 krt. ♥."],["3♦",f385,"Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦."]]],
+"1♦ > 1♥ > 1SA":[f335,[["2♥",f333,"5 krt. ♥ en 6-10 pt.: gewoon 2♥, om te spelen."],["2♣",f337,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f339,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."]]],
+"1♦ > 1♥ > 1SA > 2♣ > 2♦":[f342,[["2♥",f343,"6+ krt. ♥ en 11-12 pt."],["2SA",f344,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f345,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f346,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]]],
+"1♦ > 1♥ > 1SA > 2♦":[f387,[["2♥",f350,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f351,"Geen 3 krt. ♥."]]],
+"1♦ > 1♥ > 1SA > 2♦ > 2SA":[f352,[["3♥",f353,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f354,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f345,"5-5 in ♥ en ♣."],["3♦",f346,"5-5 in ♥ en ♦."]]],
+"1♦ > 1♥ > 2SA > 3♣":[f389,[["3♥",f358,"3 krt. ♥: laten zien."],["3♦",f359,"Geen 3 krt. ♥: 3♦."]]],
+"1♦ > 1♠ > 1SA":[f362,[["2♠",f360,"5 krt. ♠ en 6-10 pt.: gewoon 2♠, om te spelen."],["2♣",f337,"5+ krt. ♠ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f339,"5+ krt. ♠ en 13+ pt.: mancheforcing, dus 2♦."]]],
+"1♦ > 1♠ > 1SA > 2♣ > 2♦":[f367,[["2♠",f368,"6+ krt. ♠ en 11-12 pt."],["2SA",f369,"Precies 5 krt. ♠ en 11-12 pt."],["3♣",f370,"5-5 in ♠ en ♣ met 11-12 pt.: inviterend."],["3♦",f371,"5-5 in ♠ en ♦ met 11-12 pt.: inviterend."]]],
+"1♦ > 1♠ > 1SA > 2♦":[f391,[["2♠",f375,"3 krt. ♠: de 5-3 fit is gevonden."],["2SA",f376,"Geen 3 krt. ♠."]]],
+"1♦ > 1♠ > 1SA > 2♦ > 2SA":[f377,[["3♠",f378,"6+ krt. ♠: nog steeds een mogelijke fit."],["3SA",f379,"Maar 5 krt. ♠ en geen tweede vijfkaart: 3SA."],["3♣",f370,"5-5 in ♠ en ♣."],["3♦",f371,"5-5 in ♠ en ♦."]]],
+"1♦ > 1♠ > 2SA > 3♣":[f393,[["3♠",f383,"3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij."],["3♥",f384,"Geen 3 krt. ♠, wel 4 krt. ♥."],["3♦",f385,"Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦."]]],
+"2♣":[f394,[["2SA",f395,"15+ pt.: vragen naar verdeling en kracht."],["2♥",f396,"Voorkeur voor ♥, met minstens 3 kaarten."],["2♠",f397,"Voorkeur voor ♠, met minstens 3 kaarten."],["2♦",f398,"Geen voorkeur tussen ♥ en ♠: laat openaar kiezen."],["3♣",f399,"6 krt. ♣ en geen steun: om te spelen."],["3♦",f400,"6 krt. ♦ en geen steun: om te spelen."]]],
+"2♣ > 2SA":[f401,[["3♣",f402,"6-8 pt. met 5/4 hoog."],["3♦",f403,"6-8 pt. met 4/4 hoog."],["3♥",f404,"9-10 pt. met 5 krt. ♠ en 4 krt. ♥."],["3♠",f405,"9-10 pt. met 4 krt. ♠ en 5 krt. ♥."],["3SA",f406,"9-10 pt. met 4/4 hoog."]]],
+"2♦":[f407,[["2♥",f408,"Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is."],["2♥",f409,"Geen steun in ♥ en geen 15+ pt.: gewoon 2♥ als vraag."],["2♠",f410,"Steun in ♥ en 12-14 pt.: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen."],["2SA",f411,"15+ pt.: vragen naar kleur en kracht."]]],
+"2♦ > 2♥":[f412,[["pas",f413,"♥ is je kleur: passen."],["2♠",f414,"♠ is je kleur: corrigeren."]]],
+"2♦ > 2♠":[f412,[["pas",f414,"♠ is je kleur: passen."],["4♥",f413,f415]]],
+"2♦ > 2SA":[f412,[["3♣",f416,"6 krt. ♥ met 9-10 pt."],["3♦",f417,"6 krt. ♠ met 9-10 pt."],["3♥",f418,"6 krt. ♠ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt."],["3♠",f419,"6 krt. ♥ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt."]]],
+"2♥":[f420,[["2SA",f421,"15+ pt.: vragen naar kracht en verdeling."],["3♣",f422,"6+ krt. ♣ en hooguit 1 krt. ♥: om te spelen."],["3♦",f423,"6+ krt. ♦ en hooguit 1 krt. ♥: om te spelen."],["2♠",f424,"6+ krt. ♠ en hooguit 1 krt. ♥: om te spelen."]]],
+"2♥ > 2SA":[f426,[["3♣",f427,"5 krt. ♥, 6-8 pt. en geen 3 krt. ♠."],["3♦",f428,"5 krt. ♥, 6-8 pt. en 3 krt. ♠."],["3♥",f429,"6 krt. ♥ en 6-8 pt."],["3♠",f430,"5 krt. ♥, 9-11 pt. en 3 krt. ♠."],["3SA",f431,"5 krt. ♥, 9-11 pt. en geen 3 krt. ♠."]]],
+"2♠":[f432,[["2SA",f421,"15+ pt.: vragen naar kracht en verdeling."],["3♣",f433,"6+ krt. ♣ en hooguit 1 krt. ♠: om te spelen."],["3♦",f434,"6+ krt. ♦ en hooguit 1 krt. ♠: om te spelen."],["3♥",f435,"6+ krt. ♥ en hooguit 1 krt. ♠: om te spelen."]]],
+"2♠ > 2SA":[f437,[["3♣",f438,"5 krt. ♠, 6-8 pt. en geen 3 krt. ♥."],["3♦",f439,"5 krt. ♠, 6-8 pt. en 3 krt. ♥."],["3♠",f440,"6 krt. ♠ en 6-8 pt."],["3♥",f441,"5 krt. ♠, 9-11 pt. en 3 krt. ♥."],["3SA",f442,"5 krt. ♠, 9-11 pt. en geen 3 krt. ♥."]]],
+"1SA > 3♦":[f42,[["3♥",f332,"Verplicht: je biedt de volgende kleur."]]],
+"1SA > 3♦ > 3♥":[f447,[["3SA",f444,"5 krt. ♥ en 4 krt. ♠ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f445,"5 krt. ♥ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f446,"5 krt. ♥ en 5 krt. ♦: die tweede kleur bied je nu."]]],
+"1SA > 3♥":[f42,[["3♠",f332,"Verplicht: je biedt de volgende kleur."]]],
+"1SA > 3♥ > 3♠":[f450,[["3SA",f449,"5 krt. ♠ en 4 krt. ♥ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f445,"5 krt. ♠ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f446,"5 krt. ♠ en 5 krt. ♦: die tweede kleur bied je nu."],["4♥",f93,"5-5 in ♥ en ♠: na 3♥ en 3♠ bied je 4♥."]]],
+"1SA > 4SA":[f42,[["pas",f63,"14-15 pt. is een minimum: passen."],["6SA",f421,"16-17 pt. is een maximum: 6SA."]]],
+"1♥ > 1♠":[f451,[["2♠",f452,f453],["2♥",f455,"6 krt. ♥, geen steun in ♠ en 11-14 pt.: 2♥."],["3♥",f456,"6 krt. ♥, geen steun in ♠ en 15-17 pt.: 3♥. Partner mag passen."],["2♣",f458,f460],["2♦",f461,f462],["1SA",f463,"12-13 pt., vlak, hooguit 2 krt. ♠ en geen tweede kleur: 1SA."],["3♠",f464,"4 krt. ♠ en 15-17 pt.: steunen met een sprong."],["4♠",f465,"4 krt. ♠ en 18-19 pt.: direct de manche."],["3♣",f467,"5+ krt. ♥ en 4+ krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f468,"5+ krt. ♥ en 4+ krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]]],
+"1♣ > 1♥":[f471,[["2♥",f475,"4 krt. steun in ♥ en 12-14 pt."],["3♥",f476,"4 krt. steun in ♥ en 15-17 pt."],["4♥",f477,"4 krt. steun in ♥ en 18-19 pt."],["1SA",f479,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f480,"Evenwichtig met 18-19 pt.: 2SA."],["2♣",f482,"6 krt. ♣ en 11-14 pt."],["3♣",f483,"6 krt. ♣ en 15-17 pt."],["3SA",f484,"6 krt. ♣ en 18-19 pt."],["1♠",f485,"4 krt. ♠ en geen 4 krt. ♥: 1♠."],["2♠",f486,"4 krt. ♠ en 18-19 pt.: sprong naar 2♠."],["2♦",f487,"Langere ♣ dan ♦ en 16-19 pt.: reverse."],["2♥",f488,"3 krt. ♥ met een singleton of renonce en 12-14 pt.: ook dan steun je."]]],
+"1♣ > 1♠":[f471,[["2♠",f490,"4 krt. steun in ♠ en 12-14 pt."],["3♠",f491,"4 krt. steun in ♠ en 15-17 pt."],["4♠",f492,"4 krt. steun in ♠ en 18-19 pt."],["1SA",f494,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f495,"Evenwichtig met 18-19 pt.: 2SA."],["2♣",f497,"6 krt. ♣ en 11-14 pt."],["3♣",f498,"6 krt. ♣ en 15-17 pt."],["3SA",f499,"6 krt. ♣ en 18-19 pt."],["2♦",f500,"Langere ♣ dan ♦ en 16-19 pt.: reverse."],["2♥",f501,"5 krt. ♣, 4 krt. ♥ en 16-19 pt.: reverse."],["2♠",f502,"3 krt. ♠ met een singleton of renonce en 12-14 pt.: ook dan steun je."]]],
+"1♦ > 1♥":[f504,[["2♥",f475,"4 krt. steun in ♥ en 12-14 pt."],["3♥",f476,"4 krt. steun in ♥ en 15-17 pt."],["4♥",f477,"4 krt. steun in ♥ en 18-19 pt."],["1SA",f479,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f480,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f506,"6 krt. ♦ en 11-14 pt."],["3♦",f507,"6 krt. ♦ en 15-17 pt."],["3SA",f508,"6 krt. ♦ en 18-19 pt."],["1♠",f485,"4 krt. ♠ en geen 4 krt. ♥: 1♠."],["2♠",f486,"4 krt. ♠ en 18-19 pt.: sprong naar 2♠."],["2♣",f509,"5 krt. ♦ en 4 krt. ♣: je tweede kleur."],["2♥",f488,"3 krt. ♥ met een singleton of renonce en 12-14 pt.: ook dan steun je."]]],
+"1♦ > 1♠":[f504,[["2♠",f490,"4 krt. steun in ♠ en 12-14 pt."],["3♠",f491,"4 krt. steun in ♠ en 15-17 pt."],["4♠",f492,"4 krt. steun in ♠ en 18-19 pt."],["1SA",f494,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f495,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f511,"6 krt. ♦ en 11-14 pt."],["3♦",f512,"6 krt. ♦ en 15-17 pt."],["3SA",f513,"6 krt. ♦ en 18-19 pt."],["2♣",f514,"5 krt. ♦ en 4 krt. ♣: je tweede kleur."],["2♥",f515,"5 krt. ♦, 4 krt. ♥ en 16-19 pt.: reverse."],["2♠",f502,"3 krt. ♠ met een singleton of renonce en 12-14 pt.: ook dan steun je."]]],
+"1♣ > 1♦":[f518,[["1♥",f520,"4 krt. ♥, minstens 5 krt. ♣ en 16-19 pt.: forcing."],["1♠",f521,"4 krt. ♠, minstens 5 krt. ♣ en 16-19 pt.: forcing."],["1SA",f522,f523],["2♣",f524,"5 krt. ♣ met een singleton of renonce en 11-15 pt.: 2♣."],["2♣",f525,"6 krt. ♣ en 11-15 pt.: 2♣."],["3♣",f526,"6 krt. ♣ en 15-17 pt.: 3♣."],["3SA",f527,"6 krt. ♣ en 18-19 pt.: 3SA."]]],
+"1♦ > 2♣":[f529,[["2♦",f530,"6 krt. ♦ en 11-14 pt.: 2♦."],["2♥",f531,"4 krt. ♥, langere ♦ en 16-19 pt.: reverse, rondeforcing."],["2♠",f532,"4 krt. ♠, langere ♦ en 16-19 pt.: reverse, rondeforcing."],["2SA",f533,"Evenwichtig met 12-13 pt.: 2SA. Partner mag passen."],["3♦",f534,"6 krt. ♦ en 15-17 pt.: 3♦, mancheforcing."],["3SA",f535,"6 krt. ♦ en 18-19 pt.: 3SA."],["2♠",f536,"6 krt. ♦, een sterke 3 krt. ♠ en minstens 15 pt.: 2♠, rondeforcing. Heeft partner dekking in ♥, dan kan het nog 3SA worden."]]],
+"2♣ > 2♦":[f401,[["2♥",f537,f538],["2♠",f539,"♠ is je langste hoge kleur."]]],
+"1♣ > 1♥ > 2♥":[f544,[["pas",f545,f546],["3♥",f547,f548],["4♥",f549,f550]]],
+"1♣ > 1♥ > 2♥ > 3♥":[f553,[["pas",f554,f555],["4♥",f549,f556]]],
+"1♣ > 1♠ > 2♠":[f558,[["pas",f545,f546],["3♠",f547,f559],["4♠",f549,f560]]],
+"1♣ > 1♠ > 2♠ > 3♠":[f563,[["pas",f554,f555],["4♠",f549,f564]]],
+"1♦ > 1♥ > 2♥":[f566,[["pas",f545,f546],["3♥",f547,f548],["4♥",f549,f550]]],
+"1♦ > 1♥ > 2♥ > 3♥":[f568,[["pas",f554,f555],["4♥",f549,f556]]],
+"1♦ > 1♠ > 2♠":[f570,[["pas",f545,f546],["3♠",f547,f559],["4♠",f549,f560]]],
+"1♦ > 1♠ > 2♠ > 3♠":[f572,[["pas",f554,f555],["4♠",f549,f564]]],
+"2SA > 3♠ > 4♣ > 4SA":[f99,[["5♣",f574,f575],["5♦",f576,f575],["5♥",f577,f575],["5♠",f578,f575]]],
+"1♥ > 1SA":[f579,[["pas",f580,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f582,"5 krt. ♥ en 4 krt. ♣ met 12-17 pt.: je tweede kleur."],["2♦",f583,"5 krt. ♥ en 4 krt. ♦ met 12-17 pt.: je tweede kleur."],["2♥",f585,"6 krt. ♥ en 11-14 pt.: 2♥."],["3♥",f586,"6 krt. ♥ en 15-17 pt.: 3♥."],["2SA",f587,"Evenwichtig met 18-19 pt.: 2SA."],["3♣",f588,"5 krt. ♥ en 4 krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f589,"5 krt. ♥ en 4 krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]]],
+"1♠ > 1SA":[f590,[["pas",f580,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f592,"5 krt. ♠ en 4 krt. ♣ met 12-17 pt.: je tweede kleur."],["2♦",f593,"5 krt. ♠ en 4 krt. ♦ met 12-17 pt.: je tweede kleur."],["2♥",f594,"5 krt. ♠ en 4 krt. ♥ met 12-17 pt.: je tweede kleur."],["2♠",f596,"6 krt. ♠ en 11-14 pt.: 2♠."],["3♠",f597,"6 krt. ♠ en 15-17 pt.: 3♠."],["2SA",f587,"Evenwichtig met 18-19 pt.: 2SA."],["3♣",f598,"5 krt. ♠ en 4 krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f599,"5 krt. ♠ en 4 krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♥",f600,"5 krt. ♠ en 4 krt. ♥ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]]],
+"1♣ > 1♥ > 1♠":[f603,[["1SA",f606,f607],["2♠",f609,f610],["3♠",f611,f612],["4♠",f613,f614]]],
+"1♦ > 1♥ > 1♠":[f620,[["1SA",f606,f607],["2♠",f609,f610],["3♠",f611,f612],["4♠",f613,f614]]],
+"1♣ > 2♥":[f622,[["pas",f624,f625],["3♥",f626,f627],["4♥",f628,f629]]],
+"1♣ > 2♥ > 3♥":[f630,[["pas",f631,"6-8 pt. is een minimum: passen."],["4♥",f632,"9-10 pt.: je neemt de uitnodiging aan."]]],
+"1♣ > 2♠":[f633,[["pas",f635,f636],["3♠",f637,f638],["4♠",f639,f640]]],
+"1♣ > 2♠ > 3♠":[f641,[["pas",f631,"6-8 pt. is een minimum: passen."],["4♠",f632,"9-10 pt.: je neemt de uitnodiging aan."]]],
+"1♦ > 2♥":[f642,[["pas",f624,f625],["3♥",f626,f627],["4♥",f628,f629]]],
+"1♦ > 2♥ > 3♥":[f643,[["pas",f631,"6-8 pt. is een minimum: passen."],["4♥",f632,"9-10 pt.: je neemt de uitnodiging aan."]]],
+"1♦ > 2♠":[f644,[["pas",f635,f636],["3♠",f637,f638],["4♠",f639,f640]]],
+"1♦ > 2♠ > 3♠":[f645,[["pas",f631,"6-8 pt. is een minimum: passen."],["4♠",f632,"9-10 pt.: je neemt de uitnodiging aan."]]],
+"1♥ > 1SA > 2♣":[f646,[["pas",f647,"4 krt. ♣ en een minimum: passen."],["2♥",f648,"6-8 pt., 2 krt. ♥ en geen 4 krt. ♣: terug naar de lange kleur van partner."],["2SA",f649,"9-10 pt. en geen 4 krt. ♣: 2SA nodigt uit voor 3SA."]]],
+"1♥ > 1SA > 2♦":[f646,[["pas",f650,"4 krt. ♦ en een minimum: passen."],["2♥",f651,"6-8 pt., 2 krt. ♥ en geen 4 krt. ♦: terug naar de lange kleur van partner."],["2SA",f652,"9-10 pt. en geen 4 krt. ♦: 2SA nodigt uit voor 3SA."]]],
+"1♠ > 1SA > 2♣":[f653,[["pas",f647,"4 krt. ♣ en een minimum: passen."],["2♠",f654,"6-8 pt., 2 krt. ♠ en geen 4 krt. ♣: terug naar de lange kleur van partner."],["2SA",f649,"9-10 pt. en geen 4 krt. ♣: 2SA nodigt uit voor 3SA."]]],
+"1♠ > 1SA > 2♦":[f653,[["pas",f650,"4 krt. ♦ en een minimum: passen."],["2♠",f655,"6-8 pt., 2 krt. ♠ en geen 4 krt. ♦: terug naar de lange kleur van partner."],["2SA",f652,"9-10 pt. en geen 4 krt. ♦: 2SA nodigt uit voor 3SA."]]],
+"1♠ > 1SA > 2♥":[f653,[["pas",f656,"4 krt. ♥ en een minimum: passen."],["2♠",f657,"6-8 pt., 2 krt. ♠ en geen 4 krt. ♥: terug naar de lange kleur van partner."],["2SA",f658,"9-10 pt. en geen 4 krt. ♥: 2SA nodigt uit voor 3SA."]]],
+"1♣ > 1SA > 2SA":[f659,[["pas",f660,"6 pt. tegenover 18-19 is hooguit 25: passen."],["3SA",f661,f662]]],
+"1♦ > 1SA > 2SA":[f663,[["pas",f660,"6 pt. tegenover 18-19 is hooguit 25: passen."],["3SA",f661,f662]]],
+"1♥ > 1SA > 2SA":[f664,[["pas",f660,"6 pt. tegenover 18-19 is hooguit 25: passen."],["3SA",f661,f662]]],
+"1♠ > 1SA > 2SA":[f665,[["pas",f660,"6 pt. tegenover 18-19 is hooguit 25: passen."],["3SA",f661,f662]]],
+"1♣ > 1SA":[f666,[["pas",f580,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f669,"6 krt. ♣ en 11-14 pt.: 2♣."],["3♣",f670,"6 krt. ♣ en 15-17 pt.: 3♣."],["2SA",f587,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f671,"5+ krt. ♣, 4 krt. ♦ en 16-19 pt.: reverse. Partner moet nog een keer bieden."],["2♥",f672,"5+ krt. ♣, 4 krt. ♥ en 16-19 pt.: reverse. Partner moet nog een keer bieden."],["2♠",f673,"5+ krt. ♣, 4 krt. ♠ en 16-19 pt.: reverse. Partner moet nog een keer bieden."]]],
+"1♣ > 2SA":[f674,[["pas",f675,"12 pt. tegenover 11-12: passen."],["3SA",f676,"Vanaf 13 pt. bied je 3SA."]]],
+"1♣ > 1♥ > 2♣":[f677,[["pas",f678,"6-10 pt.: passen. Voor je eigen kleur heb je een 6 krt. nodig."],["2SA",f679,"11-12 pt.: 2SA nodigt uit voor 3SA."],["3SA",f680,"Vanaf 13 pt. bied je zelf 3SA."]]],
+"1♣ > 1♥ > 2♣ > 2SA":[f681,[["pas",f675,"11-12 pt. is een minimum: passen."],["3SA",f676,"13-14 pt.: je neemt de uitnodiging aan."]]],
+"1♣ > 1♠ > 2♣":[f682,[["pas",f683,"6-10 pt.: passen. Voor je eigen kleur heb je een 6 krt. nodig."],["2SA",f679,"11-12 pt.: 2SA nodigt uit voor 3SA."],["3SA",f680,"Vanaf 13 pt. bied je zelf 3SA."]]],
+"1♣ > 1♠ > 2♣ > 2SA":[f684,[["pas",f675,"11-12 pt. is een minimum: passen."],["3SA",f676,"13-14 pt.: je neemt de uitnodiging aan."]]],
+"1♣ > 1♥ > 1♠ > 1SA":[f685,[["pas",f63,f686],["2SA",f687,"16-17 pt.: 2SA nodigt uit voor 3SA."]]],
+"1♣ > 1♥ > 1♠ > 1SA > 2SA":[f688,[["pas",f631,"6-8 pt.: passen."],["3SA",f632,"9-10 pt.: je neemt de uitnodiging aan."]]],
+"1♦ > 1SA":[f689,[["pas",f580,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♦",f692,"6 krt. ♦ en 11-14 pt.: 2♦."],["3♦",f693,"6 krt. ♦ en 15-17 pt.: 3♦."],["2SA",f587,"Evenwichtig met 18-19 pt.: 2SA."],["2♥",f694,"5+ krt. ♦, 4 krt. ♥ en 16-19 pt.: reverse. Partner moet nog een keer bieden."],["2♠",f695,"5+ krt. ♦, 4 krt. ♠ en 16-19 pt.: reverse. Partner moet nog een keer bieden."]]],
+"1♦ > 2SA":[f696,[["pas",f675,"12 pt. tegenover 11-12: passen."],["3SA",f676,"Vanaf 13 pt. bied je 3SA."]]],
+"1♦ > 1♥ > 2♦":[f697,[["pas",f678,"6-10 pt.: passen. Voor je eigen kleur heb je een 6 krt. nodig."],["2SA",f679,"11-12 pt.: 2SA nodigt uit voor 3SA."],["3SA",f680,"Vanaf 13 pt. bied je zelf 3SA."]]],
+"1♦ > 1♥ > 2♦ > 2SA":[f698,[["pas",f675,"11-12 pt. is een minimum: passen."],["3SA",f676,"13-14 pt.: je neemt de uitnodiging aan."]]],
+"1♦ > 1♠ > 2♦":[f699,[["pas",f683,"6-10 pt.: passen. Voor je eigen kleur heb je een 6 krt. nodig."],["2SA",f679,"11-12 pt.: 2SA nodigt uit voor 3SA."],["3SA",f680,"Vanaf 13 pt. bied je zelf 3SA."]]],
+"1♦ > 1♠ > 2♦ > 2SA":[f700,[["pas",f675,"11-12 pt. is een minimum: passen."],["3SA",f676,"13-14 pt.: je neemt de uitnodiging aan."]]],
+"1♦ > 1♥ > 1♠ > 1SA":[f701,[["pas",f63,f686],["2SA",f687,"16-17 pt.: 2SA nodigt uit voor 3SA."]]],
+"1♦ > 1♥ > 1♠ > 1SA > 2SA":[f702,[["pas",f631,"6-8 pt.: passen."],["3SA",f632,"9-10 pt.: je neemt de uitnodiging aan."]]],
+"2SA > 5SA":[f99,[["pas",f703,"Alleen met 22 pt. ga je naar 6SA: passen."],["6SA",f704,"22 pt. is een maximum: 6SA. Samen heb je minstens 32 pt."]]]};
 const Q={"1SA":[f22,[["2♣",f23,"Een vierkaart hoog en 8-9 pt.: Stayman. Vanaf 10 pt. zou je 3♣ bieden."],["2♣",f24,"Geen vierkaart hoog, wel 9 pt.: inviteren gaat via 2♣ en daarna 2SA."],["2♣",f25,"Zwakke 4-4-4-1: Garbage Stayman. Je past op elk antwoord op 2-niveau."],["2♦",f26,"Een 5+ krt. ♥: Jacoby. Je biedt de kleur eronder, met elke kracht."],["2♥",f27,"Een 5+ krt. ♠: Jacoby. Je biedt de kleur eronder, met elke kracht."],["2♠",f28,"Zwak met een 6 krt. ♣: transfer. Je speelt liever in ♣ dan in SA."],["2SA",f29,"Zwak met een 6 krt. ♦: 2SA is de transfer voor ♦."],["3♣",f30,"Een vierkaart hoog en 10+ pt.: altijd Niemeijer. 2♣ is hooguit 9 pt."],["3♦",f31,"5 krt. ♥ met 4 krt. ♠ en manchekracht: 3♦, daarna 3SA om de 5-4 te tonen."],["3♥",f32,"5 krt. ♠ met 4 krt. ♥ en manchekracht: 3♥, daarna 3SA om de 5-4 te tonen."],["pas",f33,"Te zwak om iets te vragen en geen lange kleur: passen."],["2♣",f34,"5-4 in ♥ en ♠ en hooguit 9 pt.: eerst 2♣. Vanaf 10 pt. bied je 3♦ of 3♥."],["3SA",f35,"11-15 pt. zonder vierkaart hoog: gewoon 3SA."],["4SA",f36,"Vlak met 16-17 pt.: 4SA nodigt uit voor 6SA. Het vraagt geen azen."],["6SA",f37,"Vlak met 18+ pt.: samen heb je minstens 32 pt., dus 6SA."],["3♦",f38,"5-5 met ♥ en 9+ pt.: 3♦. Je tweede kleur bied je daarna."],["3♥",f39,f40]],null],
 "1SA > 2♣":[f42,[["3♣",f43,"5 krt. ♥ met 14-15 pt.: 3♣."],["3♥",f44,"5 krt. ♥ met 16-17 pt.: 3♥."],["3♦",f45,"5 krt. ♠ met 14-15 pt.: 3♦."],["3♠",f46,"5 krt. ♠ met 16-17 pt.: 3♠."],["2♥",f47,"4 krt. ♥. Heb je er ook 4 krt. ♠ bij, dan bied je toch eerst 2♥."],["2♠",f48,"4 krt. ♠ en geen 4 krt. ♥."],["2♦",f49,"Geen vierkaart hoog: 2♦."]],null],
 "1SA > 2♣ > 2♦":[f50,[["pas",f6,"Zwakke 4-4-4-1: je was alleen op de vlucht uit 1SA, dus je past."],["2♥",f51,"Zwak met 5 krt. ♥: om te spelen."],["2♠",f52,"Zwak met 5 krt. ♠: om te spelen."],["2SA",f53,"8-9 pt. en geen fit gevonden: inviteren met 2SA."],["3♥",f54,"8-9 pt. met 5 krt. ♥ en 4 krt. in de andere hoge kleur: inviterend."],["3♠",f55,"8-9 pt. met 5 krt. ♠ en 4 krt. in de andere hoge kleur: inviterend."]],null],
@@ -852,327 +1049,391 @@ const Q={"1SA":[f22,[["2♣",f23,"Een vierkaart hoog en 8-9 pt.: Stayman. Vanaf 
 "1SA > 3♣ > 3♦":[f96,[["3♥",f48,"Je hebt 4 krt. ♠. Je biedt de kleur die je níet hebt, dus 3♥."],["3♠",f97,"Je hebt 4 krt. ♥. Je biedt de kleur die je níet hebt, dus 3♠."],["4♦",f98,"Allebei de hoge kleuren: partner mag kiezen."],["3SA",f3,"Geen vierkaart hoog: 3SA."]],null],
 "2SA > 3♣":[f99,[["3♥",f93,"5 krt. ♥: die toon je meteen."],["3♠",f94,"5 krt. ♠: die toon je meteen."],["3♦",f95,"Geen 5 krt. hoog, wel minstens één 4 krt. hoog."],["3SA",f3,"Geen 4 of 5 krt. hoog."]],null],
 "2SA > 3♣ > 3♦":[f100,[["3♥",f48,"Je hebt 4 krt. ♠. Je biedt de kleur die je níet hebt, dus 3♥."],["3♠",f97,"Je hebt 4 krt. ♥. Je biedt de kleur die je níet hebt, dus 3♠."],["4♦",f98,"Allebei de hoge kleuren: partner mag kiezen."],["3SA",f3,"Geen vierkaart hoog: 3SA."]],null],
-"2SA":[f113,[["pas",f103,"0-4 pt. zonder lange kleur: passen."],["3♣",f104,"5-9 pt. zonder 5 krt. hoog: via 3♣. Direct 3SA zou 5 krt. ♠ en 4 krt. ♥ tonen."],["3♦",f105,"5+ krt. ♥: Jacoby op 3-niveau, met elke kracht."],["3♥",f106,"5+ krt. ♠: Jacoby op 3-niveau, met elke kracht."],["3♠",f107,"0-4 pt. met een 6 krt. ♣ of ♦: partner biedt 4♣, jij past of corrigeert naar 4♦."],["3SA",f108,"Precies 5 krt. ♠ en 4 krt. ♥ met 5-9 pt."],["4♣",f109,"6 krt. ♦ en 8+ pt.: sleminteresse. Met 4♣ laat je openaar ♦ zien."],["4♦",f110,"6 krt. ♥ en 8+ pt.: sleminteresse. Met 4♦ laat je openaar ♥ zien."],["4♥",f111,"6 krt. ♠ en 8+ pt.: sleminteresse. Met 4♥ laat je openaar ♠ zien."],["3♠",f114,f115]],null],
-"2SA > 3♠ > 4♣":[f118,[["pas",f119,"♣ is je lange kleur en je hebt een zwakke hand: passen."],["4♥",f120,"6 krt. ♣ en 8+ pt.: 4♥ toont sleminteresse in ♣. Het zegt niets over ♥."],["4♦",f117,"♦ is je lange kleur: corrigeren."]],null],
-"2SA > 3♦":[f99,[["4♥",f121,"4 krt. ♥ en 22 pt.: sprong."],["3♥",f122,"Gewoon de transfer aannemen."]],null],
-"1♣":[f123,[["1♥",f124,f125],["1♠",f126,f127],["2♥",f128,"6 krt. ♥ en 6-10 pt.: sprong."],["2♠",f129,"6 krt. ♠ en 6-10 pt.: sprong."],["1♦",f130,"12+ pt., 5+ krt. ♦ en een vierkaart hoog: mancheforcing beginnen met 1♦."],["1♦",f131,"16+ pt. zonder vierkaart hoog: 1♦, mancheforcing."],["2♦",f132,"6 krt. ♦ en 6-11 pt.: sprong."],["1SA",f133,"4+ krt. ♣, geen vierkaart hoog en 6-10 pt.: 1SA."],["2♣",f134,"5+ krt. ♣ en 11-12 pt.: de enkele verhoging is de sterke."],["3♣",f135,"5+ krt. ♣ en 0-5 pt.: de sprong is de zwakke."],["3SA",f136,"Evenwichtig, 13-15 pt. en geen vierkaart hoog."],["1♥",f137,"4-4 in ♥ en ♠: dan bied je altijd eerst 1♥."],["1♦",f138,"Geen vierkaart hoog en 6-11 pt.: 1♦."],["2SA",f139,"Evenwichtig, 11-12 pt. en geen vierkaart hoog."]],null],
-"1♦":[f123,[["1♥",f140,f141],["1♠",f142,f143],["2♥",f128,"6 krt. ♥ en 6-10 pt.: sprong."],["2♠",f129,"6 krt. ♠ en 6-10 pt.: sprong."],["2♣",f144,"5+ krt. ♣, 10+ pt. en geen andere vierkaart."],["2♣",f145,"12+ pt. met 5+ krt. ♣ en een vierkaart hoog: mancheforcing beginnen met 2♣."],["1SA",f146,"6-10 pt. en geen vierkaart hoog. Ook met 4 krt. ♦ mee."],["2♦",f147,"4+ krt. ♦ en 11-12 pt.: de enkele verhoging is de sterke."],["3♦",f148,"4+ krt. ♦ en 0-5 pt.: de sprong is de zwakke."],["2SA",f149,"Evenwichtig, 11-12 pt., geen vierkaart hoog en geen ♦-steun."],["3SA",f150,"Evenwichtig, 13-15 pt. en geen vierkaart hoog."],["1♥",f151,"4-4 in ♥ en ♠: dan bied je altijd eerst 1♥."],["3♣",f152,"6 krt. ♣ en 6-9 pt.: sprong. Vanaf 10 pt. bied je 2♣."]],null],
-"1♣ > 2♣":[f162,[["2SA",f163,"Gebalanceerd minimum met ♥ en ♠ allebei gestopt."],["2♦",f164,"Je hebt een ♦-stop, maar niet allebei de hoge kleuren gestopt."],["2♥",f165,"Wel een ♥-stop, geen stop in ♦ en ♠."],["2♠",f166,"Wel een ♠-stop, geen stop in ♦ en ♥."],["3♦",f168,"14-15 pt. met een singleton of renonce ♦: splinter."],["3♥",f169,"14-15 pt. met een singleton of renonce ♥: splinter."],["3♠",f170,"14-15 pt. met een singleton of renonce ♠: splinter."]],null],
-"1♦ > 2♦":[f173,[["2SA",f163,"Gebalanceerd minimum met ♥ en ♠ allebei gestopt."],["2♥",f174,"Wel een ♥-stop, geen ♠-stop."],["2♠",f175,"Wel een ♠-stop, geen ♥-stop."],["3♥",f176,"14-15 pt. met een singleton of renonce ♥: splinter."],["3♠",f177,"14-15 pt. met een singleton of renonce ♠: splinter."]],null],
-"1♥":[f178,[["2♥",f179,"3+ krt. ♥ en 6-10 pt.: de enkele verhoging."],["3♥",f180,"4+ krt. ♥ en 0-5 pt.: preëmptief."],["4♥",f181,"3+ krt. ♥ en 13-15 pt.: direct de manche."],["4♥",f182,"4+ krt. ♥ en 11-12 pt.: direct de manche."],["2♣",f183,f184],["2♦",f185,f186],["2SA",f187,"Geen fit, evenwichtig en 11-12 pt."],["3SA",f188,"Geen fit, evenwichtig en 13-15 pt."],["3♣",f189,"6 krt. ♣ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["3♦",f190,"6 krt. ♦ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["1♠",f191,"4+ krt. ♠ en geen fit in ♥."],["2♠",f192,"5+ krt. ♠, 10+ pt. en geen fit: sprong naar 2♠."],["1SA",f193,"6-10 pt., geen fit en geen 4 krt. ♠."]],null],
-"1♠":[f178,[["2♠",f194,"3+ krt. ♠ en 6-10 pt.: de enkele verhoging."],["3♠",f195,"4+ krt. ♠ en 0-5 pt.: preëmptief."],["4♠",f196,"3+ krt. ♠ en 13-15 pt.: direct de manche."],["4♠",f197,"4+ krt. ♠ en 11-12 pt.: direct de manche."],["2♣",f198,f199],["2♦",f200,f201],["2SA",f202,"Geen fit, evenwichtig en 11-12 pt."],["3SA",f203,"Geen fit, evenwichtig en 13-15 pt."],["3♣",f204,"6 krt. ♣ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["3♦",f205,"6 krt. ♦ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["1SA",f206,"6-10 pt. en geen fit in ♠."],["3♥",f207,"6 krt. ♥, geen steun in ♠ en 6-9 pt.: de sprong naar 3♥. Kwetsbaar is dat 8-9 pt. Vanaf 10 pt. bied je 2♥."],["2♥",f208,f209]],null],
-"1♥ > 2♥":[f210,[["pas",f213,f215],["3♥",f216,f217],["2SA",f221,f222],["3♣",f223,f225],["3♦",f226,f227],["2♠",f228,f229],["4♥",f230,f231]],null],
-"1♥ > 2♥ > 2SA":[f179,[["3♥",f233,f234],["4♥",f235,f236]],null],
-"1♥ > 2♥ > 3♣":[f179,[["4♥",f237,"Hooguit één verliezer in ♣: precies de hulp die partner zoekt, dus de manche."],["4♥",f238,f239],["3♥",f240,f241]],null],
-"1♥ > 2♥ > 3♦":[f179,[["4♥",f242,"Hooguit één verliezer in ♦: precies de hulp die partner zoekt, dus de manche."],["4♥",f243,f244],["3♥",f245,f246]],null],
-"1♥ > 2♥ > 2♠":[f179,[["4♥",f247,"Hooguit één verliezer in ♠: precies de hulp die partner zoekt, dus de manche."],["4♥",f248,f249],["3♥",f250,f251]],null],
-"1♠ > 2♠":[f252,[["pas",f254,f215],["3♠",f255,f256],["2SA",f259,f222],["3♣",f260,f261],["3♦",f262,f263],["3♥",f264,f265],["4♠",f230,f266]],null],
-"1♠ > 2♠ > 2SA":[f194,[["3♠",f233,f234],["4♠",f235,f236]],null],
-"1♠ > 2♠ > 3♣":[f194,[["4♠",f237,"Hooguit één verliezer in ♣: precies de hulp die partner zoekt, dus de manche."],["4♠",f238,f239],["3♠",f240,f241]],null],
-"1♠ > 2♠ > 3♦":[f194,[["4♠",f242,"Hooguit één verliezer in ♦: precies de hulp die partner zoekt, dus de manche."],["4♠",f243,f244],["3♠",f245,f246]],null],
-"1♠ > 2♠ > 3♥":[f194,[["4♠",f267,"Hooguit één verliezer in ♥: precies de hulp die partner zoekt, dus de manche."],["4♠",f268,f269],["3♠",f270,f271]],null],
-"1♣ > 1♥ > 1SA":[f272,[["2♥",f276,"5 krt. ♥ en 6-10 pt.: gewoon 2♥, om te spelen."],["2♣",f278,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f280,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."],["pas",f281,"6-10 pt. en maar 4 krt. ♥: je speelt 1SA."]],null],
-"1♣ > 1♥ > 1SA > 2♣ > 2♦":[f282,[["2♥",f283,"6+ krt. ♥ en 11-12 pt."],["2SA",f284,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f285,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f286,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]],null],
-"1♣ > 1♥ > 1SA > 2♦":[f289,[["2♥",f290,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f291,"Geen 3 krt. ♥."]],null],
-"1♣ > 1♥ > 1SA > 2♦ > 2SA":[f292,[["3♥",f293,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f294,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f285,"5-5 in ♥ en ♣."],["3♦",f286,"5-5 in ♥ en ♦."]],null],
-"1♣ > 1♥ > 2SA > 3♣":[f297,[["3♥",f298,"3 krt. ♥: laten zien."],["3♦",f299,"Geen 3 krt. ♥: 3♦."]],null],
-"1♣ > 1♠ > 1SA":[f272,[["2♠",f303,"5 krt. ♠ en 6-10 pt.: gewoon 2♠, om te spelen."],["2♣",f304,"5+ krt. ♠ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f305,"5+ krt. ♠ en 13+ pt.: mancheforcing, dus 2♦."],["pas",f306,"6-10 pt. en maar 4 krt. ♠: je speelt 1SA."]],null],
-"1♣ > 1♠ > 1SA > 2♣ > 2♦":[f307,[["2♠",f308,"6+ krt. ♠ en 11-12 pt."],["2SA",f309,"Precies 5 krt. ♠ en 11-12 pt."],["3♣",f310,"5-5 in ♠ en ♣ met 11-12 pt.: inviterend."],["3♦",f311,"5-5 in ♠ en ♦ met 11-12 pt.: inviterend."]],null],
-"1♣ > 1♠ > 1SA > 2♦":[f314,[["2♠",f315,"3 krt. ♠: de 5-3 fit is gevonden."],["2SA",f316,"Geen 3 krt. ♠."]],null],
-"1♣ > 1♠ > 1SA > 2♦ > 2SA":[f317,[["3♠",f318,"6+ krt. ♠: nog steeds een mogelijke fit."],["3SA",f319,"Maar 5 krt. ♠ en geen tweede vijfkaart: 3SA."],["3♣",f310,"5-5 in ♠ en ♣."],["3♦",f311,"5-5 in ♠ en ♦."]],null],
-"1♣ > 1♠ > 2SA > 3♣":[f322,[["3♠",f323,"3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij."],["3♥",f324,"Geen 3 krt. ♠, wel 4 krt. ♥."],["3♦",f325,"Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦."]],null],
-"1♦ > 1♥ > 1SA":[f272,[["2♥",f276,"5 krt. ♥ en 6-10 pt.: gewoon 2♥, om te spelen."],["2♣",f278,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f280,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."],["pas",f281,"6-10 pt. en maar 4 krt. ♥: je speelt 1SA."]],null],
-"1♦ > 1♥ > 1SA > 2♣ > 2♦":[f282,[["2♥",f283,"6+ krt. ♥ en 11-12 pt."],["2SA",f284,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f285,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f286,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]],null],
-"1♦ > 1♥ > 1SA > 2♦":[f327,[["2♥",f290,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f291,"Geen 3 krt. ♥."]],null],
-"1♦ > 1♥ > 1SA > 2♦ > 2SA":[f292,[["3♥",f293,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f294,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f285,"5-5 in ♥ en ♣."],["3♦",f286,"5-5 in ♥ en ♦."]],null],
-"1♦ > 1♥ > 2SA > 3♣":[f329,[["3♥",f298,"3 krt. ♥: laten zien."],["3♦",f299,"Geen 3 krt. ♥: 3♦."]],null],
-"1♦ > 1♠ > 1SA":[f272,[["2♠",f303,"5 krt. ♠ en 6-10 pt.: gewoon 2♠, om te spelen."],["2♣",f304,"5+ krt. ♠ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f305,"5+ krt. ♠ en 13+ pt.: mancheforcing, dus 2♦."],["pas",f306,"6-10 pt. en maar 4 krt. ♠: je speelt 1SA."]],null],
-"1♦ > 1♠ > 1SA > 2♣ > 2♦":[f307,[["2♠",f308,"6+ krt. ♠ en 11-12 pt."],["2SA",f309,"Precies 5 krt. ♠ en 11-12 pt."],["3♣",f310,"5-5 in ♠ en ♣ met 11-12 pt.: inviterend."],["3♦",f311,"5-5 in ♠ en ♦ met 11-12 pt.: inviterend."]],null],
-"1♦ > 1♠ > 1SA > 2♦":[f331,[["2♠",f315,"3 krt. ♠: de 5-3 fit is gevonden."],["2SA",f316,"Geen 3 krt. ♠."]],null],
-"1♦ > 1♠ > 1SA > 2♦ > 2SA":[f317,[["3♠",f318,"6+ krt. ♠: nog steeds een mogelijke fit."],["3SA",f319,"Maar 5 krt. ♠ en geen tweede vijfkaart: 3SA."],["3♣",f310,"5-5 in ♠ en ♣."],["3♦",f311,"5-5 in ♠ en ♦."]],null],
-"1♦ > 1♠ > 2SA > 3♣":[f333,[["3♠",f323,"3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij."],["3♥",f324,"Geen 3 krt. ♠, wel 4 krt. ♥."],["3♦",f325,"Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦."]],null],
-"2♣":[f334,[["2SA",f335,"15+ pt.: vragen naar verdeling en kracht."],["2♥",f336,"Voorkeur voor ♥, met minstens 3 kaarten."],["2♠",f337,"Voorkeur voor ♠, met minstens 3 kaarten."],["2♦",f338,"Geen voorkeur tussen ♥ en ♠: laat openaar kiezen."],["3♣",f339,"6 krt. ♣ en geen steun: om te spelen."],["3♦",f340,"6 krt. ♦ en geen steun: om te spelen."]],null],
-"2♣ > 2SA":[f341,[["3♣",f342,"6-8 pt. met 5/4 hoog."],["3♦",f343,"6-8 pt. met 4/4 hoog."],["3♥",f344,"9-10 pt. met 5 krt. ♠ en 4 krt. ♥."],["3♠",f345,"9-10 pt. met 4 krt. ♠ en 5 krt. ♥."],["3SA",f346,"9-10 pt. met 4/4 hoog."]],null],
-"2♦":[f347,[["2♥",f348,"Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is."],["2♥",f349,"Geen steun in ♥ en geen 15+ pt.: gewoon 2♥ als vraag."],["2♠",f350,"Steun in ♥ en 12-14 pt.: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen."],["2SA",f351,"15+ pt.: vragen naar kleur en kracht."]],null],
-"2♦ > 2♥":[f352,[["pas",f353,"♥ is je kleur: passen."],["2♠",f354,"♠ is je kleur: corrigeren."]],null],
-"2♦ > 2♠":[f352,[["pas",f354,"♠ is je kleur: passen."],["3♥",f357,f358],["4♥",f359,f358]],null],
-"2♦ > 2SA":[f352,[["3♣",f360,"6 krt. ♥ met 9-10 pt."],["3♦",f361,"6 krt. ♠ met 9-10 pt."],["3♥",f362,"6 krt. ♠ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt."],["3♠",f363,"6 krt. ♥ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt."]],null],
-"2♥":[f364,[["2SA",f365,"15+ pt.: vragen naar kracht en verdeling."],["3♣",f366,"6+ krt. ♣ en hooguit 1 krt. ♥: om te spelen."],["3♦",f367,"6+ krt. ♦ en hooguit 1 krt. ♥: om te spelen."],["2♠",f368,"6+ krt. ♠ en hooguit 1 krt. ♥: om te spelen."],["pas",f369,"Hooguit 2 krt. ♥ en geen 15 pt.: geen geschikte verhoging, dus passen."]],null],
-"2♥ > 2SA":[f370,[["3♣",f371,"5 krt. ♥, 6-8 pt. en geen 3 krt. ♠."],["3♦",f372,"5 krt. ♥, 6-8 pt. en 3 krt. ♠."],["3♥",f373,"6 krt. ♥ en 6-8 pt."],["3♠",f374,"5 krt. ♥, 9-11 pt. en 3 krt. ♠."],["3SA",f375,"5 krt. ♥, 9-11 pt. en geen 3 krt. ♠."]],null],
-"2♠":[f376,[["2SA",f365,"15+ pt.: vragen naar kracht en verdeling."],["3♣",f377,"6+ krt. ♣ en hooguit 1 krt. ♠: om te spelen."],["3♦",f378,"6+ krt. ♦ en hooguit 1 krt. ♠: om te spelen."],["3♥",f379,"6+ krt. ♥ en hooguit 1 krt. ♠: om te spelen."],["pas",f380,"Hooguit 2 krt. ♠ en geen 15 pt.: geen geschikte verhoging, dus passen."]],null],
-"2♠ > 2SA":[f381,[["3♣",f382,"5 krt. ♠, 6-8 pt. en geen 3 krt. ♥."],["3♦",f383,"5 krt. ♠, 6-8 pt. en 3 krt. ♥."],["3♠",f384,"6 krt. ♠ en 6-8 pt."],["3♥",f385,"5 krt. ♠, 9-11 pt. en 3 krt. ♥."],["3SA",f386,"5 krt. ♠, 9-11 pt. en geen 3 krt. ♥."]],null],
-"1SA > 3♦":[f42,[["3♥",f272,"Verplicht: je biedt de volgende kleur."]],null],
-"1SA > 3♦ > 3♥":[f391,[["3SA",f388,"5 krt. ♥ en 4 krt. ♠ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f389,"5 krt. ♥ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f390,"5 krt. ♥ en 5 krt. ♦: die tweede kleur bied je nu."]],null],
-"1SA > 3♥":[f42,[["3♠",f272,"Verplicht: je biedt de volgende kleur."]],null],
-"1SA > 3♥ > 3♠":[f394,[["3SA",f393,"5 krt. ♠ en 4 krt. ♥ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f389,"5 krt. ♠ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f390,"5 krt. ♠ en 5 krt. ♦: die tweede kleur bied je nu."],["4♥",f93,"5-5 in ♥ en ♠: na 3♥ en 3♠ bied je 4♥."]],null],
-"1SA > 4SA":[f42,[["pas",f63,"14-15 pt. is een minimum: passen."],["6SA",f365,"16-17 pt. is een maximum: 6SA."]],null],
-"1♥ > 1♠":[f395,[["2♠",f396,f397],["2♥",f399,"6 krt. ♥, geen steun in ♠ en 11-14 pt.: 2♥."],["3♥",f400,"6 krt. ♥, geen steun in ♠ en 15-17 pt.: 3♥. Partner mag passen."],["2♣",f402,f404],["2♦",f405,f406],["1SA",f407,"12-13 pt., vlak, hooguit 2 krt. ♠ en geen tweede kleur: 1SA."],["3♠",f408,"4 krt. ♠ en 15-17 pt.: steunen met een sprong."],["4♠",f409,"4 krt. ♠ en 18-19 pt.: direct de manche."],["3♣",f411,"5+ krt. ♥ en 4+ krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f412,"5+ krt. ♥ en 4+ krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]],null],
-"1♣ > 1♥":[f417,[["2♥",f419,"4 krt. steun in ♥ en 12-14 pt."],["3♥",f420,"4 krt. steun in ♥ en 15-17 pt."],["4♥",f421,"4 krt. steun in ♥ en 18-19 pt."],["1SA",f423,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f424,"Evenwichtig met 18-19 pt.: 2SA."],["2♣",f426,"6 krt. ♣ en 11-14 pt."],["3♣",f427,"6 krt. ♣ en 15-17 pt."],["3SA",f428,"6 krt. ♣ en 18-19 pt."],["1♠",f429,"4 krt. ♠ en geen 4 krt. ♥: 1♠."],["2♠",f430,"4 krt. ♠ en 18-19 pt.: sprong naar 2♠."],["2♦",f431,"Langere ♣ dan ♦ en 16-19 pt.: reverse."],["2♥",f432,"3 krt. ♥ met een singleton of renonce en 12-14 pt.: ook dan steun je."]],null],
-"1♣ > 1♠":[f417,[["2♠",f434,"4 krt. steun in ♠ en 12-14 pt."],["3♠",f435,"4 krt. steun in ♠ en 15-17 pt."],["4♠",f436,"4 krt. steun in ♠ en 18-19 pt."],["1SA",f438,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f439,"Evenwichtig met 18-19 pt.: 2SA."],["2♣",f441,"6 krt. ♣ en 11-14 pt."],["3♣",f442,"6 krt. ♣ en 15-17 pt."],["3SA",f443,"6 krt. ♣ en 18-19 pt."],["2♦",f444,"Langere ♣ dan ♦ en 16-19 pt.: reverse."],["2♥",f445,"5 krt. ♣, 4 krt. ♥ en 16-19 pt.: reverse."],["2♠",f446,"3 krt. ♠ met een singleton of renonce en 12-14 pt.: ook dan steun je."]],null],
-"1♦ > 1♥":[f448,[["2♥",f419,"4 krt. steun in ♥ en 12-14 pt."],["3♥",f420,"4 krt. steun in ♥ en 15-17 pt."],["4♥",f421,"4 krt. steun in ♥ en 18-19 pt."],["1SA",f423,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f424,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f450,"6 krt. ♦ en 11-14 pt."],["3♦",f451,"6 krt. ♦ en 15-17 pt."],["3SA",f452,"6 krt. ♦ en 18-19 pt."],["1♠",f429,"4 krt. ♠ en geen 4 krt. ♥: 1♠."],["2♠",f430,"4 krt. ♠ en 18-19 pt.: sprong naar 2♠."],["2♣",f453,"5 krt. ♦ en 4 krt. ♣: je tweede kleur."],["2♥",f432,"3 krt. ♥ met een singleton of renonce en 12-14 pt.: ook dan steun je."]],null],
-"1♦ > 1♠":[f448,[["2♠",f434,"4 krt. steun in ♠ en 12-14 pt."],["3♠",f435,"4 krt. steun in ♠ en 15-17 pt."],["4♠",f436,"4 krt. steun in ♠ en 18-19 pt."],["1SA",f438,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f439,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f455,"6 krt. ♦ en 11-14 pt."],["3♦",f456,"6 krt. ♦ en 15-17 pt."],["3SA",f457,"6 krt. ♦ en 18-19 pt."],["2♣",f458,"5 krt. ♦ en 4 krt. ♣: je tweede kleur."],["2♥",f459,"5 krt. ♦, 4 krt. ♥ en 16-19 pt.: reverse."],["2♠",f446,"3 krt. ♠ met een singleton of renonce en 12-14 pt.: ook dan steun je."]],null],
-"1♣ > 1♦":[f463,[["1♥",f464,"4 krt. ♥, minstens 5 krt. ♣ en 16-19 pt.: forcing."],["1♠",f465,"4 krt. ♠, minstens 5 krt. ♣ en 16-19 pt.: forcing."],["1SA",f466,f467],["2♣",f468,"5 krt. ♣ met een singleton of renonce en 11-15 pt.: 2♣."],["2♣",f469,"6 krt. ♣ en 11-15 pt.: 2♣."],["3♣",f470,"6 krt. ♣ en 15-17 pt.: 3♣."],["3SA",f471,"6 krt. ♣ en 18-19 pt.: 3SA."]],null],
-"1♦ > 2♣":[f473,[["2♦",f474,"6 krt. ♦ en 11-14 pt.: 2♦."],["2♥",f475,"4 krt. ♥, langere ♦ en 16-19 pt.: reverse, rondeforcing."],["2♠",f476,"4 krt. ♠, langere ♦ en 16-19 pt.: reverse, rondeforcing."],["2SA",f477,"Evenwichtig met 12-13 pt.: 2SA. Partner mag passen."],["3♦",f478,"6 krt. ♦ en 15-17 pt.: 3♦, mancheforcing."],["3SA",f479,"6 krt. ♦ en 18-19 pt.: 3SA."],["2♠",f480,"6 krt. ♦, een sterke 3 krt. ♠ en minstens 15 pt.: 2♠, rondeforcing. Heeft partner dekking in ♥, dan kan het nog 3SA worden."]],null],
-"2♣ > 2♦":[f341,[["2♥",f481,f482],["2♠",f483,"♠ is je langste hoge kleur."]],null],
-"1♣ > 1♥ > 2♥":[f486,[["pas",f487,f488],["3♥",f489,f490],["4♥",f491,f492]],null],
-"1♣ > 1♥ > 2♥ > 3♥":[f495,[["pas",f496,f497],["4♥",f491,f498]],null],
-"1♣ > 1♠ > 2♠":[f499,[["pas",f487,f488],["3♠",f489,f500],["4♠",f491,f501]],null],
-"1♣ > 1♠ > 2♠ > 3♠":[f504,[["pas",f496,f497],["4♠",f491,f505]],null],
-"1♦ > 1♥ > 2♥":[f506,[["pas",f487,f488],["3♥",f489,f490],["4♥",f491,f492]],null],
-"1♦ > 1♥ > 2♥ > 3♥":[f508,[["pas",f496,f497],["4♥",f491,f498]],null],
-"1♦ > 1♠ > 2♠":[f509,[["pas",f487,f488],["3♠",f489,f500],["4♠",f491,f501]],null],
-"1♦ > 1♠ > 2♠ > 3♠":[f511,[["pas",f496,f497],["4♠",f491,f505]],null],
-"2SA > 3♠ > 4♣ > 4SA":[f99,[["5♣",f513,f514],["5♦",f515,f514],["5♥",f516,f514],["5♠",f517,f514]],null],
-"1♥ > 1SA":[f518,[["pas",f519,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f521,"5 krt. ♥ en 4 krt. ♣ met 12-17 pt.: je tweede kleur."],["2♦",f522,"5 krt. ♥ en 4 krt. ♦ met 12-17 pt.: je tweede kleur."],["2♥",f524,"6 krt. ♥ en 11-14 pt.: 2♥."],["3♥",f525,"6 krt. ♥ en 15-17 pt.: 3♥."],["2SA",f526,"Evenwichtig met 18-19 pt.: 2SA."],["3♣",f527,"5 krt. ♥ en 4 krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f528,"5 krt. ♥ en 4 krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]],null],
-"1♠ > 1SA":[f529,[["pas",f519,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f531,"5 krt. ♠ en 4 krt. ♣ met 12-17 pt.: je tweede kleur."],["2♦",f532,"5 krt. ♠ en 4 krt. ♦ met 12-17 pt.: je tweede kleur."],["2♥",f533,"5 krt. ♠ en 4 krt. ♥ met 12-17 pt.: je tweede kleur."],["2♠",f535,"6 krt. ♠ en 11-14 pt.: 2♠."],["3♠",f536,"6 krt. ♠ en 15-17 pt.: 3♠."],["2SA",f526,"Evenwichtig met 18-19 pt.: 2SA."],["3♣",f537,"5 krt. ♠ en 4 krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f538,"5 krt. ♠ en 4 krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♥",f539,"5 krt. ♠ en 4 krt. ♥ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]],null],
-"1♣ > 1♥ > 1SA > 2♣":[f272,[["2♦",f272,"Verplicht antwoord op 2♣."]],null],
-"1♣ > 1♥ > 1SA > 2♦ > 2SA > 3SA":[f272,[["pas",f272,"Partner heeft maar 5 krt. ♥ en jij geen 3 krt. steun: 3SA is de manche."]],null],
-"1♣ > 1♠ > 1SA > 2♣":[f272,[["2♦",f272,"Verplicht antwoord op 2♣."]],null],
-"1♣ > 1♠ > 1SA > 2♦ > 2SA > 3SA":[f272,[["pas",f272,"Partner heeft maar 5 krt. ♠ en jij geen 3 krt. steun: 3SA is de manche."]],null],
-"1♦ > 1♥ > 1SA > 2♣":[f272,[["2♦",f272,"Verplicht antwoord op 2♣."]],null],
-"1♦ > 1♥ > 1SA > 2♦ > 2SA > 3SA":[f272,[["pas",f272,"Partner heeft maar 5 krt. ♥ en jij geen 3 krt. steun: 3SA is de manche."]],null],
-"1♦ > 1♠ > 1SA > 2♣":[f272,[["2♦",f272,"Verplicht antwoord op 2♣."]],null],
-"1♦ > 1♠ > 1SA > 2♦ > 2SA > 3SA":[f272,[["pas",f272,"Partner heeft maar 5 krt. ♠ en jij geen 3 krt. steun: 3SA is de manche."]],null],
-"1♣ > 1♥ > 1♠":[f541,[["1SA",f542,"6-10 pt., maar 4 krt. ♥ en geen 4 krt. ♠: altijd 1SA. Openaar kan nog 17 pt. hebben, dus je past niet."],["2♥",f543,"5 krt. ♥ en 6-10 pt.: 2♥, om te spelen."],["2♣",f277,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f279,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."]],null],
-"1♣ > 1♥ > 1♠ > 2♣":[f272,[["2♦",f272,"Verplicht antwoord op 2♣."]],null],
-"1♣ > 1♥ > 1♠ > 2♦":[f272,[["2♥",f298,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f299,"Geen 3 krt. ♥."]],null],
-"1♣ > 1♥ > 1♠ > 2♦ > 2SA":[f292,[["3♥",f293,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f294,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f285,"5-5 in ♥ en ♣."],["3♦",f286,"5-5 in ♥ en ♦."]],null],
-"1♣ > 1♥ > 1♠ > 2♣ > 2♦":[f282,[["2♥",f283,"6+ krt. ♥ en 11-12 pt."],["2SA",f284,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f285,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f286,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]],null],
-"1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3SA":[f272,[["pas",f272,"Partner heeft maar 5 krt. ♥ en jij geen 3 krt. steun: 3SA is de manche."]],null],
-"1♦ > 1♥ > 1♠":[f541,[["1SA",f542,"6-10 pt., maar 4 krt. ♥ en geen 4 krt. ♠: altijd 1SA. Openaar kan nog 17 pt. hebben, dus je past niet."],["2♥",f543,"5 krt. ♥ en 6-10 pt.: 2♥, om te spelen."],["2♣",f277,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f279,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."]],null],
-"1♦ > 1♥ > 1♠ > 2♣":[f272,[["2♦",f272,"Verplicht antwoord op 2♣."]],null],
-"1♦ > 1♥ > 1♠ > 2♦":[f272,[["2♥",f298,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f299,"Geen 3 krt. ♥."]],null],
-"1♦ > 1♥ > 1♠ > 2♦ > 2SA":[f292,[["3♥",f293,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f294,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f285,"5-5 in ♥ en ♣."],["3♦",f286,"5-5 in ♥ en ♦."]],null],
-"1♦ > 1♥ > 1♠ > 2♣ > 2♦":[f282,[["2♥",f283,"6+ krt. ♥ en 11-12 pt."],["2SA",f284,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f285,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f286,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]],null],
-"1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3SA":[f272,[["pas",f272,"Partner heeft maar 5 krt. ♥ en jij geen 3 krt. steun: 3SA is de manche."]],null],
-"1♥ > 2♥ > 2♠ > 3♥":[f272,[["pas",f272,"Partner neemt je uitnodiging niet aan: passen."]],null],
-"1♥ > 2♥ > 2SA > 3♥":[f272,[["pas",f272,"Partner neemt je uitnodiging niet aan: passen."]],null],
-"1♥ > 2♥ > 3♣ > 3♥":[f272,[["pas",f272,"Partner neemt je uitnodiging niet aan: passen."]],null],
-"1♥ > 2♥ > 3♦ > 3♥":[f272,[["pas",f272,"Partner neemt je uitnodiging niet aan: passen."]],null],
-"1SA > 2♣ > 3♣":[f544,[["3SA",f291,"Geen 3 krt. ♥: 3SA."],["4♥",f545,"3+ krt. ♥ mee: de manche in ♥."]],null],
-"1SA > 2♣ > 3♥":[f544,[["3SA",f291,"Geen 3 krt. ♥: 3SA."],["4♥",f545,"3+ krt. ♥ mee: de manche in ♥."]],null],
-"1♠ > 2♠ > 2SA > 3♠":[f272,[["pas",f272,"Partner neemt je uitnodiging niet aan: passen."]],null],
-"1♠ > 2♠ > 3♣ > 3♠":[f272,[["pas",f272,"Partner neemt je uitnodiging niet aan: passen."]],null],
-"1♠ > 2♠ > 3♦ > 3♠":[f272,[["pas",f272,"Partner neemt je uitnodiging niet aan: passen."]],null],
-"1♠ > 2♠ > 3♥ > 3♠":[f272,[["pas",f272,"Partner neemt je uitnodiging niet aan: passen."]],null],
-"1SA > 2♣ > 3♦":[f544,[["3SA",f316,"Geen 3 krt. ♠: 3SA."],["4♠",f546,"3+ krt. ♠ mee: de manche in ♠."]],null],
-"1SA > 2♣ > 3♠":[f544,[["3SA",f316,"Geen 3 krt. ♠: 3SA."],["4♠",f546,"3+ krt. ♠ mee: de manche in ♠."]],null],
-"1SA > 2♣ > 2♥ > 2♠ > 2SA":[f272,[["pas",f272,"Partner heeft een minimum en geen fit in ♠: 2SA is hoog genoeg."]],null],
-"1SA > 2♠ > 3♣":[f272,[["pas",f272,"Zwak met ♣: je bent waar je wilt zijn."]],null],
-"1SA > 2SA > 3♦":[f272,[["pas",f272,"Zwak met ♦: je bent waar je wilt zijn."]],null],
-"1SA > 3♣ > 3SA":[f272,[["pas",f272,"Partner heeft geen 4 of 5 krt. hoog: 3SA is de manche."]],null],
-"1SA > 3♣ > 3♦ > 3♥":[f272,[["4♠",f433,"Partner toont met 3♥ juist 4 krt. ♠, en die heb jij ook: 4♠."],["3SA",f547,"Partner toont met 3♥ juist 4 krt. ♠, en die heb jij niet: 3SA."]],null],
-"1SA > 3♣ > 3♦ > 3♥ > 4♠":[f272,[["pas",f272,"De fit is gevonden en de manche bereikt: passen."]],null],
-"1SA > 3♣ > 3♦ > 3♥ > 3SA":[f272,[["pas",f272,"Geen fit in een hoge kleur, dus 3SA is de manche."]],null],
-"1SA > 3♣ > 3♦ > 3♠":[f272,[["4♥",f418,"Partner toont met 3♠ juist 4 krt. ♥, en die heb jij ook: 4♥."],["3SA",f548,"Partner toont met 3♠ juist 4 krt. ♥, en die heb jij niet: 3SA."]],null],
-"1SA > 3♣ > 3♦ > 3♠ > 4♥":[f272,[["pas",f272,"De fit is gevonden en de manche bereikt: passen."]],null],
-"1SA > 3♣ > 3♦ > 3♠ > 3SA":[f272,[["pas",f272,"Geen fit in een hoge kleur, dus 3SA is de manche."]],null],
-"1SA > 3♣ > 3♦ > 4♦":[f272,[["4♥",f418,"Partner heeft allebei de hoge kleuren en jij 4 krt. ♥: 4♥."],["4♠",f433,"Partner heeft allebei de hoge kleuren en jij 4 krt. ♠: 4♠."]],null],
-"1SA > 3♣ > 3♦ > 4♦ > 4♥":[f272,[["pas",f272,"De fit is gevonden en de manche bereikt: passen."]],null],
-"1SA > 3♣ > 3♦ > 4♦ > 4♠":[f272,[["pas",f272,"De fit is gevonden en de manche bereikt: passen."]],null],
-"2SA > 3♣ > 3SA":[f272,[["pas",f272,"Partner heeft geen 4 of 5 krt. hoog: 3SA is de manche."]],null],
-"2SA > 3♣ > 3♦ > 3♥":[f272,[["4♠",f433,"Partner toont met 3♥ juist 4 krt. ♠, en die heb jij ook: 4♠."],["3SA",f547,"Partner toont met 3♥ juist 4 krt. ♠, en die heb jij niet: 3SA."]],null],
-"2SA > 3♣ > 3♦ > 3♥ > 4♠":[f272,[["pas",f272,"De fit is gevonden en de manche bereikt: passen."]],null],
-"2SA > 3♣ > 3♦ > 3♥ > 3SA":[f272,[["pas",f272,"Geen fit in een hoge kleur, dus 3SA is de manche."]],null],
-"2SA > 3♣ > 3♦ > 3♠":[f272,[["4♥",f418,"Partner toont met 3♠ juist 4 krt. ♥, en die heb jij ook: 4♥."],["3SA",f548,"Partner toont met 3♠ juist 4 krt. ♥, en die heb jij niet: 3SA."]],null],
-"2SA > 3♣ > 3♦ > 3♠ > 4♥":[f272,[["pas",f272,"De fit is gevonden en de manche bereikt: passen."]],null],
-"2SA > 3♣ > 3♦ > 3♠ > 3SA":[f272,[["pas",f272,"Geen fit in een hoge kleur, dus 3SA is de manche."]],null],
-"2SA > 3♣ > 3♦ > 4♦":[f272,[["4♥",f418,"Partner heeft allebei de hoge kleuren en jij 4 krt. ♥: 4♥."],["4♠",f433,"Partner heeft allebei de hoge kleuren en jij 4 krt. ♠: 4♠."]],null],
-"2SA > 3♣ > 3♦ > 4♦ > 4♥":[f272,[["pas",f272,"De fit is gevonden en de manche bereikt: passen."]],null],
-"2SA > 3♣ > 3♦ > 4♦ > 4♠":[f272,[["pas",f272,"De fit is gevonden en de manche bereikt: passen."]],null],
-"2SA > 3♥":[f99,[["4♠",f549,"4 krt. ♠ en 22 pt.: sprong."],["3♠",f550,"Gewoon de transfer aannemen."]],null],
-"2SA > 3♠":[f272,[["4♣",f272,"Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft."]],null],
-"2♣ > 2♥":[f272,[["pas",f341,"Partner heeft voorkeur voor ♥ en jij bent zwak: passen."]],null],
-"2♣ > 2♠":[f272,[["pas",f341,"Partner heeft voorkeur voor ♠ en jij bent zwak: passen."]],null],
-"2♣ > 2♦ > 2♥":[f272,[["pas",f551,"Partner is zwak en jij hebt niet genoeg voor de manche: passen."]],null],
-"2♣ > 2♦ > 2♠":[f272,[["pas",f551,"Partner is zwak en jij hebt niet genoeg voor de manche: passen."]],null],
-"2♦ > 2♥ > 2♠":[f272,[["pas",f551,"Partner is zwak met 6 krt. ♠ en jij hebt niet genoeg voor de manche: passen."]],null],
-"1♣ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 2♣ > 3♣":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 2♦ > 3♦":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♥ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♥ > 1SA > 2♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♥ > 1♠ > 2♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♠ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♠ > 1SA > 2♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♥ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♥ > 1SA > 2♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♥ > 1♠ > 2♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♠ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♠ > 1SA > 2♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 2♥ > 3♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 2♥ > 2SA > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 2♥ > 2♠ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 2♥ > 3♣ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 2♥ > 3♦ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 2♠ > 3♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 2♠ > 2SA > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 2♠ > 3♣ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 2♠ > 3♦ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 2♠ > 3♥ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 2♥ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♠ > 2SA > 3♣":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♠ > 2SA > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2SA > 3♣ > 3♦":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2SA > 3♣ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♦ > 2♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♥ > 2♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2SA > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2SA > 3♠ > 4♣ > 4♦":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2SA > 3♣ > 3♦ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♣ > 3♣":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♣ > 3♦":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♣ > 2♦ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♣ > 2♦ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♣ > 2♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♣ > 2♥ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♣ > 2♠ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♣ > 2♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♥ > 2♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♥ > 3♣":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♥ > 3♦":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♠ > 3♣":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♠ > 3♦":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♠ > 3♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♦ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 2♣ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 2♦ > 2SA > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 2♥ > 2SA > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 2♠ > 2SA > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 2♥ > 2♠ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 2♥ > 2♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 6SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 4SA > 6SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 1♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♥ > 2♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♥ > 2♥ > 3♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♠ > 2♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♣ > 1♠ > 2♠ > 3♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♥ > 2♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♥ > 2♥ > 3♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♠ > 2♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♦ > 1♠ > 2♠ > 3♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♥ > 2♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1♠ > 2♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2♦ > 2♠ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♣ > 3♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♣ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♣ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♦ > 3♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♦ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♦ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♥ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♥ > 4♥":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♠ > 3SA":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"1SA > 2♣ > 3♠ > 4♠":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2SA > 3♠ > 4♣ > 4♥ > 5♣":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"2SA > 3♠ > 4♣ > 4♥ > 6♣":[f272,[["pas",f272,"Partners bod is een eindbod: passen."]],null],
-"(1♣)":[f178,[["dbl",f552,"11-15 pt. en minstens 3 kaarten in elke andere kleur: informatiedoublet."],["dbl",f553,"16+ pt. met een eigen kleur: te sterk voor een volgbod, dus eerst doublet."],["1SA",f554,"Raptor: een 4 krt. in een ongeboden hoge kleur met een langere lage kleur."],["2♣",f555,"4+/4+ in ♥ en ♠ met 6-10 pt.: hun kleur bieden."],["2SA",f556,"5/5 in ♥ en ♠ met 8-11 pt."],["1♦",f557,"5+ krt. ♦ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["1♥",f558,"5+ krt. ♥ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["1♠",f559,"5+ krt. ♠ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["dbl",f560,"16+ pt. en evenwichtig: eerst doublet, daarna SA. 1SA is hier Raptor."]],null],
-"(1♦)":[f178,[["dbl",f561,"11-15 pt. en minstens 3 kaarten in elke andere kleur: informatiedoublet."],["dbl",f562,"16+ pt. met een eigen kleur: te sterk voor een volgbod, dus eerst doublet."],["1SA",f563,"Raptor: een 4 krt. in een ongeboden hoge kleur met een langere lage kleur."],["2♦",f555,"4+/4+ in ♥ en ♠ met 6-10 pt.: hun kleur bieden."],["2SA",f556,"5/5 in ♥ en ♠ met 8-11 pt."],["2♣",f564,"5+ krt. ♣ en 8-15 pt.: een volgbod op 2-niveau."],["1♥",f565,"5+ krt. ♥ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["1♠",f566,"5+ krt. ♠ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["dbl",f560,"16+ pt. en evenwichtig: eerst doublet, daarna SA. 1SA is hier Raptor."]],null],
-"(1♥)":[f178,[["dbl",f567,"11-15 pt. en minstens 3 kaarten in elke andere kleur: informatiedoublet."],["dbl",f568,"16+ pt. met een eigen kleur: te sterk voor een volgbod, dus eerst doublet."],["1SA",f569,"Raptor: een 4 krt. in een ongeboden hoge kleur met een langere lage kleur."],["2♥",f570,"5+ krt. ♠ en 5+ krt. in een lage kleur met 6-10 pt.: hun kleur bieden."],["2SA",f571,"5/5 in ♣ en ♦ met 8-11 pt."],["2♣",f572,"5+ krt. ♣ en 8-15 pt.: een volgbod op 2-niveau."],["2♦",f573,"5+ krt. ♦ en 8-15 pt.: een volgbod op 2-niveau."],["1♠",f574,"5+ krt. ♠ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["dbl",f560,"16+ pt. en evenwichtig: eerst doublet, daarna SA. 1SA is hier Raptor."]],null],
-"(1♠)":[f178,[["dbl",f575,"11-15 pt. en minstens 3 kaarten in elke andere kleur: informatiedoublet."],["dbl",f576,"16+ pt. met een eigen kleur: te sterk voor een volgbod, dus eerst doublet."],["1SA",f577,"Raptor: een 4 krt. in een ongeboden hoge kleur met een langere lage kleur."],["2♠",f578,"5+ krt. ♥ en 5+ krt. in een lage kleur met 8-11 pt.: hun kleur bieden."],["2SA",f571,"5/5 in ♣ en ♦ met 8-11 pt."],["2♣",f579,"5+ krt. ♣ en 8-15 pt.: een volgbod op 2-niveau."],["2♦",f580,"5+ krt. ♦ en 8-15 pt.: een volgbod op 2-niveau."],["2♥",f581,"5+ krt. ♥ en 8-15 pt.: een volgbod op 2-niveau."],["dbl",f560,"16+ pt. en evenwichtig: eerst doublet, daarna SA. 1SA is hier Raptor."]],null],
-"(1SA sterk)":[f178,[["2♣",f582,"4+/4+ in ♥ en ♠."],["2♦",f583,"6+ krt. in één hoge kleur."],["2♥",f584,"Muiderberg: precies 5 krt. ♥ met minstens 4 krt. ♣ of ♦."],["2♠",f585,"Muiderberg: precies 5 krt. ♠ met minstens 4 krt. ♣ of ♦."],["2SA",f586,"5/5 in ♣ en ♦."],["dbl",f587,"16-18 pt. met een SA-verdeling."],["pas",f588,"11-15 pt. met een SA-verdeling: passen."]],null],
-"(2♦ zwak)":[f178,[["dbl",f589,"13-15 pt., kort in hun kleur en steun voor de rest."],["2SA",f590,"16-18 pt. en evenwichtig."],["3♣",f591,"Goede 6+ krt. ♣ en 12-15 pt."],["4♦",f593,"Wereldconventie: sterke 5-5 in ♥ en ♠."],["2♥",f596,"Goede 5 krt. ♥ en 10-15 pt."],["2♥",f597,"Goede 6 krt. ♥ en 10-11 pt. Vanaf 12 pt. spring je naar 3♥."],["3♥",f598,"Goede 6 krt. ♥ en 12-15 pt.: een sprong naar 3♥."],["2♠",f600,"Goede 5 krt. ♠ en 10-15 pt."],["2♠",f601,"Goede 6 krt. ♠ en 10-11 pt. Vanaf 12 pt. spring je naar 3♠."],["3♠",f602,"Goede 6 krt. ♠ en 12-15 pt.: een sprong naar 3♠."]],null],
-"(2♥)":[f178,[["dbl",f603,"13-15 pt., kort in hun kleur en steun voor de rest."],["2SA",f590,"16-18 pt. en evenwichtig."],["3♣",f604,"Goede 6+ krt. ♣ en 12-15 pt."],["3♦",f605,"Goede 6+ krt. ♦ en 12-15 pt."],["4♣",f606,"Wereldconventie: sterke 5-5 in ♣ en ♠."],["4♦",f607,"Wereldconventie: sterke 5-5 in ♦ en ♠."],["4♥",f608,"Wereldconventie: sterke 5-5 in ♣ en ♦."],["2♠",f610,"Goede 5 krt. ♠ en 10-15 pt."],["2♠",f611,"Goede 6 krt. ♠ en 10-11 pt. Vanaf 12 pt. spring je naar 3♠."],["3♠",f612,"Goede 6 krt. ♠ en 12-15 pt.: een sprong naar 3♠."]],null],
-"(2♠)":[f178,[["dbl",f613,"13-15 pt., kort in hun kleur en steun voor de rest."],["2SA",f590,"16-18 pt. en evenwichtig."],["3♣",f614,"Goede 6+ krt. ♣ en 12-15 pt."],["3♦",f615,"Goede 6+ krt. ♦ en 12-15 pt."],["3♥",f616,"Goede 6+ krt. ♥ en 12-15 pt."],["4♣",f617,"Wereldconventie: sterke 5-5 in ♣ en ♥."],["4♦",f618,"Wereldconventie: sterke 5-5 in ♦ en ♥."],["4♠",f608,"Wereldconventie: sterke 5-5 in ♣ en ♦."]],null],
-"(1♣) > dbl":[f619,[["1♦",f621,"0-7 pt. en ♦ is je langste kleur: je moet bieden, maar zonder sprong."],["1♥",f622,"0-7 pt. en ♥ is je langste kleur: je moet bieden, maar zonder sprong."],["1♠",f623,"0-7 pt. en ♠ is je langste kleur: je moet bieden, maar zonder sprong."]],null],
-"(1♣) > dbl > 1♦":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♣) > dbl > 1♥":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♣) > dbl > 1♠":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♦) > dbl":[f624,[["2♣",f626,"0-7 pt. en ♣ is je langste kleur: je moet bieden, maar zonder sprong."],["1♥",f627,"0-7 pt. en ♥ is je langste kleur: je moet bieden, maar zonder sprong."],["1♠",f628,"0-7 pt. en ♠ is je langste kleur: je moet bieden, maar zonder sprong."]],null],
-"(1♦) > dbl > 2♣":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♦) > dbl > 1♥":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♦) > dbl > 1♠":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♥) > dbl":[f629,[["2♣",f631,"0-7 pt. en ♣ is je langste kleur: je moet bieden, maar zonder sprong."],["2♦",f632,"0-7 pt. en ♦ is je langste kleur: je moet bieden, maar zonder sprong."],["1♠",f633,"0-7 pt. en ♠ is je langste kleur: je moet bieden, maar zonder sprong."]],null],
-"(1♥) > dbl > 2♣":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♥) > dbl > 2♦":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♥) > dbl > 1♠":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♠) > dbl":[f634,[["2♣",f636,"0-7 pt. en ♣ is je langste kleur: je moet bieden, maar zonder sprong."],["2♦",f637,"0-7 pt. en ♦ is je langste kleur: je moet bieden, maar zonder sprong."],["2♥",f638,"0-7 pt. en ♥ is je langste kleur: je moet bieden, maar zonder sprong."]],null],
-"(1♠) > dbl > 2♣":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♠) > dbl > 2♦":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♠) > dbl > 2♥":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(1♣) > 1♦":[f639,[["pas",f640,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
-"(1♣) > 1♥":[f639,[["pas",f641,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
-"(1♣) > 1♠":[f639,[["pas",f642,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
-"(1♦) > 1♥":[f639,[["pas",f641,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
-"(1♦) > 1♠":[f639,[["pas",f642,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
-"(1♥) > 1♠":[f639,[["pas",f642,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
-"(1♣) > 1SA > 2♦":[f272,[["pas",f272,"Partner kiest je bekende kleur om te spelen: passen."]],null],
-"(1♣) > 1SA > 2♥":[f272,[["pas",f97,"♥ is je hoge kleur: passen."],["2♠",f48,"♥ is niet je kleur, ♠ wel: verbeteren naar 2♠."]],null],
-"(1♣) > 1SA > 2♥ > 2♠":[f272,[["pas",f272,"Partner heeft nu zijn hoge kleur laten zien: passen."]],null],
-"(1♣) > 1SA":[f639,[["2♦",f643,"Partner heeft 5+ krt. ♦ en jij steun: de bekende kleur bieden is om te spelen."],["2♥",f644,"Je speelt liever in partners hoge kleur, en die ken je nog niet. 2♥: partner past met ♥ of verbetert naar 2♠."]],null],
-"(1♦) > 1SA > 2♣":[f272,[["pas",f272,"Partner kiest je bekende kleur om te spelen: passen."]],null],
-"(1♦) > 1SA > 2♥":[f272,[["pas",f97,"♥ is je hoge kleur: passen."],["2♠",f48,"♥ is niet je kleur, ♠ wel: verbeteren naar 2♠."]],null],
-"(1♦) > 1SA > 2♥ > 2♠":[f272,[["pas",f272,"Partner heeft nu zijn hoge kleur laten zien: passen."]],null],
-"(1♦) > 1SA":[f639,[["2♣",f645,"Partner heeft 5+ krt. ♣ en jij steun: de bekende kleur bieden is om te spelen."],["2♥",f646,"Je speelt liever in partners hoge kleur, en die ken je nog niet. 2♥: partner past met ♥ of verbetert naar 2♠."]],null],
-"(1♥) > 1SA > 2♠":[f272,[["pas",f272,"Partner kiest je bekende kleur om te spelen: passen."]],null],
-"(1♥) > 1SA > 2♣":[f272,[["pas",f647,"♣ is je lage kleur: passen."],["2♦",f648,"♣ is niet je kleur, ♦ wel: verbeteren naar 2♦."]],null],
-"(1♥) > 1SA > 2♣ > 2♦":[f272,[["pas",f272,"Partner heeft nu zijn lage kleur laten zien: passen."]],null],
-"(1♥) > 1SA":[f639,[["2♠",f649,"Partner heeft 4 krt. ♠ en jij ook: de bekende kleur bieden is om te spelen."],["2♣",f650,"Geen steun in ♠, wel in allebei de lage kleuren. 2♣: partner past met ♣ of verbetert naar 2♦."]],null],
-"(1♠) > 1SA > 2♥":[f272,[["pas",f272,"Partner kiest je bekende kleur om te spelen: passen."]],null],
-"(1♠) > 1SA > 2♣":[f272,[["pas",f647,"♣ is je lage kleur: passen."],["2♦",f648,"♣ is niet je kleur, ♦ wel: verbeteren naar 2♦."]],null],
-"(1♠) > 1SA > 2♣ > 2♦":[f272,[["pas",f272,"Partner heeft nu zijn lage kleur laten zien: passen."]],null],
-"(1♠) > 1SA":[f639,[["2♥",f651,"Partner heeft 4 krt. ♥ en jij ook: de bekende kleur bieden is om te spelen."],["2♣",f652,"Geen steun in ♥, wel in allebei de lage kleuren. 2♣: partner past met ♣ of verbetert naar 2♦."]],null],
-"(1SA sterk) > 2♣":[f639,[["2♥",f653,"0-11 pt. en meer ♥ dan ♠: je voorkeur geven."],["2♠",f654,"0-11 pt. en meer ♠ dan ♥: je voorkeur geven."],["2♦",f655,"Even lang in ♥ en ♠: met 2♦ vraag je partner naar zijn langste."],["3♥",f656,"8-11 pt. met steun in ♥: uitnodigen."],["3♠",f657,"8-11 pt. met steun in ♠: uitnodigen."]],null],
-"(1SA sterk) > 2♣ > 2♦":[f272,[["2♥",f658,"Partner vraagt naar je langste hoge kleur: ♥."],["2♠",f483,"Partner vraagt naar je langste hoge kleur: ♠."]],null],
-"(1SA sterk) > 2♣ > 2♥":[f272,[["pas",f272,"Partner kiest ♥ en nodigt niet uit: passen."]],null],
-"(1SA sterk) > 2♣ > 2♦ > 2♥":[f272,[["pas",f272,"De langste hoge kleur is gevonden en jij bent zwak: passen."]],null],
-"(1SA sterk) > 2♣ > 2♠":[f272,[["pas",f272,"Partner kiest ♠ en nodigt niet uit: passen."]],null],
-"(1SA sterk) > 2♣ > 2♦ > 2♠":[f272,[["pas",f272,"De langste hoge kleur is gevonden en jij bent zwak: passen."]],null],
-"(1SA sterk) > 2♦":[f639,[["2♥",f659,f660],["2♠",f661,"Steun in ♥ en 8-11 pt.: heeft partner ♥, dan is er kans op de manche. Met ♠ past hij."],["2SA",f662,"12+ pt.: vragen naar kleur en kracht."]],null],
-"(1SA sterk) > 2♦ > 2♥":[f272,[["pas",f663,"♥ is je kleur: passen."],["2♠",f664,"♠ is je kleur: verbeteren naar 2♠."]],null],
-"(1SA sterk) > 2♦ > 2♥ > 2♠":[f272,[["pas",f272,"Partner heeft ♠ en jij vroeg niet verder: passen."]],null],
-"(1SA sterk) > 2♦ > 2♠":[f272,[["pas",f664,"♠ is je kleur: passen."]],null],
-"(1SA sterk) > 2♥":[f639,[["pas",f665,f666],["3♥",f667,"4+ krt. ♥ en 6-9 pt.: verhogen."],["2SA",f668,"10+ pt.: vragen naar de lage kleur."],["3♣",f669,"Kort in ♥ en wel steun in de lage kleuren. 3♣: partner past met ♣ of verbetert naar 3♦."]],null],
-"(1SA sterk) > 2♥ > 3♣":[f272,[["pas",f670,"♣ is je lage kleur: passen."],["3♦",f671,"♦ is je lage kleur: verbeteren naar 3♦."]],null],
-"(1SA sterk) > 2♥ > 3♣ > 3♦":[f272,[["pas",f272,"Partner heeft nu zijn lage kleur laten zien: passen."]],null],
-"(1SA sterk) > 2♠":[f639,[["pas",f672,f673],["3♠",f674,"4+ krt. ♠ en 6-9 pt.: verhogen."],["2SA",f675,"10+ pt.: vragen naar de lage kleur."],["3♣",f676,"Kort in ♠ en wel steun in de lage kleuren. 3♣: partner past met ♣ of verbetert naar 3♦."]],null],
-"(1SA sterk) > 2♠ > 3♣":[f272,[["pas",f670,"♣ is je lage kleur: passen."],["3♦",f671,"♦ is je lage kleur: verbeteren naar 3♦."]],null],
-"(1SA sterk) > 2♠ > 3♣ > 3♦":[f272,[["pas",f272,"Partner heeft nu zijn lage kleur laten zien: passen."]],null],
-"(1SA sterk) > 2SA":[f677,[["3♣",f678,"Meer ♣ dan ♦: voorkeur voor ♣."],["3♦",f679,"Meer ♦ dan ♣: voorkeur voor ♦."]],null],
-"(1SA sterk) > 2SA > 3♣":[f272,[["pas",f272,"Partner kiest ♣: passen."]],null],
-"(1SA sterk) > 2SA > 3♦":[f272,[["pas",f272,"Partner kiest ♦: passen."]],null],
-"(2♦ zwak) > dbl":[f680,[["2♥",f682,"0-7 pt. en ♥ kan nog op 2-niveau."],["2♠",f683,"0-7 pt. en ♠ kan nog op 2-niveau."],["2SA",f684,"0-7 pt. met een kleur die niet meer op 2-niveau kan: via 2SA (Lebensohl)."],["3♣",f685,"8-11 pt. met 4+ krt. ♣: direct op 3-niveau."],["3♥",f686,"8-11 pt. met 4+ krt. ♥: direct op 3-niveau."],["3♠",f687,"8-11 pt. met 4+ krt. ♠: direct op 3-niveau."],["3SA",f688,"12+ pt. mét dekking in hun kleur: direct 3SA."],["2SA",f689,"12+ pt. zónder dekking in hun kleur: eerst 2SA, daarna 3SA."]],null],
-"(2♦ zwak) > dbl > 2♥":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(2♦ zwak) > dbl > 2♠":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(2♦ zwak) > dbl > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null],
-"(2♦ zwak) > dbl > 2SA":[f272,[["3♣",f272,"Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft."]],null],
-"(2♦ zwak) > dbl > 2SA > 3♣":[f680,[["pas",f691,"0-7 pt. en ♣ is je kleur: passen."],["3SA",f689,"12+ pt. zónder dekking in ♦: via 2SA naar 3SA."]],null],
-"(2♦ zwak) > dbl > 2SA > 3♣ > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null],
-"(2♦ zwak) > 2♥":[f639,[["pas",f76,"0-7 pt.: passen."],["2SA",f692,"11-13 pt., evenwichtig en dekking in ♦: 2SA is een uitnodiging."],["3SA",f693,"14-15 pt., evenwichtig en dekking in ♦: 3SA."]],null],
-"(2♦ zwak) > 2♥ > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null],
-"(2♦ zwak) > 2♠":[f639,[["pas",f76,"0-7 pt.: passen."],["2SA",f694,"11-13 pt., evenwichtig en dekking in ♦: 2SA is een uitnodiging."],["3SA",f695,"14-15 pt., evenwichtig en dekking in ♦: 3SA."]],null],
-"(2♦ zwak) > 2♠ > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null],
-"(2♥) > dbl":[f696,[["2♠",f698,"0-7 pt. en ♠ kan nog op 2-niveau."],["2SA",f699,"0-7 pt. met een kleur die niet meer op 2-niveau kan: via 2SA (Lebensohl)."],["3♣",f700,"8-11 pt. met 4+ krt. ♣: direct op 3-niveau."],["3♦",f701,"8-11 pt. met 4+ krt. ♦: direct op 3-niveau."],["3♠",f702,"8-11 pt. met 4+ krt. ♠: direct op 3-niveau."],["3SA",f703,"12+ pt. mét dekking in hun kleur: direct 3SA."],["2SA",f704,"12+ pt. zónder dekking in hun kleur: eerst 2SA, daarna 3SA."]],null],
-"(2♥) > dbl > 2♠":[f63,[["pas",f272,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
-"(2♥) > dbl > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null],
-"(2♥) > dbl > 2SA":[f272,[["3♣",f272,"Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft."]],null],
-"(2♥) > dbl > 2SA > 3♣":[f696,[["pas",f706,"0-7 pt. en ♣ is je kleur: passen."],["3♦",f707,"0-7 pt. en ♦ is je kleur: die bied je om te spelen."],["3SA",f704,"12+ pt. zónder dekking in ♥: via 2SA naar 3SA."]],null],
-"(2♥) > dbl > 2SA > 3♣ > 3♦":[f272,[["pas",f272,"Partner is zwak en kiest zijn kleur om te spelen: passen."]],null],
-"(2♥) > dbl > 2SA > 3♣ > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null],
-"(2♥) > 2♠":[f639,[["pas",f76,"0-7 pt.: passen."],["2SA",f708,"11-13 pt., evenwichtig en dekking in ♥: 2SA is een uitnodiging."],["3SA",f709,"14-15 pt., evenwichtig en dekking in ♥: 3SA."]],null],
-"(2♥) > 2♠ > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null],
-"(2♠) > dbl":[f710,[["2SA",f712,"0-7 pt. met een kleur die niet meer op 2-niveau kan: via 2SA (Lebensohl)."],["3♣",f713,"8-11 pt. met 4+ krt. ♣: direct op 3-niveau."],["3♦",f714,"8-11 pt. met 4+ krt. ♦: direct op 3-niveau."],["3♥",f715,"8-11 pt. met 4+ krt. ♥: direct op 3-niveau."],["3SA",f716,"12+ pt. mét dekking in hun kleur: direct 3SA."],["2SA",f717,"12+ pt. zónder dekking in hun kleur: eerst 2SA, daarna 3SA."]],null],
-"(2♠) > dbl > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null],
-"(2♠) > dbl > 2SA":[f272,[["3♣",f272,"Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft."]],null],
-"(2♠) > dbl > 2SA > 3♣":[f710,[["pas",f719,"0-7 pt. en ♣ is je kleur: passen."],["3♦",f720,"0-7 pt. en ♦ is je kleur: die bied je om te spelen."],["3♥",f721,"0-7 pt. en ♥ is je kleur: die bied je om te spelen."],["3SA",f717,"12+ pt. zónder dekking in ♠: via 2SA naar 3SA."]],null],
-"(2♠) > dbl > 2SA > 3♣ > 3♦":[f272,[["pas",f272,"Partner is zwak en kiest zijn kleur om te spelen: passen."]],null],
-"(2♠) > dbl > 2SA > 3♣ > 3♥":[f272,[["pas",f272,"Partner is zwak en kiest zijn kleur om te spelen: passen."]],null],
-"(2♠) > dbl > 2SA > 3♣ > 3SA":[f272,[["pas",f272,"Partner kiest de manche: passen."]],null]};
-const merk={"1♣": "k33", "1♦": "53I", "1♥": "wMb", "1♠": "cKw", "1SA": "aW9", "2♣": "KJg", "2♦": "-8O", "2♥": "uQy", "2♠": "84S", "2SA": "PDo", "3♣": "Hs1", "3♦": "bUh", "3♥": "mBd", "3♠": "oEi", "3SA": "beP", "4♣": "nCW", "4♦": "nkg", "4♥": "3yh", "4♠": "e-V", "5♣": "p6P", "5♦": "oCm", "1SA > 2♣": "yyw", "1SA > 2♦": "axr", "1SA > 2♥": "Z6c", "1SA > 2♠": "l8K", "1SA > 2SA": "TD8", "1SA > 3♣": "5QF", "1SA > 3♦": "UGc", "1SA > 3♥": "UfM", "1SA > pas": "0Xj", "1SA > 3SA": "2sQ", "1SA > 4SA": "VAX", "1SA > 6SA": "mN_", "1SA > 2♣ > 3♣": "0hx", "1SA > 2♣ > 3♥": "g7O", "1SA > 2♣ > 3♦": "-4z", "1SA > 2♣ > 3♠": "Xg3", "1SA > 2♣ > 2♥": "Ojr", "1SA > 2♣ > 2♠": "tDd", "1SA > 2♣ > 2♦": "VOl", "1SA > 2♣ > 2♦ > pas": "fHd", "1SA > 2♣ > 2♦ > 2♥": "7q5", "1SA > 2♣ > 2♦ > 2♠": "If7", "1SA > 2♣ > 2♦ > 2SA": "mLX", "1SA > 2♣ > 2♦ > 3♥": "Tmq", "1SA > 2♣ > 2♦ > 3♠": "Lvt", "1SA > 2♣ > 2♥ > pas": "RKU", "1SA > 2♣ > 2♥ > 3♥": "Jwr", "1SA > 2♣ > 2♥ > 2♠": "KTt", "1SA > 2♣ > 2♥ > 2SA": "vHQ", "1SA > 2♣ > 2♠ > pas": "YIM", "1SA > 2♣ > 2♠ > 3♠": "X_t", "1SA > 2♣ > 2♠ > 2SA": "A7o", "1SA > 2♣ > 2♦ > 2SA > pas": "cPj", "1SA > 2♣ > 2♦ > 2SA > 3SA": "0U6", "1SA > 2♣ > 2♥ > 2SA > pas": "cPj", "1SA > 2♣ > 2♥ > 2SA > 3SA": "0U6", "1SA > 2♣ > 2♠ > 2SA > pas": "cPj", "1SA > 2♣ > 2♠ > 2SA > 3SA": "0U6", "1SA > 2♣ > 2♥ > 2♠ > pas": "UYj", "1SA > 2♣ > 2♥ > 2♠ > 4♠": "A1Z", "1SA > 2♣ > 2♥ > 2♠ > 2SA": "hij", "1SA > 2♣ > 2♥ > 2♠ > 3SA": "L1L", "1SA > 2♦ > 3♥": "R2e", "1SA > 2♦ > 2♥": "H9K", "1SA > 2♦ > 2♥ > pas": "7dH", "1SA > 2♦ > 2♥ > 2SA": "V70", "1SA > 2♦ > 2♥ > 3SA": "II0", "1SA > 2♦ > 2♥ > 3♥": "Kgh", "1SA > 2♦ > 2♥ > 4♥": "s2k", "1SA > 2♥ > 3♠": "0p9", "1SA > 2♥ > 2♠": "H9K", "1SA > 2♥ > 2♠ > pas": "Vd5", "1SA > 2♥ > 2♠ > 2SA": "_nn", "1SA > 2♥ > 2♠ > 3SA": "B23", "1SA > 2♥ > 2♠ > 3♠": "fic", "1SA > 2♥ > 2♠ > 4♠": "51D", "1SA > 2♠ > 2SA": "3FJ", "1SA > 2♠ > 3♣": "NeX", "1SA > 2SA > 3♣": "gP8", "1SA > 2SA > 3♦": "3Ng", "1SA > 3♣ > 3♥": "iK3", "1SA > 3♣ > 3♠": "laZ", "1SA > 3♣ > 3♦": "R_Z", "1SA > 3♣ > 3SA": "VOl", "1SA > 3♣ > 3♦ > 3♥": "618", "1SA > 3♣ > 3♦ > 3♠": "yht", "1SA > 3♣ > 3♦ > 4♦": "DJR", "1SA > 3♣ > 3♦ > 3SA": "QwG", "2SA > 3♣ > 3♥": "XXx", "2SA > 3♣ > 3♠": "kyC", "2SA > 3♣ > 3♦": "JJ0", "2SA > 3♣ > 3SA": "QTp", "2SA > 3♣ > 3♦ > 3♥": "1JQ", "2SA > 3♣ > 3♦ > 3♠": "uNa", "2SA > 3♣ > 3♦ > 4♦": "Q3P", "2SA > 3♣ > 3♦ > 3SA": "aP9", "2SA > pas": "J9a", "2SA > 3♣": "GBf", "2SA > 3♦": "4rU", "2SA > 3♥": "sOA", "2SA > 3♠": "GWj", "2SA > 3SA": "V1I", "2SA > 4♣": "GCj", "2SA > 4♦": "HZK", "2SA > 4♥": "mGz", "2SA > 3♠ > 4♣ > pas": "sY4", "2SA > 3♠ > 4♣ > 4♥": "Sfv", "2SA > 3♠ > 4♣ > 4♦": "rqm", "2SA > 3♦ > 4♥": "kgq", "2SA > 3♦ > 3♥": "fIl", "1♣ > 1♥": "9qG", "1♣ > 1♠": "tJG", "1♣ > 2♥": "FpV", "1♣ > 2♠": "wW2", "1♣ > 1♦": "aLj", "1♣ > 2♦": "WxF", "1♣ > 1SA": "r7O", "1♣ > 2♣": "5dS", "1♣ > 3♣": "K5-", "1♣ > 3SA": "pIH", "1♣ > 2SA": "eBa", "1♦ > 1♥": "sbT", "1♦ > 1♠": "EVk", "1♦ > 2♥": "FpV", "1♦ > 2♠": "wW2", "1♦ > 2♣": "Of_", "1♦ > 1SA": "KhS", "1♦ > 2♦": "T8S", "1♦ > 3♦": "Rkf", "1♦ > 2SA": "_hx", "1♦ > 3SA": "pIH", "1♦ > 3♣": "txY", "1♣ > 2♣ > 2SA": "nsz", "1♣ > 2♣ > 2♦": "_WR", "1♣ > 2♣ > 2♥": "xRF", "1♣ > 2♣ > 2♠": "iIv", "1♣ > 2♣ > 3♦": "Qn0", "1♣ > 2♣ > 3♥": "Axz", "1♣ > 2♣ > 3♠": "f5b", "1♦ > 2♦ > 2SA": "nsz", "1♦ > 2♦ > 2♥": "LJD", "1♦ > 2♦ > 2♠": "Alq", "1♦ > 2♦ > 3♥": "Axz", "1♦ > 2♦ > 3♠": "f5b", "1♥ > 2♥": "9PO", "1♥ > 3♥": "RZW", "1♥ > 4♥": "O0u", "1♥ > 2♣": "ksG", "1♥ > 2♦": "ksG", "1♥ > 2SA": "H2h", "1♥ > 3SA": "Jz-", "1♥ > 3♣": "p4o", "1♥ > 3♦": "AQz", "1♥ > 1♠": "KGW", "1♥ > 2♠": "KHk", "1♥ > 1SA": "h_a", "1♠ > 2♠": "fLv", "1♠ > 3♠": "NNk", "1♠ > 4♠": "gxl", "1♠ > 2♣": "dlX", "1♠ > 2♦": "dlX", "1♠ > 2SA": "H2h", "1♠ > 3SA": "Jz-", "1♠ > 3♣": "p4o", "1♠ > 3♦": "AQz", "1♠ > 1SA": "h_a", "1♠ > 3♥": "E8m", "1♠ > 2♥": "ZQD", "1♥ > 2♥ > pas": "pYI", "1♥ > 2♥ > 3♥": "8va", "1♥ > 2♥ > 2SA": "XXM", "1♥ > 2♥ > 3♣": "Nfr", "1♥ > 2♥ > 3♦": "HzB", "1♥ > 2♥ > 2♠": "U70", "1♥ > 2♥ > 4♥": "p0N", "1♥ > 2♥ > 2SA > 3♥": "mZx", "1♥ > 2♥ > 2SA > 4♥": "EPy", "1♥ > 2♥ > 3♣ > 4♥": "GiW", "1♥ > 2♥ > 3♣ > 3♥": "mZ-", "1♥ > 2♥ > 3♦ > 4♥": "eNS", "1♥ > 2♥ > 3♦ > 3♥": "nF3", "1♥ > 2♥ > 2♠ > 4♥": "suy", "1♥ > 2♥ > 2♠ > 3♥": "psc", "1♠ > 2♠ > pas": "lZC", "1♠ > 2♠ > 3♠": "8va", "1♠ > 2♠ > 2SA": "XXM", "1♠ > 2♠ > 3♣": "Nfr", "1♠ > 2♠ > 3♦": "HzB", "1♠ > 2♠ > 3♥": "psR", "1♠ > 2♠ > 4♠": "p0N", "1♠ > 2♠ > 2SA > 3♠": "mZx", "1♠ > 2♠ > 2SA > 4♠": "EPy", "1♠ > 2♠ > 3♣ > 4♠": "GiW", "1♠ > 2♠ > 3♣ > 3♠": "mZ-", "1♠ > 2♠ > 3♦ > 4♠": "eNS", "1♠ > 2♠ > 3♦ > 3♠": "nF3", "1♠ > 2♠ > 3♥ > 4♠": "8BM", "1♠ > 2♠ > 3♥ > 3♠": "24D", "1♣ > 1♥ > 1SA > 2♥": "j-N", "1♣ > 1♥ > 1SA > 2♣": "TPz", "1♣ > 1♥ > 1SA > 2♦": "xkY", "1♣ > 1♥ > 1SA > pas": "nGu", "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 2♥": "kR3", "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 2SA": "pkE", "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 3♣": "Uhw", "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 3♦": "Rqe", "1♣ > 1♥ > 1SA > 2♦ > 2♥": "keR", "1♣ > 1♥ > 1SA > 2♦ > 2SA": "OuR", "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♥": "tof", "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3SA": "xyc", "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♣": "_lS", "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♦": "tKG", "1♣ > 1♥ > 2SA > 3♣ > 3♥": "bDi", "1♣ > 1♥ > 2SA > 3♣ > 3♦": "dU-", "1♣ > 1♠ > 1SA > 2♠": "jeI", "1♣ > 1♠ > 1SA > 2♣": "539", "1♣ > 1♠ > 1SA > 2♦": "MbW", "1♣ > 1♠ > 1SA > pas": "mCX", "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 2♠": "crj", "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 2SA": "ZD7", "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 3♣": "ZN-", "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 3♦": "VEv", "1♣ > 1♠ > 1SA > 2♦ > 2♠": "0KR", "1♣ > 1♠ > 1SA > 2♦ > 2SA": "sgS", "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♠": "u9T", "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3SA": "tRd", "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♣": "Ric", "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♦": "C_d", "1♣ > 1♠ > 2SA > 3♣ > 3♠": "yjc", "1♣ > 1♠ > 2SA > 3♣ > 3♥": "f1h", "1♣ > 1♠ > 2SA > 3♣ > 3♦": "OqG", "1♦ > 1♥ > 1SA > 2♥": "j-N", "1♦ > 1♥ > 1SA > 2♣": "TPz", "1♦ > 1♥ > 1SA > 2♦": "xkY", "1♦ > 1♥ > 1SA > pas": "nGu", "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 2♥": "kR3", "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 2SA": "pkE", "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 3♣": "Uhw", "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 3♦": "Rqe", "1♦ > 1♥ > 1SA > 2♦ > 2♥": "keR", "1♦ > 1♥ > 1SA > 2♦ > 2SA": "OuR", "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♥": "tof", "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3SA": "xyc", "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♣": "_lS", "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♦": "tKG", "1♦ > 1♥ > 2SA > 3♣ > 3♥": "bDi", "1♦ > 1♥ > 2SA > 3♣ > 3♦": "dU-", "1♦ > 1♠ > 1SA > 2♠": "jeI", "1♦ > 1♠ > 1SA > 2♣": "539", "1♦ > 1♠ > 1SA > 2♦": "MbW", "1♦ > 1♠ > 1SA > pas": "mCX", "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 2♠": "crj", "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 2SA": "ZD7", "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 3♣": "ZN-", "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 3♦": "VEv", "1♦ > 1♠ > 1SA > 2♦ > 2♠": "0KR", "1♦ > 1♠ > 1SA > 2♦ > 2SA": "sgS", "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♠": "u9T", "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3SA": "tRd", "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♣": "Ric", "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♦": "C_d", "1♦ > 1♠ > 2SA > 3♣ > 3♠": "yjc", "1♦ > 1♠ > 2SA > 3♣ > 3♥": "f1h", "1♦ > 1♠ > 2SA > 3♣ > 3♦": "OqG", "2♣ > 2SA": "766", "2♣ > 2♥": "8zu", "2♣ > 2♠": "np9", "2♣ > 2♦": "2sm", "2♣ > 3♣": "xYp", "2♣ > 3♦": "0A3", "2♣ > 2SA > 3♣": "SHz", "2♣ > 2SA > 3♦": "e8X", "2♣ > 2SA > 3♥": "Q1R", "2♣ > 2SA > 3♠": "t7S", "2♣ > 2SA > 3SA": "yl-", "2♦ > 2♥": "npw", "2♦ > 2♠": "z-S", "2♦ > 2SA": "xwp", "2♦ > 2♥ > pas": "_AV", "2♦ > 2♥ > 2♠": "vll", "2♦ > 2♠ > pas": "vll", "2♦ > 2♠ > 3♥": "obj", "2♦ > 2♠ > 4♥": "Mo-", "2♦ > 2SA > 3♣": "tOR", "2♦ > 2SA > 3♦": "To5", "2♦ > 2SA > 3♥": "HUG", "2♦ > 2SA > 3♠": "cb0", "2♥ > 2SA": "iJZ", "2♥ > 3♣": "5C4", "2♥ > 3♦": "RDB", "2♥ > 2♠": "FTx", "2♥ > pas": "Gm5", "2♥ > 2SA > 3♣": "-HK", "2♥ > 2SA > 3♦": "Hpm", "2♥ > 2SA > 3♥": "7Ln", "2♥ > 2SA > 3♠": "9Fm", "2♥ > 2SA > 3SA": "5b-", "2♠ > 2SA": "2AY", "2♠ > 3♣": "X4Q", "2♠ > 3♦": "auN", "2♠ > 3♥": "cnZ", "2♠ > pas": "0Xj", "2♠ > 2SA > 3♣": "gI5", "2♠ > 2SA > 3♦": "k-S", "2♠ > 2SA > 3♠": "nIZ", "2♠ > 2SA > 3♥": "DFi", "2♠ > 2SA > 3SA": "u0k", "1SA > 3♦ > 3♥": "w6h", "1SA > 3♦ > 3♥ > 3SA": "Xg5", "1SA > 3♦ > 3♥ > 4♣": "FVi", "1SA > 3♦ > 3♥ > 4♦": "FjY", "1SA > 3♥ > 3♠": "w6h", "1SA > 3♥ > 3♠ > 3SA": "l_t", "1SA > 3♥ > 3♠ > 4♣": "9ll", "1SA > 3♥ > 3♠ > 4♦": "Zrl", "1SA > 3♥ > 3♠ > 4♥": "CUE", "1SA > 4SA > pas": "w84", "1SA > 4SA > 6SA": "zgf", "1♥ > 1♠ > 2♠": "Kv9", "1♥ > 1♠ > 2♥": "JFH", "1♥ > 1♠ > 3♥": "yjy", "1♥ > 1♠ > 2♣": "y7J", "1♥ > 1♠ > 2♦": "y7J", "1♥ > 1♠ > 1SA": "pvI", "1♥ > 1♠ > 3♠": "qal", "1♥ > 1♠ > 4♠": "ghA", "1♥ > 1♠ > 3♣": "xNA", "1♥ > 1♠ > 3♦": "xNA", "1♣ > 1♥ > 2♥": "mis", "1♣ > 1♥ > 3♥": "uRU", "1♣ > 1♥ > 4♥": "1aq", "1♣ > 1♥ > 1SA": "PiI", "1♣ > 1♥ > 2SA": "CRb", "1♣ > 1♥ > 2♣": "SqQ", "1♣ > 1♥ > 3♣": "vDs", "1♣ > 1♥ > 3SA": "C3e", "1♣ > 1♥ > 1♠": "v8V", "1♣ > 1♥ > 2♠": "EeL", "1♣ > 1♥ > 2♦": "66J", "1♣ > 1♠ > 2♠": "BJc", "1♣ > 1♠ > 3♠": "qal", "1♣ > 1♠ > 4♠": "ghA", "1♣ > 1♠ > 1SA": "PiI", "1♣ > 1♠ > 2SA": "CRb", "1♣ > 1♠ > 2♣": "SqQ", "1♣ > 1♠ > 3♣": "vDs", "1♣ > 1♠ > 3SA": "C3e", "1♣ > 1♠ > 2♦": "66J", "1♣ > 1♠ > 2♥": "66J", "1♦ > 1♥ > 2♥": "mis", "1♦ > 1♥ > 3♥": "uRU", "1♦ > 1♥ > 4♥": "1aq", "1♦ > 1♥ > 1SA": "PiI", "1♦ > 1♥ > 2SA": "CRb", "1♦ > 1♥ > 2♦": "oSM", "1♦ > 1♥ > 3♦": "7mK", "1♦ > 1♥ > 3SA": "lSI", "1♦ > 1♥ > 1♠": "v8V", "1♦ > 1♥ > 2♠": "EeL", "1♦ > 1♥ > 2♣": "zIJ", "1♦ > 1♠ > 2♠": "BJc", "1♦ > 1♠ > 3♠": "qal", "1♦ > 1♠ > 4♠": "ghA", "1♦ > 1♠ > 1SA": "PiI", "1♦ > 1♠ > 2SA": "CRb", "1♦ > 1♠ > 2♦": "oSM", "1♦ > 1♠ > 3♦": "7mK", "1♦ > 1♠ > 3SA": "lSI", "1♦ > 1♠ > 2♣": "zIJ", "1♦ > 1♠ > 2♥": "66J", "1♣ > 1♦ > 1♥": "qSa", "1♣ > 1♦ > 1♠": "Zv8", "1♣ > 1♦ > 1SA": "1cK", "1♣ > 1♦ > 2♣": "wRv", "1♣ > 1♦ > 3♣": "vDs", "1♣ > 1♦ > 3SA": "C3e", "1♦ > 2♣ > 2♦": "oSM", "1♦ > 2♣ > 2♥": "66J", "1♦ > 2♣ > 2♠": "h0E", "1♦ > 2♣ > 2SA": "RJu", "1♦ > 2♣ > 3♦": "7mK", "1♦ > 2♣ > 3SA": "lSI", "2♣ > 2♦ > 2♥": "1GS", "2♣ > 2♦ > 2♠": "wJ2", "1♣ > 1♥ > 2♥ > pas": "NhL", "1♣ > 1♥ > 2♥ > 3♥": "vXl", "1♣ > 1♥ > 2♥ > 4♥": "hsn", "1♣ > 1♥ > 2♥ > 3♥ > pas": "D5k", "1♣ > 1♥ > 2♥ > 3♥ > 4♥": "7q4", "1♣ > 1♠ > 2♠ > pas": "NhL", "1♣ > 1♠ > 2♠ > 3♠": "vXl", "1♣ > 1♠ > 2♠ > 4♠": "hsn", "1♣ > 1♠ > 2♠ > 3♠ > pas": "D5k", "1♣ > 1♠ > 2♠ > 3♠ > 4♠": "7q4", "1♦ > 1♥ > 2♥ > pas": "NhL", "1♦ > 1♥ > 2♥ > 3♥": "vXl", "1♦ > 1♥ > 2♥ > 4♥": "hsn", "1♦ > 1♥ > 2♥ > 3♥ > pas": "D5k", "1♦ > 1♥ > 2♥ > 3♥ > 4♥": "7q4", "1♦ > 1♠ > 2♠ > pas": "NhL", "1♦ > 1♠ > 2♠ > 3♠": "vXl", "1♦ > 1♠ > 2♠ > 4♠": "hsn", "1♦ > 1♠ > 2♠ > 3♠ > pas": "D5k", "1♦ > 1♠ > 2♠ > 3♠ > 4♠": "7q4", "2SA > 3♠ > 4♣ > 4SA > 5♣": "fod", "2SA > 3♠ > 4♣ > 4SA > 5♦": "Utw", "2SA > 3♠ > 4♣ > 4SA > 5♥": "Ufi", "2SA > 3♠ > 4♣ > 4SA > 5♠": "lK8", "1♥ > 1SA > pas": "Vp-", "1♥ > 1SA > 2♣": "AL1", "1♥ > 1SA > 2♦": "pz6", "1♥ > 1SA > 2♥": "BOo", "1♥ > 1SA > 3♥": "UAd", "1♥ > 1SA > 2SA": "Pw9", "1♥ > 1SA > 3♣": "pio", "1♥ > 1SA > 3♦": "bZf", "1♠ > 1SA > pas": "Vp-", "1♠ > 1SA > 2♣": "m04", "1♠ > 1SA > 2♦": "7XC", "1♠ > 1SA > 2♥": "VI1", "1♠ > 1SA > 2♠": "kNN", "1♠ > 1SA > 3♠": "iwr", "1♠ > 1SA > 2SA": "Pw9", "1♠ > 1SA > 3♣": "vXG", "1♠ > 1SA > 3♦": "lK-", "1♠ > 1SA > 3♥": "fzE", "1♣ > 1♥ > 1SA > 2♣ > 2♦": "hZE", "1♣ > 1♠ > 1SA > 2♣ > 2♦": "hZE", "1♦ > 1♥ > 1SA > 2♣ > 2♦": "hZE", "1♦ > 1♠ > 1SA > 2♣ > 2♦": "hZE", "1♣ > 1♥ > 1♠ > 1SA": "YnG", "1♣ > 1♥ > 1♠ > 2♥": "j-N", "1♣ > 1♥ > 1♠ > 2♣": "TPz", "1♣ > 1♥ > 1♠ > 2♦": "xkY", "1♣ > 1♥ > 1♠ > 2♣ > 2♦": "hZE", "1♣ > 1♥ > 1♠ > 2♦ > 2♥": "keR", "1♣ > 1♥ > 1♠ > 2♦ > 2SA": "OuR", "1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3♥": "tof", "1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3SA": "xyc", "1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3♣": "_lS", "1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3♦": "tKG", "1♣ > 1♥ > 1♠ > 2♣ > 2♦ > 2♥": "kR3", "1♣ > 1♥ > 1♠ > 2♣ > 2♦ > 2SA": "pkE", "1♣ > 1♥ > 1♠ > 2♣ > 2♦ > 3♣": "Uhw", "1♣ > 1♥ > 1♠ > 2♣ > 2♦ > 3♦": "Rqe", "1♦ > 1♥ > 1♠ > 1SA": "YnG", "1♦ > 1♥ > 1♠ > 2♥": "j-N", "1♦ > 1♥ > 1♠ > 2♣": "TPz", "1♦ > 1♥ > 1♠ > 2♦": "xkY", "1♦ > 1♥ > 1♠ > 2♣ > 2♦": "hZE", "1♦ > 1♥ > 1♠ > 2♦ > 2♥": "keR", "1♦ > 1♥ > 1♠ > 2♦ > 2SA": "OuR", "1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3♥": "tof", "1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3SA": "xyc", "1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3♣": "_lS", "1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3♦": "tKG", "1♦ > 1♥ > 1♠ > 2♣ > 2♦ > 2♥": "kR3", "1♦ > 1♥ > 1♠ > 2♣ > 2♦ > 2SA": "pkE", "1♦ > 1♥ > 1♠ > 2♣ > 2♦ > 3♣": "Uhw", "1♦ > 1♥ > 1♠ > 2♣ > 2♦ > 3♦": "Rqe", "1SA > 2♣ > 3♣ > 3SA": "Emd", "1SA > 2♣ > 3♣ > 4♥": "Zlk", "1SA > 2♣ > 3♥ > 3SA": "Emd", "1SA > 2♣ > 3♥ > 4♥": "Zlk", "1SA > 2♣ > 3♦ > 3SA": "U6q", "1SA > 2♣ > 3♦ > 4♠": "GAx", "1SA > 2♣ > 3♠ > 3SA": "U6q", "1SA > 2♣ > 3♠ > 4♠": "GAx", "2SA > 3♥ > 4♠": "yh-", "2SA > 3♥ > 3♠": "fIl", "2SA > 3♠ > 4♣": "I3l", "2♣ > 2♥ > pas": "Ny3", "2♣ > 2♠ > pas": "Ny3", "(1♣) > dbl": "Lui", "(1♣) > 1SA": "uY6", "(1♣) > 2♣": "yJc", "(1♣) > 2SA": "Q7J", "(1♣) > 1♦": "l8h", "(1♣) > 1♥": "3an", "(1♣) > 1♠": "_sH", "(1♦) > dbl": "Lui", "(1♦) > 1SA": "_Yb", "(1♦) > 2♦": "yJc", "(1♦) > 2SA": "Q7J", "(1♦) > 2♣": "qsg", "(1♦) > 1♥": "3an", "(1♦) > 1♠": "_sH", "(1♥) > dbl": "Lui", "(1♥) > 1SA": "9pt", "(1♥) > 2♥": "y5y", "(1♥) > 2SA": "lBY", "(1♥) > 2♣": "qsg", "(1♥) > 2♦": "u1W", "(1♥) > 1♠": "_sH", "(1♠) > dbl": "Lui", "(1♠) > 1SA": "LEJ", "(1♠) > 2♠": "YeQ", "(1♠) > 2SA": "lBY", "(1♠) > 2♣": "qsg", "(1♠) > 2♦": "u1W", "(1♠) > 2♥": "siA", "(1SA sterk) > 2♣": "87V", "(1SA sterk) > 2♦": "vCb", "(1SA sterk) > 2♥": "HGo", "(1SA sterk) > 2♠": "XHZ", "(1SA sterk) > 2SA": "AHG", "(1SA sterk) > dbl": "iDm", "(1SA sterk) > pas": "zEU", "(2♦ zwak) > dbl": "-ox", "(2♦ zwak) > 2SA": "n_Y", "(2♦ zwak) > 3♣": "VL9", "(2♦ zwak) > 4♦": "YTN", "(2♦ zwak) > 2♥": "Cnc", "(2♦ zwak) > 3♥": "7Qz", "(2♦ zwak) > 2♠": "ZA6", "(2♦ zwak) > 3♠": "hKh", "(2♥) > dbl": "-ox", "(2♥) > 2SA": "n_Y", "(2♥) > 3♣": "VL9", "(2♥) > 3♦": "a2W", "(2♥) > 4♣": "9tC", "(2♥) > 4♦": "sug", "(2♥) > 4♥": "f6m", "(2♥) > 2♠": "ZA6", "(2♥) > 3♠": "hKh", "(2♠) > dbl": "-ox", "(2♠) > 2SA": "n_Y", "(2♠) > 3♣": "VL9", "(2♠) > 3♦": "a2W", "(2♠) > 3♥": "td_", "(2♠) > 4♣": "XBU", "(2♠) > 4♦": "DE_", "(2♠) > 4♠": "f6m", "(1♣) > dbl > 1♦": "BPz", "(1♣) > dbl > 1♥": "BPz", "(1♣) > dbl > 1♠": "BPz", "(1♦) > dbl > 2♣": "BPz", "(1♦) > dbl > 1♥": "BPz", "(1♦) > dbl > 1♠": "BPz", "(1♥) > dbl > 2♣": "BPz", "(1♥) > dbl > 2♦": "BPz", "(1♥) > dbl > 1♠": "BPz", "(1♠) > dbl > 2♣": "BPz", "(1♠) > dbl > 2♦": "BPz", "(1♠) > dbl > 2♥": "BPz", "(1♣) > 1SA > 2♦": "Bax", "(1♣) > 1SA > 2♥": "KYY", "(1♦) > 1SA > 2♣": "Bax", "(1♦) > 1SA > 2♥": "KYY", "(1♥) > 1SA > 2♠": "Bax", "(1♥) > 1SA > 2♣": "KYY", "(1♠) > 1SA > 2♥": "Bax", "(1♠) > 1SA > 2♣": "KYY", "(1SA sterk) > 2♣ > 2♥": "xMZ", "(1SA sterk) > 2♣ > 2♠": "N4c", "(1SA sterk) > 2♣ > 2♦": "egk", "(1SA sterk) > 2♣ > 3♥": "kv8", "(1SA sterk) > 2♣ > 3♠": "zrq", "(1SA sterk) > 2♦ > 2♥": "L8d", "(1SA sterk) > 2♦ > 2♠": "lOX", "(1SA sterk) > 2♦ > 2SA": "Dqo", "(1SA sterk) > 2♥ > pas": "swF", "(1SA sterk) > 2♥ > 3♥": "n49", "(1SA sterk) > 2♥ > 2SA": "dsx", "(1SA sterk) > 2♥ > 3♣": "EWR", "(1SA sterk) > 2♠ > pas": "Ptu", "(1SA sterk) > 2♠ > 3♠": "_Ce", "(1SA sterk) > 2♠ > 2SA": "dsx", "(1SA sterk) > 2♠ > 3♣": "7xn", "(1SA sterk) > 2SA > 3♣": "Uxb", "(1SA sterk) > 2SA > 3♦": "VFi", "(2♦ zwak) > dbl > 2♥": "TZ8", "(2♦ zwak) > dbl > 2♠": "6hX", "(2♦ zwak) > dbl > 2SA": "n-e", "(2♦ zwak) > dbl > 3♣": "vOf", "(2♦ zwak) > dbl > 3♥": "9Fs", "(2♦ zwak) > dbl > 3♠": "Bkq", "(2♦ zwak) > dbl > 3SA": "kba", "(2♦ zwak) > dbl > 2SA > 3♣": "JC-", "(2♦ zwak) > dbl > 2SA > 3♣ > pas": "-yN", "(2♦ zwak) > dbl > 2SA > 3♣ > 3SA": "Xrk", "(2♦ zwak) > 2♥ > pas": "iHf", "(2♦ zwak) > 2♥ > 2SA": "lO0", "(2♦ zwak) > 2♥ > 3SA": "4PX", "(2♦ zwak) > 2♠ > pas": "iHf", "(2♦ zwak) > 2♠ > 2SA": "lO0", "(2♦ zwak) > 2♠ > 3SA": "4PX", "(2♥) > dbl > 2♠": "6hX", "(2♥) > dbl > 2SA": "n-e", "(2♥) > dbl > 3♣": "vOf", "(2♥) > dbl > 3♦": "DMj", "(2♥) > dbl > 3♠": "Bkq", "(2♥) > dbl > 3SA": "V3C", "(2♥) > dbl > 2SA > 3♣": "JC-", "(2♥) > dbl > 2SA > 3♣ > pas": "-yN", "(2♥) > dbl > 2SA > 3♣ > 3♦": "BPz", "(2♥) > dbl > 2SA > 3♣ > 3SA": "VHM", "(2♥) > 2♠ > pas": "iHf", "(2♥) > 2♠ > 2SA": "lO0", "(2♥) > 2♠ > 3SA": "4PX", "(2♠) > dbl > 2SA": "n-e", "(2♠) > dbl > 3♣": "vOf", "(2♠) > dbl > 3♦": "DMj", "(2♠) > dbl > 3♥": "9Fs", "(2♠) > dbl > 3SA": "2Kv", "(2♠) > dbl > 2SA > 3♣": "JC-", "(2♠) > dbl > 2SA > 3♣ > pas": "-yN", "(2♠) > dbl > 2SA > 3♣ > 3♦": "BPz", "(2♠) > dbl > 2SA > 3♣ > 3♥": "BPz", "(2♠) > dbl > 2SA > 3♣ > 3SA": "noM", "3SA > 4♣": "fry", "1♣ > pas": "ZWz", "1♣ > 2♣ > 3♣": "SoS", "1♦ > 2♦ > 3♣": "g9i", "1♦ > 2♦ > 3♦": "SoS", "1♣ > 1♥ > 2SA > 3♣": "3Pz", "1♣ > 1♠ > 2SA > 3♣": "Hgj", "1♦ > 1♥ > 2SA > 3♣": "3Pz", "1♦ > 1♠ > 2SA > 3♣": "Hgj", "1♠ > 2♥ > 2SA": "czm", "1♠ > 2♥ > 3SA": "F4G", "1SA > 2♠ > 2SA > 3♣": "GEe", "1SA > 2♠ > 2SA > 3SA": "7qy", "1SA > 2SA > 3♣ > 3♦": "Ko-", "1SA > 2SA > 3♣ > 3SA": "oVp", "2SA > 4SA": "lfW", "2SA > 5SA": "JvP", "2SA > 3♠ > 4♣ > 4SA": "AxH", "2♣ > 2♦ > 2SA": "nL0", "2♣ > 2♦ > 3♣": "Z3B", "2♣ > 2♦ > 3♦": "g44", "2♣ > 2♦ > 3♥": "Ran", "2♣ > 2♦ > 3♠": "vAW", "2♣ > 2♦ > 4♣": "v43", "2♣ > 2♦ > 4♦": "_FA", "2♣ > 2♦ > 4♥": "Z2n", "2♣ > 2♦ > 4♠": "5X7", "2♣ > 2♥ > 2SA": "nL0", "2♣ > 2♥ > 3♣": "Z3B", "2♣ > 2♥ > 3♦": "g44", "2♣ > 2♥ > 3♥": "Ran", "2♣ > 2♥ > 3♠": "vAW", "2♣ > 2♥ > 4♣": "v43", "2♣ > 2♥ > 4♦": "_FA", "2♣ > 2♥ > 4♥": "Z2n", "2♣ > 2♥ > 4♠": "5X7", "2♣ > 2♠ > 2SA": "nL0", "2♣ > 2♠ > 3♣": "Z3B", "2♣ > 2♠ > 3♦": "g44", "2♣ > 2♠ > 3♥": "Ran", "2♣ > 2♠ > 3♠": "vAW", "2♣ > 2♠ > 4♣": "v43", "2♣ > 2♠ > 4♦": "_FA", "2♣ > 2♠ > 4♥": "Z2n", "2♣ > 2♠ > 4♠": "5X7", "2♦ > 2♥ > 2SA": "8Mq", "2♦ > 2♥ > 3♣": "0Br", "2♦ > 2♥ > 3♦": "vg7", "2♦ > 2♥ > 3♥": "IIu", "2♦ > 2♥ > 3♠": "PaL", "2♦ > 2♥ > 3SA": "zyV", "2♦ > 2♥ > 4♣": "LA_", "2♦ > 2♥ > 4♦": "It2", "2♦ > 2SA > 3SA": "q3V", "2♦ > 2SA > 4♣": "0Br", "2♦ > 2SA > 4♦": "vg7", "2♦ > 2SA > 4♥": "9dW", "2♦ > 2SA > 4♠": "F-z", "2♥ > 3♥": "pQ0", "2♥ > 3♠": "U7i", "2♥ > 4♥": "Niu", "2♠ > 3♠": "VMm", "2♠ > 4♥": "grf", "2♠ > 4♠": "7xh", "2SA > 5SA > pas": "epK", "2SA > 5SA > 6SA": "TCU", "1SA > 2♣ > 3♣ > 3♥": "beD", "1SA > 2♣ > 3♦ > 3♠": "sxK", "1SA > 2♣ > 3♥ > pas": "beD", "1SA > 2♣ > 3♠ > pas": "sxK", "2SA > 3♠ > 4♣ > 4♥ > 4SA": "iPZ", "2SA > 3♠ > 4♣ > 4♥ > 5♣": "epK", "2SA > 3♠ > 4♣ > 4♥ > 6♣": "L1L", "(1♣) > 2♦": "gg8", "(1♣) > 2♥": "OSv", "(1♣) > 2♠": "23t", "(1♣) > 1SA > 2SA": "Spm", "(1♣) > 2♦ > 3♦": "f05", "(1♣) > 2♥ > 3♥": "f05", "(1♣) > 2♥ > 4♥": "mMS", "(1♣) > 2♠ > 3♠": "f05", "(1♣) > 2♠ > 4♠": "mMS", "(1♦) > 2♥": "OSv", "(1♦) > 2♠": "23t", "(1♦) > 1SA > 2SA": "Eti", "(1♦) > 2♥ > 3♥": "f05", "(1♦) > 2♥ > 4♥": "mMS", "(1♦) > 2♠ > 3♠": "f05", "(1♦) > 2♠ > 4♠": "mMS", "(1♥) > 2♠": "Tui", "(1♥) > 1SA > 2SA": "QwF", "(1♠) > 1SA > 2SA": "qoX", "(1SA zwak) > pas": "Ns3", "(1SA zwak) > 2♣": "qsg", "(1SA zwak) > 2♦": "u1W", "(1SA zwak) > 2♥": "siA", "(1SA zwak) > 2♠": "eI6", "(2♦ zwak) > 3♦": "nC6", "(2♦ zwak) > 4♣": "6Qt", "(2♦ zwak) > 4♥": "syy", "(2♦ zwak) > 4♠": "syy", "(2♦ zwak) > dbl > 3♦": "iQ5", "(2♥) > 3♥": "N3r", "(2♥) > 4♠": "syy", "(2♥) > dbl > 3♥": "iQ5", "(2♠) > 3♠": "w6e", "(2♠) > 4♥": "syy", "(2♠) > dbl > 3♠": "iQ5", "(2♦ Multi) > pas": "_T7", "(2♦ Multi) > 2♥": "kOy", "(2♦ Multi) > 2♠": "jv8", "(2♦ Multi) > 2SA": "Iio", "(2♦ Multi) > 3♣": "SN0", "(2♦ Multi) > 3♦": "Zu1", "(2♦ Multi) > 3♥": "GT5", "(2♦ Multi) > 3♠": "o9F", "(3 in een kleur) > pas": "ZpP", "(3 in een kleur) > 3SA": "sNv", "(1♣) > dbl > 2♦": "7xd", "(1♣) > dbl > 2♥": "7xd", "(1♣) > dbl > 2♠": "7xd", "(1♣) > dbl > 2♣": "-Yz", "(1♦) > dbl > 3♣": "7xd", "(1♦) > dbl > 2♥": "7xd", "(1♦) > dbl > 2♠": "7xd", "(1♦) > dbl > 2♦": "-Yz", "(1♥) > dbl > 3♣": "7xd", "(1♥) > dbl > 3♦": "7xd", "(1♥) > dbl > 2♠": "7xd", "(1♥) > dbl > 2♥": "-Yz", "(1♠) > dbl > 3♣": "7xd", "(1♠) > dbl > 3♦": "7xd", "(1♠) > dbl > 3♥": "7xd", "(1♠) > dbl > 2♠": "-Yz", "(1♣) > 1♦ > 2♦": "rKw", "(1♣) > 1♦ > 2♣": "4nG", "(1♣) > 1♦ > 1♥": "cEn", "(1♣) > 1♦ > 1♠": "cEn", "(1♣) > 1♥ > 2♥": "rKw", "(1♣) > 1♥ > 2♣": "4nG", "(1♣) > 1♥ > 2♦": "cEn", "(1♣) > 1♥ > 1♠": "cEn", "(1♣) > 1♠ > 2♠": "rKw", "(1♣) > 1♠ > 2♣": "4nG", "(1♣) > 1♠ > 2♦": "cEn", "(1♣) > 1♠ > 2♥": "cEn", "(1♦) > 1♥ > 2♥": "rKw", "(1♦) > 1♥ > 2♦": "4nG", "(1♦) > 1♥ > 2♣": "cEn", "(1♦) > 1♥ > 1♠": "cEn", "(1♦) > 1♠ > 2♠": "rKw", "(1♦) > 1♠ > 2♦": "4nG", "(1♦) > 1♠ > 2♣": "cEn", "(1♦) > 1♠ > 2♥": "cEn", "(1♥) > 1♠ > 2♠": "rKw", "(1♥) > 1♠ > 2♥": "4nG", "(1♥) > 1♠ > 2♣": "cEn", "(1♥) > 1♠ > 2♦": "cEn", "(1♣) > 1SA > 2♣": "JUO", "(1♦) > 1SA > 2♦": "das", "(1♥) > 1SA > 2♥": "T7m", "(1♠) > 1SA > 2♠": "l6o", "(2♦ zwak) > 2♥ > 3♥": "gVR", "(2♦ zwak) > 2♥ > 3♦": "vY9", "(2♦ zwak) > 2♥ > 3♣": "cEb", "(2♦ zwak) > 2♥ > 2♠": "cEb", "(2♦ zwak) > 2♠ > 3♠": "-Su", "(2♦ zwak) > 2♠ > 3♦": "vY9", "(2♦ zwak) > 2♠ > 3♣": "meA", "(2♦ zwak) > 2♠ > 3♥": "meA", "(2♥) > 2♠ > 3♠": "-Su", "(2♥) > 2♠ > 3♥": "vY9", "(2♥) > 2♠ > 3♣": "meA", "(2♥) > 2♠ > 3♦": "meA"};
-const plek={"1♥": [["twee", "gewoonopen", ""]], "1♠": [["twee", "gewoonopen", ""]], "2♣": [["twee", "tweeklaver", "tweeklaver"]], "2♦": [["twee", "multi", "multi"]], "2♥": [["twee", "strict", "strict"]], "2♠": [["twee", "strict", "strict"]], "3♥": [["twee", "gewoonopen", ""]], "3♠": [["twee", "gewoonopen", ""]], "1SA > 2♣": [["sa", "stayman", "stayman"]], "1SA > 2♦": [["sa", "jacoby", "jacoby"]], "1SA > 2♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♠": [["sa", "minor", "minor"]], "1SA > 2SA": [["sa", "minor", "minor"]], "1SA > 3♣": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♦": [["sa", "tweehoog", ""]], "1SA > 3♥": [["sa", "tweehoog", ""]], "1SA > pas": [["sa", "gewoon1sa", ""]], "1SA > 3SA": [["sa", "gewoon1sa", ""]], "1SA > 4SA": [["sa", "gewoon1sa", ""], ["sa", "kwant", "azen"]], "1SA > 6SA": [["sa", "gewoon1sa", ""], ["sa", "kwant", "azen"]], "1SA > 2♣ > 3♣": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 3♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 3♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 3♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 3♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 2SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2SA > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2SA > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 2SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 2SA > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 4♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 2SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♦ > 3♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > pas": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > 2SA": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > 3SA": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > 3♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > 4♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 3♠": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > pas": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 2SA": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 3SA": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 3♠": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 4♠": [["sa", "jacoby", "jacoby"]], "1SA > 2♠ > 2SA": [["sa", "minor", "minor"]], "1SA > 2♠ > 3♣": [["sa", "minor", "minor"]], "1SA > 2SA > 3♣": [["sa", "minor", "minor"]], "1SA > 2SA > 3♦": [["sa", "minor", "minor"]], "1SA > 3♣ > 3♥": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♠": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3SA": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3SA": [["sa", "niemeijer", "niemeijer"]], "2SA > 3♣ > 3♥": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♠": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3SA": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3SA": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > pas": [["sa", "sa2", "sa2"]], "2SA > 3♣": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♦": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♥": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♠": [["sa", "sa2", "sa2"]], "2SA > 3SA": [["sa", "sa2", "sa2"]], "2SA > 4♣": [["sa", "sa2", "sa2"]], "2SA > 4♦": [["sa", "sa2", "sa2"]], "2SA > 4♥": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > pas": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4♥": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4♦": [["sa", "sa2", "sa2"]], "2SA > 3♦ > 4♥": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♦ > 3♥": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "1♣ > 1♥": [["laag", "walsh", "walsh"]], "1♣ > 1♠": [["laag", "walsh", "walsh"]], "1♣ > 2♥": [["laag", "gewoonlaag", ""]], "1♣ > 2♠": [["laag", "gewoonlaag", ""]], "1♣ > 1♦": [["laag", "walsh", "walsh"]], "1♣ > 2♦": [["laag", "gewoonlaag", ""]], "1♣ > 1SA": [["laag", "gewoonlaag", ""]], "1♣ > 2♣": [["laag", "inverted", "inverted"]], "1♣ > 3♣": [["laag", "inverted", "inverted"]], "1♣ > 3SA": [["laag", "gewoonlaag", ""]], "1♣ > 2SA": [["laag", "gewoonlaag", ""]], "1♦ > 1♥": [["laag", "gewoonlaag", ""]], "1♦ > 1♠": [["laag", "gewoonlaag", ""]], "1♦ > 2♥": [["laag", "gewoonlaag", ""]], "1♦ > 2♠": [["laag", "gewoonlaag", ""]], "1♦ > 2♣": [["laag", "gewoonlaag", ""]], "1♦ > 1SA": [["laag", "gewoonlaag", ""]], "1♦ > 2♦": [["laag", "inverted", "inverted"]], "1♦ > 3♦": [["laag", "inverted", "inverted"]], "1♦ > 2SA": [["laag", "gewoonlaag", ""]], "1♦ > 3SA": [["laag", "gewoonlaag", ""]], "1♦ > 3♣": [["laag", "gewoonlaag", ""]], "1♣ > 2♣ > 2SA": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 2♦": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 2♥": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 2♠": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 3♦": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 3♥": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 3♠": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 2SA": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 2♥": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 2♠": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 3♥": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 3♠": [["laag", "invertedna", "inverted"]], "1♥ > 2♥": [["hoog", "major", "major"]], "1♥ > 3♥": [["hoog", "major", "major"]], "1♥ > 4♥": [["hoog", "major", "major"]], "1♥ > 2♣": [["hoog", "relay", "relay"]], "1♥ > 2♦": [["hoog", "relay", "relay"]], "1♥ > 2SA": [["hoog", "gewoonhoog", ""]], "1♥ > 3SA": [["hoog", "gewoonhoog", ""]], "1♥ > 3♣": [["hoog", "gewoonhoog", ""]], "1♥ > 3♦": [["hoog", "gewoonhoog", ""]], "1♥ > 1♠": [["hoog", "gewoonhoog", ""]], "1♥ > 2♠": [["hoog", "gewoonhoog", ""]], "1♥ > 1SA": [["hoog", "gewoonhoog", ""]], "1♠ > 2♠": [["hoog", "major", "major"]], "1♠ > 3♠": [["hoog", "major", "major"]], "1♠ > 4♠": [["hoog", "major", "major"]], "1♠ > 2♣": [["hoog", "relay", "relay"]], "1♠ > 2♦": [["hoog", "relay", "relay"]], "1♠ > 2SA": [["hoog", "gewoonhoog", ""]], "1♠ > 3SA": [["hoog", "gewoonhoog", ""]], "1♠ > 3♣": [["hoog", "gewoonhoog", ""]], "1♠ > 3♦": [["hoog", "gewoonhoog", ""]], "1♠ > 1SA": [["hoog", "gewoonhoog", ""]], "1♠ > 2♥": [["hoog", "gewoonhoog", ""]], "1♥ > 2♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2♠": [["hoog", "trial", "major"]], "1♥ > 2♥ > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA > 3♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣ > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣ > 3♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦ > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦ > 3♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2♠ > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2♠ > 3♥": [["hoog", "trial", "major"]], "1♠ > 2♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 2SA": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥": [["hoog", "trial", "major"]], "1♠ > 2♠ > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 2SA > 3♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 2SA > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣ > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣ > 3♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦ > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦ > 3♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥ > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥ > 3♠": [["hoog", "trial", "major"]], "1♣ > 1♥ > 1SA > 2♥": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > pas": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 2♥": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 3♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 3♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2♥": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♥": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♠": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > pas": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 2♠": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 3♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 3♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2♠": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♠": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♥": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 2♥": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 3♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 3♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2♥": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♥": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♠": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 2♠": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 3♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 3♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2♠": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♠": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♦": [["zonderfit", "twoway", "twoway"]], "2♣ > 2SA": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♥": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♠": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 3♣": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 3♦": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3♣": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3♦": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3♥": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3♠": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3SA": [["twee", "tweeklaver", "tweeklaver"]], "2♦ > 2♥": [["twee", "multi", "multi"]], "2♦ > 2♠": [["twee", "multi", "multi"]], "2♦ > 2SA": [["twee", "multi", "multi"]], "2♦ > 2♥ > pas": [["twee", "multi", "multi"]], "2♦ > 2♥ > 2♠": [["twee", "multi", "multi"]], "2♦ > 2♠ > pas": [["twee", "multi", "multi"]], "2♦ > 2♠ > 3♥": [["twee", "multi", "multi"]], "2♦ > 2♠ > 4♥": [["twee", "multi", "multi"]], "2♦ > 2SA > 3♣": [["twee", "multi", "multi"]], "2♦ > 2SA > 3♦": [["twee", "multi", "multi"]], "2♦ > 2SA > 3♥": [["twee", "multi", "multi"]], "2♦ > 2SA > 3♠": [["twee", "multi", "multi"]], "2♥ > 2SA": [["twee", "strict", "strict"]], "2♥ > 3♣": [["twee", "strict", "strict"]], "2♥ > 3♦": [["twee", "strict", "strict"]], "2♥ > 2♠": [["twee", "strict", "strict"]], "2♥ > pas": [["twee", "strict", "strict"]], "2♥ > 2SA > 3♣": [["twee", "strict", "strict"]], "2♥ > 2SA > 3♦": [["twee", "strict", "strict"]], "2♥ > 2SA > 3♥": [["twee", "strict", "strict"]], "2♥ > 2SA > 3♠": [["twee", "strict", "strict"]], "2♥ > 2SA > 3SA": [["twee", "strict", "strict"]], "2♠ > 2SA": [["twee", "strict", "strict"]], "2♠ > 3♣": [["twee", "strict", "strict"]], "2♠ > 3♦": [["twee", "strict", "strict"]], "2♠ > 3♥": [["twee", "strict", "strict"]], "2♠ > pas": [["twee", "strict", "strict"]], "2♠ > 2SA > 3♣": [["twee", "strict", "strict"]], "2♠ > 2SA > 3♦": [["twee", "strict", "strict"]], "2♠ > 2SA > 3♠": [["twee", "strict", "strict"]], "2♠ > 2SA > 3♥": [["twee", "strict", "strict"]], "2♠ > 2SA > 3SA": [["twee", "strict", "strict"]], "1SA > 3♦ > 3♥": [["sa", "tweehoog", ""]], "1SA > 3♦ > 3♥ > 3SA": [["sa", "tweehoog", ""]], "1SA > 3♦ > 3♥ > 4♣": [["sa", "tweehoog", ""]], "1SA > 3♦ > 3♥ > 4♦": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠ > 3SA": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠ > 4♣": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠ > 4♦": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠ > 4♥": [["sa", "tweehoog", ""]], "1SA > 4SA > pas": [["sa", "gewoon1sa", ""], ["sa", "kwant", "azen"]], "1SA > 4SA > 6SA": [["sa", "gewoon1sa", ""], ["sa", "kwant", "azen"]], "1♥ > 1♠ > 2♠": [["hoog", "na1s", ""]], "1♥ > 1♠ > 2♥": [["hoog", "na1s", ""]], "1♥ > 1♠ > 3♥": [["hoog", "na1s", ""]], "1♥ > 1♠ > 2♣": [["hoog", "na1s", ""]], "1♥ > 1♠ > 2♦": [["hoog", "na1s", ""]], "1♥ > 1♠ > 1SA": [["hoog", "na1s", ""]], "1♥ > 1♠ > 3♠": [["hoog", "na1s", ""]], "1♥ > 1♠ > 4♠": [["hoog", "na1s", ""]], "1♥ > 1♠ > 3♣": [["hoog", "na1s", ""]], "1♥ > 1♠ > 3♦": [["hoog", "na1s", ""]], "1♣ > 1♥ > 2♥": [["laag", "naopen", ""]], "1♣ > 1♥ > 3♥": [["laag", "naopen", ""]], "1♣ > 1♥ > 4♥": [["laag", "naopen", ""]], "1♣ > 1♥ > 1SA": [["laag", "naopen", ""]], "1♣ > 1♥ > 2SA": [["laag", "naopen", ""]], "1♣ > 1♥ > 2♣": [["laag", "naopen", ""]], "1♣ > 1♥ > 3♣": [["laag", "naopen", ""]], "1♣ > 1♥ > 3SA": [["laag", "naopen", ""]], "1♣ > 1♥ > 1♠": [["laag", "naopen", ""]], "1♣ > 1♥ > 2♠": [["laag", "naopen", ""]], "1♣ > 1♥ > 2♦": [["laag", "naopen", ""]], "1♣ > 1♠ > 2♠": [["laag", "naopen", ""]], "1♣ > 1♠ > 3♠": [["laag", "naopen", ""]], "1♣ > 1♠ > 4♠": [["laag", "naopen", ""]], "1♣ > 1♠ > 1SA": [["laag", "naopen", ""]], "1♣ > 1♠ > 2SA": [["laag", "naopen", ""]], "1♣ > 1♠ > 2♣": [["laag", "naopen", ""]], "1♣ > 1♠ > 3♣": [["laag", "naopen", ""]], "1♣ > 1♠ > 3SA": [["laag", "naopen", ""]], "1♣ > 1♠ > 2♦": [["laag", "naopen", ""]], "1♣ > 1♠ > 2♥": [["laag", "naopen", ""]], "1♦ > 1♥ > 2♥": [["laag", "naopen", ""]], "1♦ > 1♥ > 3♥": [["laag", "naopen", ""]], "1♦ > 1♥ > 4♥": [["laag", "naopen", ""]], "1♦ > 1♥ > 1SA": [["laag", "naopen", ""]], "1♦ > 1♥ > 2SA": [["laag", "naopen", ""]], "1♦ > 1♥ > 2♦": [["laag", "naopen", ""]], "1♦ > 1♥ > 3♦": [["laag", "naopen", ""]], "1♦ > 1♥ > 3SA": [["laag", "naopen", ""]], "1♦ > 1♥ > 1♠": [["laag", "naopen", ""]], "1♦ > 1♥ > 2♠": [["laag", "naopen", ""]], "1♦ > 1♥ > 2♣": [["laag", "naopen", ""]], "1♦ > 1♠ > 2♠": [["laag", "naopen", ""]], "1♦ > 1♠ > 3♠": [["laag", "naopen", ""]], "1♦ > 1♠ > 4♠": [["laag", "naopen", ""]], "1♦ > 1♠ > 1SA": [["laag", "naopen", ""]], "1♦ > 1♠ > 2SA": [["laag", "naopen", ""]], "1♦ > 1♠ > 2♦": [["laag", "naopen", ""]], "1♦ > 1♠ > 3♦": [["laag", "naopen", ""]], "1♦ > 1♠ > 3SA": [["laag", "naopen", ""]], "1♦ > 1♠ > 2♣": [["laag", "naopen", ""]], "1♦ > 1♠ > 2♥": [["laag", "naopen", ""]], "1♣ > 1♦ > 1♥": [["laag", "naopen", ""]], "1♣ > 1♦ > 1♠": [["laag", "naopen", ""]], "1♣ > 1♦ > 1SA": [["laag", "naopen", ""]], "1♣ > 1♦ > 2♣": [["laag", "naopen", ""]], "1♣ > 1♦ > 3♣": [["laag", "naopen", ""]], "1♣ > 1♦ > 3SA": [["laag", "naopen", ""]], "1♦ > 2♣ > 2♦": [["laag", "naopen", ""]], "1♦ > 2♣ > 2♥": [["laag", "naopen", ""]], "1♦ > 2♣ > 2♠": [["laag", "naopen", ""]], "1♦ > 2♣ > 2SA": [["laag", "naopen", ""]], "1♦ > 2♣ > 3♦": [["laag", "naopen", ""]], "1♦ > 2♣ > 3SA": [["laag", "naopen", ""]], "2♣ > 2♦ > 2♥": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 2♠": [["twee", "tweeklaver", "tweeklaver"]], "1♣ > 1♥ > 2♥ > pas": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 3♥": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 4♥": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 3♥ > pas": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 3♥ > 4♥": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > pas": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 3♠": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 4♠": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 3♠ > pas": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 3♠ > 4♠": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > pas": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 3♥": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 4♥": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 3♥ > pas": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 3♥ > 4♥": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > pas": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 3♠": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 4♠": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 3♠ > pas": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 3♠ > 4♠": [["laag", "nasteun", ""]], "2SA > 3♠ > 4♣ > 4SA > 5♣": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4SA > 5♦": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4SA > 5♥": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4SA > 5♠": [["sa", "sa2", "sa2"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3SA > pas": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3SA > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3SA > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3SA > pas": [["zonderfit", "twoway", "twoway"]], "1♥ > 2♥ > 2♠ > 3♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA > 3♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣ > 3♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦ > 3♥ > pas": [["hoog", "trial", "major"]], "1SA > 2♣ > 3♣ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♣ > 4♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥ > 4♥": [["sa", "stayman", "stayman"]], "1♠ > 2♠ > 2SA > 3♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣ > 3♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦ > 3♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥ > 3♠ > pas": [["hoog", "trial", "major"]], "1SA > 2♣ > 3♦ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦ > 4♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠ > 4♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 2SA > pas": [["sa", "stayman", "stayman"]], "1SA > 3♣ > 3SA > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥ > 4♠": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥ > 3SA": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥ > 4♠ > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥ > 3SA > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠ > 4♥": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠ > 3SA": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠ > 4♥ > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠ > 3SA > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦ > 4♥": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦ > 4♠": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦ > 4♥ > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦ > 4♠ > pas": [["sa", "niemeijer", "niemeijer"]], "2SA > 3♣ > 3SA > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥ > 4♠": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥ > 3SA": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥ > 4♠ > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥ > 3SA > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠ > 4♥": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠ > 3SA": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠ > 4♥ > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠ > 3SA > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦ > 4♥": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦ > 4♠": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦ > 4♥ > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦ > 4♠ > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♥ > 4♠": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♥ > 3♠": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣": [["sa", "sa2", "sa2"]], "2♣ > 2♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 2♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 2♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♦ > 2♥ > 2♠ > pas": [["twee", "multi", "multi"]], "1♣ > 1♥ > 1SA > 2♥ > pas": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♠ > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♥ > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♠ > pas": [["zonderfit", "twoway", "twoway"]], "1♥ > 2♥ > 3♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA > 4♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2♠ > 4♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣ > 4♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦ > 4♥ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 2SA > 4♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣ > 4♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦ > 4♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥ > 4♠ > pas": [["hoog", "trial", "major"]], "1SA > 2♦ > 2♥ > 4♥ > pas": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 4♠ > pas": [["sa", "jacoby", "jacoby"]], "2SA > 3SA > pas": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4♦ > pas": [["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3SA > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2♣ > 3♣ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 3♦ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 4♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 4♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♥ > 4♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♥ > 4♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♠ > 4♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♠ > 4♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♥ > 2♠ > pas": [["twee", "strict", "strict"]], "2♥ > 3♣ > pas": [["twee", "strict", "strict"]], "2♥ > 3♦ > pas": [["twee", "strict", "strict"]], "2♥ > 4♥ > pas": [["twee", "strict", "strict"]], "2♠ > 3♣ > pas": [["twee", "strict", "strict"]], "2♠ > 3♦ > pas": [["twee", "strict", "strict"]], "2♠ > 3♥ > pas": [["twee", "strict", "strict"]], "2♠ > 4♠ > pas": [["twee", "strict", "strict"]], "1SA > 2♣ > 2♦ > 2SA > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2SA > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 2SA > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 4♠ > pas": [["sa", "stayman", "stayman"]], "1♣ > 1♥ > 2♥ > 4♥ > pas": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 3♥ > 4♥ > pas": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 4♠ > pas": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 3♠ > 4♠ > pas": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 4♥ > pas": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 3♥ > 4♥ > pas": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 4♠ > pas": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 3♠ > 4♠ > pas": [["laag", "nasteun", ""]], "1♥ > 2♥ > 4♥ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 4♠ > pas": [["hoog", "trial", "major"]], "2♦ > 2♠ > 4♥ > pas": [["twee", "multi", "multi"]], "1SA > 2♣ > 3♣ > 3♥ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♣ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♣ > 4♥ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦ > 3♠ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦ > 4♠ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥ > 4♥ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠ > 4♠ > pas": [["sa", "stayman", "stayman"]], "2SA > 3♠ > 4♣ > 4♥ > 5♣ > pas": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4♥ > 6♣ > pas": [["sa", "sa2", "sa2"]], "(1♣) > dbl": [["tegen1", "infodbl", "infodbl"]], "(1♣) > 1SA": [["tegen1", "raptor", "raptor"]], "(1♣) > 1♦": [["tegen1", "gewoonvolg", ""]], "(1♣) > 1♥": [["tegen1", "gewoonvolg", ""]], "(1♣) > 1♠": [["tegen1", "gewoonvolg", ""]], "(1♦) > dbl": [["tegen1", "infodbl", "infodbl"]], "(1♦) > 1SA": [["tegen1", "raptor", "raptor"]], "(1♦) > 2♣": [["tegen1", "gewoonvolg", ""]], "(1♦) > 1♥": [["tegen1", "gewoonvolg", ""]], "(1♦) > 1♠": [["tegen1", "gewoonvolg", ""]], "(1♥) > dbl": [["tegen1", "infodbl", "infodbl"]], "(1♥) > 1SA": [["tegen1", "raptor", "raptor"]], "(1♥) > 2♣": [["tegen1", "gewoonvolg", ""]], "(1♥) > 2♦": [["tegen1", "gewoonvolg", ""]], "(1♥) > 1♠": [["tegen1", "gewoonvolg", ""]], "(1♠) > dbl": [["tegen1", "infodbl", "infodbl"]], "(1♠) > 1SA": [["tegen1", "raptor", "raptor"]], "(1♠) > 2♣": [["tegen1", "gewoonvolg", ""]], "(1♠) > 2♦": [["tegen1", "gewoonvolg", ""]], "(1♠) > 2♥": [["tegen1", "gewoonvolg", ""]], "(1SA sterk) > 2♣": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > dbl": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > pas": [["tegenbijz", "landy", "landy"]], "(2♦ zwak) > dbl": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 4♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 3♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 4♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 4♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 4♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 3♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 4♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 4♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 4♠": [["tegenbijz", "zwak2", "zwak2"]], "(1♣) > dbl > 1♦": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♥": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♠": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♦ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♥ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♠ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 2♣": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 1♥": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 1♠": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 2♣ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 1♥ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 1♠ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 2♣": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 2♦": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 1♠": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 2♣ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 2♦ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 1♠ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♣": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♦": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♥": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♣ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♦ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♥ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♣) > 1♦ > pas": [["tegen1", "navolg", ""]], "(1♣) > 1♥ > pas": [["tegen1", "navolg", ""]], "(1♣) > 1♠ > pas": [["tegen1", "navolg", ""]], "(1♦) > 1♥ > pas": [["tegen1", "navolg", ""]], "(1♦) > 1♠ > pas": [["tegen1", "navolg", ""]], "(1♥) > 1♠ > pas": [["tegen1", "navolg", ""]], "(1♣) > 1SA > 2♦ > pas": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♥ > pas": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♥ > 2♠": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♥ > 2♠ > pas": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♦": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♥": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♣ > pas": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♥ > pas": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♥ > 2♠": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♥ > 2♠ > pas": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♣": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♥": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♠ > pas": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♣ > pas": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♣ > 2♦": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♣ > 2♦ > pas": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♠": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♣": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♥ > pas": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♣ > pas": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♣ > 2♦": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♣ > 2♦ > pas": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♥": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♣": [["tegen1", "raptor", "raptor"]], "(1SA sterk) > 2♣ > 2♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 3♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 3♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦ > 2♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦ > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♥ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦ > 2♥ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦ > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2SA": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♥ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♥ > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♥ > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 2SA": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♣": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♣ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♣ > 3♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♣ > 3♦ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 2SA": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♣": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♣ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♣ > 3♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♣ > 3♦ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA > 3♣": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA > 3♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA > 3♣ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA > 3♦ > pas": [["tegenbijz", "landy", "landy"]], "(2♦ zwak) > dbl > 2♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2♥ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2♠ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA > 3♣ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA > 3♣ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA > 3♣ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥ > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠ > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2♠ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > 3♦ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠ > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3♦ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3♥ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]]},stop=["c:inverted", "c:relay", "t:hoog/na1s", "t:hoog/relay", "t:laag/inverted", "t:laag/invertedna", "t:sa/tweehoog"];
+"2SA":[f115,[["pas",f116,"0-4 pt. zonder lange kleur: passen."],["3♣",f117,"5-9 pt. zonder 5 krt. hoog: via 3♣. Direct 3SA zou 5 krt. ♠ en 4 krt. ♥ tonen."],["3♦",f118,"5+ krt. ♥: Jacoby op 3-niveau, met elke kracht."],["3♥",f119,"5+ krt. ♠: Jacoby op 3-niveau, met elke kracht."],["3♠",f120,"0-4 pt. met een 6 krt. ♣ of ♦: partner biedt 4♣, jij past of corrigeert naar 4♦."],["3SA",f121,"Precies 5 krt. ♠ en 4 krt. ♥ met 5-9 pt."],["4♣",f122,"6 krt. ♦ en 8+ pt.: sleminteresse. Met 4♣ laat je openaar ♦ zien."],["4♦",f123,"6 krt. ♥ en 8+ pt.: sleminteresse. Met 4♦ laat je openaar ♥ zien."],["4♥",f124,"6 krt. ♠ en 8+ pt.: sleminteresse. Met 4♥ laat je openaar ♠ zien."],["3♠",f126,f127],["5SA",f128,"Evenwichtig met 10-11 pt.: 5SA nodigt uit voor 6SA."],["4SA",f129,"Evenwichtig met 12+ pt.: eerst azen vragen met 4SA. Daarna bied je 6SA, tenzij er twee azen ontbreken."]],null],
+"2SA > 3♠ > 4♣":[f132,[["pas",f133,"♣ is je lange kleur en je hebt een zwakke hand: passen."],["4♥",f134,"6 krt. ♣ en 8+ pt.: 4♥ toont sleminteresse in ♣. Het zegt niets over ♥."],["4♦",f131,"♦ is je lange kleur: corrigeren."]],null],
+"2SA > 3♦":[f99,[["4♥",f135,"4 krt. ♥ en 22 pt.: sprong."],["3♥",f136,"Gewoon de transfer aannemen."]],null],
+"1♣":[f137,[["1♥",f138,f139],["1♠",f140,f141],["2♥",f142,"6 krt. ♥ en 6-10 pt.: sprong."],["2♠",f143,"6 krt. ♠ en 6-10 pt.: sprong."],["1♦",f144,"12+ pt., 5+ krt. ♦ en een vierkaart hoog: mancheforcing beginnen met 1♦."],["1♦",f145,"16+ pt. zonder vierkaart hoog: 1♦, mancheforcing."],["2♦",f146,"6 krt. ♦ en 6-11 pt.: sprong."],["1SA",f147,"4+ krt. ♣, geen vierkaart hoog en 6-10 pt.: 1SA."],["2♣",f148,"5+ krt. ♣ en 11-12 pt.: de enkele verhoging is de sterke."],["3♣",f149,"5+ krt. ♣ en 0-5 pt.: de sprong is de zwakke."],["3SA",f150,"Evenwichtig, 13-15 pt. en geen vierkaart hoog."],["1♥",f151,"4-4 in ♥ en ♠: dan bied je altijd eerst 1♥."],["1♦",f152,"Geen vierkaart hoog en 6-11 pt.: 1♦."],["2SA",f153,"Evenwichtig, 11-12 pt. en geen vierkaart hoog."],["pas",f155,f156],["pas",f157,f158]],null],
+"1♦":[f137,[["1♥",f159,f160],["1♠",f161,f162],["2♥",f142,"6 krt. ♥ en 6-10 pt.: sprong."],["2♠",f143,"6 krt. ♠ en 6-10 pt.: sprong."],["2♣",f163,"5+ krt. ♣, 10+ pt. en geen andere vierkaart."],["2♣",f164,"12+ pt. met 5+ krt. ♣ en een vierkaart hoog: mancheforcing beginnen met 2♣."],["1SA",f165,"6-10 pt. en geen vierkaart hoog. Ook met 4 krt. ♦ mee."],["2♦",f166,"4+ krt. ♦ en 11-12 pt.: de enkele verhoging is de sterke."],["3♦",f167,"4+ krt. ♦ en 0-5 pt.: de sprong is de zwakke."],["2SA",f168,"Evenwichtig, 11-12 pt., geen vierkaart hoog en geen ♦-steun."],["3SA",f169,"Evenwichtig, 13-15 pt. en geen vierkaart hoog."],["1♥",f170,"4-4 in ♥ en ♠: dan bied je altijd eerst 1♥."],["3♣",f171,"6 krt. ♣ en 6-9 pt.: sprong. Vanaf 10 pt. bied je 2♣."],["pas",f172,f158]],null],
+"1♣ > 2♣":[f183,[["2SA",f184,"Gebalanceerd minimum met ♥ en ♠ allebei gestopt."],["2♦",f185,"Je hebt een ♦-stop, maar niet allebei de hoge kleuren gestopt."],["2♥",f186,"Wel een ♥-stop, geen stop in ♦ en ♠."],["2♠",f187,"Wel een ♠-stop, geen stop in ♦ en ♥."],["3♦",f192,f194],["3♥",f195,f196],["3♠",f197,f198]],null],
+"1♦ > 2♦":[f202,[["2SA",f184,"Gebalanceerd minimum met ♥ en ♠ allebei gestopt."],["2♥",f203,"Wel een ♥-stop, geen ♠-stop."],["2♠",f204,"Wel een ♠-stop, geen ♥-stop."],["3♥",f206,f207],["3♠",f208,f209]],null],
+"1♥":[f210,[["2♣",f212,f213],["2♦",f215,f216],["2SA",f217,"Geen fit, evenwichtig en 11-12 pt."],["3SA",f218,"Geen fit, evenwichtig en 13-15 pt."],["3♣",f219,"6 krt. ♣ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["3♦",f220,"6 krt. ♦ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["1♠",f221,"4+ krt. ♠ en geen fit in ♥."],["2♠",f222,"5+ krt. ♠, 10+ pt. en geen fit: sprong naar 2♠."],["1SA",f223,"6-10 pt., geen fit en geen 4 krt. ♠."],["2♥",f225,f226],["3♥",f227,"4+ krt. ♥ en 0-5 pt.: preëmptief."],["4♥",f228,f229],["2♣",f230,f231],["2♦",f232,f233]],null],
+"1♠":[f210,[["2♣",f235,f236],["2♦",f238,f239],["2SA",f240,"Geen fit, evenwichtig en 11-12 pt."],["3SA",f241,"Geen fit, evenwichtig en 13-15 pt."],["3♣",f242,"6 krt. ♣ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["3♦",f243,"6 krt. ♦ en geen fit: sprong. Kwetsbaar heb je 8-11 pt. nodig."],["1SA",f244,"6-10 pt. en geen fit in ♠."],["3♥",f245,"6 krt. ♥, geen steun in ♠ en 6-9 pt.: de sprong naar 3♥. Kwetsbaar is dat 8-9 pt. Vanaf 10 pt. bied je 2♥."],["2♥",f246,f247],["2♠",f249,f250],["3♠",f251,"4+ krt. ♠ en 0-5 pt.: preëmptief."],["4♠",f252,f253],["2♣",f254,f255],["2♦",f256,f257]],null],
+"1♥ > 2♥":[f258,[["pas",f260,f261],["3♥",f262,f263],["2SA",f266,f267],["3♣",f268,f269],["3♦",f270,f271],["2♠",f272,f273],["4♥",f274,f275]],null],
+"1♥ > 2♥ > 2SA":[f276,[["3♥",f277,f278],["4♥",f279,f280]],null],
+"1♥ > 2♥ > 3♣":[f276,[["4♥",f281,"Hooguit één verliezer in ♣: precies de hulp die partner zoekt, dus de manche."],["4♥",f282,f283],["3♥",f284,f285]],null],
+"1♥ > 2♥ > 3♦":[f276,[["4♥",f286,"Hooguit één verliezer in ♦: precies de hulp die partner zoekt, dus de manche."],["4♥",f287,f288],["3♥",f289,f290]],null],
+"1♥ > 2♥ > 2♠":[f276,[["4♥",f291,"Hooguit één verliezer in ♠: precies de hulp die partner zoekt, dus de manche."],["4♥",f292,f293],["3♥",f294,f295]],null],
+"1♠ > 2♠":[f296,[["pas",f298,f299],["3♠",f300,f301],["2SA",f304,f305],["3♣",f306,f307],["3♦",f308,f309],["3♥",f310,f311],["4♠",f312,f313]],null],
+"1♠ > 2♠ > 2SA":[f314,[["3♠",f315,f316],["4♠",f317,f318]],null],
+"1♠ > 2♠ > 3♣":[f314,[["4♠",f281,"Hooguit één verliezer in ♣: precies de hulp die partner zoekt, dus de manche."],["4♠",f319,f320],["3♠",f321,f322]],null],
+"1♠ > 2♠ > 3♦":[f314,[["4♠",f286,"Hooguit één verliezer in ♦: precies de hulp die partner zoekt, dus de manche."],["4♠",f323,f324],["3♠",f325,f326]],null],
+"1♠ > 2♠ > 3♥":[f314,[["4♠",f327,"Hooguit één verliezer in ♥: precies de hulp die partner zoekt, dus de manche."],["4♠",f328,f329],["3♠",f330,f331]],null],
+"1♣ > 1♥ > 1SA":[f332,[["2♥",f336,"5 krt. ♥ en 6-10 pt.: gewoon 2♥, om te spelen."],["2♣",f338,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f340,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."],["pas",f341,"6-10 pt. en maar 4 krt. ♥: je speelt 1SA."]],null],
+"1♣ > 1♥ > 1SA > 2♣ > 2♦":[f342,[["2♥",f343,"6+ krt. ♥ en 11-12 pt."],["2SA",f344,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f345,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f346,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]],null],
+"1♣ > 1♥ > 1SA > 2♦":[f349,[["2♥",f350,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f351,"Geen 3 krt. ♥."]],null],
+"1♣ > 1♥ > 1SA > 2♦ > 2SA":[f352,[["3♥",f353,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f354,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f345,"5-5 in ♥ en ♣."],["3♦",f346,"5-5 in ♥ en ♦."]],null],
+"1♣ > 1♥ > 2SA > 3♣":[f357,[["3♥",f358,"3 krt. ♥: laten zien."],["3♦",f359,"Geen 3 krt. ♥: 3♦."]],null],
+"1♣ > 1♠ > 1SA":[f332,[["2♠",f363,"5 krt. ♠ en 6-10 pt.: gewoon 2♠, om te spelen."],["2♣",f364,"5+ krt. ♠ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f365,"5+ krt. ♠ en 13+ pt.: mancheforcing, dus 2♦."],["pas",f366,"6-10 pt. en maar 4 krt. ♠: je speelt 1SA."]],null],
+"1♣ > 1♠ > 1SA > 2♣ > 2♦":[f367,[["2♠",f368,"6+ krt. ♠ en 11-12 pt."],["2SA",f369,"Precies 5 krt. ♠ en 11-12 pt."],["3♣",f370,"5-5 in ♠ en ♣ met 11-12 pt.: inviterend."],["3♦",f371,"5-5 in ♠ en ♦ met 11-12 pt.: inviterend."]],null],
+"1♣ > 1♠ > 1SA > 2♦":[f374,[["2♠",f375,"3 krt. ♠: de 5-3 fit is gevonden."],["2SA",f376,"Geen 3 krt. ♠."]],null],
+"1♣ > 1♠ > 1SA > 2♦ > 2SA":[f377,[["3♠",f378,"6+ krt. ♠: nog steeds een mogelijke fit."],["3SA",f379,"Maar 5 krt. ♠ en geen tweede vijfkaart: 3SA."],["3♣",f370,"5-5 in ♠ en ♣."],["3♦",f371,"5-5 in ♠ en ♦."]],null],
+"1♣ > 1♠ > 2SA > 3♣":[f382,[["3♠",f383,"3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij."],["3♥",f384,"Geen 3 krt. ♠, wel 4 krt. ♥."],["3♦",f385,"Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦."]],null],
+"1♦ > 1♥ > 1SA":[f332,[["2♥",f336,"5 krt. ♥ en 6-10 pt.: gewoon 2♥, om te spelen."],["2♣",f338,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f340,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."],["pas",f341,"6-10 pt. en maar 4 krt. ♥: je speelt 1SA."]],null],
+"1♦ > 1♥ > 1SA > 2♣ > 2♦":[f342,[["2♥",f343,"6+ krt. ♥ en 11-12 pt."],["2SA",f344,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f345,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f346,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]],null],
+"1♦ > 1♥ > 1SA > 2♦":[f387,[["2♥",f350,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f351,"Geen 3 krt. ♥."]],null],
+"1♦ > 1♥ > 1SA > 2♦ > 2SA":[f352,[["3♥",f353,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f354,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f345,"5-5 in ♥ en ♣."],["3♦",f346,"5-5 in ♥ en ♦."]],null],
+"1♦ > 1♥ > 2SA > 3♣":[f389,[["3♥",f358,"3 krt. ♥: laten zien."],["3♦",f359,"Geen 3 krt. ♥: 3♦."]],null],
+"1♦ > 1♠ > 1SA":[f332,[["2♠",f363,"5 krt. ♠ en 6-10 pt.: gewoon 2♠, om te spelen."],["2♣",f364,"5+ krt. ♠ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f365,"5+ krt. ♠ en 13+ pt.: mancheforcing, dus 2♦."],["pas",f366,"6-10 pt. en maar 4 krt. ♠: je speelt 1SA."]],null],
+"1♦ > 1♠ > 1SA > 2♣ > 2♦":[f367,[["2♠",f368,"6+ krt. ♠ en 11-12 pt."],["2SA",f369,"Precies 5 krt. ♠ en 11-12 pt."],["3♣",f370,"5-5 in ♠ en ♣ met 11-12 pt.: inviterend."],["3♦",f371,"5-5 in ♠ en ♦ met 11-12 pt.: inviterend."]],null],
+"1♦ > 1♠ > 1SA > 2♦":[f391,[["2♠",f375,"3 krt. ♠: de 5-3 fit is gevonden."],["2SA",f376,"Geen 3 krt. ♠."]],null],
+"1♦ > 1♠ > 1SA > 2♦ > 2SA":[f377,[["3♠",f378,"6+ krt. ♠: nog steeds een mogelijke fit."],["3SA",f379,"Maar 5 krt. ♠ en geen tweede vijfkaart: 3SA."],["3♣",f370,"5-5 in ♠ en ♣."],["3♦",f371,"5-5 in ♠ en ♦."]],null],
+"1♦ > 1♠ > 2SA > 3♣":[f393,[["3♠",f383,"3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij."],["3♥",f384,"Geen 3 krt. ♠, wel 4 krt. ♥."],["3♦",f385,"Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦."]],null],
+"2♣":[f394,[["2SA",f395,"15+ pt.: vragen naar verdeling en kracht."],["2♥",f396,"Voorkeur voor ♥, met minstens 3 kaarten."],["2♠",f397,"Voorkeur voor ♠, met minstens 3 kaarten."],["2♦",f398,"Geen voorkeur tussen ♥ en ♠: laat openaar kiezen."],["3♣",f399,"6 krt. ♣ en geen steun: om te spelen."],["3♦",f400,"6 krt. ♦ en geen steun: om te spelen."]],null],
+"2♣ > 2SA":[f401,[["3♣",f402,"6-8 pt. met 5/4 hoog."],["3♦",f403,"6-8 pt. met 4/4 hoog."],["3♥",f404,"9-10 pt. met 5 krt. ♠ en 4 krt. ♥."],["3♠",f405,"9-10 pt. met 4 krt. ♠ en 5 krt. ♥."],["3SA",f406,"9-10 pt. met 4/4 hoog."]],null],
+"2♦":[f407,[["2♥",f408,"Te weinig voor de manche: vraag met 2♥ welke hoge kleur het is."],["2♥",f409,"Geen steun in ♥ en geen 15+ pt.: gewoon 2♥ als vraag."],["2♠",f410,"Steun in ♥ en 12-14 pt.: heeft partner ♥, dan is de manche kansrijk. Met ♠ mag hij passen."],["2SA",f411,"15+ pt.: vragen naar kleur en kracht."]],null],
+"2♦ > 2♥":[f412,[["pas",f413,"♥ is je kleur: passen."],["2♠",f414,"♠ is je kleur: corrigeren."]],null],
+"2♦ > 2♠":[f412,[["pas",f414,"♠ is je kleur: passen."],["4♥",f413,f415]],null],
+"2♦ > 2SA":[f412,[["3♣",f416,"6 krt. ♥ met 9-10 pt."],["3♦",f417,"6 krt. ♠ met 9-10 pt."],["3♥",f418,"6 krt. ♠ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt."],["3♠",f419,"6 krt. ♥ met 11 pt. Je biedt de andere kleur, zodat partner leider wordt."]],null],
+"2♥":[f420,[["2SA",f421,"15+ pt.: vragen naar kracht en verdeling."],["3♣",f422,"6+ krt. ♣ en hooguit 1 krt. ♥: om te spelen."],["3♦",f423,"6+ krt. ♦ en hooguit 1 krt. ♥: om te spelen."],["2♠",f424,"6+ krt. ♠ en hooguit 1 krt. ♥: om te spelen."],["pas",f425,"Hooguit 2 krt. ♥ en geen 15 pt.: geen geschikte verhoging, dus passen."]],null],
+"2♥ > 2SA":[f426,[["3♣",f427,"5 krt. ♥, 6-8 pt. en geen 3 krt. ♠."],["3♦",f428,"5 krt. ♥, 6-8 pt. en 3 krt. ♠."],["3♥",f429,"6 krt. ♥ en 6-8 pt."],["3♠",f430,"5 krt. ♥, 9-11 pt. en 3 krt. ♠."],["3SA",f431,"5 krt. ♥, 9-11 pt. en geen 3 krt. ♠."]],null],
+"2♠":[f432,[["2SA",f421,"15+ pt.: vragen naar kracht en verdeling."],["3♣",f433,"6+ krt. ♣ en hooguit 1 krt. ♠: om te spelen."],["3♦",f434,"6+ krt. ♦ en hooguit 1 krt. ♠: om te spelen."],["3♥",f435,"6+ krt. ♥ en hooguit 1 krt. ♠: om te spelen."],["pas",f436,"Hooguit 2 krt. ♠ en geen 15 pt.: geen geschikte verhoging, dus passen."]],null],
+"2♠ > 2SA":[f437,[["3♣",f438,"5 krt. ♠, 6-8 pt. en geen 3 krt. ♥."],["3♦",f439,"5 krt. ♠, 6-8 pt. en 3 krt. ♥."],["3♠",f440,"6 krt. ♠ en 6-8 pt."],["3♥",f441,"5 krt. ♠, 9-11 pt. en 3 krt. ♥."],["3SA",f442,"5 krt. ♠, 9-11 pt. en geen 3 krt. ♥."]],null],
+"1SA > 3♦":[f42,[["3♥",f332,"Verplicht: je biedt de volgende kleur."]],null],
+"1SA > 3♦ > 3♥":[f447,[["3SA",f444,"5 krt. ♥ en 4 krt. ♠ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f445,"5 krt. ♥ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f446,"5 krt. ♥ en 5 krt. ♦: die tweede kleur bied je nu."]],null],
+"1SA > 3♥":[f42,[["3♠",f332,"Verplicht: je biedt de volgende kleur."]],null],
+"1SA > 3♥ > 3♠":[f450,[["3SA",f449,"5 krt. ♠ en 4 krt. ♥ met 10+ pt.: 3SA maakt je verdeling bekend."],["4♣",f445,"5 krt. ♠ en 5 krt. ♣: die tweede kleur bied je nu."],["4♦",f446,"5 krt. ♠ en 5 krt. ♦: die tweede kleur bied je nu."],["4♥",f93,"5-5 in ♥ en ♠: na 3♥ en 3♠ bied je 4♥."]],null],
+"1SA > 4SA":[f42,[["pas",f63,"14-15 pt. is een minimum: passen."],["6SA",f421,"16-17 pt. is een maximum: 6SA."]],null],
+"1♥ > 1♠":[f451,[["2♠",f452,f453],["2♥",f455,"6 krt. ♥, geen steun in ♠ en 11-14 pt.: 2♥."],["3♥",f456,"6 krt. ♥, geen steun in ♠ en 15-17 pt.: 3♥. Partner mag passen."],["2♣",f458,f460],["2♦",f461,f462],["1SA",f463,"12-13 pt., vlak, hooguit 2 krt. ♠ en geen tweede kleur: 1SA."],["3♠",f464,"4 krt. ♠ en 15-17 pt.: steunen met een sprong."],["4♠",f465,"4 krt. ♠ en 18-19 pt.: direct de manche."],["3♣",f467,"5+ krt. ♥ en 4+ krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f468,"5+ krt. ♥ en 4+ krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]],null],
+"1♣ > 1♥":[f473,[["2♥",f475,"4 krt. steun in ♥ en 12-14 pt."],["3♥",f476,"4 krt. steun in ♥ en 15-17 pt."],["4♥",f477,"4 krt. steun in ♥ en 18-19 pt."],["1SA",f479,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f480,"Evenwichtig met 18-19 pt.: 2SA."],["2♣",f482,"6 krt. ♣ en 11-14 pt."],["3♣",f483,"6 krt. ♣ en 15-17 pt."],["3SA",f484,"6 krt. ♣ en 18-19 pt."],["1♠",f485,"4 krt. ♠ en geen 4 krt. ♥: 1♠."],["2♠",f486,"4 krt. ♠ en 18-19 pt.: sprong naar 2♠."],["2♦",f487,"Langere ♣ dan ♦ en 16-19 pt.: reverse."],["2♥",f488,"3 krt. ♥ met een singleton of renonce en 12-14 pt.: ook dan steun je."]],null],
+"1♣ > 1♠":[f473,[["2♠",f490,"4 krt. steun in ♠ en 12-14 pt."],["3♠",f491,"4 krt. steun in ♠ en 15-17 pt."],["4♠",f492,"4 krt. steun in ♠ en 18-19 pt."],["1SA",f494,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f495,"Evenwichtig met 18-19 pt.: 2SA."],["2♣",f497,"6 krt. ♣ en 11-14 pt."],["3♣",f498,"6 krt. ♣ en 15-17 pt."],["3SA",f499,"6 krt. ♣ en 18-19 pt."],["2♦",f500,"Langere ♣ dan ♦ en 16-19 pt.: reverse."],["2♥",f501,"5 krt. ♣, 4 krt. ♥ en 16-19 pt.: reverse."],["2♠",f502,"3 krt. ♠ met een singleton of renonce en 12-14 pt.: ook dan steun je."]],null],
+"1♦ > 1♥":[f504,[["2♥",f475,"4 krt. steun in ♥ en 12-14 pt."],["3♥",f476,"4 krt. steun in ♥ en 15-17 pt."],["4♥",f477,"4 krt. steun in ♥ en 18-19 pt."],["1SA",f479,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f480,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f506,"6 krt. ♦ en 11-14 pt."],["3♦",f507,"6 krt. ♦ en 15-17 pt."],["3SA",f508,"6 krt. ♦ en 18-19 pt."],["1♠",f485,"4 krt. ♠ en geen 4 krt. ♥: 1♠."],["2♠",f486,"4 krt. ♠ en 18-19 pt.: sprong naar 2♠."],["2♣",f509,"5 krt. ♦ en 4 krt. ♣: je tweede kleur."],["2♥",f488,"3 krt. ♥ met een singleton of renonce en 12-14 pt.: ook dan steun je."]],null],
+"1♦ > 1♠":[f504,[["2♠",f490,"4 krt. steun in ♠ en 12-14 pt."],["3♠",f491,"4 krt. steun in ♠ en 15-17 pt."],["4♠",f492,"4 krt. steun in ♠ en 18-19 pt."],["1SA",f494,"Evenwichtig met 12-13 pt. en geen passend ander bod: 1SA."],["2SA",f495,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f511,"6 krt. ♦ en 11-14 pt."],["3♦",f512,"6 krt. ♦ en 15-17 pt."],["3SA",f513,"6 krt. ♦ en 18-19 pt."],["2♣",f514,"5 krt. ♦ en 4 krt. ♣: je tweede kleur."],["2♥",f515,"5 krt. ♦, 4 krt. ♥ en 16-19 pt.: reverse."],["2♠",f502,"3 krt. ♠ met een singleton of renonce en 12-14 pt.: ook dan steun je."]],null],
+"1♣ > 1♦":[f519,[["1♥",f520,"4 krt. ♥, minstens 5 krt. ♣ en 16-19 pt.: forcing."],["1♠",f521,"4 krt. ♠, minstens 5 krt. ♣ en 16-19 pt.: forcing."],["1SA",f522,f523],["2♣",f524,"5 krt. ♣ met een singleton of renonce en 11-15 pt.: 2♣."],["2♣",f525,"6 krt. ♣ en 11-15 pt.: 2♣."],["3♣",f526,"6 krt. ♣ en 15-17 pt.: 3♣."],["3SA",f527,"6 krt. ♣ en 18-19 pt.: 3SA."]],null],
+"1♦ > 2♣":[f529,[["2♦",f530,"6 krt. ♦ en 11-14 pt.: 2♦."],["2♥",f531,"4 krt. ♥, langere ♦ en 16-19 pt.: reverse, rondeforcing."],["2♠",f532,"4 krt. ♠, langere ♦ en 16-19 pt.: reverse, rondeforcing."],["2SA",f533,"Evenwichtig met 12-13 pt.: 2SA. Partner mag passen."],["3♦",f534,"6 krt. ♦ en 15-17 pt.: 3♦, mancheforcing."],["3SA",f535,"6 krt. ♦ en 18-19 pt.: 3SA."],["2♠",f536,"6 krt. ♦, een sterke 3 krt. ♠ en minstens 15 pt.: 2♠, rondeforcing. Heeft partner dekking in ♥, dan kan het nog 3SA worden."]],null],
+"2♣ > 2♦":[f401,[["2♥",f537,f538],["2♠",f539,"♠ is je langste hoge kleur."]],null],
+"1♣ > 1♥ > 2♥":[f544,[["pas",f545,f546],["3♥",f547,f548],["4♥",f549,f550]],null],
+"1♣ > 1♥ > 2♥ > 3♥":[f553,[["pas",f554,f555],["4♥",f549,f556]],null],
+"1♣ > 1♠ > 2♠":[f558,[["pas",f545,f546],["3♠",f547,f559],["4♠",f549,f560]],null],
+"1♣ > 1♠ > 2♠ > 3♠":[f563,[["pas",f554,f555],["4♠",f549,f564]],null],
+"1♦ > 1♥ > 2♥":[f566,[["pas",f545,f546],["3♥",f547,f548],["4♥",f549,f550]],null],
+"1♦ > 1♥ > 2♥ > 3♥":[f568,[["pas",f554,f555],["4♥",f549,f556]],null],
+"1♦ > 1♠ > 2♠":[f570,[["pas",f545,f546],["3♠",f547,f559],["4♠",f549,f560]],null],
+"1♦ > 1♠ > 2♠ > 3♠":[f572,[["pas",f554,f555],["4♠",f549,f564]],null],
+"2SA > 3♠ > 4♣ > 4SA":[f99,[["5♣",f574,f575],["5♦",f576,f575],["5♥",f577,f575],["5♠",f578,f575]],null],
+"1♥ > 1SA":[f579,[["pas",f580,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f582,"5 krt. ♥ en 4 krt. ♣ met 12-17 pt.: je tweede kleur."],["2♦",f583,"5 krt. ♥ en 4 krt. ♦ met 12-17 pt.: je tweede kleur."],["2♥",f585,"6 krt. ♥ en 11-14 pt.: 2♥."],["3♥",f586,"6 krt. ♥ en 15-17 pt.: 3♥."],["2SA",f587,"Evenwichtig met 18-19 pt.: 2SA."],["3♣",f588,"5 krt. ♥ en 4 krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f589,"5 krt. ♥ en 4 krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]],null],
+"1♠ > 1SA":[f590,[["pas",f580,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f592,"5 krt. ♠ en 4 krt. ♣ met 12-17 pt.: je tweede kleur."],["2♦",f593,"5 krt. ♠ en 4 krt. ♦ met 12-17 pt.: je tweede kleur."],["2♥",f594,"5 krt. ♠ en 4 krt. ♥ met 12-17 pt.: je tweede kleur."],["2♠",f596,"6 krt. ♠ en 11-14 pt.: 2♠."],["3♠",f597,"6 krt. ♠ en 15-17 pt.: 3♠."],["2SA",f587,"Evenwichtig met 18-19 pt.: 2SA."],["3♣",f598,"5 krt. ♠ en 4 krt. ♣ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♦",f599,"5 krt. ♠ en 4 krt. ♦ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."],["3♥",f600,"5 krt. ♠ en 4 krt. ♥ met 18-19 pt.: je tweede kleur met een sprong, mancheforcing."]],null],
+"1♣ > 1♥ > 1♠":[f605,[["1SA",f606,f607],["2♠",f609,f610],["3♠",f611,f612],["4♠",f613,f614],["2♥",f615,"5 krt. ♥ en 6-10 pt.: 2♥, om te spelen."],["2♣",f616,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f617,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."]],null],
+"1♦ > 1♥ > 1♠":[f621,[["1SA",f606,f607],["2♠",f609,f610],["3♠",f611,f612],["4♠",f613,f614],["2♥",f615,"5 krt. ♥ en 6-10 pt.: 2♥, om te spelen."],["2♣",f616,"5+ krt. ♥ en 11-12 pt.: inviterend, dus via 2♣."],["2♦",f617,"5+ krt. ♥ en 13+ pt.: mancheforcing, dus 2♦."]],null],
+"1♣ > 2♥":[f622,[["pas",f624,f625],["3♥",f626,f627],["4♥",f628,f629]],null],
+"1♣ > 2♥ > 3♥":[f630,[["pas",f631,"6-8 pt. is een minimum: passen."],["4♥",f632,"9-10 pt.: je neemt de uitnodiging aan."]],null],
+"1♣ > 2♠":[f633,[["pas",f635,f636],["3♠",f637,f638],["4♠",f639,f640]],null],
+"1♣ > 2♠ > 3♠":[f641,[["pas",f631,"6-8 pt. is een minimum: passen."],["4♠",f632,"9-10 pt.: je neemt de uitnodiging aan."]],null],
+"1♦ > 2♥":[f642,[["pas",f624,f625],["3♥",f626,f627],["4♥",f628,f629]],null],
+"1♦ > 2♥ > 3♥":[f643,[["pas",f631,"6-8 pt. is een minimum: passen."],["4♥",f632,"9-10 pt.: je neemt de uitnodiging aan."]],null],
+"1♦ > 2♠":[f644,[["pas",f635,f636],["3♠",f637,f638],["4♠",f639,f640]],null],
+"1♦ > 2♠ > 3♠":[f645,[["pas",f631,"6-8 pt. is een minimum: passen."],["4♠",f632,"9-10 pt.: je neemt de uitnodiging aan."]],null],
+"1♥ > 1SA > 2♣":[f646,[["pas",f647,"4 krt. ♣ en een minimum: passen."],["2♥",f648,"6-8 pt., 2 krt. ♥ en geen 4 krt. ♣: terug naar de lange kleur van partner."],["2SA",f649,"9-10 pt. en geen 4 krt. ♣: 2SA nodigt uit voor 3SA."]],null],
+"1♥ > 1SA > 2♦":[f646,[["pas",f650,"4 krt. ♦ en een minimum: passen."],["2♥",f651,"6-8 pt., 2 krt. ♥ en geen 4 krt. ♦: terug naar de lange kleur van partner."],["2SA",f652,"9-10 pt. en geen 4 krt. ♦: 2SA nodigt uit voor 3SA."]],null],
+"1♠ > 1SA > 2♣":[f653,[["pas",f647,"4 krt. ♣ en een minimum: passen."],["2♠",f654,"6-8 pt., 2 krt. ♠ en geen 4 krt. ♣: terug naar de lange kleur van partner."],["2SA",f649,"9-10 pt. en geen 4 krt. ♣: 2SA nodigt uit voor 3SA."]],null],
+"1♠ > 1SA > 2♦":[f653,[["pas",f650,"4 krt. ♦ en een minimum: passen."],["2♠",f655,"6-8 pt., 2 krt. ♠ en geen 4 krt. ♦: terug naar de lange kleur van partner."],["2SA",f652,"9-10 pt. en geen 4 krt. ♦: 2SA nodigt uit voor 3SA."]],null],
+"1♠ > 1SA > 2♥":[f653,[["pas",f656,"4 krt. ♥ en een minimum: passen."],["2♠",f657,"6-8 pt., 2 krt. ♠ en geen 4 krt. ♥: terug naar de lange kleur van partner."],["2SA",f658,"9-10 pt. en geen 4 krt. ♥: 2SA nodigt uit voor 3SA."]],null],
+"1♣ > 1SA > 2SA":[f659,[["pas",f660,"6 pt. tegenover 18-19 is hooguit 25: passen."],["3SA",f661,f662]],null],
+"1♦ > 1SA > 2SA":[f663,[["pas",f660,"6 pt. tegenover 18-19 is hooguit 25: passen."],["3SA",f661,f662]],null],
+"1♥ > 1SA > 2SA":[f664,[["pas",f660,"6 pt. tegenover 18-19 is hooguit 25: passen."],["3SA",f661,f662]],null],
+"1♠ > 1SA > 2SA":[f665,[["pas",f660,"6 pt. tegenover 18-19 is hooguit 25: passen."],["3SA",f661,f662]],null],
+"1♣ > 1SA":[f666,[["pas",f580,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♣",f669,"6 krt. ♣ en 11-14 pt.: 2♣."],["3♣",f670,"6 krt. ♣ en 15-17 pt.: 3♣."],["2SA",f587,"Evenwichtig met 18-19 pt.: 2SA."],["2♦",f671,"5+ krt. ♣, 4 krt. ♦ en 16-19 pt.: reverse. Partner moet nog een keer bieden."],["2♥",f672,"5+ krt. ♣, 4 krt. ♥ en 16-19 pt.: reverse. Partner moet nog een keer bieden."],["2♠",f673,"5+ krt. ♣, 4 krt. ♠ en 16-19 pt.: reverse. Partner moet nog een keer bieden."]],null],
+"1♣ > 2SA":[f674,[["pas",f675,"12 pt. tegenover 11-12: passen."],["3SA",f676,"Vanaf 13 pt. bied je 3SA."]],null],
+"1♣ > 1♥ > 2♣":[f677,[["pas",f678,"6-10 pt.: passen. Voor je eigen kleur heb je een 6 krt. nodig."],["2SA",f679,"11-12 pt.: 2SA nodigt uit voor 3SA."],["3SA",f680,"Vanaf 13 pt. bied je zelf 3SA."]],null],
+"1♣ > 1♥ > 2♣ > 2SA":[f681,[["pas",f675,"11-12 pt. is een minimum: passen."],["3SA",f676,"13-14 pt.: je neemt de uitnodiging aan."]],null],
+"1♣ > 1♠ > 2♣":[f682,[["pas",f683,"6-10 pt.: passen. Voor je eigen kleur heb je een 6 krt. nodig."],["2SA",f679,"11-12 pt.: 2SA nodigt uit voor 3SA."],["3SA",f680,"Vanaf 13 pt. bied je zelf 3SA."]],null],
+"1♣ > 1♠ > 2♣ > 2SA":[f684,[["pas",f675,"11-12 pt. is een minimum: passen."],["3SA",f676,"13-14 pt.: je neemt de uitnodiging aan."]],null],
+"1♣ > 1♥ > 1♠ > 1SA":[f685,[["pas",f63,f686],["2SA",f687,"16-17 pt.: 2SA nodigt uit voor 3SA."]],null],
+"1♣ > 1♥ > 1♠ > 1SA > 2SA":[f688,[["pas",f631,"6-8 pt.: passen."],["3SA",f632,"9-10 pt.: je neemt de uitnodiging aan."]],null],
+"1♦ > 1SA":[f689,[["pas",f580,"Evenwichtig met 12-13 pt.: passen. Partner heeft hooguit 10 pt."],["2♦",f692,"6 krt. ♦ en 11-14 pt.: 2♦."],["3♦",f693,"6 krt. ♦ en 15-17 pt.: 3♦."],["2SA",f587,"Evenwichtig met 18-19 pt.: 2SA."],["2♥",f694,"5+ krt. ♦, 4 krt. ♥ en 16-19 pt.: reverse. Partner moet nog een keer bieden."],["2♠",f695,"5+ krt. ♦, 4 krt. ♠ en 16-19 pt.: reverse. Partner moet nog een keer bieden."]],null],
+"1♦ > 2SA":[f696,[["pas",f675,"12 pt. tegenover 11-12: passen."],["3SA",f676,"Vanaf 13 pt. bied je 3SA."]],null],
+"1♦ > 1♥ > 2♦":[f697,[["pas",f678,"6-10 pt.: passen. Voor je eigen kleur heb je een 6 krt. nodig."],["2SA",f679,"11-12 pt.: 2SA nodigt uit voor 3SA."],["3SA",f680,"Vanaf 13 pt. bied je zelf 3SA."]],null],
+"1♦ > 1♥ > 2♦ > 2SA":[f698,[["pas",f675,"11-12 pt. is een minimum: passen."],["3SA",f676,"13-14 pt.: je neemt de uitnodiging aan."]],null],
+"1♦ > 1♠ > 2♦":[f699,[["pas",f683,"6-10 pt.: passen. Voor je eigen kleur heb je een 6 krt. nodig."],["2SA",f679,"11-12 pt.: 2SA nodigt uit voor 3SA."],["3SA",f680,"Vanaf 13 pt. bied je zelf 3SA."]],null],
+"1♦ > 1♠ > 2♦ > 2SA":[f700,[["pas",f675,"11-12 pt. is een minimum: passen."],["3SA",f676,"13-14 pt.: je neemt de uitnodiging aan."]],null],
+"1♦ > 1♥ > 1♠ > 1SA":[f701,[["pas",f63,f686],["2SA",f687,"16-17 pt.: 2SA nodigt uit voor 3SA."]],null],
+"1♦ > 1♥ > 1♠ > 1SA > 2SA":[f702,[["pas",f631,"6-8 pt.: passen."],["3SA",f632,"9-10 pt.: je neemt de uitnodiging aan."]],null],
+"2SA > 5SA":[f99,[["pas",f703,"Alleen met 22 pt. ga je naar 6SA: passen."],["6SA",f704,"22 pt. is een maximum: 6SA. Samen heb je minstens 32 pt."]],null],
+"1♣ > 1♥ > 1SA > 2♣":[f332,[["2♦",f332,"Verplicht antwoord op 2♣."]],null],
+"1♣ > 1♥ > 1SA > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partner heeft maar 5 krt. ♥ en jij geen 3 krt. steun: 3SA is de manche."]],null],
+"1♣ > 1♠ > 1SA > 2♣":[f332,[["2♦",f332,"Verplicht antwoord op 2♣."]],null],
+"1♣ > 1♠ > 1SA > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partner heeft maar 5 krt. ♠ en jij geen 3 krt. steun: 3SA is de manche."]],null],
+"1♦ > 1♥ > 1SA > 2♣":[f332,[["2♦",f332,"Verplicht antwoord op 2♣."]],null],
+"1♦ > 1♥ > 1SA > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partner heeft maar 5 krt. ♥ en jij geen 3 krt. steun: 3SA is de manche."]],null],
+"1♦ > 1♠ > 1SA > 2♣":[f332,[["2♦",f332,"Verplicht antwoord op 2♣."]],null],
+"1♦ > 1♠ > 1SA > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partner heeft maar 5 krt. ♠ en jij geen 3 krt. steun: 3SA is de manche."]],null],
+"1♣ > 1♥ > 1♠ > 2♣":[f332,[["2♦",f332,"Verplicht antwoord op 2♣."]],null],
+"1♣ > 1♥ > 1♠ > 2♦":[f332,[["2♥",f358,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f359,"Geen 3 krt. ♥."]],null],
+"1♣ > 1♥ > 1♠ > 2♦ > 2SA":[f352,[["3♥",f353,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f354,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f345,"5-5 in ♥ en ♣."],["3♦",f346,"5-5 in ♥ en ♦."]],null],
+"1♣ > 1♥ > 1♠ > 2♣ > 2♦":[f342,[["2♥",f343,"6+ krt. ♥ en 11-12 pt."],["2SA",f344,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f345,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f346,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]],null],
+"1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partner heeft maar 5 krt. ♥ en jij geen 3 krt. steun: 3SA is de manche."]],null],
+"1♦ > 1♥ > 1♠ > 2♣":[f332,[["2♦",f332,"Verplicht antwoord op 2♣."]],null],
+"1♦ > 1♥ > 1♠ > 2♦":[f332,[["2♥",f358,"3 krt. ♥: de 5-3 fit is gevonden."],["2SA",f359,"Geen 3 krt. ♥."]],null],
+"1♦ > 1♥ > 1♠ > 2♦ > 2SA":[f352,[["3♥",f353,"6+ krt. ♥: nog steeds een mogelijke fit."],["3SA",f354,"Maar 5 krt. ♥ en geen tweede vijfkaart: 3SA."],["3♣",f345,"5-5 in ♥ en ♣."],["3♦",f346,"5-5 in ♥ en ♦."]],null],
+"1♦ > 1♥ > 1♠ > 2♣ > 2♦":[f342,[["2♥",f343,"6+ krt. ♥ en 11-12 pt."],["2SA",f344,"Precies 5 krt. ♥ en 11-12 pt."],["3♣",f345,"5-5 in ♥ en ♣ met 11-12 pt.: inviterend."],["3♦",f346,"5-5 in ♥ en ♦ met 11-12 pt.: inviterend."]],null],
+"1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partner heeft maar 5 krt. ♥ en jij geen 3 krt. steun: 3SA is de manche."]],null],
+"1♥ > 2♥ > 2♠ > 3♥":[f332,[["pas",f332,"Partner neemt je uitnodiging niet aan: passen."]],null],
+"1♥ > 2♥ > 2SA > 3♥":[f332,[["pas",f332,"Partner neemt je uitnodiging niet aan: passen."]],null],
+"1♥ > 2♥ > 3♣ > 3♥":[f332,[["pas",f332,"Partner neemt je uitnodiging niet aan: passen."]],null],
+"1♥ > 2♥ > 3♦ > 3♥":[f332,[["pas",f332,"Partner neemt je uitnodiging niet aan: passen."]],null],
+"1SA > 2♣ > 3♣":[f705,[["3SA",f351,"Geen 3 krt. ♥: 3SA."],["4♥",f706,"3+ krt. ♥ mee: de manche in ♥."]],null],
+"1SA > 2♣ > 3♥":[f705,[["3SA",f351,"Geen 3 krt. ♥: 3SA."],["4♥",f706,"3+ krt. ♥ mee: de manche in ♥."]],null],
+"1♠ > 2♠ > 2SA > 3♠":[f332,[["pas",f332,"Partner neemt je uitnodiging niet aan: passen."]],null],
+"1♠ > 2♠ > 3♣ > 3♠":[f332,[["pas",f332,"Partner neemt je uitnodiging niet aan: passen."]],null],
+"1♠ > 2♠ > 3♦ > 3♠":[f332,[["pas",f332,"Partner neemt je uitnodiging niet aan: passen."]],null],
+"1♠ > 2♠ > 3♥ > 3♠":[f332,[["pas",f332,"Partner neemt je uitnodiging niet aan: passen."]],null],
+"1SA > 2♣ > 3♦":[f705,[["3SA",f376,"Geen 3 krt. ♠: 3SA."],["4♠",f707,"3+ krt. ♠ mee: de manche in ♠."]],null],
+"1SA > 2♣ > 3♠":[f705,[["3SA",f376,"Geen 3 krt. ♠: 3SA."],["4♠",f707,"3+ krt. ♠ mee: de manche in ♠."]],null],
+"1SA > 2♣ > 2♥ > 2♠ > 2SA":[f332,[["pas",f332,"Partner heeft een minimum en geen fit in ♠: 2SA is hoog genoeg."]],null],
+"1SA > 2♠ > 3♣":[f332,[["pas",f332,"Zwak met ♣: je bent waar je wilt zijn."]],null],
+"1SA > 2SA > 3♦":[f332,[["pas",f332,"Zwak met ♦: je bent waar je wilt zijn."]],null],
+"1SA > 3♣ > 3SA":[f332,[["pas",f332,"Partner heeft geen 4 of 5 krt. hoog: 3SA is de manche."]],null],
+"1SA > 3♣ > 3♦ > 3♥":[f332,[["4♠",f489,"Partner toont met 3♥ juist 4 krt. ♠, en die heb jij ook: 4♠."],["3SA",f708,"Partner toont met 3♥ juist 4 krt. ♠, en die heb jij niet: 3SA."]],null],
+"1SA > 3♣ > 3♦ > 3♥ > 4♠":[f332,[["pas",f332,"De fit is gevonden en de manche bereikt: passen."]],null],
+"1SA > 3♣ > 3♦ > 3♥ > 3SA":[f332,[["pas",f332,"Geen fit in een hoge kleur, dus 3SA is de manche."]],null],
+"1SA > 3♣ > 3♦ > 3♠":[f332,[["4♥",f474,"Partner toont met 3♠ juist 4 krt. ♥, en die heb jij ook: 4♥."],["3SA",f709,"Partner toont met 3♠ juist 4 krt. ♥, en die heb jij niet: 3SA."]],null],
+"1SA > 3♣ > 3♦ > 3♠ > 4♥":[f332,[["pas",f332,"De fit is gevonden en de manche bereikt: passen."]],null],
+"1SA > 3♣ > 3♦ > 3♠ > 3SA":[f332,[["pas",f332,"Geen fit in een hoge kleur, dus 3SA is de manche."]],null],
+"1SA > 3♣ > 3♦ > 4♦":[f332,[["4♥",f474,"Partner heeft allebei de hoge kleuren en jij 4 krt. ♥: 4♥."],["4♠",f489,"Partner heeft allebei de hoge kleuren en jij 4 krt. ♠: 4♠."]],null],
+"1SA > 3♣ > 3♦ > 4♦ > 4♥":[f332,[["pas",f332,"De fit is gevonden en de manche bereikt: passen."]],null],
+"1SA > 3♣ > 3♦ > 4♦ > 4♠":[f332,[["pas",f332,"De fit is gevonden en de manche bereikt: passen."]],null],
+"2SA > 3♣ > 3SA":[f332,[["pas",f332,"Partner heeft geen 4 of 5 krt. hoog: 3SA is de manche."]],null],
+"2SA > 3♣ > 3♦ > 3♥":[f332,[["4♠",f489,"Partner toont met 3♥ juist 4 krt. ♠, en die heb jij ook: 4♠."],["3SA",f708,"Partner toont met 3♥ juist 4 krt. ♠, en die heb jij niet: 3SA."]],null],
+"2SA > 3♣ > 3♦ > 3♥ > 4♠":[f332,[["pas",f332,"De fit is gevonden en de manche bereikt: passen."]],null],
+"2SA > 3♣ > 3♦ > 3♥ > 3SA":[f332,[["pas",f332,"Geen fit in een hoge kleur, dus 3SA is de manche."]],null],
+"2SA > 3♣ > 3♦ > 3♠":[f332,[["4♥",f474,"Partner toont met 3♠ juist 4 krt. ♥, en die heb jij ook: 4♥."],["3SA",f709,"Partner toont met 3♠ juist 4 krt. ♥, en die heb jij niet: 3SA."]],null],
+"2SA > 3♣ > 3♦ > 3♠ > 4♥":[f332,[["pas",f332,"De fit is gevonden en de manche bereikt: passen."]],null],
+"2SA > 3♣ > 3♦ > 3♠ > 3SA":[f332,[["pas",f332,"Geen fit in een hoge kleur, dus 3SA is de manche."]],null],
+"2SA > 3♣ > 3♦ > 4♦":[f332,[["4♥",f474,"Partner heeft allebei de hoge kleuren en jij 4 krt. ♥: 4♥."],["4♠",f489,"Partner heeft allebei de hoge kleuren en jij 4 krt. ♠: 4♠."]],null],
+"2SA > 3♣ > 3♦ > 4♦ > 4♥":[f332,[["pas",f332,"De fit is gevonden en de manche bereikt: passen."]],null],
+"2SA > 3♣ > 3♦ > 4♦ > 4♠":[f332,[["pas",f332,"De fit is gevonden en de manche bereikt: passen."]],null],
+"2SA > 3♥":[f99,[["4♠",f710,"4 krt. ♠ en 22 pt.: sprong."],["3♠",f711,"Gewoon de transfer aannemen."]],null],
+"2SA > 3♠":[f332,[["4♣",f332,"Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft."]],null],
+"2♣ > 2♥":[f332,[["pas",f401,"Partner heeft voorkeur voor ♥ en jij bent zwak: passen."]],null],
+"2♣ > 2♠":[f332,[["pas",f401,"Partner heeft voorkeur voor ♠ en jij bent zwak: passen."]],null],
+"2♣ > 2♦ > 2♥":[f332,[["pas",f712,"Partner is zwak en jij hebt niet genoeg voor de manche: passen."]],null],
+"2♣ > 2♦ > 2♠":[f332,[["pas",f712,"Partner is zwak en jij hebt niet genoeg voor de manche: passen."]],null],
+"2♦ > 2♥ > 2♠":[f332,[["pas",f712,"Partner is zwak met 6 krt. ♠ en jij hebt niet genoeg voor de manche: passen."]],null],
+"1♣ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 2♣ > 3♣":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 2♦ > 3♦":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 1SA > 2♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 1♠ > 2♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♠ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♠ > 1SA > 2♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 1SA > 2♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 1♠ > 2♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♠ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♠ > 1SA > 2♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 2♥ > 3♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 2♥ > 2SA > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 2♥ > 2♠ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 2♥ > 3♣ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 2♥ > 3♦ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 2♠ > 3♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 2♠ > 2SA > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 2♠ > 3♣ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 2♠ > 3♦ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 2♠ > 3♥ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 2♥ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♠ > 2SA > 3♣":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♠ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2SA > 3♣ > 3♦":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2SA > 3♣ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♦ > 2♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♥ > 2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2SA > 3♠ > 4♣ > 4♦":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2SA > 3♣ > 3♦ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♣ > 3♣":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♣ > 3♦":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♣ > 2♦ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♣ > 2♦ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♣ > 2♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♣ > 2♥ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♣ > 2♠ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♣ > 2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♥ > 2♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♥ > 3♣":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♥ > 3♦":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♠ > 3♣":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♠ > 3♦":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♠ > 3♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♦ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 2♣ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 2♥ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 2♠ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 2♥ > 2♠ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 2♥ > 2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 6SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 4SA > 6SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 1♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 2♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 2♥ > 3♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♠ > 2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♠ > 2♠ > 3♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 2♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 2♥ > 3♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♠ > 2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♠ > 2♠ > 3♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 2♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2♦ > 2♠ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1SA > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1SA > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♥ > 1SA > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♠ > 1SA > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 2♣ > 2♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 2♣ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 2♣ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 2♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 2♥ > 3♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♠ > 2♣ > 2♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♠ > 2♣ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♠ > 2♣ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 2♠ > 3♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 1♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♣ > 1♥ > 1♠ > 1SA > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 2♦ > 2♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 2♦ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 2♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 2♥ > 3♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♠ > 2♦ > 2♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♠ > 2♦ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♠ > 2♦ > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 2♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 2♠ > 3♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 1♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1♦ > 1♥ > 1♠ > 1SA > 2SA > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♣ > 3♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♣ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♣ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♦ > 3♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♦ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♦ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♥ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♥ > 4♥":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♠ > 3SA":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"1SA > 2♣ > 3♠ > 4♠":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2SA > 3♠ > 4♣ > 4♥ > 5♣":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"2SA > 3♠ > 4♣ > 4♥ > 6♣":[f332,[["pas",f332,"Partners bod is een eindbod: passen."]],null],
+"(1♣)":[f210,[["dbl",f713,"11-15 pt. en minstens 3 kaarten in elke andere kleur: informatiedoublet."],["dbl",f714,"16+ pt. met een eigen kleur: te sterk voor een volgbod, dus eerst doublet."],["1SA",f715,"Raptor: een 4 krt. in een ongeboden hoge kleur met een langere lage kleur."],["2♣",f716,"4+/4+ in ♥ en ♠ met 6-10 pt.: hun kleur bieden."],["2SA",f717,"5/5 in ♥ en ♠ met 8-11 pt."],["1♦",f718,"5+ krt. ♦ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["1♥",f719,"5+ krt. ♥ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["1♠",f720,"5+ krt. ♠ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["dbl",f721,"16+ pt. en evenwichtig: eerst doublet, daarna SA. 1SA is hier Raptor."]],null],
+"(1♦)":[f210,[["dbl",f722,"11-15 pt. en minstens 3 kaarten in elke andere kleur: informatiedoublet."],["dbl",f723,"16+ pt. met een eigen kleur: te sterk voor een volgbod, dus eerst doublet."],["1SA",f724,"Raptor: een 4 krt. in een ongeboden hoge kleur met een langere lage kleur."],["2♦",f716,"4+/4+ in ♥ en ♠ met 6-10 pt.: hun kleur bieden."],["2SA",f717,"5/5 in ♥ en ♠ met 8-11 pt."],["2♣",f725,"5+ krt. ♣ en 8-15 pt.: een volgbod op 2-niveau."],["1♥",f726,"5+ krt. ♥ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["1♠",f727,"5+ krt. ♠ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["dbl",f721,"16+ pt. en evenwichtig: eerst doublet, daarna SA. 1SA is hier Raptor."]],null],
+"(1♥)":[f210,[["dbl",f728,"11-15 pt. en minstens 3 kaarten in elke andere kleur: informatiedoublet."],["dbl",f729,"16+ pt. met een eigen kleur: te sterk voor een volgbod, dus eerst doublet."],["1SA",f730,"Raptor: een 4 krt. in een ongeboden hoge kleur met een langere lage kleur."],["2♥",f731,"5+ krt. ♠ en 5+ krt. in een lage kleur met 6-10 pt.: hun kleur bieden."],["2SA",f732,"5/5 in ♣ en ♦ met 8-11 pt."],["2♣",f733,"5+ krt. ♣ en 8-15 pt.: een volgbod op 2-niveau."],["2♦",f734,"5+ krt. ♦ en 8-15 pt.: een volgbod op 2-niveau."],["1♠",f735,"5+ krt. ♠ en 11-15 pt.: een gewoon volgbod op 1-niveau."],["dbl",f721,"16+ pt. en evenwichtig: eerst doublet, daarna SA. 1SA is hier Raptor."]],null],
+"(1♠)":[f210,[["dbl",f736,"11-15 pt. en minstens 3 kaarten in elke andere kleur: informatiedoublet."],["dbl",f737,"16+ pt. met een eigen kleur: te sterk voor een volgbod, dus eerst doublet."],["1SA",f738,"Raptor: een 4 krt. in een ongeboden hoge kleur met een langere lage kleur."],["2♠",f739,"5+ krt. ♥ en 5+ krt. in een lage kleur met 8-11 pt.: hun kleur bieden."],["2SA",f732,"5/5 in ♣ en ♦ met 8-11 pt."],["2♣",f740,"5+ krt. ♣ en 8-15 pt.: een volgbod op 2-niveau."],["2♦",f741,"5+ krt. ♦ en 8-15 pt.: een volgbod op 2-niveau."],["2♥",f742,"5+ krt. ♥ en 8-15 pt.: een volgbod op 2-niveau."],["dbl",f721,"16+ pt. en evenwichtig: eerst doublet, daarna SA. 1SA is hier Raptor."]],null],
+"(1SA sterk)":[f210,[["2♣",f743,"4+/4+ in ♥ en ♠."],["2♦",f744,"6+ krt. in één hoge kleur."],["2♥",f745,"Muiderberg: precies 5 krt. ♥ met minstens 4 krt. ♣ of ♦."],["2♠",f746,"Muiderberg: precies 5 krt. ♠ met minstens 4 krt. ♣ of ♦."],["2SA",f747,"5/5 in ♣ en ♦."],["dbl",f748,"16-18 pt. met een SA-verdeling."],["pas",f749,"11-15 pt. met een SA-verdeling: passen."]],null],
+"(2♦ zwak)":[f210,[["dbl",f750,"13-15 pt., kort in hun kleur en steun voor de rest."],["2SA",f751,"16-18 pt. en evenwichtig."],["3♣",f752,"Goede 6+ krt. ♣ en 12-15 pt."],["4♦",f754,"Wereldconventie: sterke 5-5 in ♥ en ♠."],["2♥",f757,"Goede 5 krt. ♥ en 10-15 pt."],["2♥",f758,"Goede 6 krt. ♥ en 10-11 pt. Vanaf 12 pt. spring je naar 3♥."],["3♥",f759,"Goede 6 krt. ♥ en 12-15 pt.: een sprong naar 3♥."],["2♠",f761,"Goede 5 krt. ♠ en 10-15 pt."],["2♠",f762,"Goede 6 krt. ♠ en 10-11 pt. Vanaf 12 pt. spring je naar 3♠."],["3♠",f763,"Goede 6 krt. ♠ en 12-15 pt.: een sprong naar 3♠."]],null],
+"(2♥)":[f210,[["dbl",f764,"13-15 pt., kort in hun kleur en steun voor de rest."],["2SA",f751,"16-18 pt. en evenwichtig."],["3♣",f765,"Goede 6+ krt. ♣ en 12-15 pt."],["3♦",f766,"Goede 6+ krt. ♦ en 12-15 pt."],["4♣",f767,"Wereldconventie: sterke 5-5 in ♣ en ♠."],["4♦",f768,"Wereldconventie: sterke 5-5 in ♦ en ♠."],["4♥",f769,"Wereldconventie: sterke 5-5 in ♣ en ♦."],["2♠",f771,"Goede 5 krt. ♠ en 10-15 pt."],["2♠",f772,"Goede 6 krt. ♠ en 10-11 pt. Vanaf 12 pt. spring je naar 3♠."],["3♠",f773,"Goede 6 krt. ♠ en 12-15 pt.: een sprong naar 3♠."]],null],
+"(2♠)":[f210,[["dbl",f774,"13-15 pt., kort in hun kleur en steun voor de rest."],["2SA",f751,"16-18 pt. en evenwichtig."],["3♣",f775,"Goede 6+ krt. ♣ en 12-15 pt."],["3♦",f776,"Goede 6+ krt. ♦ en 12-15 pt."],["3♥",f777,"Goede 6+ krt. ♥ en 12-15 pt."],["4♣",f778,"Wereldconventie: sterke 5-5 in ♣ en ♥."],["4♦",f779,"Wereldconventie: sterke 5-5 in ♦ en ♥."],["4♠",f769,"Wereldconventie: sterke 5-5 in ♣ en ♦."]],null],
+"(1♣) > dbl":[f780,[["1♦",f782,"0-7 pt. en ♦ is je langste kleur: je moet bieden, maar zonder sprong."],["1♥",f783,"0-7 pt. en ♥ is je langste kleur: je moet bieden, maar zonder sprong."],["1♠",f784,"0-7 pt. en ♠ is je langste kleur: je moet bieden, maar zonder sprong."]],null],
+"(1♣) > dbl > 1♦":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♣) > dbl > 1♥":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♣) > dbl > 1♠":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♦) > dbl":[f785,[["2♣",f787,"0-7 pt. en ♣ is je langste kleur: je moet bieden, maar zonder sprong."],["1♥",f788,"0-7 pt. en ♥ is je langste kleur: je moet bieden, maar zonder sprong."],["1♠",f789,"0-7 pt. en ♠ is je langste kleur: je moet bieden, maar zonder sprong."]],null],
+"(1♦) > dbl > 2♣":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♦) > dbl > 1♥":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♦) > dbl > 1♠":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♥) > dbl":[f790,[["2♣",f792,"0-7 pt. en ♣ is je langste kleur: je moet bieden, maar zonder sprong."],["2♦",f793,"0-7 pt. en ♦ is je langste kleur: je moet bieden, maar zonder sprong."],["1♠",f794,"0-7 pt. en ♠ is je langste kleur: je moet bieden, maar zonder sprong."]],null],
+"(1♥) > dbl > 2♣":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♥) > dbl > 2♦":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♥) > dbl > 1♠":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♠) > dbl":[f795,[["2♣",f797,"0-7 pt. en ♣ is je langste kleur: je moet bieden, maar zonder sprong."],["2♦",f798,"0-7 pt. en ♦ is je langste kleur: je moet bieden, maar zonder sprong."],["2♥",f799,"0-7 pt. en ♥ is je langste kleur: je moet bieden, maar zonder sprong."]],null],
+"(1♠) > dbl > 2♣":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♠) > dbl > 2♦":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♠) > dbl > 2♥":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(1♣) > 1♦":[f800,[["pas",f801,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
+"(1♣) > 1♥":[f800,[["pas",f802,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
+"(1♣) > 1♠":[f800,[["pas",f803,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
+"(1♦) > 1♥":[f800,[["pas",f802,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
+"(1♦) > 1♠":[f800,[["pas",f803,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
+"(1♥) > 1♠":[f800,[["pas",f803,"0-7 pt.: alle antwoorden op een volgbod beginnen bij 8 pt., dus passen."]],null],
+"(1♣) > 1SA > 2♦":[f332,[["pas",f332,"Partner kiest je bekende kleur om te spelen: passen."]],null],
+"(1♣) > 1SA > 2♥":[f332,[["pas",f97,"♥ is je hoge kleur: passen."],["2♠",f48,"♥ is niet je kleur, ♠ wel: verbeteren naar 2♠."]],null],
+"(1♣) > 1SA > 2♥ > 2♠":[f332,[["pas",f332,"Partner heeft nu zijn hoge kleur laten zien: passen."]],null],
+"(1♣) > 1SA":[f800,[["2♦",f804,"Partner heeft 5+ krt. ♦ en jij steun: de bekende kleur bieden is om te spelen."],["2♥",f805,"Je speelt liever in partners hoge kleur, en die ken je nog niet. 2♥: partner past met ♥ of verbetert naar 2♠."]],null],
+"(1♦) > 1SA > 2♣":[f332,[["pas",f332,"Partner kiest je bekende kleur om te spelen: passen."]],null],
+"(1♦) > 1SA > 2♥":[f332,[["pas",f97,"♥ is je hoge kleur: passen."],["2♠",f48,"♥ is niet je kleur, ♠ wel: verbeteren naar 2♠."]],null],
+"(1♦) > 1SA > 2♥ > 2♠":[f332,[["pas",f332,"Partner heeft nu zijn hoge kleur laten zien: passen."]],null],
+"(1♦) > 1SA":[f800,[["2♣",f806,"Partner heeft 5+ krt. ♣ en jij steun: de bekende kleur bieden is om te spelen."],["2♥",f807,"Je speelt liever in partners hoge kleur, en die ken je nog niet. 2♥: partner past met ♥ of verbetert naar 2♠."]],null],
+"(1♥) > 1SA > 2♠":[f332,[["pas",f332,"Partner kiest je bekende kleur om te spelen: passen."]],null],
+"(1♥) > 1SA > 2♣":[f332,[["pas",f808,"♣ is je lage kleur: passen."],["2♦",f809,"♣ is niet je kleur, ♦ wel: verbeteren naar 2♦."]],null],
+"(1♥) > 1SA > 2♣ > 2♦":[f332,[["pas",f332,"Partner heeft nu zijn lage kleur laten zien: passen."]],null],
+"(1♥) > 1SA":[f800,[["2♠",f810,"Partner heeft 4 krt. ♠ en jij ook: de bekende kleur bieden is om te spelen."],["2♣",f811,"Geen steun in ♠, wel in allebei de lage kleuren. 2♣: partner past met ♣ of verbetert naar 2♦."]],null],
+"(1♠) > 1SA > 2♥":[f332,[["pas",f332,"Partner kiest je bekende kleur om te spelen: passen."]],null],
+"(1♠) > 1SA > 2♣":[f332,[["pas",f808,"♣ is je lage kleur: passen."],["2♦",f809,"♣ is niet je kleur, ♦ wel: verbeteren naar 2♦."]],null],
+"(1♠) > 1SA > 2♣ > 2♦":[f332,[["pas",f332,"Partner heeft nu zijn lage kleur laten zien: passen."]],null],
+"(1♠) > 1SA":[f800,[["2♥",f812,"Partner heeft 4 krt. ♥ en jij ook: de bekende kleur bieden is om te spelen."],["2♣",f813,"Geen steun in ♥, wel in allebei de lage kleuren. 2♣: partner past met ♣ of verbetert naar 2♦."]],null],
+"(1SA sterk) > 2♣":[f800,[["2♥",f814,"0-11 pt. en meer ♥ dan ♠: je voorkeur geven."],["2♠",f815,"0-11 pt. en meer ♠ dan ♥: je voorkeur geven."],["2♦",f816,"Even lang in ♥ en ♠: met 2♦ vraag je partner naar zijn langste."],["3♥",f817,"8-11 pt. met steun in ♥: uitnodigen."],["3♠",f818,"8-11 pt. met steun in ♠: uitnodigen."]],null],
+"(1SA sterk) > 2♣ > 2♦":[f332,[["2♥",f819,"Partner vraagt naar je langste hoge kleur: ♥."],["2♠",f539,"Partner vraagt naar je langste hoge kleur: ♠."]],null],
+"(1SA sterk) > 2♣ > 2♥":[f332,[["pas",f332,"Partner kiest ♥ en nodigt niet uit: passen."]],null],
+"(1SA sterk) > 2♣ > 2♦ > 2♥":[f332,[["pas",f332,"De langste hoge kleur is gevonden en jij bent zwak: passen."]],null],
+"(1SA sterk) > 2♣ > 2♠":[f332,[["pas",f332,"Partner kiest ♠ en nodigt niet uit: passen."]],null],
+"(1SA sterk) > 2♣ > 2♦ > 2♠":[f332,[["pas",f332,"De langste hoge kleur is gevonden en jij bent zwak: passen."]],null],
+"(1SA sterk) > 2♦":[f800,[["2♥",f820,f821],["2♠",f822,"Steun in ♥ en 8-11 pt.: heeft partner ♥, dan is er kans op de manche. Met ♠ past hij."],["2SA",f823,"12+ pt.: vragen naar kleur en kracht."]],null],
+"(1SA sterk) > 2♦ > 2♥":[f332,[["pas",f824,"♥ is je kleur: passen."],["2♠",f825,"♠ is je kleur: verbeteren naar 2♠."]],null],
+"(1SA sterk) > 2♦ > 2♥ > 2♠":[f332,[["pas",f332,"Partner heeft ♠ en jij vroeg niet verder: passen."]],null],
+"(1SA sterk) > 2♦ > 2♠":[f332,[["pas",f825,"♠ is je kleur: passen."]],null],
+"(1SA sterk) > 2♥":[f800,[["pas",f826,f827],["3♥",f828,"4+ krt. ♥ en 6-9 pt.: verhogen."],["2SA",f829,"10+ pt.: vragen naar de lage kleur."],["3♣",f830,"Kort in ♥ en wel steun in de lage kleuren. 3♣: partner past met ♣ of verbetert naar 3♦."]],null],
+"(1SA sterk) > 2♥ > 3♣":[f332,[["pas",f831,"♣ is je lage kleur: passen."],["3♦",f832,"♦ is je lage kleur: verbeteren naar 3♦."]],null],
+"(1SA sterk) > 2♥ > 3♣ > 3♦":[f332,[["pas",f332,"Partner heeft nu zijn lage kleur laten zien: passen."]],null],
+"(1SA sterk) > 2♠":[f800,[["pas",f833,f834],["3♠",f835,"4+ krt. ♠ en 6-9 pt.: verhogen."],["2SA",f836,"10+ pt.: vragen naar de lage kleur."],["3♣",f837,"Kort in ♠ en wel steun in de lage kleuren. 3♣: partner past met ♣ of verbetert naar 3♦."]],null],
+"(1SA sterk) > 2♠ > 3♣":[f332,[["pas",f831,"♣ is je lage kleur: passen."],["3♦",f832,"♦ is je lage kleur: verbeteren naar 3♦."]],null],
+"(1SA sterk) > 2♠ > 3♣ > 3♦":[f332,[["pas",f332,"Partner heeft nu zijn lage kleur laten zien: passen."]],null],
+"(1SA sterk) > 2SA":[f838,[["3♣",f839,"Meer ♣ dan ♦: voorkeur voor ♣."],["3♦",f840,"Meer ♦ dan ♣: voorkeur voor ♦."]],null],
+"(1SA sterk) > 2SA > 3♣":[f332,[["pas",f332,"Partner kiest ♣: passen."]],null],
+"(1SA sterk) > 2SA > 3♦":[f332,[["pas",f332,"Partner kiest ♦: passen."]],null],
+"(2♦ zwak) > dbl":[f841,[["2♥",f843,"0-7 pt. en ♥ kan nog op 2-niveau."],["2♠",f844,"0-7 pt. en ♠ kan nog op 2-niveau."],["2SA",f845,"0-7 pt. met een kleur die niet meer op 2-niveau kan: via 2SA (Lebensohl)."],["3♣",f846,"8-11 pt. met 4+ krt. ♣: direct op 3-niveau."],["3♥",f847,"8-11 pt. met 4+ krt. ♥: direct op 3-niveau."],["3♠",f848,"8-11 pt. met 4+ krt. ♠: direct op 3-niveau."],["3SA",f849,"12+ pt. mét dekking in hun kleur: direct 3SA."],["2SA",f850,"12+ pt. zónder dekking in hun kleur: eerst 2SA, daarna 3SA."]],null],
+"(2♦ zwak) > dbl > 2♥":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(2♦ zwak) > dbl > 2♠":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(2♦ zwak) > dbl > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null],
+"(2♦ zwak) > dbl > 2SA":[f332,[["3♣",f332,"Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft."]],null],
+"(2♦ zwak) > dbl > 2SA > 3♣":[f841,[["pas",f852,"0-7 pt. en ♣ is je kleur: passen."],["3SA",f850,"12+ pt. zónder dekking in ♦: via 2SA naar 3SA."]],null],
+"(2♦ zwak) > dbl > 2SA > 3♣ > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null],
+"(2♦ zwak) > 2♥":[f800,[["pas",f76,"0-7 pt.: passen."],["2SA",f853,"11-13 pt., evenwichtig en dekking in ♦: 2SA is een uitnodiging."],["3SA",f854,"14-15 pt., evenwichtig en dekking in ♦: 3SA."]],null],
+"(2♦ zwak) > 2♥ > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null],
+"(2♦ zwak) > 2♠":[f800,[["pas",f76,"0-7 pt.: passen."],["2SA",f855,"11-13 pt., evenwichtig en dekking in ♦: 2SA is een uitnodiging."],["3SA",f856,"14-15 pt., evenwichtig en dekking in ♦: 3SA."]],null],
+"(2♦ zwak) > 2♠ > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null],
+"(2♥) > dbl":[f857,[["2♠",f859,"0-7 pt. en ♠ kan nog op 2-niveau."],["2SA",f860,"0-7 pt. met een kleur die niet meer op 2-niveau kan: via 2SA (Lebensohl)."],["3♣",f861,"8-11 pt. met 4+ krt. ♣: direct op 3-niveau."],["3♦",f862,"8-11 pt. met 4+ krt. ♦: direct op 3-niveau."],["3♠",f863,"8-11 pt. met 4+ krt. ♠: direct op 3-niveau."],["3SA",f864,"12+ pt. mét dekking in hun kleur: direct 3SA."],["2SA",f865,"12+ pt. zónder dekking in hun kleur: eerst 2SA, daarna 3SA."]],null],
+"(2♥) > dbl > 2♠":[f63,[["pas",f332,"Partner heeft hooguit 7 pt. en jij een gewoon doublet: passen."]],null],
+"(2♥) > dbl > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null],
+"(2♥) > dbl > 2SA":[f332,[["3♣",f332,"Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft."]],null],
+"(2♥) > dbl > 2SA > 3♣":[f857,[["pas",f867,"0-7 pt. en ♣ is je kleur: passen."],["3♦",f868,"0-7 pt. en ♦ is je kleur: die bied je om te spelen."],["3SA",f865,"12+ pt. zónder dekking in ♥: via 2SA naar 3SA."]],null],
+"(2♥) > dbl > 2SA > 3♣ > 3♦":[f332,[["pas",f332,"Partner is zwak en kiest zijn kleur om te spelen: passen."]],null],
+"(2♥) > dbl > 2SA > 3♣ > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null],
+"(2♥) > 2♠":[f800,[["pas",f76,"0-7 pt.: passen."],["2SA",f869,"11-13 pt., evenwichtig en dekking in ♥: 2SA is een uitnodiging."],["3SA",f870,"14-15 pt., evenwichtig en dekking in ♥: 3SA."]],null],
+"(2♥) > 2♠ > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null],
+"(2♠) > dbl":[f871,[["2SA",f873,"0-7 pt. met een kleur die niet meer op 2-niveau kan: via 2SA (Lebensohl)."],["3♣",f874,"8-11 pt. met 4+ krt. ♣: direct op 3-niveau."],["3♦",f875,"8-11 pt. met 4+ krt. ♦: direct op 3-niveau."],["3♥",f876,"8-11 pt. met 4+ krt. ♥: direct op 3-niveau."],["3SA",f877,"12+ pt. mét dekking in hun kleur: direct 3SA."],["2SA",f878,"12+ pt. zónder dekking in hun kleur: eerst 2SA, daarna 3SA."]],null],
+"(2♠) > dbl > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null],
+"(2♠) > dbl > 2SA":[f332,[["3♣",f332,"Verplicht: met zijn volgende bod vertelt partner welke hand hij heeft."]],null],
+"(2♠) > dbl > 2SA > 3♣":[f871,[["pas",f880,"0-7 pt. en ♣ is je kleur: passen."],["3♦",f881,"0-7 pt. en ♦ is je kleur: die bied je om te spelen."],["3♥",f882,"0-7 pt. en ♥ is je kleur: die bied je om te spelen."],["3SA",f878,"12+ pt. zónder dekking in ♠: via 2SA naar 3SA."]],null],
+"(2♠) > dbl > 2SA > 3♣ > 3♦":[f332,[["pas",f332,"Partner is zwak en kiest zijn kleur om te spelen: passen."]],null],
+"(2♠) > dbl > 2SA > 3♣ > 3♥":[f332,[["pas",f332,"Partner is zwak en kiest zijn kleur om te spelen: passen."]],null],
+"(2♠) > dbl > 2SA > 3♣ > 3SA":[f332,[["pas",f332,"Partner kiest de manche: passen."]],null]};
+const merk={"1♣": "k33", "1♦": "53I", "1♥": "wMb", "1♠": "cKw", "1SA": "aW9", "2♣": "KJg", "2♦": "-8O", "2♥": "uQy", "2♠": "84S", "2SA": "PDo", "3♣": "Hs1", "3♦": "bUh", "3♥": "mBd", "3♠": "oEi", "3SA": "beP", "4♣": "nCW", "4♦": "nkg", "4♥": "3yh", "4♠": "e-V", "5♣": "p6P", "5♦": "oCm", "1SA > 2♣": "yyw", "1SA > 2♦": "axr", "1SA > 2♥": "Z6c", "1SA > 2♠": "l8K", "1SA > 2SA": "TD8", "1SA > 3♣": "5QF", "1SA > 3♦": "UGc", "1SA > 3♥": "UfM", "1SA > pas": "0Xj", "1SA > 3SA": "2sQ", "1SA > 4SA": "VAX", "1SA > 6SA": "mN_", "1SA > 2♣ > 3♣": "0hx", "1SA > 2♣ > 3♥": "g7O", "1SA > 2♣ > 3♦": "-4z", "1SA > 2♣ > 3♠": "Xg3", "1SA > 2♣ > 2♥": "Ojr", "1SA > 2♣ > 2♠": "tDd", "1SA > 2♣ > 2♦": "VOl", "1SA > 2♣ > 2♦ > pas": "fHd", "1SA > 2♣ > 2♦ > 2♥": "7q5", "1SA > 2♣ > 2♦ > 2♠": "If7", "1SA > 2♣ > 2♦ > 2SA": "mLX", "1SA > 2♣ > 2♦ > 3♥": "Tmq", "1SA > 2♣ > 2♦ > 3♠": "Lvt", "1SA > 2♣ > 2♥ > pas": "RKU", "1SA > 2♣ > 2♥ > 3♥": "Jwr", "1SA > 2♣ > 2♥ > 2♠": "KTt", "1SA > 2♣ > 2♥ > 2SA": "vHQ", "1SA > 2♣ > 2♠ > pas": "YIM", "1SA > 2♣ > 2♠ > 3♠": "X_t", "1SA > 2♣ > 2♠ > 2SA": "A7o", "1SA > 2♣ > 2♦ > 2SA > pas": "cPj", "1SA > 2♣ > 2♦ > 2SA > 3SA": "0U6", "1SA > 2♣ > 2♥ > 2SA > pas": "cPj", "1SA > 2♣ > 2♥ > 2SA > 3SA": "0U6", "1SA > 2♣ > 2♠ > 2SA > pas": "cPj", "1SA > 2♣ > 2♠ > 2SA > 3SA": "0U6", "1SA > 2♣ > 2♥ > 2♠ > pas": "UYj", "1SA > 2♣ > 2♥ > 2♠ > 4♠": "A1Z", "1SA > 2♣ > 2♥ > 2♠ > 2SA": "hij", "1SA > 2♣ > 2♥ > 2♠ > 3SA": "L1L", "1SA > 2♦ > 3♥": "R2e", "1SA > 2♦ > 2♥": "H9K", "1SA > 2♦ > 2♥ > pas": "7dH", "1SA > 2♦ > 2♥ > 2SA": "V70", "1SA > 2♦ > 2♥ > 3SA": "II0", "1SA > 2♦ > 2♥ > 3♥": "Kgh", "1SA > 2♦ > 2♥ > 4♥": "s2k", "1SA > 2♥ > 3♠": "0p9", "1SA > 2♥ > 2♠": "H9K", "1SA > 2♥ > 2♠ > pas": "Vd5", "1SA > 2♥ > 2♠ > 2SA": "_nn", "1SA > 2♥ > 2♠ > 3SA": "B23", "1SA > 2♥ > 2♠ > 3♠": "fic", "1SA > 2♥ > 2♠ > 4♠": "51D", "1SA > 2♠ > 2SA": "3FJ", "1SA > 2♠ > 3♣": "NeX", "1SA > 2SA > 3♣": "gP8", "1SA > 2SA > 3♦": "3Ng", "1SA > 3♣ > 3♥": "iK3", "1SA > 3♣ > 3♠": "laZ", "1SA > 3♣ > 3♦": "R_Z", "1SA > 3♣ > 3SA": "VOl", "1SA > 3♣ > 3♦ > 3♥": "618", "1SA > 3♣ > 3♦ > 3♠": "yht", "1SA > 3♣ > 3♦ > 4♦": "DJR", "1SA > 3♣ > 3♦ > 3SA": "QwG", "2SA > 3♣ > 3♥": "XXx", "2SA > 3♣ > 3♠": "kyC", "2SA > 3♣ > 3♦": "JJ0", "2SA > 3♣ > 3SA": "QTp", "2SA > 3♣ > 3♦ > 3♥": "1JQ", "2SA > 3♣ > 3♦ > 3♠": "uNa", "2SA > 3♣ > 3♦ > 4♦": "Q3P", "2SA > 3♣ > 3♦ > 3SA": "aP9", "2SA > pas": "J9a", "2SA > 3♣": "GBf", "2SA > 3♦": "4rU", "2SA > 3♥": "sOA", "2SA > 3♠": "GWj", "2SA > 3SA": "V1I", "2SA > 4♣": "GCj", "2SA > 4♦": "HZK", "2SA > 4♥": "mGz", "2SA > 5SA": "JvP", "2SA > 4SA": "qWQ", "2SA > 3♠ > 4♣ > pas": "sY4", "2SA > 3♠ > 4♣ > 4♥": "Sfv", "2SA > 3♠ > 4♣ > 4♦": "rqm", "2SA > 3♦ > 4♥": "kgq", "2SA > 3♦ > 3♥": "fIl", "1♣ > 1♥": "9qG", "1♣ > 1♠": "tJG", "1♣ > 2♥": "FpV", "1♣ > 2♠": "wW2", "1♣ > 1♦": "aLj", "1♣ > 2♦": "WxF", "1♣ > 1SA": "r7O", "1♣ > 2♣": "5dS", "1♣ > 3♣": "K5-", "1♣ > 3SA": "pIH", "1♣ > 2SA": "eBa", "1♣ > pas": "CTT", "1♦ > 1♥": "sbT", "1♦ > 1♠": "EVk", "1♦ > 2♥": "FpV", "1♦ > 2♠": "wW2", "1♦ > 2♣": "Of_", "1♦ > 1SA": "KhS", "1♦ > 2♦": "T8S", "1♦ > 3♦": "Rkf", "1♦ > 2SA": "_hx", "1♦ > 3SA": "pIH", "1♦ > 3♣": "txY", "1♦ > pas": "MYn", "1♣ > 2♣ > 2SA": "nsz", "1♣ > 2♣ > 2♦": "_WR", "1♣ > 2♣ > 2♥": "xRF", "1♣ > 2♣ > 2♠": "iIv", "1♣ > 2♣ > 3♦": "gh2", "1♣ > 2♣ > 3♥": "cEo", "1♣ > 2♣ > 3♠": "YSZ", "1♦ > 2♦ > 2SA": "nsz", "1♦ > 2♦ > 2♥": "LJD", "1♦ > 2♦ > 2♠": "Alq", "1♦ > 2♦ > 3♥": "cEo", "1♦ > 2♦ > 3♠": "YSZ", "1♥ > 2♣": "ksG", "1♥ > 2♦": "ksG", "1♥ > 2SA": "H2h", "1♥ > 3SA": "Jz-", "1♥ > 3♣": "p4o", "1♥ > 3♦": "AQz", "1♥ > 1♠": "KGW", "1♥ > 2♠": "KHk", "1♥ > 1SA": "h_a", "1♥ > 2♥": "0ST", "1♥ > 3♥": "vcy", "1♥ > 4♥": "4Xu", "1♠ > 2♣": "dlX", "1♠ > 2♦": "dlX", "1♠ > 2SA": "H2h", "1♠ > 3SA": "Jz-", "1♠ > 3♣": "p4o", "1♠ > 3♦": "AQz", "1♠ > 1SA": "h_a", "1♠ > 3♥": "E8m", "1♠ > 2♥": "ZQD", "1♠ > 2♠": "xPb", "1♠ > 3♠": "vxe", "1♠ > 4♠": "oEx", "1♥ > 2♥ > pas": "t_d", "1♥ > 2♥ > 3♥": "Pj8", "1♥ > 2♥ > 2SA": "ymc", "1♥ > 2♥ > 3♣": "YwE", "1♥ > 2♥ > 3♦": "eoG", "1♥ > 2♥ > 2♠": "8ty", "1♥ > 2♥ > 4♥": "y4o", "1♥ > 2♥ > 2SA > 3♥": "tlv", "1♥ > 2♥ > 2SA > 4♥": "hMM", "1♥ > 2♥ > 3♣ > 4♥": "fxc", "1♥ > 2♥ > 3♣ > 3♥": "8gw", "1♥ > 2♥ > 3♦ > 4♥": "ynk", "1♥ > 2♥ > 3♦ > 3♥": "9l9", "1♥ > 2♥ > 2♠ > 4♥": "pmf", "1♥ > 2♥ > 2♠ > 3♥": "RNA", "1♠ > 2♠ > pas": "Mm3", "1♠ > 2♠ > 3♠": "Pj8", "1♠ > 2♠ > 2SA": "ymc", "1♠ > 2♠ > 3♣": "YwE", "1♠ > 2♠ > 3♦": "eoG", "1♠ > 2♠ > 3♥": "-Dg", "1♠ > 2♠ > 4♠": "y4o", "1♠ > 2♠ > 2SA > 3♠": "tlv", "1♠ > 2♠ > 2SA > 4♠": "hMM", "1♠ > 2♠ > 3♣ > 4♠": "fxc", "1♠ > 2♠ > 3♣ > 3♠": "8gw", "1♠ > 2♠ > 3♦ > 4♠": "ynk", "1♠ > 2♠ > 3♦ > 3♠": "9l9", "1♠ > 2♠ > 3♥ > 4♠": "EqP", "1♠ > 2♠ > 3♥ > 3♠": "c1H", "1♣ > 1♥ > 1SA > 2♥": "j-N", "1♣ > 1♥ > 1SA > 2♣": "TPz", "1♣ > 1♥ > 1SA > 2♦": "xkY", "1♣ > 1♥ > 1SA > pas": "nGu", "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 2♥": "kR3", "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 2SA": "pkE", "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 3♣": "Uhw", "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 3♦": "Rqe", "1♣ > 1♥ > 1SA > 2♦ > 2♥": "keR", "1♣ > 1♥ > 1SA > 2♦ > 2SA": "OuR", "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♥": "tof", "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3SA": "xyc", "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♣": "_lS", "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♦": "tKG", "1♣ > 1♥ > 2SA > 3♣ > 3♥": "bDi", "1♣ > 1♥ > 2SA > 3♣ > 3♦": "dU-", "1♣ > 1♠ > 1SA > 2♠": "jeI", "1♣ > 1♠ > 1SA > 2♣": "539", "1♣ > 1♠ > 1SA > 2♦": "MbW", "1♣ > 1♠ > 1SA > pas": "mCX", "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 2♠": "crj", "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 2SA": "ZD7", "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 3♣": "ZN-", "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 3♦": "VEv", "1♣ > 1♠ > 1SA > 2♦ > 2♠": "0KR", "1♣ > 1♠ > 1SA > 2♦ > 2SA": "sgS", "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♠": "u9T", "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3SA": "tRd", "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♣": "Ric", "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♦": "C_d", "1♣ > 1♠ > 2SA > 3♣ > 3♠": "yjc", "1♣ > 1♠ > 2SA > 3♣ > 3♥": "f1h", "1♣ > 1♠ > 2SA > 3♣ > 3♦": "OqG", "1♦ > 1♥ > 1SA > 2♥": "j-N", "1♦ > 1♥ > 1SA > 2♣": "TPz", "1♦ > 1♥ > 1SA > 2♦": "xkY", "1♦ > 1♥ > 1SA > pas": "nGu", "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 2♥": "kR3", "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 2SA": "pkE", "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 3♣": "Uhw", "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 3♦": "Rqe", "1♦ > 1♥ > 1SA > 2♦ > 2♥": "keR", "1♦ > 1♥ > 1SA > 2♦ > 2SA": "OuR", "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♥": "tof", "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3SA": "xyc", "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♣": "_lS", "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♦": "tKG", "1♦ > 1♥ > 2SA > 3♣ > 3♥": "bDi", "1♦ > 1♥ > 2SA > 3♣ > 3♦": "dU-", "1♦ > 1♠ > 1SA > 2♠": "jeI", "1♦ > 1♠ > 1SA > 2♣": "539", "1♦ > 1♠ > 1SA > 2♦": "MbW", "1♦ > 1♠ > 1SA > pas": "mCX", "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 2♠": "crj", "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 2SA": "ZD7", "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 3♣": "ZN-", "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 3♦": "VEv", "1♦ > 1♠ > 1SA > 2♦ > 2♠": "0KR", "1♦ > 1♠ > 1SA > 2♦ > 2SA": "sgS", "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♠": "u9T", "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3SA": "tRd", "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♣": "Ric", "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♦": "C_d", "1♦ > 1♠ > 2SA > 3♣ > 3♠": "yjc", "1♦ > 1♠ > 2SA > 3♣ > 3♥": "f1h", "1♦ > 1♠ > 2SA > 3♣ > 3♦": "OqG", "2♣ > 2SA": "766", "2♣ > 2♥": "8zu", "2♣ > 2♠": "np9", "2♣ > 2♦": "2sm", "2♣ > 3♣": "xYp", "2♣ > 3♦": "0A3", "2♣ > 2SA > 3♣": "SHz", "2♣ > 2SA > 3♦": "e8X", "2♣ > 2SA > 3♥": "Q1R", "2♣ > 2SA > 3♠": "t7S", "2♣ > 2SA > 3SA": "yl-", "2♦ > 2♥": "npw", "2♦ > 2♠": "z-S", "2♦ > 2SA": "xwp", "2♦ > 2♥ > pas": "_AV", "2♦ > 2♥ > 2♠": "vll", "2♦ > 2♠ > pas": "vll", "2♦ > 2♠ > 4♥": "Xy8", "2♦ > 2SA > 3♣": "tOR", "2♦ > 2SA > 3♦": "To5", "2♦ > 2SA > 3♥": "HUG", "2♦ > 2SA > 3♠": "cb0", "2♥ > 2SA": "iJZ", "2♥ > 3♣": "5C4", "2♥ > 3♦": "RDB", "2♥ > 2♠": "FTx", "2♥ > pas": "Gm5", "2♥ > 2SA > 3♣": "-HK", "2♥ > 2SA > 3♦": "Hpm", "2♥ > 2SA > 3♥": "7Ln", "2♥ > 2SA > 3♠": "9Fm", "2♥ > 2SA > 3SA": "5b-", "2♠ > 2SA": "2AY", "2♠ > 3♣": "X4Q", "2♠ > 3♦": "auN", "2♠ > 3♥": "cnZ", "2♠ > pas": "0Xj", "2♠ > 2SA > 3♣": "gI5", "2♠ > 2SA > 3♦": "k-S", "2♠ > 2SA > 3♠": "nIZ", "2♠ > 2SA > 3♥": "DFi", "2♠ > 2SA > 3SA": "u0k", "1SA > 3♦ > 3♥": "w6h", "1SA > 3♦ > 3♥ > 3SA": "Xg5", "1SA > 3♦ > 3♥ > 4♣": "FVi", "1SA > 3♦ > 3♥ > 4♦": "FjY", "1SA > 3♥ > 3♠": "w6h", "1SA > 3♥ > 3♠ > 3SA": "l_t", "1SA > 3♥ > 3♠ > 4♣": "9ll", "1SA > 3♥ > 3♠ > 4♦": "Zrl", "1SA > 3♥ > 3♠ > 4♥": "CUE", "1SA > 4SA > pas": "w84", "1SA > 4SA > 6SA": "zgf", "1♥ > 1♠ > 2♠": "Kv9", "1♥ > 1♠ > 2♥": "JFH", "1♥ > 1♠ > 3♥": "yjy", "1♥ > 1♠ > 2♣": "y7J", "1♥ > 1♠ > 2♦": "y7J", "1♥ > 1♠ > 1SA": "pvI", "1♥ > 1♠ > 3♠": "qal", "1♥ > 1♠ > 4♠": "ghA", "1♥ > 1♠ > 3♣": "xNA", "1♥ > 1♠ > 3♦": "xNA", "1♣ > 1♥ > 2♥": "mis", "1♣ > 1♥ > 3♥": "uRU", "1♣ > 1♥ > 4♥": "1aq", "1♣ > 1♥ > 1SA": "PiI", "1♣ > 1♥ > 2SA": "CRb", "1♣ > 1♥ > 2♣": "SqQ", "1♣ > 1♥ > 3♣": "vDs", "1♣ > 1♥ > 3SA": "C3e", "1♣ > 1♥ > 1♠": "v8V", "1♣ > 1♥ > 2♠": "EeL", "1♣ > 1♥ > 2♦": "66J", "1♣ > 1♠ > 2♠": "BJc", "1♣ > 1♠ > 3♠": "qal", "1♣ > 1♠ > 4♠": "ghA", "1♣ > 1♠ > 1SA": "PiI", "1♣ > 1♠ > 2SA": "CRb", "1♣ > 1♠ > 2♣": "SqQ", "1♣ > 1♠ > 3♣": "vDs", "1♣ > 1♠ > 3SA": "C3e", "1♣ > 1♠ > 2♦": "66J", "1♣ > 1♠ > 2♥": "66J", "1♦ > 1♥ > 2♥": "mis", "1♦ > 1♥ > 3♥": "uRU", "1♦ > 1♥ > 4♥": "1aq", "1♦ > 1♥ > 1SA": "PiI", "1♦ > 1♥ > 2SA": "CRb", "1♦ > 1♥ > 2♦": "oSM", "1♦ > 1♥ > 3♦": "7mK", "1♦ > 1♥ > 3SA": "lSI", "1♦ > 1♥ > 1♠": "v8V", "1♦ > 1♥ > 2♠": "EeL", "1♦ > 1♥ > 2♣": "zIJ", "1♦ > 1♠ > 2♠": "BJc", "1♦ > 1♠ > 3♠": "qal", "1♦ > 1♠ > 4♠": "ghA", "1♦ > 1♠ > 1SA": "PiI", "1♦ > 1♠ > 2SA": "CRb", "1♦ > 1♠ > 2♦": "oSM", "1♦ > 1♠ > 3♦": "7mK", "1♦ > 1♠ > 3SA": "lSI", "1♦ > 1♠ > 2♣": "zIJ", "1♦ > 1♠ > 2♥": "66J", "1♣ > 1♦ > 1♥": "qSa", "1♣ > 1♦ > 1♠": "Zv8", "1♣ > 1♦ > 1SA": "1cK", "1♣ > 1♦ > 2♣": "wRv", "1♣ > 1♦ > 3♣": "vDs", "1♣ > 1♦ > 3SA": "C3e", "1♦ > 2♣ > 2♦": "oSM", "1♦ > 2♣ > 2♥": "66J", "1♦ > 2♣ > 2♠": "h0E", "1♦ > 2♣ > 2SA": "RJu", "1♦ > 2♣ > 3♦": "7mK", "1♦ > 2♣ > 3SA": "lSI", "2♣ > 2♦ > 2♥": "1GS", "2♣ > 2♦ > 2♠": "wJ2", "1♣ > 1♥ > 2♥ > pas": "Ayl", "1♣ > 1♥ > 2♥ > 3♥": "N1s", "1♣ > 1♥ > 2♥ > 4♥": "jQm", "1♣ > 1♥ > 2♥ > 3♥ > pas": "jD_", "1♣ > 1♥ > 2♥ > 3♥ > 4♥": "ASy", "1♣ > 1♠ > 2♠ > pas": "Ayl", "1♣ > 1♠ > 2♠ > 3♠": "N1s", "1♣ > 1♠ > 2♠ > 4♠": "jQm", "1♣ > 1♠ > 2♠ > 3♠ > pas": "jD_", "1♣ > 1♠ > 2♠ > 3♠ > 4♠": "ASy", "1♦ > 1♥ > 2♥ > pas": "Ayl", "1♦ > 1♥ > 2♥ > 3♥": "N1s", "1♦ > 1♥ > 2♥ > 4♥": "jQm", "1♦ > 1♥ > 2♥ > 3♥ > pas": "jD_", "1♦ > 1♥ > 2♥ > 3♥ > 4♥": "ASy", "1♦ > 1♠ > 2♠ > pas": "Ayl", "1♦ > 1♠ > 2♠ > 3♠": "N1s", "1♦ > 1♠ > 2♠ > 4♠": "jQm", "1♦ > 1♠ > 2♠ > 3♠ > pas": "jD_", "1♦ > 1♠ > 2♠ > 3♠ > 4♠": "ASy", "2SA > 3♠ > 4♣ > 4SA > 5♣": "fod", "2SA > 3♠ > 4♣ > 4SA > 5♦": "Utw", "2SA > 3♠ > 4♣ > 4SA > 5♥": "Ufi", "2SA > 3♠ > 4♣ > 4SA > 5♠": "lK8", "1♥ > 1SA > pas": "Vp-", "1♥ > 1SA > 2♣": "AL1", "1♥ > 1SA > 2♦": "pz6", "1♥ > 1SA > 2♥": "BOo", "1♥ > 1SA > 3♥": "UAd", "1♥ > 1SA > 2SA": "luC", "1♥ > 1SA > 3♣": "pio", "1♥ > 1SA > 3♦": "bZf", "1♠ > 1SA > pas": "Vp-", "1♠ > 1SA > 2♣": "m04", "1♠ > 1SA > 2♦": "7XC", "1♠ > 1SA > 2♥": "VI1", "1♠ > 1SA > 2♠": "kNN", "1♠ > 1SA > 3♠": "iwr", "1♠ > 1SA > 2SA": "luC", "1♠ > 1SA > 3♣": "vXG", "1♠ > 1SA > 3♦": "lK-", "1♠ > 1SA > 3♥": "fzE", "1♣ > 1♥ > 1♠ > 1SA": "YnG", "1♣ > 1♥ > 1♠ > 2♠": "31Q", "1♣ > 1♥ > 1♠ > 3♠": "DxL", "1♣ > 1♥ > 1♠ > 4♠": "-Be", "1♣ > 1♥ > 1♠ > 2♥": "j-N", "1♣ > 1♥ > 1♠ > 2♣": "TPz", "1♣ > 1♥ > 1♠ > 2♦": "xkY", "1♦ > 1♥ > 1♠ > 1SA": "YnG", "1♦ > 1♥ > 1♠ > 2♠": "31Q", "1♦ > 1♥ > 1♠ > 3♠": "DxL", "1♦ > 1♥ > 1♠ > 4♠": "-Be", "1♦ > 1♥ > 1♠ > 2♥": "j-N", "1♦ > 1♥ > 1♠ > 2♣": "TPz", "1♦ > 1♥ > 1♠ > 2♦": "xkY", "1♣ > 2♥ > pas": "gCY", "1♣ > 2♥ > 3♥": "S0x", "1♣ > 2♥ > 4♥": "RDq", "1♣ > 2♥ > 3♥ > pas": "y2l", "1♣ > 2♥ > 3♥ > 4♥": "mIM", "1♣ > 2♠ > pas": "PJP", "1♣ > 2♠ > 3♠": "S0x", "1♣ > 2♠ > 4♠": "RDq", "1♣ > 2♠ > 3♠ > pas": "y2l", "1♣ > 2♠ > 3♠ > 4♠": "mIM", "1♦ > 2♥ > pas": "gCY", "1♦ > 2♥ > 3♥": "S0x", "1♦ > 2♥ > 4♥": "RDq", "1♦ > 2♥ > 3♥ > pas": "y2l", "1♦ > 2♥ > 3♥ > 4♥": "mIM", "1♦ > 2♠ > pas": "PJP", "1♦ > 2♠ > 3♠": "S0x", "1♦ > 2♠ > 4♠": "RDq", "1♦ > 2♠ > 3♠ > pas": "y2l", "1♦ > 2♠ > 3♠ > 4♠": "mIM", "1♥ > 1SA > 2♣ > pas": "NdF", "1♥ > 1SA > 2♣ > 2♥": "-jC", "1♥ > 1SA > 2♣ > 2SA": "7QC", "1♥ > 1SA > 2♦ > pas": "xO-", "1♥ > 1SA > 2♦ > 2♥": "xSK", "1♥ > 1SA > 2♦ > 2SA": "1r1", "1♠ > 1SA > 2♣ > pas": "NdF", "1♠ > 1SA > 2♣ > 2♠": "H1p", "1♠ > 1SA > 2♣ > 2SA": "7QC", "1♠ > 1SA > 2♦ > pas": "xO-", "1♠ > 1SA > 2♦ > 2♠": "WCM", "1♠ > 1SA > 2♦ > 2SA": "1r1", "1♠ > 1SA > 2♥ > pas": "a0f", "1♠ > 1SA > 2♥ > 2♠": "CdU", "1♠ > 1SA > 2♥ > 2SA": "UWB", "1♣ > 1SA > 2SA > pas": "3b3", "1♣ > 1SA > 2SA > 3SA": "yLb", "1♦ > 1SA > 2SA > pas": "3b3", "1♦ > 1SA > 2SA > 3SA": "yLb", "1♥ > 1SA > 2SA > pas": "3b3", "1♥ > 1SA > 2SA > 3SA": "yLb", "1♠ > 1SA > 2SA > pas": "3b3", "1♠ > 1SA > 2SA > 3SA": "yLb", "1♣ > 1SA > pas": "Vp-", "1♣ > 1SA > 2♣": "zl3", "1♣ > 1SA > 3♣": "TKb", "1♣ > 1SA > 2SA": "luC", "1♣ > 1SA > 2♦": "CnX", "1♣ > 1SA > 2♥": "EH5", "1♣ > 1SA > 2♠": "4DF", "1♣ > 2SA > pas": "3I-", "1♣ > 2SA > 3SA": "tcT", "1♣ > 1♥ > 2♣ > pas": "xKX", "1♣ > 1♥ > 2♣ > 2SA": "2JF", "1♣ > 1♥ > 2♣ > 3SA": "z4i", "1♣ > 1♥ > 2♣ > 2SA > pas": "jgh", "1♣ > 1♥ > 2♣ > 2SA > 3SA": "Inm", "1♣ > 1♠ > 2♣ > pas": "4ZP", "1♣ > 1♠ > 2♣ > 2SA": "2JF", "1♣ > 1♠ > 2♣ > 3SA": "z4i", "1♣ > 1♠ > 2♣ > 2SA > pas": "jgh", "1♣ > 1♠ > 2♣ > 2SA > 3SA": "Inm", "1♣ > 1♥ > 1♠ > 1SA > pas": "PVj", "1♣ > 1♥ > 1♠ > 1SA > 2SA": "z8_", "1♣ > 1♥ > 1♠ > 1SA > 2SA > pas": "y2l", "1♣ > 1♥ > 1♠ > 1SA > 2SA > 3SA": "mIM", "1♦ > 1SA > pas": "Vp-", "1♦ > 1SA > 2♦": "D4R", "1♦ > 1SA > 3♦": "pd1", "1♦ > 1SA > 2SA": "luC", "1♦ > 1SA > 2♥": "2AD", "1♦ > 1SA > 2♠": "yjh", "1♦ > 2SA > pas": "3I-", "1♦ > 2SA > 3SA": "tcT", "1♦ > 1♥ > 2♦ > pas": "xKX", "1♦ > 1♥ > 2♦ > 2SA": "2JF", "1♦ > 1♥ > 2♦ > 3SA": "z4i", "1♦ > 1♥ > 2♦ > 2SA > pas": "jgh", "1♦ > 1♥ > 2♦ > 2SA > 3SA": "Inm", "1♦ > 1♠ > 2♦ > pas": "4ZP", "1♦ > 1♠ > 2♦ > 2SA": "2JF", "1♦ > 1♠ > 2♦ > 3SA": "z4i", "1♦ > 1♠ > 2♦ > 2SA > pas": "jgh", "1♦ > 1♠ > 2♦ > 2SA > 3SA": "Inm", "1♦ > 1♥ > 1♠ > 1SA > pas": "gJQ", "1♦ > 1♥ > 1♠ > 1SA > 2SA": "z8_", "1♦ > 1♥ > 1♠ > 1SA > 2SA > pas": "y2l", "1♦ > 1♥ > 1♠ > 1SA > 2SA > 3SA": "mIM", "2SA > 5SA > pas": "Ie1", "2SA > 5SA > 6SA": "At9", "1♣ > 1♥ > 1SA > 2♣ > 2♦": "hZE", "1♣ > 1♠ > 1SA > 2♣ > 2♦": "hZE", "1♦ > 1♥ > 1SA > 2♣ > 2♦": "hZE", "1♦ > 1♠ > 1SA > 2♣ > 2♦": "hZE", "1♣ > 1♥ > 1♠ > 2♣ > 2♦": "hZE", "1♣ > 1♥ > 1♠ > 2♦ > 2♥": "keR", "1♣ > 1♥ > 1♠ > 2♦ > 2SA": "OuR", "1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3♥": "tof", "1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3SA": "xyc", "1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3♣": "_lS", "1♣ > 1♥ > 1♠ > 2♦ > 2SA > 3♦": "tKG", "1♣ > 1♥ > 1♠ > 2♣ > 2♦ > 2♥": "kR3", "1♣ > 1♥ > 1♠ > 2♣ > 2♦ > 2SA": "pkE", "1♣ > 1♥ > 1♠ > 2♣ > 2♦ > 3♣": "Uhw", "1♣ > 1♥ > 1♠ > 2♣ > 2♦ > 3♦": "Rqe", "1♦ > 1♥ > 1♠ > 2♣ > 2♦": "hZE", "1♦ > 1♥ > 1♠ > 2♦ > 2♥": "keR", "1♦ > 1♥ > 1♠ > 2♦ > 2SA": "OuR", "1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3♥": "tof", "1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3SA": "xyc", "1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3♣": "_lS", "1♦ > 1♥ > 1♠ > 2♦ > 2SA > 3♦": "tKG", "1♦ > 1♥ > 1♠ > 2♣ > 2♦ > 2♥": "kR3", "1♦ > 1♥ > 1♠ > 2♣ > 2♦ > 2SA": "pkE", "1♦ > 1♥ > 1♠ > 2♣ > 2♦ > 3♣": "Uhw", "1♦ > 1♥ > 1♠ > 2♣ > 2♦ > 3♦": "Rqe", "1SA > 2♣ > 3♣ > 3SA": "Emd", "1SA > 2♣ > 3♣ > 4♥": "Zlk", "1SA > 2♣ > 3♥ > 3SA": "Emd", "1SA > 2♣ > 3♥ > 4♥": "Zlk", "1SA > 2♣ > 3♦ > 3SA": "U6q", "1SA > 2♣ > 3♦ > 4♠": "GAx", "1SA > 2♣ > 3♠ > 3SA": "U6q", "1SA > 2♣ > 3♠ > 4♠": "GAx", "2SA > 3♥ > 4♠": "yh-", "2SA > 3♥ > 3♠": "fIl", "2SA > 3♠ > 4♣": "I3l", "2♣ > 2♥ > pas": "Ny3", "2♣ > 2♠ > pas": "Ny3", "(1♣) > dbl": "Lui", "(1♣) > 1SA": "uY6", "(1♣) > 2♣": "yJc", "(1♣) > 2SA": "Q7J", "(1♣) > 1♦": "l8h", "(1♣) > 1♥": "3an", "(1♣) > 1♠": "_sH", "(1♦) > dbl": "Lui", "(1♦) > 1SA": "_Yb", "(1♦) > 2♦": "yJc", "(1♦) > 2SA": "Q7J", "(1♦) > 2♣": "qsg", "(1♦) > 1♥": "3an", "(1♦) > 1♠": "_sH", "(1♥) > dbl": "Lui", "(1♥) > 1SA": "9pt", "(1♥) > 2♥": "y5y", "(1♥) > 2SA": "lBY", "(1♥) > 2♣": "qsg", "(1♥) > 2♦": "u1W", "(1♥) > 1♠": "_sH", "(1♠) > dbl": "Lui", "(1♠) > 1SA": "LEJ", "(1♠) > 2♠": "YeQ", "(1♠) > 2SA": "lBY", "(1♠) > 2♣": "qsg", "(1♠) > 2♦": "u1W", "(1♠) > 2♥": "siA", "(1SA sterk) > 2♣": "87V", "(1SA sterk) > 2♦": "vCb", "(1SA sterk) > 2♥": "HGo", "(1SA sterk) > 2♠": "XHZ", "(1SA sterk) > 2SA": "AHG", "(1SA sterk) > dbl": "iDm", "(1SA sterk) > pas": "zEU", "(2♦ zwak) > dbl": "-ox", "(2♦ zwak) > 2SA": "n_Y", "(2♦ zwak) > 3♣": "VL9", "(2♦ zwak) > 4♦": "YTN", "(2♦ zwak) > 2♥": "Cnc", "(2♦ zwak) > 3♥": "7Qz", "(2♦ zwak) > 2♠": "ZA6", "(2♦ zwak) > 3♠": "hKh", "(2♥) > dbl": "-ox", "(2♥) > 2SA": "n_Y", "(2♥) > 3♣": "VL9", "(2♥) > 3♦": "a2W", "(2♥) > 4♣": "9tC", "(2♥) > 4♦": "sug", "(2♥) > 4♥": "f6m", "(2♥) > 2♠": "ZA6", "(2♥) > 3♠": "hKh", "(2♠) > dbl": "-ox", "(2♠) > 2SA": "n_Y", "(2♠) > 3♣": "VL9", "(2♠) > 3♦": "a2W", "(2♠) > 3♥": "td_", "(2♠) > 4♣": "XBU", "(2♠) > 4♦": "DE_", "(2♠) > 4♠": "f6m", "(1♣) > dbl > 1♦": "BPz", "(1♣) > dbl > 1♥": "BPz", "(1♣) > dbl > 1♠": "BPz", "(1♦) > dbl > 2♣": "BPz", "(1♦) > dbl > 1♥": "BPz", "(1♦) > dbl > 1♠": "BPz", "(1♥) > dbl > 2♣": "BPz", "(1♥) > dbl > 2♦": "BPz", "(1♥) > dbl > 1♠": "BPz", "(1♠) > dbl > 2♣": "BPz", "(1♠) > dbl > 2♦": "BPz", "(1♠) > dbl > 2♥": "BPz", "(1♣) > 1SA > 2♦": "Bax", "(1♣) > 1SA > 2♥": "KYY", "(1♦) > 1SA > 2♣": "Bax", "(1♦) > 1SA > 2♥": "KYY", "(1♥) > 1SA > 2♠": "Bax", "(1♥) > 1SA > 2♣": "KYY", "(1♠) > 1SA > 2♥": "Bax", "(1♠) > 1SA > 2♣": "KYY", "(1SA sterk) > 2♣ > 2♥": "xMZ", "(1SA sterk) > 2♣ > 2♠": "N4c", "(1SA sterk) > 2♣ > 2♦": "egk", "(1SA sterk) > 2♣ > 3♥": "kv8", "(1SA sterk) > 2♣ > 3♠": "zrq", "(1SA sterk) > 2♦ > 2♥": "L8d", "(1SA sterk) > 2♦ > 2♠": "lOX", "(1SA sterk) > 2♦ > 2SA": "Dqo", "(1SA sterk) > 2♥ > pas": "swF", "(1SA sterk) > 2♥ > 3♥": "n49", "(1SA sterk) > 2♥ > 2SA": "dsx", "(1SA sterk) > 2♥ > 3♣": "EWR", "(1SA sterk) > 2♠ > pas": "Ptu", "(1SA sterk) > 2♠ > 3♠": "_Ce", "(1SA sterk) > 2♠ > 2SA": "dsx", "(1SA sterk) > 2♠ > 3♣": "7xn", "(1SA sterk) > 2SA > 3♣": "Uxb", "(1SA sterk) > 2SA > 3♦": "VFi", "(2♦ zwak) > dbl > 2♥": "TZ8", "(2♦ zwak) > dbl > 2♠": "6hX", "(2♦ zwak) > dbl > 2SA": "n-e", "(2♦ zwak) > dbl > 3♣": "vOf", "(2♦ zwak) > dbl > 3♥": "9Fs", "(2♦ zwak) > dbl > 3♠": "Bkq", "(2♦ zwak) > dbl > 3SA": "kba", "(2♦ zwak) > dbl > 2SA > 3♣": "JC-", "(2♦ zwak) > dbl > 2SA > 3♣ > pas": "-yN", "(2♦ zwak) > dbl > 2SA > 3♣ > 3SA": "Xrk", "(2♦ zwak) > 2♥ > pas": "iHf", "(2♦ zwak) > 2♥ > 2SA": "lO0", "(2♦ zwak) > 2♥ > 3SA": "4PX", "(2♦ zwak) > 2♠ > pas": "iHf", "(2♦ zwak) > 2♠ > 2SA": "lO0", "(2♦ zwak) > 2♠ > 3SA": "4PX", "(2♥) > dbl > 2♠": "6hX", "(2♥) > dbl > 2SA": "n-e", "(2♥) > dbl > 3♣": "vOf", "(2♥) > dbl > 3♦": "DMj", "(2♥) > dbl > 3♠": "Bkq", "(2♥) > dbl > 3SA": "V3C", "(2♥) > dbl > 2SA > 3♣": "JC-", "(2♥) > dbl > 2SA > 3♣ > pas": "-yN", "(2♥) > dbl > 2SA > 3♣ > 3♦": "BPz", "(2♥) > dbl > 2SA > 3♣ > 3SA": "VHM", "(2♥) > 2♠ > pas": "iHf", "(2♥) > 2♠ > 2SA": "lO0", "(2♥) > 2♠ > 3SA": "4PX", "(2♠) > dbl > 2SA": "n-e", "(2♠) > dbl > 3♣": "vOf", "(2♠) > dbl > 3♦": "DMj", "(2♠) > dbl > 3♥": "9Fs", "(2♠) > dbl > 3SA": "2Kv", "(2♠) > dbl > 2SA > 3♣": "JC-", "(2♠) > dbl > 2SA > 3♣ > pas": "-yN", "(2♠) > dbl > 2SA > 3♣ > 3♦": "BPz", "(2♠) > dbl > 2SA > 3♣ > 3♥": "BPz", "(2♠) > dbl > 2SA > 3♣ > 3SA": "noM", "3SA > 4♣": "fry", "1♣ > 2♣ > 3♣": "SoS", "1♦ > 2♦ > 3♣": "g9i", "1♦ > 2♦ > 3♦": "SoS", "1♣ > 1♥ > 2SA > 3♣": "3Pz", "1♣ > 1♠ > 2SA > 3♣": "Hgj", "1♦ > 1♥ > 2SA > 3♣": "3Pz", "1♦ > 1♠ > 2SA > 3♣": "Hgj", "1♠ > 2♥ > 2SA": "czm", "1♠ > 2♥ > 3SA": "F4G", "1SA > 2♠ > 2SA > 3♣": "GEe", "1SA > 2♠ > 2SA > 3SA": "7qy", "1SA > 2SA > 3♣ > 3♦": "Ko-", "1SA > 2SA > 3♣ > 3SA": "oVp", "2SA > 3♠ > 4♣ > 4SA": "AxH", "2♣ > 2♦ > 2SA": "nL0", "2♣ > 2♦ > 3♣": "Z3B", "2♣ > 2♦ > 3♦": "g44", "2♣ > 2♦ > 3♥": "Ran", "2♣ > 2♦ > 3♠": "vAW", "2♣ > 2♦ > 4♣": "v43", "2♣ > 2♦ > 4♦": "_FA", "2♣ > 2♦ > 4♥": "Z2n", "2♣ > 2♦ > 4♠": "5X7", "2♣ > 2♥ > 2SA": "nL0", "2♣ > 2♥ > 3♣": "Z3B", "2♣ > 2♥ > 3♦": "g44", "2♣ > 2♥ > 3♥": "Ran", "2♣ > 2♥ > 3♠": "vAW", "2♣ > 2♥ > 4♣": "v43", "2♣ > 2♥ > 4♦": "_FA", "2♣ > 2♥ > 4♥": "Z2n", "2♣ > 2♥ > 4♠": "5X7", "2♣ > 2♠ > 2SA": "nL0", "2♣ > 2♠ > 3♣": "Z3B", "2♣ > 2♠ > 3♦": "g44", "2♣ > 2♠ > 3♥": "Ran", "2♣ > 2♠ > 3♠": "vAW", "2♣ > 2♠ > 4♣": "v43", "2♣ > 2♠ > 4♦": "_FA", "2♣ > 2♠ > 4♥": "Z2n", "2♣ > 2♠ > 4♠": "5X7", "2♦ > 2♥ > 2SA": "8Mq", "2♦ > 2♥ > 3♣": "0Br", "2♦ > 2♥ > 3♦": "vg7", "2♦ > 2♥ > 3♥": "IIu", "2♦ > 2♥ > 3♠": "PaL", "2♦ > 2♥ > 3SA": "zyV", "2♦ > 2♥ > 4♣": "LA_", "2♦ > 2♥ > 4♦": "It2", "2♦ > 2SA > 3SA": "q3V", "2♦ > 2SA > 4♣": "0Br", "2♦ > 2SA > 4♦": "vg7", "2♦ > 2SA > 4♥": "9dW", "2♦ > 2SA > 4♠": "F-z", "2♥ > 3♥": "pQ0", "2♥ > 3♠": "U7i", "2♥ > 4♥": "Niu", "2♠ > 3♠": "VMm", "2♠ > 4♥": "grf", "2♠ > 4♠": "7xh", "1♣ > 1♥ > 2♣ > 2♥": "Cth", "1♣ > 1♠ > 2♣ > 2♠": "7O2", "1♦ > 1♥ > 2♦ > 2♥": "Cth", "1♦ > 1♠ > 2♦ > 2♠": "7O2", "1SA > 2♣ > 3♣ > 3♥": "beD", "1SA > 2♣ > 3♦ > 3♠": "sxK", "1SA > 2♣ > 3♥ > pas": "beD", "1SA > 2♣ > 3♠ > pas": "sxK", "2SA > 3♠ > 4♣ > 4♥ > 4SA": "iPZ", "2SA > 3♠ > 4♣ > 4♥ > 5♣": "epK", "2SA > 3♠ > 4♣ > 4♥ > 6♣": "L1L", "(1♣) > 2♦": "gg8", "(1♣) > 2♥": "OSv", "(1♣) > 2♠": "23t", "(1♣) > 1SA > 2SA": "Spm", "(1♣) > 2♦ > 3♦": "f05", "(1♣) > 2♥ > 3♥": "f05", "(1♣) > 2♥ > 4♥": "mMS", "(1♣) > 2♠ > 3♠": "f05", "(1♣) > 2♠ > 4♠": "mMS", "(1♦) > 2♥": "OSv", "(1♦) > 2♠": "23t", "(1♦) > 1SA > 2SA": "Eti", "(1♦) > 2♥ > 3♥": "f05", "(1♦) > 2♥ > 4♥": "mMS", "(1♦) > 2♠ > 3♠": "f05", "(1♦) > 2♠ > 4♠": "mMS", "(1♥) > 2♠": "Tui", "(1♥) > 1SA > 2SA": "QwF", "(1♠) > 1SA > 2SA": "qoX", "(1SA zwak) > pas": "Ns3", "(1SA zwak) > 2♣": "qsg", "(1SA zwak) > 2♦": "u1W", "(1SA zwak) > 2♥": "siA", "(1SA zwak) > 2♠": "eI6", "(2♦ zwak) > 3♦": "nC6", "(2♦ zwak) > 4♣": "6Qt", "(2♦ zwak) > 4♥": "syy", "(2♦ zwak) > 4♠": "syy", "(2♦ zwak) > dbl > 3♦": "iQ5", "(2♥) > 3♥": "N3r", "(2♥) > 4♠": "syy", "(2♥) > dbl > 3♥": "iQ5", "(2♠) > 3♠": "w6e", "(2♠) > 4♥": "syy", "(2♠) > dbl > 3♠": "iQ5", "(2♦ Multi) > pas": "_T7", "(2♦ Multi) > 2♥": "kOy", "(2♦ Multi) > 2♠": "jv8", "(2♦ Multi) > 2SA": "Iio", "(2♦ Multi) > 3♣": "SN0", "(2♦ Multi) > 3♦": "Zu1", "(2♦ Multi) > 3♥": "GT5", "(2♦ Multi) > 3♠": "o9F", "(3 in een kleur) > pas": "ZpP", "(3 in een kleur) > 3SA": "sNv", "(1♣) > dbl > 2♦": "7xd", "(1♣) > dbl > 2♥": "7xd", "(1♣) > dbl > 2♠": "7xd", "(1♣) > dbl > 2♣": "-Yz", "(1♦) > dbl > 3♣": "7xd", "(1♦) > dbl > 2♥": "7xd", "(1♦) > dbl > 2♠": "7xd", "(1♦) > dbl > 2♦": "-Yz", "(1♥) > dbl > 3♣": "7xd", "(1♥) > dbl > 3♦": "7xd", "(1♥) > dbl > 2♠": "7xd", "(1♥) > dbl > 2♥": "-Yz", "(1♠) > dbl > 3♣": "7xd", "(1♠) > dbl > 3♦": "7xd", "(1♠) > dbl > 3♥": "7xd", "(1♠) > dbl > 2♠": "-Yz", "(1♣) > 1♦ > 2♦": "rKw", "(1♣) > 1♦ > 2♣": "4nG", "(1♣) > 1♦ > 1♥": "cEn", "(1♣) > 1♦ > 1♠": "cEn", "(1♣) > 1♥ > 2♥": "rKw", "(1♣) > 1♥ > 2♣": "4nG", "(1♣) > 1♥ > 2♦": "cEn", "(1♣) > 1♥ > 1♠": "cEn", "(1♣) > 1♠ > 2♠": "rKw", "(1♣) > 1♠ > 2♣": "4nG", "(1♣) > 1♠ > 2♦": "cEn", "(1♣) > 1♠ > 2♥": "cEn", "(1♦) > 1♥ > 2♥": "rKw", "(1♦) > 1♥ > 2♦": "4nG", "(1♦) > 1♥ > 2♣": "cEn", "(1♦) > 1♥ > 1♠": "cEn", "(1♦) > 1♠ > 2♠": "rKw", "(1♦) > 1♠ > 2♦": "4nG", "(1♦) > 1♠ > 2♣": "cEn", "(1♦) > 1♠ > 2♥": "cEn", "(1♥) > 1♠ > 2♠": "rKw", "(1♥) > 1♠ > 2♥": "4nG", "(1♥) > 1♠ > 2♣": "cEn", "(1♥) > 1♠ > 2♦": "cEn", "(1♣) > 1SA > 2♣": "JUO", "(1♦) > 1SA > 2♦": "das", "(1♥) > 1SA > 2♥": "T7m", "(1♠) > 1SA > 2♠": "l6o", "(2♦ zwak) > 2♥ > 3♥": "gVR", "(2♦ zwak) > 2♥ > 3♦": "vY9", "(2♦ zwak) > 2♥ > 3♣": "cEb", "(2♦ zwak) > 2♥ > 2♠": "cEb", "(2♦ zwak) > 2♠ > 3♠": "-Su", "(2♦ zwak) > 2♠ > 3♦": "vY9", "(2♦ zwak) > 2♠ > 3♣": "meA", "(2♦ zwak) > 2♠ > 3♥": "meA", "(2♥) > 2♠ > 3♠": "-Su", "(2♥) > 2♠ > 3♥": "vY9", "(2♥) > 2♠ > 3♣": "meA", "(2♥) > 2♠ > 3♦": "meA"};
+const plek={"1♥": [["twee", "gewoonopen", ""]], "1♠": [["twee", "gewoonopen", ""]], "2♣": [["twee", "tweeklaver", "tweeklaver"]], "2♦": [["twee", "multi", "multi"]], "2♥": [["twee", "strict", "strict"]], "2♠": [["twee", "strict", "strict"]], "3♥": [["twee", "gewoonopen", ""]], "3♠": [["twee", "gewoonopen", ""]], "1SA > 2♣": [["sa", "stayman", "stayman"]], "1SA > 2♦": [["sa", "jacoby", "jacoby"]], "1SA > 2♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♠": [["sa", "minor", "minor"]], "1SA > 2SA": [["sa", "minor", "minor"]], "1SA > 3♣": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♦": [["sa", "tweehoog", ""]], "1SA > 3♥": [["sa", "tweehoog", ""]], "1SA > pas": [["sa", "gewoon1sa", ""]], "1SA > 3SA": [["sa", "gewoon1sa", ""]], "1SA > 4SA": [["sa", "gewoon1sa", ""], ["sa", "kwant", "azen"]], "1SA > 6SA": [["sa", "gewoon1sa", ""], ["sa", "kwant", "azen"]], "1SA > 2♣ > 3♣": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 3♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 3♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 3♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 3♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 2SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♦ > 2SA > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2SA > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 2SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 2SA > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 4♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 2SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♦ > 3♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > pas": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > 2SA": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > 3SA": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > 3♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♦ > 2♥ > 4♥": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 3♠": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > pas": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 2SA": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 3SA": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 3♠": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 4♠": [["sa", "jacoby", "jacoby"]], "1SA > 2♠ > 2SA": [["sa", "minor", "minor"]], "1SA > 2♠ > 3♣": [["sa", "minor", "minor"]], "1SA > 2SA > 3♣": [["sa", "minor", "minor"]], "1SA > 2SA > 3♦": [["sa", "minor", "minor"]], "1SA > 3♣ > 3♥": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♠": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3SA": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3SA": [["sa", "niemeijer", "niemeijer"]], "2SA > 3♣ > 3♥": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♠": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3SA": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3SA": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > pas": [["sa", "sa2", "sa2"]], "2SA > 3♣": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♦": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♥": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♠": [["sa", "sa2", "sa2"]], "2SA > 3SA": [["sa", "sa2", "sa2"]], "2SA > 4♣": [["sa", "sa2", "sa2"]], "2SA > 4♦": [["sa", "sa2", "sa2"]], "2SA > 4♥": [["sa", "sa2", "sa2"]], "2SA > 5SA": [["sa", "sa2", "sa2"]], "2SA > 4SA": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > pas": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4♥": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4♦": [["sa", "sa2", "sa2"]], "2SA > 3♦ > 4♥": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♦ > 3♥": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "1♣ > 1♥": [["laag", "walsh", "walsh"]], "1♣ > 1♠": [["laag", "walsh", "walsh"]], "1♣ > 2♥": [["laag", "gewoonlaag", ""]], "1♣ > 2♠": [["laag", "gewoonlaag", ""]], "1♣ > 1♦": [["laag", "walsh", "walsh"]], "1♣ > 2♦": [["laag", "gewoonlaag", ""]], "1♣ > 1SA": [["laag", "gewoonlaag", ""]], "1♣ > 2♣": [["laag", "inverted", "inverted"]], "1♣ > 3♣": [["laag", "inverted", "inverted"]], "1♣ > 3SA": [["laag", "gewoonlaag", ""]], "1♣ > 2SA": [["laag", "gewoonlaag", ""]], "1♦ > 1♥": [["laag", "gewoonlaag", ""]], "1♦ > 1♠": [["laag", "gewoonlaag", ""]], "1♦ > 2♥": [["laag", "gewoonlaag", ""]], "1♦ > 2♠": [["laag", "gewoonlaag", ""]], "1♦ > 2♣": [["laag", "gewoonlaag", ""]], "1♦ > 1SA": [["laag", "gewoonlaag", ""]], "1♦ > 2♦": [["laag", "inverted", "inverted"]], "1♦ > 3♦": [["laag", "inverted", "inverted"]], "1♦ > 2SA": [["laag", "gewoonlaag", ""]], "1♦ > 3SA": [["laag", "gewoonlaag", ""]], "1♦ > 3♣": [["laag", "gewoonlaag", ""]], "1♣ > 2♣ > 2SA": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 2♦": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 2♥": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 2♠": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 3♦": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 3♥": [["laag", "invertedna", "inverted"]], "1♣ > 2♣ > 3♠": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 2SA": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 2♥": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 2♠": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 3♥": [["laag", "invertedna", "inverted"]], "1♦ > 2♦ > 3♠": [["laag", "invertedna", "inverted"]], "1♥ > 2♣": [["hoog", "relay", "relay"]], "1♥ > 2♦": [["hoog", "relay", "relay"]], "1♥ > 2SA": [["hoog", "gewoonhoog", ""]], "1♥ > 3SA": [["hoog", "gewoonhoog", ""]], "1♥ > 3♣": [["hoog", "gewoonhoog", ""]], "1♥ > 3♦": [["hoog", "gewoonhoog", ""]], "1♥ > 1♠": [["hoog", "gewoonhoog", ""]], "1♥ > 2♠": [["hoog", "gewoonhoog", ""]], "1♥ > 1SA": [["hoog", "gewoonhoog", ""]], "1♥ > 2♥": [["hoog", "major", "major"]], "1♥ > 3♥": [["hoog", "major", "major"]], "1♥ > 4♥": [["hoog", "major", "major"]], "1♠ > 2♣": [["hoog", "relay", "relay"]], "1♠ > 2♦": [["hoog", "relay", "relay"]], "1♠ > 2SA": [["hoog", "gewoonhoog", ""]], "1♠ > 3SA": [["hoog", "gewoonhoog", ""]], "1♠ > 3♣": [["hoog", "gewoonhoog", ""]], "1♠ > 3♦": [["hoog", "gewoonhoog", ""]], "1♠ > 1SA": [["hoog", "gewoonhoog", ""]], "1♠ > 2♥": [["hoog", "gewoonhoog", ""]], "1♠ > 2♠": [["hoog", "major", "major"]], "1♠ > 3♠": [["hoog", "major", "major"]], "1♠ > 4♠": [["hoog", "major", "major"]], "1♥ > 2♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2♠": [["hoog", "trial", "major"]], "1♥ > 2♥ > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA > 3♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣ > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣ > 3♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦ > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦ > 3♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2♠ > 4♥": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2♠ > 3♥": [["hoog", "trial", "major"]], "1♠ > 2♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 2SA": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥": [["hoog", "trial", "major"]], "1♠ > 2♠ > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 2SA > 3♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 2SA > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣ > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣ > 3♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦ > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦ > 3♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥ > 4♠": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥ > 3♠": [["hoog", "trial", "major"]], "1♣ > 1♥ > 1SA > 2♥": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > pas": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 2♥": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 3♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦ > 3♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2♥": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♥": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♠": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > pas": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 2♠": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 3♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦ > 3♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2♠": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♠": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3SA": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♣": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♥": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 2♥": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 3♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦ > 3♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2♥": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♥": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♠": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 2♠": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 3♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦ > 3♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2♠": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♠": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3SA": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♣": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3♦": [["zonderfit", "twoway", "twoway"]], "2♣ > 2SA": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♥": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♠": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 3♣": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 3♦": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3♣": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3♦": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3♥": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3♠": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2SA > 3SA": [["twee", "tweeklaver", "tweeklaver"]], "2♦ > 2♥": [["twee", "multi", "multi"]], "2♦ > 2♠": [["twee", "multi", "multi"]], "2♦ > 2SA": [["twee", "multi", "multi"]], "2♦ > 2♥ > pas": [["twee", "multi", "multi"]], "2♦ > 2♥ > 2♠": [["twee", "multi", "multi"]], "2♦ > 2♠ > pas": [["twee", "multi", "multi"]], "2♦ > 2♠ > 4♥": [["twee", "multi", "multi"]], "2♦ > 2SA > 3♣": [["twee", "multi", "multi"]], "2♦ > 2SA > 3♦": [["twee", "multi", "multi"]], "2♦ > 2SA > 3♥": [["twee", "multi", "multi"]], "2♦ > 2SA > 3♠": [["twee", "multi", "multi"]], "2♥ > 2SA": [["twee", "strict", "strict"]], "2♥ > 3♣": [["twee", "strict", "strict"]], "2♥ > 3♦": [["twee", "strict", "strict"]], "2♥ > 2♠": [["twee", "strict", "strict"]], "2♥ > pas": [["twee", "strict", "strict"]], "2♥ > 2SA > 3♣": [["twee", "strict", "strict"]], "2♥ > 2SA > 3♦": [["twee", "strict", "strict"]], "2♥ > 2SA > 3♥": [["twee", "strict", "strict"]], "2♥ > 2SA > 3♠": [["twee", "strict", "strict"]], "2♥ > 2SA > 3SA": [["twee", "strict", "strict"]], "2♠ > 2SA": [["twee", "strict", "strict"]], "2♠ > 3♣": [["twee", "strict", "strict"]], "2♠ > 3♦": [["twee", "strict", "strict"]], "2♠ > 3♥": [["twee", "strict", "strict"]], "2♠ > pas": [["twee", "strict", "strict"]], "2♠ > 2SA > 3♣": [["twee", "strict", "strict"]], "2♠ > 2SA > 3♦": [["twee", "strict", "strict"]], "2♠ > 2SA > 3♠": [["twee", "strict", "strict"]], "2♠ > 2SA > 3♥": [["twee", "strict", "strict"]], "2♠ > 2SA > 3SA": [["twee", "strict", "strict"]], "1SA > 3♦ > 3♥": [["sa", "tweehoog", ""]], "1SA > 3♦ > 3♥ > 3SA": [["sa", "tweehoog", ""]], "1SA > 3♦ > 3♥ > 4♣": [["sa", "tweehoog", ""]], "1SA > 3♦ > 3♥ > 4♦": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠ > 3SA": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠ > 4♣": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠ > 4♦": [["sa", "tweehoog", ""]], "1SA > 3♥ > 3♠ > 4♥": [["sa", "tweehoog", ""]], "1SA > 4SA > pas": [["sa", "gewoon1sa", ""], ["sa", "kwant", "azen"]], "1SA > 4SA > 6SA": [["sa", "gewoon1sa", ""], ["sa", "kwant", "azen"]], "1♥ > 1♠ > 2♠": [["hoog", "na1s", ""]], "1♥ > 1♠ > 2♥": [["hoog", "na1s", ""]], "1♥ > 1♠ > 3♥": [["hoog", "na1s", ""]], "1♥ > 1♠ > 2♣": [["hoog", "na1s", ""]], "1♥ > 1♠ > 2♦": [["hoog", "na1s", ""]], "1♥ > 1♠ > 1SA": [["hoog", "na1s", ""]], "1♥ > 1♠ > 3♠": [["hoog", "na1s", ""]], "1♥ > 1♠ > 4♠": [["hoog", "na1s", ""]], "1♥ > 1♠ > 3♣": [["hoog", "na1s", ""]], "1♥ > 1♠ > 3♦": [["hoog", "na1s", ""]], "1♣ > 1♥ > 2♥": [["laag", "naopen", ""]], "1♣ > 1♥ > 3♥": [["laag", "naopen", ""]], "1♣ > 1♥ > 4♥": [["laag", "naopen", ""]], "1♣ > 1♥ > 1SA": [["laag", "naopen", ""]], "1♣ > 1♥ > 2SA": [["laag", "naopen", ""]], "1♣ > 1♥ > 2♣": [["laag", "naopen", ""]], "1♣ > 1♥ > 3♣": [["laag", "naopen", ""]], "1♣ > 1♥ > 3SA": [["laag", "naopen", ""]], "1♣ > 1♥ > 1♠": [["laag", "naopen", ""]], "1♣ > 1♥ > 2♠": [["laag", "naopen", ""]], "1♣ > 1♥ > 2♦": [["laag", "naopen", ""]], "1♣ > 1♠ > 2♠": [["laag", "naopen", ""]], "1♣ > 1♠ > 3♠": [["laag", "naopen", ""]], "1♣ > 1♠ > 4♠": [["laag", "naopen", ""]], "1♣ > 1♠ > 1SA": [["laag", "naopen", ""]], "1♣ > 1♠ > 2SA": [["laag", "naopen", ""]], "1♣ > 1♠ > 2♣": [["laag", "naopen", ""]], "1♣ > 1♠ > 3♣": [["laag", "naopen", ""]], "1♣ > 1♠ > 3SA": [["laag", "naopen", ""]], "1♣ > 1♠ > 2♦": [["laag", "naopen", ""]], "1♣ > 1♠ > 2♥": [["laag", "naopen", ""]], "1♦ > 1♥ > 2♥": [["laag", "naopen", ""]], "1♦ > 1♥ > 3♥": [["laag", "naopen", ""]], "1♦ > 1♥ > 4♥": [["laag", "naopen", ""]], "1♦ > 1♥ > 1SA": [["laag", "naopen", ""]], "1♦ > 1♥ > 2SA": [["laag", "naopen", ""]], "1♦ > 1♥ > 2♦": [["laag", "naopen", ""]], "1♦ > 1♥ > 3♦": [["laag", "naopen", ""]], "1♦ > 1♥ > 3SA": [["laag", "naopen", ""]], "1♦ > 1♥ > 1♠": [["laag", "naopen", ""]], "1♦ > 1♥ > 2♠": [["laag", "naopen", ""]], "1♦ > 1♥ > 2♣": [["laag", "naopen", ""]], "1♦ > 1♠ > 2♠": [["laag", "naopen", ""]], "1♦ > 1♠ > 3♠": [["laag", "naopen", ""]], "1♦ > 1♠ > 4♠": [["laag", "naopen", ""]], "1♦ > 1♠ > 1SA": [["laag", "naopen", ""]], "1♦ > 1♠ > 2SA": [["laag", "naopen", ""]], "1♦ > 1♠ > 2♦": [["laag", "naopen", ""]], "1♦ > 1♠ > 3♦": [["laag", "naopen", ""]], "1♦ > 1♠ > 3SA": [["laag", "naopen", ""]], "1♦ > 1♠ > 2♣": [["laag", "naopen", ""]], "1♦ > 1♠ > 2♥": [["laag", "naopen", ""]], "1♣ > 1♦ > 1♥": [["laag", "naopen", ""]], "1♣ > 1♦ > 1♠": [["laag", "naopen", ""]], "1♣ > 1♦ > 1SA": [["laag", "naopen", ""]], "1♣ > 1♦ > 2♣": [["laag", "naopen", ""]], "1♣ > 1♦ > 3♣": [["laag", "naopen", ""]], "1♣ > 1♦ > 3SA": [["laag", "naopen", ""]], "1♦ > 2♣ > 2♦": [["laag", "naopen", ""]], "1♦ > 2♣ > 2♥": [["laag", "naopen", ""]], "1♦ > 2♣ > 2♠": [["laag", "naopen", ""]], "1♦ > 2♣ > 2SA": [["laag", "naopen", ""]], "1♦ > 2♣ > 3♦": [["laag", "naopen", ""]], "1♦ > 2♣ > 3SA": [["laag", "naopen", ""]], "2♣ > 2♦ > 2♥": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 2♠": [["twee", "tweeklaver", "tweeklaver"]], "1♣ > 1♥ > 2♥ > pas": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 3♥": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 4♥": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 3♥ > pas": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 3♥ > 4♥": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > pas": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 3♠": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 4♠": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 3♠ > pas": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 3♠ > 4♠": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > pas": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 3♥": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 4♥": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 3♥ > pas": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 3♥ > 4♥": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > pas": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 3♠": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 4♠": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 3♠ > pas": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 3♠ > 4♠": [["laag", "nasteun", ""]], "2SA > 3♠ > 4♣ > 4SA > 5♣": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4SA > 5♦": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4SA > 5♥": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4SA > 5♠": [["sa", "sa2", "sa2"]], "2SA > 5SA > pas": [["sa", "sa2", "sa2"]], "2SA > 5SA > 6SA": [["sa", "sa2", "sa2"]], "1♣ > 1♥ > 1SA > 2♣ > 2♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♥ > 1SA > 2♦ > 2SA > 3SA > pas": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♣ > 2♦": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♦ > 2SA > 3SA > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♣ > 2♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♦ > 2SA > 3SA > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♣ > 2♦": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♦ > 2SA > 3SA > pas": [["zonderfit", "twoway", "twoway"]], "1♥ > 2♥ > 2♠ > 3♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA > 3♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣ > 3♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦ > 3♥ > pas": [["hoog", "trial", "major"]], "1SA > 2♣ > 3♣ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♣ > 4♥": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥ > 4♥": [["sa", "stayman", "stayman"]], "1♠ > 2♠ > 2SA > 3♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣ > 3♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦ > 3♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥ > 3♠ > pas": [["hoog", "trial", "major"]], "1SA > 2♣ > 3♦ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦ > 4♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠ > 3SA": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠ > 4♠": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 2SA > pas": [["sa", "stayman", "stayman"]], "1SA > 3♣ > 3SA > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥ > 4♠": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥ > 3SA": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥ > 4♠ > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♥ > 3SA > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠ > 4♥": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠ > 3SA": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠ > 4♥ > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 3♠ > 3SA > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦ > 4♥": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦ > 4♠": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦ > 4♥ > pas": [["sa", "niemeijer", "niemeijer"]], "1SA > 3♣ > 3♦ > 4♦ > 4♠ > pas": [["sa", "niemeijer", "niemeijer"]], "2SA > 3♣ > 3SA > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥ > 4♠": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥ > 3SA": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥ > 4♠ > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♥ > 3SA > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠ > 4♥": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠ > 3SA": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠ > 4♥ > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3♠ > 3SA > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦ > 4♥": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦ > 4♠": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦ > 4♥ > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 4♦ > 4♠ > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2SA > 3♥ > 4♠": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♥ > 3♠": [["sa", "jacoby", "jacoby"], ["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣": [["sa", "sa2", "sa2"]], "2♣ > 2♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 2♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 2♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♦ > 2♥ > 2♠ > pas": [["twee", "multi", "multi"]], "1♣ > 1♥ > 1SA > 2♥ > pas": [["zonderfit", "twoway", "twoway"]], "1♣ > 1♠ > 1SA > 2♠ > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♥ > 1SA > 2♥ > pas": [["zonderfit", "twoway", "twoway"]], "1♦ > 1♠ > 1SA > 2♠ > pas": [["zonderfit", "twoway", "twoway"]], "1♥ > 2♥ > 3♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2SA > 4♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 2♠ > 4♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♣ > 4♥ > pas": [["hoog", "trial", "major"]], "1♥ > 2♥ > 3♦ > 4♥ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 2SA > 4♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♣ > 4♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♦ > 4♠ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 3♥ > 4♠ > pas": [["hoog", "trial", "major"]], "1SA > 2♦ > 2♥ > 4♥ > pas": [["sa", "jacoby", "jacoby"]], "1SA > 2♥ > 2♠ > 4♠ > pas": [["sa", "jacoby", "jacoby"]], "2SA > 3SA > pas": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4♦ > pas": [["sa", "sa2", "sa2"]], "2SA > 3♣ > 3♦ > 3SA > pas": [["sa", "niemeijer", "niemeijer"], ["sa", "sa2", "sa2"]], "2♣ > 3♣ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 3♦ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 4♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♦ > 4♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♥ > 4♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♥ > 4♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♠ > 4♥ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♣ > 2♠ > 4♠ > pas": [["twee", "tweeklaver", "tweeklaver"]], "2♥ > 2♠ > pas": [["twee", "strict", "strict"]], "2♥ > 3♣ > pas": [["twee", "strict", "strict"]], "2♥ > 3♦ > pas": [["twee", "strict", "strict"]], "2♥ > 4♥ > pas": [["twee", "strict", "strict"]], "2♠ > 3♣ > pas": [["twee", "strict", "strict"]], "2♠ > 3♦ > pas": [["twee", "strict", "strict"]], "2♠ > 3♥ > pas": [["twee", "strict", "strict"]], "2♠ > 4♠ > pas": [["twee", "strict", "strict"]], "1SA > 2♣ > 2♦ > 2SA > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2SA > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♠ > 2SA > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 2♥ > 2♠ > 4♠ > pas": [["sa", "stayman", "stayman"]], "1♣ > 1♥ > 2♥ > 4♥ > pas": [["laag", "nasteun", ""]], "1♣ > 1♥ > 2♥ > 3♥ > 4♥ > pas": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 4♠ > pas": [["laag", "nasteun", ""]], "1♣ > 1♠ > 2♠ > 3♠ > 4♠ > pas": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 4♥ > pas": [["laag", "nasteun", ""]], "1♦ > 1♥ > 2♥ > 3♥ > 4♥ > pas": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 4♠ > pas": [["laag", "nasteun", ""]], "1♦ > 1♠ > 2♠ > 3♠ > 4♠ > pas": [["laag", "nasteun", ""]], "1♥ > 2♥ > 4♥ > pas": [["hoog", "trial", "major"]], "1♠ > 2♠ > 4♠ > pas": [["hoog", "trial", "major"]], "2♦ > 2♠ > 4♥ > pas": [["twee", "multi", "multi"]], "1SA > 2♣ > 3♣ > 3♥ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♣ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♣ > 4♥ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦ > 3♠ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♦ > 4♠ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♥ > 4♥ > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠ > 3SA > pas": [["sa", "stayman", "stayman"]], "1SA > 2♣ > 3♠ > 4♠ > pas": [["sa", "stayman", "stayman"]], "2SA > 3♠ > 4♣ > 4♥ > 5♣ > pas": [["sa", "sa2", "sa2"]], "2SA > 3♠ > 4♣ > 4♥ > 6♣ > pas": [["sa", "sa2", "sa2"]], "(1♣) > dbl": [["tegen1", "infodbl", "infodbl"]], "(1♣) > 1SA": [["tegen1", "raptor", "raptor"]], "(1♣) > 1♦": [["tegen1", "gewoonvolg", ""]], "(1♣) > 1♥": [["tegen1", "gewoonvolg", ""]], "(1♣) > 1♠": [["tegen1", "gewoonvolg", ""]], "(1♦) > dbl": [["tegen1", "infodbl", "infodbl"]], "(1♦) > 1SA": [["tegen1", "raptor", "raptor"]], "(1♦) > 2♣": [["tegen1", "gewoonvolg", ""]], "(1♦) > 1♥": [["tegen1", "gewoonvolg", ""]], "(1♦) > 1♠": [["tegen1", "gewoonvolg", ""]], "(1♥) > dbl": [["tegen1", "infodbl", "infodbl"]], "(1♥) > 1SA": [["tegen1", "raptor", "raptor"]], "(1♥) > 2♣": [["tegen1", "gewoonvolg", ""]], "(1♥) > 2♦": [["tegen1", "gewoonvolg", ""]], "(1♥) > 1♠": [["tegen1", "gewoonvolg", ""]], "(1♠) > dbl": [["tegen1", "infodbl", "infodbl"]], "(1♠) > 1SA": [["tegen1", "raptor", "raptor"]], "(1♠) > 2♣": [["tegen1", "gewoonvolg", ""]], "(1♠) > 2♦": [["tegen1", "gewoonvolg", ""]], "(1♠) > 2♥": [["tegen1", "gewoonvolg", ""]], "(1SA sterk) > 2♣": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > dbl": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > pas": [["tegenbijz", "landy", "landy"]], "(2♦ zwak) > dbl": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 4♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 3♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 4♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 4♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 4♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 3♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 4♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 4♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > 4♠": [["tegenbijz", "zwak2", "zwak2"]], "(1♣) > dbl > 1♦": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♥": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♠": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♦ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♥ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♣) > dbl > 1♠ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 2♣": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 1♥": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 1♠": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 2♣ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 1♥ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♦) > dbl > 1♠ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 2♣": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 2♦": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 1♠": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 2♣ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 2♦ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♥) > dbl > 1♠ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♣": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♦": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♥": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♣ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♦ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♠) > dbl > 2♥ > pas": [["tegen1", "infodbl", "infodbl"]], "(1♣) > 1♦ > pas": [["tegen1", "navolg", ""]], "(1♣) > 1♥ > pas": [["tegen1", "navolg", ""]], "(1♣) > 1♠ > pas": [["tegen1", "navolg", ""]], "(1♦) > 1♥ > pas": [["tegen1", "navolg", ""]], "(1♦) > 1♠ > pas": [["tegen1", "navolg", ""]], "(1♥) > 1♠ > pas": [["tegen1", "navolg", ""]], "(1♣) > 1SA > 2♦ > pas": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♥ > pas": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♥ > 2♠": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♥ > 2♠ > pas": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♦": [["tegen1", "raptor", "raptor"]], "(1♣) > 1SA > 2♥": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♣ > pas": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♥ > pas": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♥ > 2♠": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♥ > 2♠ > pas": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♣": [["tegen1", "raptor", "raptor"]], "(1♦) > 1SA > 2♥": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♠ > pas": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♣ > pas": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♣ > 2♦": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♣ > 2♦ > pas": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♠": [["tegen1", "raptor", "raptor"]], "(1♥) > 1SA > 2♣": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♥ > pas": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♣ > pas": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♣ > 2♦": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♣ > 2♦ > pas": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♥": [["tegen1", "raptor", "raptor"]], "(1♠) > 1SA > 2♣": [["tegen1", "raptor", "raptor"]], "(1SA sterk) > 2♣ > 2♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 3♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 3♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦ > 2♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦ > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♥ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦ > 2♥ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♣ > 2♦ > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2SA": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♥ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♥ > 2♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♥ > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♦ > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♥": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 2SA": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♣": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♣ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♣ > 3♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♥ > 3♣ > 3♦ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♠": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 2SA": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♣": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♣ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♣ > 3♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2♠ > 3♣ > 3♦ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA > 3♣": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA > 3♦": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA > 3♣ > pas": [["tegenbijz", "landy", "landy"]], "(1SA sterk) > 2SA > 3♦ > pas": [["tegenbijz", "landy", "landy"]], "(2♦ zwak) > dbl > 2♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2♥ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2♠ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA > 3♣ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA > 3♣ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > dbl > 2SA > 3♣ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥ > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♥ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠ > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♦ zwak) > 2♠ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3♠": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2♠ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > 3♦ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > dbl > 2SA > 3♣ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠ > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♥) > 2♠ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3♦": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3♥": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3SA": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3♦ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3♥ > pas": [["tegenbijz", "zwak2", "zwak2"]], "(2♠) > dbl > 2SA > 3♣ > 3SA > pas": [["tegenbijz", "zwak2", "zwak2"]]},stop=["c:inverted", "c:relay", "t:hoog/na1s", "t:hoog/relay", "t:laag/inverted", "t:laag/invertedna", "t:sa/tweehoog"];
 // Het bod van het biedboek met de uitleg, of null als er geen eenduidige afspraak is. Zelfde stappen als bod() in partij.py
 const bod=(na,h,kw)=>{if(!na){const b=openen(h,kw);return b?[b,b==='2SA'&&h.p===19?'19 pt., evenwichtig, zonder 4 krt. ♦ en zonder 5 krt. hoog: 2SA.':owhy(b,kw)(h)]:null}
  const e=Q[na];if(!e||!waar(e[0](h))||waar(openhand(na,h)))return null;let g=null;

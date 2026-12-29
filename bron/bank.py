@@ -18,6 +18,7 @@ DEC28=False
 # biedingen waarvan de oude handen nog volgens de vorige afspraak zijn getrokken: ronde1.py verbetert en controleert die
 LATER={*[(f'1{m}{x}','2'+M) for m in '♣♦' for x in('',' > (dbl)') for M in '♥♠'],('1♥ > (2♦)','2♠'),('1♥ > (2♦)','3♣'),('2SA > 3♠ > 4♣','pas')}
 RONDE2=False   # de tweede ronde van 28 december 2026, zie ronde2.py
+RONDE3=False   # de besluiten van 29 december 2026, zie ronde3.py
 zes=lambda h:h.q==[6,3,2,2] and max(h.S,h.H)<=3   # 6-3-2-2 met een 6 krt. ♣/♦ is sinds ronde 2 een SA-verdeling
 def deal():
   c=random.sample(DECK,13);h=[[],[],[],[]]
@@ -175,9 +176,13 @@ def los(k):
 verlies=lambda h:sum(los(k) for k in h.h)   # verliezers in de hele hand; de Wereldconventie vraagt er hoogstens 5
 # herwaarderen met steun: doubleton 1, singleton 2, renonce 3
 hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)
-def hwdt(h,w):
+xt=lambda h,M,n:max(0,h.n(M)+n-8)   # troeven boven de acht; partner heeft er n beloofd. Telt sinds ronde 3 mee
+def hwdt(h,w,x=0):   # x: extra troeven
   n=[(sum(x==k for x in h.l),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
   t=' en '.join({1:a,2:a.replace('een ','twee ')+'s',3:a.replace('een ','drie ')+'s'}[c] for c,a in n if c)
+  if x:
+    u=f'{x} voor '+('je extra troef' if x==1 else 'je extra troeven')
+    return f'Je telt {h.p} pt. plus '+(f'{hwd(h)-h.p} voor {t} en ' if t else '')+u+f', dus {hwd(h)+x} pt. '+w
   return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
 # na 1♥/1♠ - 2♥/2♠ telt bij elke volgende keuze iedereen zo, openaar en partner (besloten op 27 december 2026); de handen zijn nog met de oude telling getrokken
 hwp=lambda h:hwd(h) if NAKIJK else h.p
@@ -234,6 +239,8 @@ def drie(h,kw):   # 7 krt. ♥/♠ met 5-9 pt.: kwetsbaar zelf 7 slagen nodig, n
   return '3'+M if zeker>=nodig else 'pas' if zeker+kans<nodig else None
 def opening(h,kw):
   p,S,H,D,C=h.p,h.S,h.H,h.D,h.C
+  if RONDE3 and max(S,H)==7 and h.q==[7,2,2,2] and p==10: return drie(h,kw)
+  if RONDE3 and max(S,H)==6 and max(D,C)==5 and p==9: return '1♠' if S>H else '1♥'
   if RONDE2 and max(S,H)==7 and min(S,H)<4 and max(D,C)<5 and 5<=p<=9 and not h.r20: return drie(h,kw)
   if NAKIJK and max(S,H)>=7:   # Multi is een 6 krt.; 3♥/3♠ is zwak met 7+ krt.
     if max(S,H)==7 and min(S,H)<4 and max(D,C)<5 and 9<=p<=11:
@@ -247,7 +254,7 @@ def opening(h,kw):
   if sa2(h): return '2SA'
   if p>=20: return None
   if p>=12 or(p>=10 and h.r20):
-    if max(S,H)>=5: return None if S==H else('1♠' if S>H else '1♥')
+    if max(S,H)>=5: return ('1♠' if RONDE3 else None) if S==H else('1♠' if S>H else '1♥')
     if D>=4 and (D>C or DEC28 and D==C): return '1♦'
     if C>D: return '1♣'
     return None

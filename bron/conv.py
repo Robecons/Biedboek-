@@ -58,24 +58,26 @@ c('inverted',G,'Inverted minors','Steun in ♣ of ♦: laag is sterk, hoog is zw
  ['1♣ :: 2♣ 3♣ 1SA','1♣ > 2♣','1♦ :: 2♦ 3♦','1♦ > 2♦'],[
  ('1♣','85 A73 H6 HB9842','2♣',11,'2326','11 pt., 6 krt. ♣ en geen vierkaart hoog.'),
  ('1♦','94 863 HT8652 97','3♦',3,'2362','Zwak met lange steun: maak het de tegenpartij lastig.'),
- ('1♣ > 2♣','AB42 HT3 V85 H96','2SA',13,'4333','Jij bent openaar: gebalanceerd minimum met beide hoge kleuren gedekt.')])
+ ('1♣ > 2♣','AB42 HT3 V85 H96','2SA',13,'4333','Jij bent openaar: gebalanceerd minimum met beide hoge kleuren gedekt.'),
+ ('1♦ > 2♦','7 AB5 AVT874 T93','3♠',11,'1363','Jij bent openaar. 11 pt. plus 2 voor je singleton en 2 voor je extra troeven is 15 pt.: splinter in ♠.')])
 c('walsh',G,'Walsh','Na 1♣ gaat een vierkaart hoog voor ruiten.','Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. Met 4-4 in ♥ en ♠ is dat altijd 1♥. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.\n\nNa 1♦ heeft partner dus meestal geen vierkaart hoog. Daarom toont openaar met 1♥ of 1♠ een sterke hand: 16-19 pt. met minstens een 5-kaart ♣. Met 12-13 pt. en een vlakke hand biedt hij 1SA, ook met een vierkaart hoog.',
  ['1♣ :: 1♦ 1♥ 1♠','1♣ > 1♦'],[
  ('1♣','AB74 85 HV963 72','1♠',10,'4252','Je ruiten zijn langer, maar onder 12 pt. gaat de hoge kleur voor.'),
  ('1♣','B52 84 HV863 T72','1♦',6,'3253','Geen vierkaart hoog en 6-11 pt.'),
  ('1♣','AB74 8 AHV63 T72','1♦',14,'4153','Mancheforcing met 5 krt. ♦ en 4 krt. ♠: eerst 1♦, later ♠.'),
  ('1♣ > 1♦','AH74 8 V53 HT962','2♣',12,'4135','Jij bent openaar: 5 krt. ♣ met een singleton en 11-15 pt. 1♠ zou 16-19 pt. zijn.')])
-c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek naar de manche.','De enkele verhoging is 6-10 pt. Daarna staat de fit vast en telt iedereen opnieuw: een doubleton 1 pt., een singleton 2 pt. en een renonce 3 pt. Een extra troef telt niet.\n\nOpenaar past met 13 pt. en biedt 3♥ met 14 pt. Met 15-17 pt. vraagt hij met een trial bid of partner aan de goede kant zit. Heeft hij in meer kleuren hulp nodig, dan biedt hij de langste, en bij gelijke lengte het laagste bod. Vanaf 18 pt. biedt hij meteen 4♥. Na 2SA biedt partner 3♥ met 6-8 pt. en 4♥ vanaf 9 pt. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nPartner kijkt dan naar zijn verliezers in die kleur. Met hooguit één verliezer biedt hij de manche. Met twee verliezers tellen zijn punten: vanaf 9 pt. biedt hij de manche, met 6-8 pt. niet.\n\nZo tel je verliezers in een kleur:\n• Drie kaarten of meer: kijk naar de hoogste drie. Elke aas, heer of vrouw die je mist, is een verliezer. HB2 heeft er twee, HV2 een.\n• Twee kaarten: alleen aas en heer tellen. H2 heeft een verliezer, 72 twee.\n• Singleton: een verliezer, behalve een kale aas.\n• Renonce: geen verliezer.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met 11-12 pt. en precies 3 krt. steun bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.',
+c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek naar de manche.','Heb je steun, dan staat de fit vast en tel je meteen extra punten: een doubleton 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner opent 1♥ met minstens 5 krt., dus met 4 krt. ♥ heb je één troef extra.\n\nMet die punten steun je zo:\n• 6-10 pt.: 2♥\n• 11-12 pt.: eerst 2♣ of 2♦, daarna 3♥\n• 13-15 pt.: 4♥\n• 16-19 pt.: eerst 2♣ of 2♦, daarna 4♥\n3♥ is 0-5 gewone punten met 4 krt. steun.\n\nNa 2♥ telt openaar net zo. Hij past met 13 pt. en biedt 3♥ met 14 pt. Met 15-17 pt. vraagt hij met een trial bid of partner aan de goede kant zit. Heeft hij in meer kleuren hulp nodig, dan biedt hij de langste, en bij gelijke lengte het laagste bod. Vanaf 18 pt. biedt hij meteen 4♥. Na 2SA biedt partner 3♥ met 6-8 pt. en 4♥ vanaf 9 pt. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nPartner kijkt dan naar zijn verliezers in die kleur. Met hooguit één verliezer biedt hij de manche. Met twee verliezers tellen zijn punten: vanaf 9 pt. biedt hij de manche, met 6-8 pt. niet.\n\nZo tel je verliezers in een kleur:\n• Drie kaarten of meer: kijk naar de hoogste drie. Elke aas, heer of vrouw die je mist, is een verliezer. HB2 heeft er twee, HV2 een.\n• Twee kaarten: alleen aas en heer tellen. H2 heeft een verliezer, 72 twee.\n• Singleton: een verliezer, behalve een kale aas.\n• Renonce: geen verliezer.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met steun en 11-12 pt. bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.',
  ['1♥ :: 2♥ 3♥ 4♥','1♥ > 2♥','1♥ > 2♥ > 3♣','1♥ > 2♥ > 2SA'],[
- ('1♥','84 H973 A852 964','2♥',7,'2443','Fit en 6-10 pt.'),
+ ('1♥','84 H973 A852 964','2♥',7,'2443','7 pt. plus 1 voor je doubleton en 1 voor je vierde troef is 9 pt.: 2♥.'),
  ('1♠','V9752 8 B974 T63','3♠',3,'5143','0-5 pt. met 4+ krt. steun: preëmptief.'),
  ('1♥ > 2♥','5 AHB84 AH3 T972','3♣',15,'1534','Jij bent openaar en hebt hulp nodig in ♣: long suit trial.'),
  ('1♥ > 2♥ > 3♣','A84 V973 8652 H5','4♥',9,'3442','Hooguit één verliezer in ♣: de manche.'),
- ('1♠ > 2♠ > 3♥','A763 HB2 92 T876','4♠',8,'4324','Twee verliezers in ♥, maar met de doubleton ♦ tel je 9 pt.: een maximum.')])
-c('relay',G,'2♣/2♦-relay na 1♥/1♠','Eén bod voor verschillende sterkere handen.','Vanaf 10 pt. begin je met 2♣ of 2♦. In de basis vraagt dat naar de andere hoge kleur. Met je volgende bod maak je duidelijk welke hand je hebt.',
+ ('1♠ > 2♠ > 3♥','A763 HB2 92 T876','4♠',8,'4324','Twee verliezers in ♥, maar met de doubleton ♦ en je vierde troef tel je 10 pt.: een maximum.')])
+c('relay',G,'2♣/2♦-relay na 1♥/1♠','Eén bod voor verschillende sterkere handen.','Vanaf 10 pt. begin je met 2♣ of 2♦. In de basis vraagt dat naar de andere hoge kleur. Met je volgende bod maak je duidelijk welke hand je hebt. Heb je steun voor partners kleur, dan tel je je punten na herwaardering: met 11-12 pt. bied je daarna 3 in zijn kleur, met 16-19 pt. 4.',
  ['1♥ :: 2♣ 2♦','1♥ > 2♣','1♠ :: 2♣ 2♦'],[
  ('1♥','HV74 85 A6 HB963','2♣',13,'4225','4 krt. ♠ en lange ♣: relay, op zoek naar de ♠-fit.'),
- ('1♠','V73 A5 HB864 V92','2♦',12,'3253','3 krt. ♠ en 11-12 pt.: eerst 2♦, later 3♠.')])
+ ('1♠','V73 A52 HB86 V92','2♦',12,'3343','Steun in ♠ en 11-12 pt.: eerst 2♦, later 3♠.'),
+ ('1♠','HB73 A52 HB86 92','4♠',12,'4342','12 pt. plus 1 voor je doubleton en 1 voor je vierde troef is 14 pt.: meteen 4♠.')])
 c('twoway',G,'Two-way checkback','Na 1SA van openaar alsnog een 5-3 fit vinden.','Openaar begint met 1♣ of 1♦, bijbieder biedt 1♥ of 1♠ en openaar zegt 1SA (12-13 pt.). Bijbieder heeft een 5 krt. of langer. Hij wil weten of er toch een fit is, of hij wil een tweede lange kleur laten zien.\n\nDaarvoor heeft bijbieder twee kunstmatige biedingen. Ze zeggen niets over ♣ of ♦, alleen hoe sterk hij is:\n• 2♣ = 11-12 pt. Openaar biedt altijd 2♦. Dat is alleen een tussenstap; daarna beschrijft bijbieder zijn hand.\n• 2♦ = 13 pt. of meer. De manche wordt zeker geboden. Openaar vertelt meteen of hij 3 krt. in de kleur van bijbieder heeft.\n\nMet 6-10 pt. gebruik je geen van beide: je biedt gewoon 2 in je vijfkaart en openaar past.\n\nVoorbeeld: bijbieder heeft 11 pt. en zes hartens. Het gaat dan 1♣ - 1♥ - 1SA - 2♣ - 2♦ - 2♥. Openaar mag nu passen of 4♥ bieden.\n\nHieronder staat alles voor 1♣ - 1♥ - 1SA. Na 1♦ of met ♠ werkt het hetzelfde.',
  ['1♣ > 1♥ > 1SA :: 2♥ 2♣ 2♦ || Stap 1: bijbieder vertelt hoe sterk hij is','1♣ > 1♥ > 1SA > 2♣ || Met 11-12 pt.: openaar biedt altijd 2♦','1♣ > 1♥ > 1SA > 2♣ > 2♦ || Daarna beschrijft bijbieder zijn hand','1♣ > 1♥ > 1SA > 2♦ || Met 13+ pt.: openaar vertelt of hij 3 krt. ♥ heeft','1♣ > 1♥ > 1SA > 2♦ > 2SA || Openaar heeft geen 3 krt. ♥: bijbieder kiest'],[
  ('1♣ > 1♥ > 1SA','84 HB974 B63 V52','2♥',7,'2533','5 krt. ♥ en 7 pt.: gewoon 2♥, om te spelen.'),
@@ -94,11 +96,11 @@ c('tweeklaver',G,'2♣: zwak hoog of sterk','Zwak met beide hoge kleuren, of jui
  ('2♣','A5 982 HT74 B963','2♥',8,'2344','Voorkeur voor ♥, met 3 kaarten.'),
  ('2♣ > 2SA','AB74 HB63 85 942','3SA',9,'4423','Jij bent openaar: 4/4 hoog met 9-10 pt.'),
  ('2♣','AH5 HV2 A974 V86','2SA',18,'3343','15+ pt.: vraag naar verdeling en kracht.')])
-c('multi',G,'2♦ Multi','Zwakke zeskaart hoog, of een sterke hand.','Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan mag je herwaarderen: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee, want daar rekent partner al op.\n\nWat bied je op 2♦?\n• 2♥: t/m 11 pt., of t/m 14 pt. zonder steun in ♥\n• 2♠: 12-14 pt. met minstens 3 krt. ♥\n• 2SA: vanaf 15 pt.',
+c('multi',G,'2♦ Multi','Zwakke zeskaart hoog, of een sterke hand.','Openaar heeft meestal 9-11 pt. met een 6-kaart ♥ of ♠. Partner weet niet welke en biedt 2♥; openaar past of corrigeert. Biedt partner 2♠ en heb je ♥, dan bied je altijd 4♥. Partner heeft 3 krt. ♥, dus je telt je korte kleuren mee en 1 pt. voor de negende troef. Daarmee kom je altijd op minstens 12 pt.\n\nWat bied je op 2♦?\n• 2♥: t/m 11 pt., of t/m 14 pt. zonder steun in ♥\n• 2♠: 12-14 pt. met minstens 3 krt. ♥\n• 2SA: vanaf 15 pt.',
  [' :: 2♦','2♦','2♦ > 2♥','2♦ > 2♠','2♦ > 2SA'],[
- ('2♦ > 2♠','97 AHBT42 T63 V9','4♥',10,'2632','Jij bent openaar met ♥. 10 pt. plus 2 voor je twee doubletons is 12 pt. Vanaf 12 pt. bied je 4♥.'),
- ('2♦ > 2♠','85 HVT963 A74 92','3♥',9,'2632','Jij bent openaar met ♥. 9 pt. plus 2 voor je twee doubletons is 11 pt.: 3♥.'),
- ('2♦ > 2♠','9 AHBT42 T63 V93','4♥',10,'1633','10 pt. plus 2 voor je singleton is 12 pt. Vanaf 12 pt. bied je 4♥.'),
+ ('2♦ > 2♠','97 AHBT42 T63 V9','4♥',10,'2632','Jij bent openaar met ♥. 10 pt. plus 2 voor je twee doubletons en 1 voor je zesde harten is 13 pt.: 4♥.'),
+ ('2♦ > 2♠','85 HVT963 A74 92','4♥',9,'2632','Jij bent openaar met ♥. 9 pt. plus 2 voor je twee doubletons en 1 voor je zesde harten is 12 pt.: ook 4♥.'),
+ ('2♦ > 2♠','9 AHBT42 T63 V93','4♥',10,'1633','10 pt. plus 2 voor je singleton en 1 voor je zesde harten is 13 pt.: 4♥.'),
  ('','HVT963 85 A74 92','2♦',9,'6232','6 krt. ♠ en 9-11 pt.: Multi.'),
  ('2♦','A74 85 HV93 B762','2♥',10,'3244','Geen 3 krt. ♥ en minder dan 15 pt.: vraag welke hoge kleur het is.'),
  ('2♦','84 HV5 AB93 V1062'.replace('10','T'),'2♠',12,'2344','12 pt. met 3 krt. ♥: 2♠. Heeft partner ♥, dan is de manche kansrijk.'),
@@ -178,7 +180,7 @@ print(len(C),'conventies',sum(len(x['vb']) for x in C),'handen')
 
 # elk voorbeeld moet volgens de rekenregels precies het genoemde bod opleveren
 import bank,besloten   # besloten.py vult de regels aan met de keuzes van 26 december 2026
-besloten.derde();bank.NAKIJK=True;from ronde2 import toepassen;toepassen()   # voorbeelden volgen de huidige regels
+besloten.derde();bank.NAKIJK=True;from ronde3 import toepassen;toepassen()   # voorbeelden volgen de huidige regels
 for x in C:
   for v in x['vb']:
     if v['na'] in bank.P and bank.P[v['na']] and 'open' not in v and x['id']!='major':

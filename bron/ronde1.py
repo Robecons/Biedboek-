@@ -20,12 +20,12 @@ def ander(q):   # de hand waar "Had je ..." over gaat
     m=re.match(r'Had je één (.) meer en één (.) minder',t);a,b=SU.index(m[1]),SU.index(m[2]);k=[x for x in g[b] if x not in HP][-1]
     g[b].remove(k);g[a].append([x for x in '98765432' if x not in g[a]][-1])
   return Hd([''.join(sorted(x,key=RK.index)) for x in g])
-def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False):
-  """verbetert de vragen die na aan() niet meer kloppen. klopt(na,h): kan deze hand nog zo ver zijn gekomen? uitleg: ook de uitleg vernieuwen als alleen die is veranderd"""
+def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False,basis=None):
+  """verbetert de vragen die na aan() niet meer kloppen. klopt(na,h): kan deze hand nog zo ver zijn gekomen? basis: de besluiten die al in de vragen zitten. uitleg: ook de uitleg vernieuwen als alleen die is veranderd"""
   from besloten import derde
   import tussen,antw   # vullen de regels in bank.P aan
   from keuzes import stelsel
-  bank.NAKIJK=True;derde();S=stelsel();U=json.load(open('vragen.json'));random.seed(zaad)
+  bank.NAKIJK=True;derde();basis and basis();S=stelsel();U=json.load(open('vragen.json'));random.seed(zaad)
   A=[(k,q) for k,l in U.items() for q in l if 'h' in q and not q.get('kop') and q['na'] and P.get(q['na'])]
   # besloten.py en tussen.py vullen regels aan bij biedverlopen die bank.py al kende; daarom eerst kijken wat er vóór deze ronde uitkwam
   oud={id(q):bank.een(q['na'],Hd(q['h'])) for _,q in A}

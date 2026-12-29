@@ -105,7 +105,7 @@ WAT={
 'walsh':'Na 1♣ bied je een vierkaart ♥ of ♠ meestal eerder dan ♦.',
 'inverted':'Na 1♣ of 1♦ is verhogen naar 2 sterk (11-12 pt.) en naar 3 zwak (0-5 pt.).',
 'invertedna':'Partner verhoogde 1♣ of 1♦ sterk naar 2. Openaar vertelt meer.',
-'nasteun':'Openaar steunde jouw ♥ of ♠. Je telt je punten opnieuw, met extra voor korte kleuren.',
+'nasteun':'Openaar steunde jouw ♥ of ♠. Je telt je punten opnieuw, met extra voor korte kleuren en voor elke troef boven de acht.',
 'naopen':'Je opende 1♣ of 1♦ en partner antwoordde. Wat is je tweede bod?',
 'gewoonlaag':'Partner opent 1♣ of 1♦. Je antwoordt met SA of een kleur, zonder conventie.',
 'major':'Partner opent 1♥ of 1♠ en je hebt steun. Hoe hoog verhoog je?',
