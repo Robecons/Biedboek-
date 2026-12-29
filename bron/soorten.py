@@ -19,7 +19,7 @@ S={
 'navolg3':[('dbl','Eerst doubleren met 12-15 punten en een eigen vijfkaart','dbl',A),('kleur','Direct je eigen kleur met 8-11 punten','kleur',A)],
 'antwpas':[('pas','Te weinig punten om partner te antwoorden','pas',A),('net','Net genoeg punten om partner te antwoorden','net',A),('spr','Na 1♠: sprong naar 3♥ met een zeskaart ♥','spr',A),('vier','Met 4-4 in ♥ en ♠ eerst 1♥','vier',A),('licht','Na 1♣: 1♦ met 6-10 punten','licht',A),('sa','Na 1♣: 2SA met 11-12 punten','sa',A),('zes','Een lange kleur: gewoon bieden of springen','zes',A)],
 'walsh2':[('hoog','Na 1♣ met minder dan 12 punten: ♥ of ♠ gaat voor langere ♦','hoog',A),('ruiten','Na 1♣ met 12 of meer punten: eerst de langere ♦','ruiten',A)],
-'her2':[('steun','Openaar steunt ♥ of ♠: naar 2, 3 of 4','steun',A),('eigen','Openaar herhaalt zijn zeskaart ♣ of ♦: naar 2 of 3','eigen',A),('sa','Openaar biedt 1SA of 2SA','sa',A),('tweede','Openaar biedt een tweede kleur','tweede',A)],
+'her2':[('steun','Openaar steunt ♥ of ♠: naar 2, 3 of 4','steun',A),('eigen','Openaar herhaalt zijn zeskaart ♣ of ♦: naar 2 of 3','eigen',A),('sa','Openaar biedt 1SA of 2SA','sa',A),('tweede','Openaar biedt een tweede kleur','tweede',A),('tel','Openaar steunt partners 1♥ of 1♠, met korte kleuren erbij geteld','tel',A)],
 'na1sa2':[('pas','Passen op openaars 1SA met maar een vierkaart','pas',A),('kleur','Na openaars 1SA je vijfkaart herhalen','kleur',A),('eensa','Na openaars 1♠: 1SA met 6-10 punten','eensa',A),('steun','Na openaars 1♠ steunen met een vierkaart','steun',A),('uitn','Na openaars 2SA: passen of 3SA','uitn',A)],
 'steunhw':[('twee','Partners 1♥ of 1♠ steunen naar 2, met korte kleuren erbij geteld','twee',A),('vier','Partners 1♥ of 1♠ steunen naar 4, met korte kleuren en extra troeven erbij geteld','vier',A)],
 'na1sa4':[('kleur','Je bood 1SA en openaar biedt een tweede kleur','kleur',A),('sa','Je bood 1SA en openaar biedt 2SA','sa',A)],
@@ -96,7 +96,7 @@ WAT={
 'navolg3':'Partner opende 1♥ of 1♠ en zij volgen op 2-niveau. Je punten bepalen of je meteen je eigen kleur biedt.',
 'antwpas':'Een antwoord op 1 in een kleur vraagt minstens 6 punten. Met minder pas je, tenzij je steun hebt.',
 'walsh2':'Na 1♣ bied je met minder dan 12 punten eerst een vierkaart ♥ of ♠, ook als je ♦ langer zijn.',
-'her2':'Je opende 1♣ of 1♦ en partner bood 1♥ of 1♠. Met je tweede bod vertel je hoe sterk je bent.',
+'her2':'Je opende 1 in een kleur en partner bood 1♥ of 1♠. Met je tweede bod vertel je hoe sterk je bent.',
 'na1sa2':'Openaar biedt 1♠ of 1SA na jouw antwoord. Pas je, bied je SA of steun je?',
 'steunhw':'Partner opent 1♥ of 1♠ en je hebt steun. Je telt korte kleuren en extra troeven meteen mee.',
 'na1sa4':'Partner opende, jij bood 1SA en openaar biedt nog een keer. Pas je of ga je door?',
@@ -169,7 +169,7 @@ NIVEAU={i.split(':')[0]+'-'+k:n for n,t in {
  strict:open,antwoord gewoonopen:pas negatief:dbl,kleur sa1volg:sa steunlaag:steun support:kleur,dbl na1hoog:steun,dbl,sa,pas,kleur na1sa:dbl,kleur
  openaar:pas,kleur heropen:kleur infodbl:dbl,antwoord raptor:bied tweekleuren:cue,sa gewoonvolg:laag,hoog landy:bied,na2sa zwak2:dbl,kleur
  rkc:antwoord azen:antwoord open1:laag,hoog regel20:open,niet open1sa:sa,net open2sa:sa,net open3:open,niet passen:pas,kwets
- antwpas:pas,net,spr,vier,licht,sa,zes walsh2:hoog,ruiten her2:steun,eigen,sa,tweede na1sa2:pas,kleur,eensa,steun,uitn steunhw:twee,vier na1sa4:kleur,sa na1lsa:een,zes,rev,twee,na1s na2laag:pas,sa,openaar na2hoog:openaar,partner na1hsa:pas,kleur,sa,tweede tr2sa:aan,spr zwakpas:klaver,hoog
+ antwpas:pas,net,spr,vier,licht,sa,zes walsh2:hoog,ruiten her2:steun,eigen,sa,tweede,tel na1sa2:pas,kleur,eensa,steun,uitn steunhw:twee,vier na1sa4:kleur,sa na1lsa:een,zes,rev,twee,na1s na2laag:pas,sa,openaar na2hoog:openaar,partner na1hsa:pas,kleur,sa,tweede tr2sa:aan,spr zwakpas:klaver,hoog
  naop:pas,dbl,volg,licht,spring,kwets,sadbl nazwak1:pas,dbl,volg nazwak2:pas,dbl,volg navolg2:sa,dbl navolg3:dbl,kleur''',
 2:'''stayman:verder,slot jacoby:verder minor:openaar niemeijer:verder sa2:laagrkc,niemeijerna,laagvraagslem tweehoog:vraag,verder kwant:vraag,openaar
  inverted:antwoord,dbl invertedna:openaar nasteun:antwoorder,openaar naopen:na1ruit trial:openaar,na2sa,nakleur relay:antwoord,dbl

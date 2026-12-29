@@ -18,7 +18,7 @@ steunlaag=lambda v:of(r(rf'1♣ > \(1{K}\)','[23]♣'),r(rf'1♦ > \(1{K}\)','[2
 def of(*f): return lambda v:any(g(v) for g in f)
 # Zonder de extra vragen uit slem.py, zodat dit onderwerp en ieders niveau erin gelijk blijven
 def oud(*f): return lambda v:v.get('vl')!='kwant' and of(*f)(v)
-# De vragen uit openen.py, antw.py, zijop.py, basis4.py en basis5.py horen bij de thema's 'openen', 'vervolg' en 'nahun' en nergens anders
+# De vragen uit openen.py, antw.py, zijop.py, basis4.py, basis5.py en basis6.py horen bij de thema's 'openen', 'vervolg' en 'nahun' en nergens anders
 def open_(i): return lambda v:v.get('vl')==i and 'so' in v
 # id, titel, omschrijving, onderwerpen: (id, naam na het antwoord, conventie voor de uitleg of None, regel)
 BUNDELS=[
@@ -123,7 +123,7 @@ def grens(v):
   return 0 if not t else 2 if a and abs(HP.get(a[1],0)-HP.get(a[2],0))==1 else 1
 KLEIN=6
 def niveaus(q):
-  if 'so' in q[0]: return '1'*len(q)   # openen.py, antw.py, zijop.py, basis4.py en basis5.py zijn allemaal Basis
+  if 'so' in q[0]: return '1'*len(q)   # openen.py, antw.py, zijop.py, basis4.py, basis5.py en basis6.py zijn allemaal Basis
   kort=min(map(stappen,q));al=all(map(tussenin,q))
   p=[2*(stappen(v)-kort)+(tussenin(v) and not al)+grens(v)+v.get('zw',0) for v in q];g=[[],[],[]];n=0
   for x in sorted(set(p)): g[int(3*(n+p.count(x)/2)/len(q))].append(x);n+=p.count(x)
