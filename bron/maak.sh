@@ -16,6 +16,7 @@ python3 ronde1.py   # vragen die niet meer klopten na de besluiten van 28 decemb
 python3 zijop.py    # extra oefenvragen over bieden na hun opening of volgbod: volgen, doubleren of passen
 python3 ronde2.py   # hetzelfde voor de tweede ronde van 28 december 2026
 python3 basis4.py   # oefenvragen over de besluiten van 28 december 2026: openen, antwoorden, openaar na 1SA en volgen
+python3 ronde3.py   # hetzelfde voor de derde ronde, van 29 december 2026
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te bieden
 python3 pdf.py      # biedsysteem.pdf met alle afspraken; alleen opnieuw als de inhoud is veranderd

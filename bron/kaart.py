@@ -62,7 +62,8 @@ Eigen kleur op 4-niveau = 16+, goede 6+ krt.''',['(3 in een kleur) > *'],[]),
 'stijl':('''Vijfkaart hoog; regel van 20 en elke 12-punter; 4e hand regel van 15
 1SA-opening: 14-17 pt., evenwichtig, hooguit 5 krt. hoog
 **2♣:** zwak met beide hoge kleuren óf sterk; **2♦:** Multi
-**2♥/2♠:** zwak met 5 krt.; **2SA:** 20-22 pt.; **3SA:** Gambling''',['#','1SA','2♣','2♦','2♥','2♠','2SA','3SA'],[]),
+**2♥/2♠:** zwak met 5 krt.; **2SA:** 20-22 pt.; **3SA:** Gambling
+**Fit gevonden:** tel erbij doubleton 1, singleton 2, renonce 3 en elke troef boven de 8: 1''',['#','1SA','2♣','2♦','2♥','2♠','2SA','3SA'],[]),
 'let2k':('Zwak ♥ én ♠ (4-4 of 5-4), 6-10 óf sterk',['2♣'],[]),
 'let2r':('Multi: 6 krt. ♥/♠, 9-11 óf sterk',['2♦'],[]),
 'let2h':('5 krt. óf zwakke 6 krt.; geen andere 4+ krt. hoog',['2♥','2♠'],[]),
@@ -71,11 +72,11 @@ Eigen kleur op 4-niveau = 16+, goede 6+ krt.''',['(3 in een kleur) > *'],[]),
 Na dbl: IM en Walsh system on; na ander tussenbod vervallen ze
 Na zwak sprongvolgbod en na 1SA - (2x): Lebensohl, Fast Shows Stop
 Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) > #','1♦ > (dbl) > #','1♣ > (1♦) > #','1♣ > (1♥) > #','1♣ > (1♠) > #','1♦ > (1♥) > #','1♦ > (1♠) > #','1♦ > (2♣) > #','1♣ > (2♥)','1♥ > (2♠)','1SA > (2♥)','1SA > (2♥) > #','1♣ > 1♥ > 1SA > #','1♣ > 2♠'],[]),
-'dbls':('''**Negatief dbl:** t/m 2♠
+'dbls':('''**Negatief dbl:** t/m 2♠; na 2-volgbod ook 12+ met eigen 5 krt., geen fit
 **Support dbl/rdbl:** precies 3 krt. steun voor partners ♥/♠
 **Teruggekaatst dbl:** take-out, 8+ pt.
 **1SA - (dbl) - rdbl:** 8-9 pt., straf
-**Overig rdbl:** SOS, of 10+ pt. zonder 5 krt. ♥/♠''',['Doublet > *','1♣ > 1♥ > (dbl) > rdbl','1SA > (dbl)','1SA > (dbl) > rdbl'],['10+ pt.']),
+**Overig rdbl:** SOS, of 10+ pt. zonder 5 krt. ♥/♠''',['Doublet > *','1♥ > (2♣) > dbl','1♠ > (2♥) > dbl','1♦ > (2♣) > dbl','1♣ > 1♥ > (dbl) > rdbl','1SA > (dbl)','1SA > (dbl) > rdbl'],['10+ pt.']),
 # binnenkant
 '1k-om':('Regel van 20 en elke 12-punter\n4e hand: regel van 15\n4-4 of 5-5 in ♣ en ♦: 1♦',['1♣','#'],[]),
 '1k-an':('''**Walsh:** 1♦ = 6-11 zonder 4 krt. ♥/♠, óf sterk; 1♥/1♠ = 6+, met 4-4 eerst 1♥
@@ -89,16 +90,17 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 **Vlak:** 1SA = 12-13, 2SA = 18-19
 **6 krt. ♣/♦:** 11-14, met sprong 15-17, 3SA = 18-19
 **Reverse:** 16-19
-**1♣ - 1♦:** 1♥/1♠ = 16-19 met 5+ krt. ♣; 1SA = 12-13, ook met 4 krt. hoog''',['1♣ > 1♥ > *','1♣ > 1♠ > *','1♦ > 1♥ > *','1♦ > 1♠ > *','1♣ > 1♦ > *'],[]),
+**1♣ - 1♦:** 1♥/1♠ = 16-19 met 5+ krt. ♣; 1SA = 12-13, ook met 4 krt. hoog
+**1♥ - 1♠:** 2♠ = 6-10, 3♠ = 11-12, 4♠ = 13+''',['1♣ > 1♥ > 1♠ > *','1♦ > 1♥ > 1♠ > *','1♣ > 1♥ > *','1♣ > 1♠ > *','1♦ > 1♥ > *','1♦ > 1♠ > *','1♣ > 1♦ > *'],[]),
 '1l-tb':('''**Na dbl:** system on
 **Na volgbod op 1-niveau:** steun = 6-10, met sprong 11-12; 1SA = 6-10
 **Na zwakke sprong naar 2-niveau:** Lebensohl, Fast Shows Stop''',[f'1{a} > {b} > *' for a,l in(('♣',('(1♦)','(1♥)','(1♠)','(2♥)')),('♦',('(1♥)','(1♠)','(2♠)'))) for b in l]+['1♣ > (dbl) > #'],[]),
-'1h-om':('Regel van 20 en elke 12-punter; 4e hand regel van 15\n6 krt. ♥, 9-11 → 2♦\n7 krt. en regel van 20: 1♥',['1♥','#','2♦','3♥'],[]),
-'1h-an':('''**Fit:** 2♥ = 6-10, 3+ krt.; 3♥ = 0-5, 4+ krt.; 4♥ = 13-15, of 11-12 met 4+ krt.
+'1h-om':('Regel van 20 en elke 12-punter; 4e hand regel van 15\n6 krt. ♥, 9-11 → 2♦; 6-5: 1♥\n7 krt. en regel van 20: 1♥',['1♥','#','2♦','3♥'],['6-5']),
+'1h-an':('''**Fit:** 2♥ = 6-10, 3+ krt.; 3♥ = 0-5, 4+ krt.; 4♥ = 13-15; 11-12 via 2♣/2♦
 1♠ = 6-9, forcing; 2♠ = 10+, 5+ krt.; 2♣/2♦ = relay, 10+
 **Geen fit:** 1SA = 6-10; 2SA = 11-12; 3SA = 13-15; 3♣/3♦ = zwak, 6 krt.''',['1♥ > *'],[]),
-'1s-om':('Regel van 20 en elke 12-punter; 4e hand regel van 15\n6 krt. ♠, 9-11 → 2♦\n7 krt. en regel van 20: 1♠',['1♠','#','2♦','3♠'],[]),
-'1s-an':('''**Fit:** 2♠ = 6-10, 3+ krt.; 3♠ = 0-5, 4+ krt.; 4♠ = 13-15, of 11-12 met 4+ krt.
+'1s-om':('Regel van 20 en elke 12-punter; 4e hand regel van 15\n6 krt. ♠, 9-11 → 2♦; 6-5, 5-5: 1♠\n7 krt. en regel van 20: 1♠',['1♠','#','2♦','3♠'],['6-5']),
+'1s-an':('''**Fit:** 2♠ = 6-10, 3+ krt.; 3♠ = 0-5, 4+ krt.; 4♠ = 13-15; 11-12 via 2♣/2♦
 2♥ = 10+, 5+ krt.; 2♣/2♦ = relay, 10+
 **Geen fit:** 1SA = 6-10; 2SA = 11-12; 3SA = 13-15; 3♣/3♦/3♥ = zwak, 6 krt. (3♥ 6-9)''',['1♠ > *'],[]),
 '1m-ve':('''**Na 1SA:** pas = 12-13 vlak, 2SA = 18-19; verder als hieronder
@@ -107,7 +109,7 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 2♥ = 11-14, 3♥ = 15-17 met 6 krt. ♥
 **Na 2♥/2♠**, na herwaardering: pas = 13, 3♥/3♠ = 14, trial bid = 15-17; manche = 18+''',['1♥ > 1♠ > *','1♥ > 1SA > *','1♠ > 1SA > *','1♥ > 2♥ > *','1♠ > 2♠ > *'],[]),
 '1m-tb':('''**Na dbl:** system on
-**Na volgbod, met fit:** 2♥/2♠ = 6-10; 3♥/3♠ = 0-5; hun kleur = 11-12 met 3 krt.; 4♥/4♠ = 13-15
+**Na volgbod, met fit:** 2♥/2♠ = 6-10; 3♥/3♠ = 0-5; hun kleur = 11-12; 4♥/4♠ = 13-15
 **1♥ - (2♠) zwak:** Lebensohl, Fast Shows Stop; 3♥ = 12+, MF''',['1♥ > (dbl) > #','1♠ > (dbl) > #']+[f'{a} > *' for a in('1♥ > (1♠)','1♥ > (2♣)','1♥ > (2♦)','1♥ > (2♠)','1♠ > (2♣)','1♠ > (2♦)','1♠ > (2♥)')],[]),
 '1sa-om':('Evenwichtig; 5 krt. ♥/♠ en 6 krt. ♣/♦ mag\nNiet: 6 krt. ♥/♠, 5-5 ♥/♠, singleton of renonce',['1SA'],[]),
 '1sa-an':('''Pas = 0-7 of matige 8; 2♣ = Garbage Stayman, 0-9; 2♦/2♥ = Jacoby, 0+; 2♠ → ♣ en 2SA → ♦: 6 krt., 0-7
@@ -125,7 +127,7 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 '2r-om':('Multi: 6 krt. ♥/♠, 9-11\nSterk: 9 slagen, óf SA 25-26',['2♦'],[]),
 '2r-an':('2♥ = relay, t/m 11 pt. of zonder steun ♥; 2♠ = 12-14 met 3+ krt. ♥\n2SA = 15+, vraagt kleur en kracht',['2♦ > *'],['t/m 11 pt.']),
 '2r-ve':('''**Na 2♥:** 3 in een kleur = 9 slagen; 3SA = 11 slagen 5-5 ♣/♦; 4♣ = 10 slagen 5-5 ♥/♠; 4♦ = 10 slagen 5-5 laag en hoog; 2SA = 25-26
-**Na 2♠:** pas = ♠; met ♥ herwaarderen: 3♥ = 11, 4♥ = 12+
+**Na 2♠:** pas = ♠; met ♥ altijd 4♥
 **Na 2SA:** 3♣/3♦ = ♥/♠, 9-10; 3♥/3♠ = ♠/♥, 11; 4 in een kleur = 9 slagen''',['2♦ > 2♥ > *','2♦ > 2♠ > *','2♦ > 2SA > *'],[]),
 '2h-om':('NKW: 5 krt. 6-11, óf 6 krt. 6-8\nKW: altijd 5 krt., 10-11\nGeen andere 4+ krt. hoog',['2♥'],[]),
 '2h-an':('''2SA = 15+, met fit óf 5+ krt. ♠; 2♠/3♣/3♦ = 6+ krt., om te spelen, singleton/renonce ♥

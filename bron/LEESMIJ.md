@@ -21,6 +21,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `ronde1.py`: zet de besluiten van 28 december 2026 aan (`toepassen()`, ook voor `partij.py`) en vervangt of verbetert de vragen die daardoor niet meer klopten
 - `ronde2.py`: hetzelfde voor de tweede ronde van 28 december 2026
 - `basis4.py`: oefenvragen over de besluiten van 28 december 2026 (lijst `_bs4`), bij de onderwerpen van `openen.py`, `antw.py` en `zijop.py`. Draait na `ronde2.py`; `mag()` in `zijop.py` volgt die besluiten als `bank.RONDE2` aan staat
+- `ronde3.py`: de derde ronde, van 29 december 2026. Draait na `basis4.py`, zodat ook die vragen worden nagekeken. `basis()` zet aan wat al in de vragen zit, `toepassen()` zet daarna de nieuwe regels aan (ook voor `partij.py` en `conv.py`)
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
@@ -73,14 +74,13 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
 - Aanpassen van een regel waarmee handen worden getrokken in `bank.py` verandert alle vragen die daarna komen, en dus hun sleutels. Verbeter een losse foute vraag daarom achteraf in `nakijken()`. Alleen de verbeterde vraag krijgt dan een nieuwe sleutel, omdat het juiste bod erin zit.
 - De opening 2♥/2♠ heet sinds 27 december 2026 "Zwakke 2♥/2♠". Daarvoor heette die "Strict 5 M+", maar het mag ook met een zwakke 6-kaart. De `id` blijft `strict`, en zoeken op de oude naam blijft werken (`convzoek` in `app.js`).
 - Een 7-kaart hoog met 9-11 pt. open je met 1 in de kleur als de regel van 20 klopt (besloten op 26 december 2026).
-- Na 2♦ - 2♠ met ♥ telt openaar een doubleton (1), singleton (2) of renonce (3) mee, de zesde kaart niet (besloten op 27 december 2026). Met 11 pt. na die telling is het 3♥, vanaf 12 pt. 4♥. Minder dan 11 komt niet voor.
-- 1♣/1♦ - 1♥/1♠ - 2♥/2♠: antwoorder en daarna ook openaar herwaarderen met 4 krt. steun: doubleton 1, singleton 2, renonce 3. Antwoorder: t/m 10 pas, 11-12 3 in de kleur, vanaf 13 de manche. Openaar na 3 in de kleur: 12 pas, vanaf 13 de manche. Deze grenzen gelden alleen hier: na 1♥ - 2♥ en 2♦ - 2♠ gelden andere (besloten op 26 december 2026).
-- Herwaarderen bij een fit in ♥/♠ gaat overal hetzelfde: doubleton 1, singleton 2, renonce 3, een extra troef telt niet. De eerste steun zelf gaat op gewone punten; wie daarna een keuze maakt, telt opnieuw. Uitzondering: de antwoorden na 2♥/2♠ - 2SA gaan zonder herwaardering (besloten op 27 december 2026).
+- Na 2♦ - 2♠ met ♥ telt openaar een doubleton (1), singleton (2) of renonce (3) mee, en 1 pt. voor de zesde kaart. Hij heeft dan altijd minstens 12 pt. en biedt dus altijd 4♥; 3♥ is vervallen (besloten op 29 december 2026).
+- 1♣/1♦ - 1♥/1♠ - 2♥/2♠: antwoorder en daarna ook openaar herwaarderen met 4 krt. steun. Antwoorder: t/m 10 pas, 11-12 3 in de kleur, vanaf 13 de manche. Openaar na 3 in de kleur: 12 pas, vanaf 13 de manche. Deze grenzen gelden alleen hier: na 1♥ - 2♥ en 2♦ - 2♠ gelden andere (besloten op 26 december 2026).
+- Herwaarderen gaat overal hetzelfde zodra de troefkleur vaststaat: doubleton 1, singleton 2, renonce 3 en elke troef boven de acht samen 1. Ook de eerste steun telt meteen zo, en ook bij een fit in ♣/♦ (besloten op 29 december 2026; vervangt de regels van 27 december). `xt(h,M,n)` in `bank.py` telt de extra troeven als partner er n heeft beloofd. Uitzondering: na 2♥/2♠ - 2SA staat de troefkleur nog niet vast, dus daar geen herwaardering.
 - 1♥/1♠ - 2♥/2♠, openaar na herwaardering: 13 pas (`PASTM` in `bank.py`; minder komt niet voor), 14 is 3 in de kleur, 15-17 trial bid, vanaf 18 de manche. Met meer kleuren om hulp in te vragen: de langste, bij gelijke lengte het laagste bod (`hulp()`). Partner na 2SA: 6-8 is 3 in de kleur, vanaf 9 de manche. Na een trial bid in een kleur geldt dat met twee verliezers in die kleur (besloten op 27 december 2026). Hoe je verliezers telt staat in `los()` en in de uitleg bij trial bids.
 - Na (1SA sterk) - 2♥/2♠ (Muiderberg) vraagt 3♥/3♠ een 4 krt. steun en 6-9 pt.; met een 3 krt. is het pas (`MUID` in `zij.py`). De Wereldconventie vraagt hoogstens 5 verliezers (`verlies()` in `bank.py`, telling zoals bij trial bids). De app week daarvan af en is op 28 december 2026 gelijkgemaakt aan de afspraak.
-- Bij steun in ♣ of ♦ herwaardeer je niet (besloten op 27 december 2026).
 - 2♦ - 2♠ is 12-14 pt. met minstens 3 krt. ♥, 2♥ is t/m 11 pt. of zonder steun in ♥, 2SA vanaf 15 pt. (besloten op 26 december 2026).
-- Na een gewoon volgbod op 1♥/1♠ (ook 1♠ - (2♥)) gelden de gewone verhogingen; 3 in de kleur blijft dus zwak. Hun kleur bieden is 11-12 pt. met precies 3 krt. steun, omdat de relay 2♣/2♦ dan niet kan. Na hun zwakke sprong, 1♥ - (2♠), geldt dit niet (besloten op 27 december 2026).
+- Na een gewoon volgbod op 1♥/1♠ (ook 1♠ - (2♥)) gelden de gewone verhogingen; 3 in de kleur blijft dus zwak. Hun kleur bieden is 11-12 pt. na herwaardering met 3+ krt. steun, omdat de relay 2♣/2♦ dan niet kan. Na hun zwakke sprong, 1♥ - (2♠), geldt dit niet (besloten op 27 december 2026).
 - Na 2SA met een 6 krt. en 8+ pt. gaat de transfer op 4-niveau voor Jacoby op 3-niveau (volgt uit de keuzes van 26 december 2026).
 - Verandert een keuze de tekst of punten van een bestaand bod, zet er dan `blijf=True` bij als de oefenvragen nog kloppen. Anders laat de app ze weg. Een nieuw bod waarover oefenvragen bestaan, moet ook in de basis staan (`besluit.py`).
 - 1♦ - 2♣ - 2♠ mag ook met een sterke 3 krt. ♠ (zoals HBx), 6 krt. ♦ en minstens 15 pt. (besloten op 27 december 2026, na een melding). 3♦ en 3SA blijven bestaan, dus zulke handen worden niet getrokken; één oefenvraag laat 2♠ zien (`DRIE` in `besloten.py`). De grens voor "sterk" is niet afgesproken; de code laat voor de zekerheid elke 3 krt. ♠ met twee honneurs weg.
@@ -94,14 +94,27 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
   - 1SA - pas is 0-7 pt. of een matige 8, zonder 5 krt. hoog. Wat matig is, bepaalt de speler zelf; daarom zijn er geen vragen met 8 pt.
 - Besloten op 28 december 2026, tweede ronde. De openingen staan achter `RONDE2` in `bank.py` (ook in `besloten.py`, `tussen.py` en `openen.py`), de andere regels in `toepassen()` van `ronde2.py`. Dat zet ook de eerste ronde aan; gebruik voor nieuwe vragen dus `ronde2.toepassen()`. De tekst staat in `besluit.py`.
   - Openen: 6-3-2-2 met een 6 krt. ♣/♦ en 14-17 pt. is altijd 1SA; 2SA mag met dezelfde verdelingen als 1SA; 5-5 in ♣ en ♦ is 1♦; met 5 krt. hoog en 10-11 pt. gaat de regel van 20 voor de zwakke 2♥/2♠.
-  - 3 in een kleur is 5-9 pt. Kwetsbaar zelf 7 slagen, niet kwetsbaar 6, anders passen. `drie()` in `bank.py` telt alleen zekere slagen; is een heer of vrouw ernaast misschien een slag, dan is er geen antwoord. Over 7-2-2-2 met 10 pt. is niets afgesproken.
+  - 3 in een kleur is 5-9 pt. Kwetsbaar zelf 7 slagen, niet kwetsbaar 6, anders passen. `drie()` in `bank.py` telt alleen zekere slagen; is een heer of vrouw ernaast misschien een slag, dan is er geen antwoord. Dat geldt ook voor 7-2-2-2 met 10 pt.
   - 1♣/1♦ met 4-4 in ♥ en ♠: altijd 1♥. Na 1♣: pas is 0-5, 1♦ vanaf 6 pt., evenwichtig met 11-12 pt. is 2SA.
   - 1♦ - 2♣ en 1♠ - 2♥ vanaf 10 pt., ook met een 6 krt.; 1♦ - 3♣ en 1♠ - 3♥ zijn 6-9 pt. (was 6-11).
-  - 1♣/1♦ - 1♥ - 1♠ - 1SA is 6-10 pt. met 4 krt. ♥ en zonder 4 krt. ♠. Met 4 krt. ♠ en het vervolg na 1SA zijn nog niet afgesproken.
-  - Openaar na 1♥/1♠ - 1SA: dezelfde punten als na 1♥ - 1♠; evenwichtig met 12-13 pt. past hij, met 18-19 pt. is het 2SA. Of 2SA forcing is en wat partner daarna doet, is nog niet afgesproken.
+  - 1♣/1♦ - 1♥ - 1♠ - 1SA is 6-10 pt. met 4 krt. ♥ en zonder 4 krt. ♠.
+  - Openaar na 1♥/1♠ - 1SA: dezelfde punten als na 1♥ - 1♠; evenwichtig met 12-13 pt. past hij, met 18-19 pt. is het 2SA.
   - Volgen op 1 in een kleur: met een 5 krt. op 1-niveau, springen met een 6 krt. Doublet met een evenwichtige hand vanaf 16 pt., daarna SA.
   - Hun zwakke 2♦/2♥: met een goede 6 krt. ♥/♠ en 12-15 pt. een sprong naar 3♥/3♠.
-  - Direct na onze 2SA vraagt 4SA azen en is 5SA (10-11 pt.) de uitnodiging voor 6SA. Wat precies een maximum is, en wat je met 12+ pt. biedt, is niet afgesproken.
+  - Direct na onze 2SA vraagt 4SA azen en is 5SA (10-11 pt.) de uitnodiging voor 6SA.
+- Besloten op 29 december 2026, derde ronde. Aan met `ronde3.toepassen()`, dat ook de eerdere rondes aanzet; gebruik die voor nieuwe vragen. De tekst staat in `ronde3()` en `steun3()` in `besluit.py`.
+  - De eerste steun na 1♥/1♠, na herwaardering: 6-10 is 2♥/2♠, 11-12 is 2♣/2♦ en daarna 3♥/3♠, 13-15 is 4♥/4♠, 16-19 is 2♣/2♦ en daarna 4♥/4♠. 3♥/3♠ is 0-5 gewone punten met 4+ krt. Komt zo'n hand na herwaardering op 6 of meer, dan is niet gezegd of het 2 of 3 wordt: daarover zijn geen vragen.
+  - Openaar die 1♥/1♠ van partner steunt, telt nog gewone punten: 12-14, 15-17, 18-19. Of hij ook meteen herwaardeert, is op 29 december 2026 gevraagd. Zo ja: zet `OPENAAR` in `besluit.py` aan, en pas de regel in `BESLUITEN`, `TYPISCH` in `soorten.py`, de vakken '1l-ve' en '1m-ve' in `kaart.py` en deze regel aan.
+  - 1♥/1♠ - 1SA - 2 in een lagere kleur: 6-8 pt. past met 4 krt. mee en gaat met 2 krt. in de openingskleur terug naar 2♥/2♠; 9-10 is 2SA. Met 9-10 pt. en 4 krt. mee is niets afgesproken.
+  - 1 in een kleur - 1SA - 2SA (18-19) is niet forcing: pas met 6 pt., 3SA vanaf 7. 1♣/1♦ - 2SA: 3SA vanaf 13 pt.
+  - 1♣/1♦ - 1SA: 6 krt. is 2♣/2♦ met 11-14 en 3♣/3♦ met 15-17 pt.; een hogere tweede kleur is een reverse, 16-19 pt.
+  - 1♣/1♦ - 1♥ - 1♠ met 4 krt. ♠: 2♠ 6-10, 3♠ 11-12, 4♠ vanaf 13. Na 1SA is 2SA van openaar 16-17 pt. (3SA met 9-10). Wat openaar daar met een 6 krt. ♣/♦ biedt, is niet afgesproken.
+  - 1♣ - 1♥/1♠ - 2♣ en 1♦ - 1♥/1♠ - 2♦: 6-10 pt. past, ook met een 5 krt.; 2♥/2♠ is een 6 krt.; 2SA is 11-12, 3SA vanaf 13.
+  - 1♣/1♦ - 2♥/2♠ met fit: t/m 14 pas, 15-17 is 3♥/3♠, vanaf 18 is 4♥/4♠, na herwaardering. Met 0-5 pt. en een 6 krt. ♥/♠ past partner op 1♣/1♦.
+  - 2SA - 5SA: openaar biedt alleen met 22 pt. 6SA. Evenwichtig met 12+ pt. vraagt partner eerst azen met 4SA.
+  - Na 1♦/1♥/1♠ en een volgbod op 2-niveau: 12+ pt. met een eigen 5 krt. en geen fit is eerst doublet, daarna die kleur. Partner mag dan niet passen.
+  - Openen: 5-5 in ♥ en ♠ is 1♠; 6 krt. hoog met 5 krt. laag en 9-11 pt. is 1♥/1♠ en geen 2♦.
+  - Nog niet besloten: de grenzen van de eerste steun in ♣/♦ (nu 11-12 gewone punten), 1♥ - (2♠) met steun, en herwaarderen na 1SA/2SA, na zwakke openingen en bij steun voor een volgbod.
 - Vul niets stilzwijgend aan. Wat niet in het Word-biedboek staat en niet is besloten, krijgt "(aangevuld)" of wordt een open punt met een voorstel.
 - Een keuze in de database gaat voor op de basistekst. Verander de `id` van een open punt daarom niet.
 - Zet geen persoonsnamen in de bestanden: de repository en de app zijn openbaar.

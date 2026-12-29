@@ -17,6 +17,10 @@ def kan(h,kw):
     if bank.sa2(h) or p==19 and bank.zes(h) and C==6: return {'2SA'}
     if D==C==5 and (p>=12 or r20(h)>=20) and p<18: return {'1♦'}
     if D==C==4 and p<18 and M<5 and (p>=12 or r20(h)>=20): return {'1♦'}
+  if bank.RONDE3:   # de besluiten van de derde ronde
+    if S==H==5 and (p>=12 or r20(h)>=20) and p<18: return {'1♠'}
+    if M==6 and m==5 and 9<=p<18: return {'1♠' if S>H else '1♥'}
+    if M==7 and h.q==[7,2,2,2] and p==10: return {b} if (b:=bank.drie(h,kw)) else None
   if h.q[0]>7 or p>22 or h.q[1]>=5 and (h.q[0]==5 or m>=6 and M>=5): return None      # 5-5, en een lage kleur langer dan een vijfkaart hoog
   if h.q[1]>=5 and p<12 and not(M<4): return None
   if h.q[0]==7:   # alleen overduidelijke preventieve handen, niet kwetsbaar

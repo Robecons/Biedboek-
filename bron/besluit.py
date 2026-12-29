@@ -2,11 +2,67 @@
 import re
 BESLUITEN=[
 ('Na 1SA',['Invite met 8 goede of 9 pt. zonder 4 krt. hoog: 2♣ en daarna 2SA. 1SA - 2SA is alleen de transfer voor ♦.','1SA - 2♣ - 2♥ - 2♠ is 8-9 pt. met 4 krt. ♠. Openaar: pas of 4♠ met 4 krt. ♠, 2SA of 3SA zonder.','10+ pt. met een 4 krt. hoog: altijd 3♣. 2♣ is hooguit 9 pt.','1SA - 3♦ of 3♥ kan met een 5-5 vanaf 9 pt. Met 5-4 in ♥ en ♠ is het 10+ pt.','1SA - 3SA is 10-15 pt.','1SA - pas is 0-7 pt., of een matige 8, zonder 5 krt. ♥/♠.']),
-('Openingen en herbiedingen',['Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.','Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.','Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.','1♣ - 1♦ - 1SA en 1♦ - 2♣ - 2SA zijn 12-13 pt., evenwichtig. Partner mag passen.','1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.','1♦ - 2♣ - 2♠ mag ook met een sterke 3 krt. ♠ en 6 krt. ♦, vanaf 15 pt.','1♣/♦ - 1♥/♠ - 2♥/♠: antwoorder herwaardeert. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. T/m 10 pt. pas, 11-12 pt. 3♥/♠, vanaf 13 pt. 4♥/♠. Na 3♥/♠ telt openaar net zo: met 12 pt. past hij, vanaf 13 pt. biedt hij de manche.','Antwoorden op Checkback na 2SA vastgelegd.','1♦ - 3♦ belooft 4+ krt. ♦.','1♠ na 1♥ is 6-9 pt. en 2♠ is 10+ pt.','4-4 in ♣ en ♦ opent altijd 1♦.','1♣/♦ - 2♥/♠ is 6-10 pt. met 6 krt. Met 11-12 pt. bied je eerst 1♥/♠ en na 1SA 2♣.','1♥/♠ - 2♣/♦ kan vanaf 10 pt. met 4 krt. in de andere hoge kleur en 4+ krt. ♣/♦. 1♠ na 1♥ blijft 6-9 pt.','1♥ - 1♠ is één ronde forcing: openaar biedt altijd nog een keer.','1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, ook met een tweede kleur. 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.','1♥ - 1♠, met 6 krt. ♥ en zonder steun in ♠: 2♥ is 11-14 pt. en 3♥ is 15-17 pt. Partner mag passen.','1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.','1♥/♠ - 2♥/♠: daarna telt iedereen opnieuw. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.; een extra troef telt niet. De steun zelf geef je nog op gewone punten.','1♥/♠ - 2♥/♠, openaar na herwaardering: pas met 13 pt., 3♥/♠ met 14 pt., een trial bid met 15-17 pt. en 4♥/♠ vanaf 18 pt.','1♥/♠ - 2♥/♠ en hulp nodig in meer kleuren: vraag het in je langste. Zijn ze even lang, dan neem je het laagste bod.','1♥/♠ - 2♥/♠ en 2SA: partner biedt 3♥/♠ met 6-8 pt. en 4♥/♠ vanaf 9 pt., na herwaardering. Na een trial bid in een kleur geldt dat met twee verliezers in die kleur.','7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠.','14-17 pt. met 6-3-2-2 en een 6 krt. ♣/♦: altijd 1SA. 2SA mag met dezelfde verdelingen als 1SA.','5-5 in ♣ en ♦ opent 1♦, daarna bied je 2♣.','5 krt. ♥/♠ met 10-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 2♥/2♠.','3 in een kleur is 5-9 pt. Kwetsbaar heb je zelf 7 slagen nodig, niet kwetsbaar 6.','1♣/♦ met 4-4 in ♥ en ♠: altijd eerst 1♥.','1♣ - pas is 0-5 pt. 1♦ begint bij 6 pt.','1♣ - 2SA is evenwichtig met 11-12 pt. en gaat voor 1♦.','1♦ - 2♣ en 1♠ - 2♥ zijn vanaf 10 pt., ook met een 6 krt. De sprongen 1♦ - 3♣ en 1♠ - 3♥ zijn 6-9 pt.','1♣/♦ - 1♥ - 1♠ - 1SA is 6-10 pt. met 4 krt. ♥ en zonder 4 krt. ♠. Je past niet op 1♠.','1♥/♠ - 1SA, openaar: een tweede kleur is 12-17 pt., 2♥/♠ is 11-14 pt. en 3♥/♠ is 15-17 pt. met 6 krt. Evenwichtig pas je met 12-13 pt. en is 2SA 18-19 pt.']),
-('Na 2SA, 2♣ en Multi',['2SA - 3♠ is 0-4 pt. met 6 krt. ♣/♦, of een 6 krt. ♣ met sleminteresse vanaf 8 pt. Met maar een 5 krt. ♣/♦ en 0-4 pt. pas je op 2SA. Met 5-7 pt. ga je via 3♣ naar 3SA.','2SA - 3♠ - 4♣ - 4♥ is een 6 krt. ♣ vanaf 8 pt. 4SA is daar RKC 0314 met ♣ als troef.','Na 2SA gaat met een 6 krt. en 8+ pt. de transfer op 4-niveau altijd voor 3♦ of 3♥.','2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.','2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.','2♦ - 2♠ met ♥: 3♥ met 11 pt., 4♥ vanaf 12 pt., na herwaardering. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.; de zesde kaart telt niet mee.','2SA - 4SA vraagt azen. 2SA - 5SA is 10-11 pt. en nodigt uit voor 6SA.']),
-('Zij bieden tussen',['1♥ - (2♦): 2♠ en 3♣ zijn 8-11 pt. met 5 krt., niet forcing. Zo is het ook na de andere gewone volgbiedingen.','1♣/♦ - 1♥/♠ - (doublet): redoublet is precies 3 krt. steun. Met 4 krt. steun is 2♥/2♠ 12-14 pt. en 3♥/3♠ 15-17 pt.','Na een volgbod op 1-niveau op 1♣ of 1♦ is de enkele verhoging 6-10 pt. en de sprong 11-12 pt. Inverted minors gelden dan niet.','Na een volgbod op 1-niveau op 1♣ of 1♦ is 1SA 6-10 pt. Dekking in hun kleur hoeft niet, net als na 1♥ - (1♠).','Na een gewoon volgbod op 1♥ of 1♠ blijft de sprong naar 3 zwak (0-5 pt., 4+ krt.). Met 11-12 pt. en precies 3 krt. steun bied je hun kleur: 1♥ - (1♠) - 2♠, 1♠ - (2♣) - 3♣.','1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.','1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.','Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.','1♣ - 1♦ - (1♥): 4 krt. ♠ is 1♠. Doublet heeft geen betekenis.']),
+('Openingen en herbiedingen',['Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.','Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.','Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.','1♣ - 1♦ - 1SA en 1♦ - 2♣ - 2SA zijn 12-13 pt., evenwichtig. Partner mag passen.','1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.','1♦ - 2♣ - 2♠ mag ook met een sterke 3 krt. ♠ en 6 krt. ♦, vanaf 15 pt.','1♣/♦ - 1♥/♠ - 2♥/♠: antwoorder herwaardeert. Een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt. T/m 10 pt. pas, 11-12 pt. 3♥/♠, vanaf 13 pt. 4♥/♠. Na 3♥/♠ telt openaar net zo: met 12 pt. past hij, vanaf 13 pt. biedt hij de manche.','Antwoorden op Checkback na 2SA vastgelegd.','1♦ - 3♦ belooft 4+ krt. ♦.','1♠ na 1♥ is 6-9 pt. en 2♠ is 10+ pt.','4-4 in ♣ en ♦ opent altijd 1♦.','1♣/♦ - 2♥/♠ is 6-10 pt. met 6 krt. Met 11-12 pt. bied je eerst 1♥/♠ en na 1SA 2♣.','1♥/♠ - 2♣/♦ kan vanaf 10 pt. met 4 krt. in de andere hoge kleur en 4+ krt. ♣/♦. 1♠ na 1♥ blijft 6-9 pt.','1♥ - 1♠ is één ronde forcing: openaar biedt altijd nog een keer.','1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, ook met een tweede kleur. 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.','1♥ - 1♠, met 6 krt. ♥ en zonder steun in ♠: 2♥ is 11-14 pt. en 3♥ is 15-17 pt. Partner mag passen.','1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.','1♥/♠ - 2♥/♠: daarna telt iedereen opnieuw. Een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.; een extra troef telt niet. De steun zelf geef je nog op gewone punten.','1♥/♠ - 2♥/♠, openaar na herwaardering: pas met 13 pt., 3♥/♠ met 14 pt., een trial bid met 15-17 pt. en 4♥/♠ vanaf 18 pt.','1♥/♠ - 2♥/♠ en hulp nodig in meer kleuren: vraag het in je langste. Zijn ze even lang, dan neem je het laagste bod.','1♥/♠ - 2♥/♠ en 2SA: partner biedt 3♥/♠ met 6-8 pt. en 4♥/♠ vanaf 9 pt., na herwaardering. Na een trial bid in een kleur geldt dat met twee verliezers in die kleur.','7 krt. ♥/♠ met 9-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 3♥/3♠.','14-17 pt. met 6-3-2-2 en een 6 krt. ♣/♦: altijd 1SA. 2SA mag met dezelfde verdelingen als 1SA.','5-5 in ♣ en ♦ opent 1♦, daarna bied je 2♣.','5 krt. ♥/♠ met 10-11 pt.: klopt de regel van 20, dan 1♥/1♠ en niet 2♥/2♠.','3 in een kleur is 5-9 pt. Kwetsbaar heb je zelf 7 slagen nodig, niet kwetsbaar 6.','1♣/♦ met 4-4 in ♥ en ♠: altijd eerst 1♥.','1♣ - pas is 0-5 pt. 1♦ begint bij 6 pt.','1♣ - 2SA is evenwichtig met 11-12 pt. en gaat voor 1♦.','1♦ - 2♣ en 1♠ - 2♥ zijn vanaf 10 pt., ook met een 6 krt. De sprongen 1♦ - 3♣ en 1♠ - 3♥ zijn 6-9 pt.','1♣/♦ - 1♥ - 1♠ - 1SA is 6-10 pt. met 4 krt. ♥ en zonder 4 krt. ♠. Je past niet op 1♠.','1♥/♠ - 1SA, openaar: een tweede kleur is 12-17 pt., 2♥/♠ is 11-14 pt. en 3♥/♠ is 15-17 pt. met 6 krt. Evenwichtig pas je met 12-13 pt. en is 2SA 18-19 pt.']),
+('Na 2SA, 2♣ en Multi',['2SA - 3♠ is 0-4 pt. met 6 krt. ♣/♦, of een 6 krt. ♣ met sleminteresse vanaf 8 pt. Met maar een 5 krt. ♣/♦ en 0-4 pt. pas je op 2SA. Met 5-7 pt. ga je via 3♣ naar 3SA.','2SA - 3♠ - 4♣ - 4♥ is een 6 krt. ♣ vanaf 8 pt. 4SA is daar RKC 0314 met ♣ als troef.','Na 2SA gaat met een 6 krt. en 8+ pt. de transfer op 4-niveau altijd voor 3♦ of 3♥.','2SA met een vlakke hand: via 3♣ naar 3SA. Direct 3SA is 5 krt. ♠ en 4 krt. ♥.','2♣ - 2SA - 3SA is 4/4 hoog met 9-10 pt.','2♦ - 2♠ met ♥: altijd 4♥. Na herwaardering heb je daar altijd minstens 12 pt.','2SA - 4SA vraagt azen. 2SA - 5SA is 10-11 pt. en nodigt uit voor 6SA.']),
+('Zij bieden tussen',['1♥ - (2♦): 2♠ en 3♣ zijn 8-11 pt. met 5 krt., niet forcing. Zo is het ook na de andere gewone volgbiedingen.','1♣/♦ - 1♥/♠ - (doublet): redoublet is precies 3 krt. steun. Met 4 krt. steun is 2♥/2♠ 12-14 pt. en 3♥/3♠ 15-17 pt.','Na een volgbod op 1-niveau op 1♣ of 1♦ is de enkele verhoging 6-10 pt. en de sprong 11-12 pt. Inverted minors gelden dan niet.','Na een volgbod op 1-niveau op 1♣ of 1♦ is 1SA 6-10 pt. Dekking in hun kleur hoeft niet, net als na 1♥ - (1♠).','Na een gewoon volgbod op 1♥ of 1♠ blijft de sprong naar 3 zwak (0-5 pt., 4+ krt.). Met steun en 11-12 pt. na herwaardering bied je hun kleur: 1♥ - (1♠) - 2♠, 1♠ - (2♣) - 3♣.','1♣ - (1♦): doublet is 4 krt. ♥ en/of ♠, 1♥/1♠ is 5+ krt.','1♥ - (2♠): steun met 6-11 pt. via 2SA, direct 3♥ is 12+.','Na een gewoon volgbod zonder sprong, zoals 1♥ - (2♣), is 2SA 11-12 pt. met dekking.','1♣ - 1♦ - (1♥): 4 krt. ♠ is 1♠. Doublet heeft geen betekenis.']),
 ('Zij openen',['(1♥) - doublet - (2♥) - doublet: 8+ pt., partner kiest een kleur.','Informatiedoublet is 11-15 pt. met steun voor elke andere kleur.','(1♥) - 2♥ blijft 6-10 pt. en (1♠) - 2♠ blijft 8-11 pt.','Muiderberg: precies 5 krt. hoog en minstens 4 krt. laag.','Tegen Multi: 3♥/3♠ is een 6 krt. met 12-15 pt.','Na hun 1 in een kleur: doublet met een evenwichtige hand is vanaf 16 pt. Daarna bied je SA.','(1♣/♦) - 1♥/1♠ is met een 5 krt., (1♣/♦) - 2♥/2♠ met een 6 krt. en 6-10 pt. (1♥) - 2♠ is een 6 krt. met 8-11 pt.','Tegen een zwakke 2♦ of 2♥: met een goede 6 krt. ♥/♠ en 12-15 pt. spring je naar 3♥/3♠. Op 2-niveau is het een 5 krt. met 10-15 pt., of een 6 krt. met 10-11 pt.']),
+('Besluiten van 29 december 2026',['Staat de troefkleur vast, dan tel je punten bij: doubleton 1, singleton 2, renonce 3 en elke troef boven de acht samen 1. Ook bij een fit in ♣/♦. Na 2♥/2♠ - 2SA staat de troefkleur nog niet vast.','De eerste steun na 1♥/1♠ telt meteen zo: 6-10 is 2♥/2♠, 11-12 is 2♣/2♦ en daarna 3♥/3♠, 13-15 is 4♥/4♠.','1♥/1♠ - 1SA - 2 in een lagere kleur: pas met 4 krt. mee, terug naar 2♥/2♠ met 2 krt. in de openingskleur en 6-8 pt., 2SA met 9-10 pt.','1 in een kleur - 1SA - 2SA is 18-19 pt.: pas met 6 pt., 3SA vanaf 7 pt.','1♣/♦ - 1SA: 6 krt. is 2♣/♦ met 11-14 en 3♣/♦ met 15-17 pt. Een hogere tweede kleur is een reverse met 16-19 pt.','1♣/♦ - 2SA: 3SA vanaf 13 pt.','1♣/♦ - 1♥ - 1♠ met 4 krt. ♠: 2♠ 6-10, 3♠ 11-12, 4♠ vanaf 13 pt. Na 1SA nodigt openaar uit met 2SA en 16-17 pt.','1♣/♦ - 1♥/♠ - 2♣/♦: met 6-10 pt. pas je, ook met een 5 krt. hoog. 2♥/♠ is een 6 krt. 2SA is 11-12 pt.','1♣/♦ - 2♥/♠ met fit: t/m 14 pt. pas, 15-17 pt. 3♥/♠, vanaf 18 pt. 4♥/♠.','Met 0-5 pt. en een 6 krt. ♥/♠ pas je op 1♣ en 1♦.','2SA - 5SA: openaar biedt alleen met 22 pt. 6SA. Evenwichtig met 12+ pt. vraagt partner eerst azen met 4SA.','Na 1♦/♥/♠ en een volgbod op 2-niveau: met 12+ pt. en een eigen 5 krt. zonder fit eerst doublet, daarna je kleur. Partner mag dan niet passen.','Met 5-5 in ♥ en ♠ open je 1♠. Met een 6 krt. ♥/♠ en een 5 krt. ♣/♦ en 9-11 pt. open je 1♥/1♠, geen 2♦.','7-2-2-2 met een 7 krt. ♥/♠ en 10 pt.: 3♥/3♠, als je genoeg slagen hebt.']),
 ('Correcties in de tekst',['2♠ - 2SA - 3SA: "geen 3 krt. ♠" is "geen 3 krt. ♥" geworden.','2♥/♠ - 2SA - 4♥/♠ is vervallen: die hand opent 2♦.','Two-way checkback: de 13+ pt. hoort bij partner, niet bij openaar.','Two-way checkback: 2♣ is altijd 11-12 pt., ook met een 5-5. Eerder stond hier ten onrechte "t/m 12".','Na 1SA van openaar: met 6-10 pt. en een 5 krt. bied je gewoon 2 in je kleur, om te spelen.'])]
+OPENAAR=False   # telt openaar meteen als hij partners 1♥/1♠ steunt?
+hw3='na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt.'
+def steun3(z,g):
+  for M in '♥♠':
+    z('1'+M,'2'+M,None,f'3+ krt. {M}. Punten {hw3}');z('1'+M,'3'+M,None,f'4+ krt. {M}. Gewone punten.')
+    z('1'+M,'4'+M,'13-15',f'3+ krt. {M}. Punten {hw3} Met 11-12 pt. ga je via 2♣ of 2♦ en bied je daarna 3{M}.')
+# de besluiten van 29 december 2026, derde ronde
+NIEUW3=set()   # bij deze biedingen vult af3() de rest in
+def ronde3(rows,g,z,nieuw_):
+  def nieuw(na,b,*a): NIEUW3.add(na+' > '+b);nieuw_(na,b,*a)
+  for M in '♥♠':
+    s=f'1{M} > 1SA'
+    for x in '♣♦♥':
+      if x==M: continue
+      n=f'{s} > 2{x}'
+      nieuw(n,'pas','6-8',f'4+ krt. {x}.')
+      nieuw(n,'2'+M,'6-8',f'2 krt. {M} en geen 4 krt. {x}: terug naar de lange kleur van openaar.')
+      nieuw(n,'2SA','9-10',f'Geen 4 krt. {x}. Nodigt uit voor 3SA. Openaar past met een minimum.');g(n,'2SA')['doel']='Inviterend'
+  for M in '♣♦♥♠':
+    s=f'1{M} > 1SA > 2SA'
+    if M in '♣♦':
+      m=M;n=f'1{m} > 1SA'
+      nieuw(n,'pas','12-13','Evenwichtig.');nieuw(n,'2'+m,'11-14',f'6 krt. {m}. Niet forcing.');nieuw(n,'3'+m,'15-17',f'6 krt. {m}. Niet forcing.');nieuw(n,'2SA','18-19','Evenwichtig. Niet forcing.')
+      for x in ('♦♥♠' if m=='♣' else '♥♠'): nieuw(n,'2'+x,'16-19',f'Reverse: 5+ krt. {m} en 4 krt. {x}. Rondeforcing: partner moet nog een keer bieden.')
+      nieuw(f'1{m} > 2SA','pas','t/m 12','Minimum.');nieuw(f'1{m} > 2SA','3SA','13+','Neemt de uitnodiging aan.')
+    nieuw(s,'pas','6','Samen hooguit 25 pt.');nieuw(s,'3SA','7-10','De manche.')
+  for m in '♣♦':
+    if m=='♦': nieuw('1♦','pas','0-5','Ook met een 4, 5 of 6 krt. ♥/♠.')
+    for M in '♥♠':
+      n=f'1{m} > 1{M} > 2{m}'
+      nieuw(n,'pas','6-10',f'Ook met een 5 krt. {M}.');nieuw(n,'2'+M,'6-10',f'6 krt. {M}, om te spelen. Openaar past.');nieuw(n,'2SA','11-12','Nodigt uit voor 3SA.');g(n,'2SA')['doel']='Inviterend';nieuw(n,'3SA','13+','De manche.')
+      nieuw(n+' > 2SA','pas','11-12','Minimum.');nieuw(n+' > 2SA','3SA','13-14','Neemt de uitnodiging aan.')
+      n=f'1{m} > 2{M}'
+      nieuw(n,'pas','t/m 14',f'Met 3+ krt. {M} mee. Punten {hw3}');nieuw(n,'3'+M,'15-17',f'Steun: uitnodiging voor de manche. Punten {hw3} Partner gaat door met 9-10 pt.');g(n,'3'+M)['doel']='Inviterend';nieuw(n,'4'+M,'18+',f'Steun: de manche. Punten {hw3}')
+      nieuw(f'{n} > 3{M}','pas','6-8','Minimum.');nieuw(f'{n} > 3{M}','4'+M,'9-10','Neemt de uitnodiging aan.')
+      if OPENAAR:
+        for n in(f'1{m} > 1{M}',f'1{m} > 1{M} > (dbl)'):
+          for b,p in(('2','12-14'),('3','15-17'),('4','18+')):
+            if [r for r in rows if r['na']==n and r['bod']==b+M]: z(n,b+M,p,f'Steun: 4 krt. {M}. Punten {hw3}')
+            if b=='2': g(n,b+M)['vw']=f'Met 4 krt. {M} tel je punten {hw3}'
+    n=f'1{m} > 1♥ > 1♠'
+    nieuw(n,'2♠','6-10',f'Steun: 4 krt. ♠. Punten {hw3}');nieuw(n,'3♠','11-12',f'Steun: 4 krt. ♠. Nodigt uit voor de manche. Punten {hw3}');g(n,'3♠')['doel']='Inviterend';nieuw(n,'4♠','13+',f'Steun: 4 krt. ♠. De manche. Punten {hw3}')
+    n+=' > 1SA'
+    nieuw(n,'pas','12-15',f'Ook met een 5 krt. {m}.');nieuw(n,'2SA','16-17','Nodigt uit voor 3SA.');g(n,'2SA')['doel']='Inviterend'
+    nieuw(n+' > 2SA','pas','6-8','Minimum.');nieuw(n+' > 2SA','3SA','9-10','Neemt de uitnodiging aan.')
+    for x in ('♦♥♠' if m=='♣' else '♥♠'): g(f'1{m} > 2{m}','3'+x)['tekst']+=f' Punten {hw3}'
+  if OPENAAR:
+    for b,p in(('2','12-14'),('3','15-17'),('4','18+')): r=g('1♥ > 1♠',b+'♠');r['pt']=p;r['tekst']+=(' Met 4 krt. ♠ tel je punten ' if b=='2' else ' Punten ')+hw3
+  for o,x in(('♥','♣'),('♥','♦'),('♠','♣'),('♠','♦'),('♠','♥'),('♦','♣')):
+    g(f'1{o} > (2{x})','dbl')['tekst']+=' Of 12+ pt. met een eigen 5 krt. en geen fit: daarna bied je die kleur, en partner mag dan niet passen.'
+def af3(rows):   # wat voorstel.py zelf niet kan afleiden: alle nieuwe biedingen zonder andere tekst zijn niet forcing
+  for r in rows:
+    if r['na']+' > '+r['bod'] in NIEUW3 and r['bod']!='pas' and not r.get('forcing'):
+      r.update(forcing='Niet forcing',pas='Ja',aard='Natuurlijk')
+      if r['bod'] in('3SA','4♥','4♠') and not r.get('doel'): r['doel']='Eindbod'
 rang=lambda b:(lambda m:int(m[1])*5+['♣','♦','♥','♠','SA'].index(m[2]) if m else (0 if re.match(r'pas|r?dbl',b) else 99))(re.match(r'([1-7])(♣|♦|♥|♠|SA)$',b))
 def besluit(rows):
   sl=lambda r:(r['na']+' > ' if r['na'] else '')+r['bod']
@@ -63,7 +119,7 @@ def besluit(rows):
     for M in '♥♠': z('1'+m,'2'+M,'6-10',f'6 krt. {M}. Let op kwetsbaarheid. Met 11-12 pt. bied je eerst 1{M} en na 1SA 2♣.')
   # tweede ronde van 28 december 2026: vijftien vragen over Basis
   z('1♣','1♦','6-11, of sterk','Walsh: 6-11 pt. zonder 4 krt. ♥/♠, óf 12+ pt. (mancheforcing) met 5+ krt. ♦ en 4+ krt. ♥/♠, óf 16+ pt. (mancheforcing) zonder 4+ krt. ♥/♠. Evenwichtig is het 6-10 pt.: met 11-12 pt. bied je 2SA.')
-  nieuw('1♣','pas','0-5','Ook met een 4 krt. ♥/♠. Met een 5 krt. ♣ bied je 3♣.')
+  nieuw('1♣','pas','0-5','Ook met een 4, 5 of 6 krt. ♥/♠. Met een 5 krt. ♣ bied je 3♣.')
   z('1♣','2SA',None,'Evenwichtig, geen 4 krt. ♥/♠. Gaat voor 1♦.')
   for m in '♣♦':
     g('1'+m,'1♥')['tekst']+=' Met 4-4 in ♥ en ♠ bied je altijd eerst 1♥.';g('1'+m,'1♠')['tekst']+=' Met 4-4 in ♥ en ♠ bied je eerst 1♥.'
@@ -75,11 +131,11 @@ def besluit(rows):
     nieuw(s,'pas','12-13','Evenwichtig.')
     for x in '♣♦♥':
       if x!=M: nieuw(s,'2'+x,'12-17',f'Minstens 5 krt. {M} en 4 krt. {x}. Niet forcing.');nieuw(s,'3'+x,'18-19',f'Minstens 5 krt. {M} en 4 krt. {x}. Mancheforcing.')
-    nieuw(s,'2'+M,'11-14',f'6 krt. {M}. Niet forcing.');nieuw(s,'3'+M,'15-17',f'6 krt. {M}. Niet forcing.');nieuw(s,'2SA','18-19','Evenwichtig.')
+    nieuw(s,'2'+M,'11-14',f'6 krt. {M}. Niet forcing.');nieuw(s,'3'+M,'15-17',f'6 krt. {M}. Niet forcing.');nieuw(s,'2SA','18-19','Evenwichtig. Niet forcing.')
   z('','2SA',None,'Evenwichtig, met dezelfde verdelingen als 1SA. Of 19 pt. met 2+ krt. ♣.');g('','2SA')['verd']='Mag: een 5 of 6 krt. ♣/♦, of precies 5 krt. ♥/♠ zonder 4 krt. in de andere hoge kleur.\nMag niet: 6 krt. ♥/♠, singleton of renonce.'
   # 4SA en 5SA direct na onze 2SA (besloten op 28 december 2026)
-  nieuw('2SA','4SA','','Azen vragen, zoals altijd bij SA: 5♣ is 0 of 3, 5♦ is 1 of 4, 5♥ is 2. Uitnodigen voor slem doe je met 5SA.');nieuw('2SA','5SA','10-11','Evenwichtig. Nodigt uit voor 6SA.')
-  nieuw('2SA > 5SA','pas','','Minimum.');nieuw('2SA > 5SA','6SA','','Maximum.')
+  nieuw('2SA','4SA','','Azen vragen, zoals altijd bij SA: 5♣ is 0 of 3, 5♦ is 1 of 4, 5♥ is 2. Evenwichtig met 12+ pt. bied je daarna 6SA, tenzij er twee azen ontbreken. Uitnodigen voor slem doe je met 5SA.');nieuw('2SA','5SA','10-11','Evenwichtig. Nodigt uit voor 6SA.')
+  nieuw('2SA > 5SA','pas','19-21','Met alles behalve 22 pt.');nieuw('2SA > 5SA','6SA','22','Maximum: alleen met 22 pt.')
   for m in '♣♦': z('','3'+m,'5-9',f'Preëmptief, 6+ krt. {m}. Kwetsbaar heb je zelf 7 slagen nodig (regel van 2), niet kwetsbaar 6 (regel van 3). Heb je er minder, dan pas je.')
   for M in '♥♠': z('','3'+M,'5-9',f'Preëmptief, 7+ krt. {M}. Kwetsbaar heb je zelf 7 slagen nodig (regel van 2), niet kwetsbaar 6 (regel van 3). Heb je er minder, dan pas je.')
   for s in '♣♦♥♠':
@@ -102,7 +158,7 @@ def besluit(rows):
       weg(b,''); z(b,'1SA','12-13')
       for n,pt in ((2,'12-14'),(3,'15-17'),(4,'18-19')): nieuw(b,f'{n}{M}',pt,f'Steun: 4 krt. {M}.')
       # herwaarderen na enkele steun (besloten op 26 december 2026)
-      s=f'{b} > 2{M}';hw='na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.'
+      s=f'{b} > 2{M}';hw='na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt.'
       nieuw(s,'pas','6-10',f'Minimum, {hw}');nieuw(s,'3'+M,'11-12',f'Uitnodiging, {hw}');nieuw(s,'4'+M,'13+',f'De manche, {hw}');g(s,'3'+M)['doel']='Inviterend'
       nieuw(f'{s} > 3{M}','pas','12',f'Minimum, {hw}');nieuw(f'{s} > 3{M}','4'+M,'13+',f'Neemt de uitnodiging aan, {hw}')
       z(b+' > 2SA','3♣')
@@ -112,10 +168,10 @@ def besluit(rows):
       for via in (['1SA','1♠'] if M=='♥' else ['1SA']):
         z(f'{b} > {via} > 2♦','2'+M,'',f'3 krt. {M}. Vervolg: common sense.'); z(f'{b} > {via} > 2♦','2SA','')
   # na 1♥/1♠ - 2♥/2♠ telt bij elke keuze iedereen opnieuw (besloten op 27 december 2026)
-  hw='na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt.'
+  hw='na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt.'
   for M,T in(('♥',('2♠','3♣','3♦')),('♠',('3♣','3♦','3♥'))):
     s=f'1{M} > 2{M}'
-    z(s,'pas','13',f'Minimum, {hw} Een extra troef telt niet. Elke opening is dan minstens 13 pt. In competitie telt partner net zo: hij past met 6-8 pt. en biedt 3{M} vanaf 9 pt.')
+    z(s,'pas','13',f'Minimum, {hw} Elke opening is dan minstens 13 pt. In competitie telt partner net zo: hij past met 6-8 pt. en biedt 3{M} vanaf 9 pt.')
     nieuw(s,'4'+M,'18+',f'De manche, {hw} Partner past.')
     z(s,'3'+M,'14',f'Net iets meer, {hw} Partner past.')
     z(s,'2SA','15-17',f'Generieke trial zonder duidelijke trialkleur, {hw} Scheve hand, vaak met singleton of renonce; geen 1SA-hand.')
@@ -135,7 +191,7 @@ def besluit(rows):
   z('2SA','3♠','0-4','6 krt. ♣/♦, om in die kleur te spelen.')
   z('2SA','3SA',None,'5 krt. ♠ en 4 krt. ♥. Openaar past. Met een gewone vlakke hand ga je via 3♣.')
   weg('2♣ > 2SA',''); z('2♣ > 2SA','3SA','9-10')
-  z('2♦ > 2♠','3♥','11','Minimum met 6 krt. ♥, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee.'); nieuw('2♦ > 2♠','4♥','12+','De manche met 6 krt. ♥, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. en een renonce 3 pt. De zesde kaart telt niet mee.')
+  weg('2♦ > 2♠','3♥'); nieuw('2♦ > 2♠','4♥','12+','De manche met 6 krt. ♥. Na herwaardering heb je altijd minstens 12 pt.: ook de zesde kaart telt 1 pt.')
   g('2♦ > 2SA','')['vraag']='Later bespreken: wat antwoordt openaar met 9 slagen? Voorstel: zijn kleur op 4-niveau.'
   z('2♠ > 2SA','3SA',None,'Geen 3 krt. ♥.')
   for M in '♥♠': weg(f'2{M} > 2SA','4'+M)
@@ -144,15 +200,16 @@ def besluit(rows):
   for M in '♥♠': z('1♣ > (1♦)','1'+M,None,f'5+ krt. {M}.')
   z('1♥ > (2♠)','3♥')
   # met fit gelden na een gewoon volgbod op 1♥/1♠ de gewone antwoorden: hier uitgeschreven, zodat ze bij het volgbod zelf staan
+  steun3(z,g)   # voor het overnemen na een volgbod
   for M,vs in (('♥',('1♠','2♣','2♦')),('♠',('2♣','2♦','2♥'))):
     for v in vs:
       na=f'1{M} > ({v})'
       for n in '234':
         b=g('1'+M,n+M)
         if (M,v,n)==('♠','2♥','3'): z(na,'3♠',b['pt'],b['tekst']);continue   # was 8-11 pt.; system on sinds 27 december 2026
-        nieuw(na,n+M,b['pt'],b['tekst'])
+        nieuw(na,n+M,b['pt'],b['tekst'].replace('ga je via 2♣ of 2♦ en bied je daarna 3'+M,'bied je hun kleur'))
       # hun kleur bieden: de uitnodiging met een 3-kaart, want de relay 2♣/2♦ kan na een volgbod niet meer (besloten op 27 december 2026)
-      nieuw(na,f'{2 if v=="1♠" else 3}{v[1]}','11-12',f'Hun kleur: uitnodiging voor de manche met precies 3 krt. {M}. Zonder volgbod ging deze hand via 2♣ of 2♦.')
+      nieuw(na,f'{2 if v=="1♠" else 3}{v[1]}','11-12',f'Hun kleur: uitnodiging voor de manche met 3+ krt. {M}. Punten {hw3} Zonder volgbod ging deze hand via 2♣ of 2♦.')
       r=g(na,'')
       if M=='♥': r['tekst']+=' Let op: 3♥ is hier zwak (0-5 pt.). Na hun zwakke sprong, 1♥ - (2♠), is 3♥ juist sterk: 12+ pt. en mancheforcing.'
       else: r['tekst']=r['tekst'].replace(' Bij een fit op 3-niveau is 3♠ 8-11 pt.','')+' Let op: 3♠ is hier zwak (0-5 pt.). Na 1♠ - (3♣) is 3♠ 8-11 pt.'
@@ -178,6 +235,7 @@ def besluit(rows):
   g('(1SA sterk)','')['vraag']='Later bespreken: hoe biedt partner verder na Muiderberg en de andere Multi Landy-biedingen?'
   for M in '♥♠':
     z('(2♦ Multi)','2'+M,None,f'Goede 5 krt. {M}, of een 6 krt. met 10-11 pt.'); z('(2♦ Multi)','3'+M,None,f'Goede 6 krt. {M}.')
+  ronde3(rows,g,z,nieuw)
   # doorgetrokken biedingen die nog niet door jullie zijn bevestigd
   for r in rows:
     if (r['na'] in('1♣ > 1♦','1♦ > 2♣') and r['bod'] and r['bod'][0]!='(') or (r['na'],r['bod'])==('1♦ > 1♥','2♠'): r['voorstel']=(r['na'],r['bod']) not in(('1♣ > 1♦','1SA'),('1♦ > 2♣','2SA'))
