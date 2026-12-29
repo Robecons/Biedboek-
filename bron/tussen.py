@@ -81,7 +81,7 @@ pos('2♣ > (2♦)',lambda h:sum(x>=5 for x in h.l)<=1 and h.p<=19 and h.D<5,
  ('2SA',lambda h:h.p>=15,'15+ pt.: vragen naar verdeling en kracht. Hun volgbod verandert dat niet.'),('3♣',lambda h:h.p<=13 and h.C>=6 and max(h.S,h.H)<3,'6 krt. ♣ en geen steun: om te spelen.'))
 ALS['2♣ > (2♦)']='2♣';CV['2♣ > (2♦)']=dict.fromkeys(['pas','2♥','2♠','2SA','3♣'],'tweeklaver')
 # ---------- openaar na 1♣ - 1♦ en een volgbod
-sa=lambda h:14<=h.p<=17 and h.bal
+sa=lambda h:14<=h.p<=17 and(h.bal or bank.RONDE2 and bank.zes(h))
 for X in '♥♠':
   u=O[X];k5=lambda h:h.C==5 and h.D<4;toon='1♠' if X=='♥' else 'dbl'
   pos(f'1♣ > 1♦ > (1{X})',lambda h,X=X:h.p>=12 and h.C>=2 and h.C>=h.D and max(h.S,h.H)<=4 and h.n(X)<4 and not sa(h) and max(h.l)<=6,

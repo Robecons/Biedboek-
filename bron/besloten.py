@@ -40,7 +40,7 @@ pos('1♥ > 1♠',lambda h:h.p>=12 and 5<=h.H<=6 and h.H>h.S and h.H>=max(h.l) a
 # ---------- openaar na 1♣/1♦ en een antwoord. Passen er twee afspraken, dan is de hand geen vraag
 def openen(h,kw):
   if h.p in(18,19) and max(h.l)<7 and h.q[1]<6:
-    if h.bal and h.p==19 and h.D<4 and max(h.S,h.H)<5: return '2SA'
+    if h.bal and h.p==19 and h.D<4 and max(h.S,h.H)<5 or bank.RONDE2 and h.p==19 and bank.zes(h) and h.C==6: return '2SA'
     if max(h.S,h.H)>=5: return None if h.S==h.H else '1♠' if h.S>h.H else '1♥'
     return '1♦' if h.D>=4 and (h.D>h.C or bank.DEC28 and h.D==h.C) else '1♣' if h.C>h.D else None
   return bank.opening(h,kw)

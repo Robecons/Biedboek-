@@ -461,7 +461,7 @@
   "groep": "Na onze opening van 1 in een kleur",
   "naam": "Walsh",
   "kort": "Na 1♣ gaat een vierkaart hoog voor ruiten.",
-  "uitleg": "Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.\n\nNa 1♦ heeft partner dus meestal geen vierkaart hoog. Daarom toont openaar met 1♥ of 1♠ een sterke hand: 16-19 pt. met minstens een 5-kaart ♣. Met 12-13 pt. en een vlakke hand biedt hij 1SA, ook met een vierkaart hoog.",
+  "uitleg": "Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. Met 4-4 in ♥ en ♠ is dat altijd 1♥. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.\n\nNa 1♦ heeft partner dus meestal geen vierkaart hoog. Daarom toont openaar met 1♥ of 1♠ een sterke hand: 16-19 pt. met minstens een 5-kaart ♣. Met 12-13 pt. en een vlakke hand biedt hij 1SA, ook met een vierkaart hoog.",
   "stap": [
    {
     "na": "1♣",
@@ -496,7 +496,7 @@
      "T72"
     ],
     "bod": "1♦",
-    "waarom": "Geen vierkaart hoog en minder dan 12 pt."
+    "waarom": "Geen vierkaart hoog en 6-11 pt."
    },
    {
     "na": "1♣",
@@ -1321,7 +1321,7 @@
   "groep": "Zij openen en wij volgen",
   "naam": "Informatiedoublet",
   "kort": "Steun voor alle andere kleuren.",
-  "uitleg": "Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door. Verhoogt de tegenpartij, dan is doublet van partner \"teruggekaatst\": kies jij maar een kleur.",
+  "uitleg": "Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door: vanaf 16 pt. met een eigen 5-kaart, of met een evenwichtige hand. Met die evenwichtige hand bied je daarna SA, want direct 1SA is Raptor. Verhoogt de tegenpartij, dan is doublet van partner \"teruggekaatst\": kies jij maar een kleur.",
   "stap": [
    {
     "na": "(1♥)",
@@ -1347,6 +1347,17 @@
     ],
     "bod": "dbl",
     "waarom": "Kort in ♣, steun voor alle andere kleuren en 11-15 pt."
+   },
+   {
+    "na": "(1♥)",
+    "h": [
+     "A73",
+     "HB4",
+     "AV82",
+     "H95"
+    ],
+    "bod": "dbl",
+    "waarom": "Evenwichtig met 16+ pt.: eerst doublet, daarna SA."
    },
    {
     "na": "(1♥) > dbl > (2♥)",
@@ -1496,7 +1507,7 @@
   "groep": "Zij openen en wij volgen",
   "naam": "Tegen een zwakke 2",
   "kort": "Doublet, volgbod of wereldconventie.",
-  "uitleg": "Na een zwakke 2♦, 2♥ of 2♠ is doublet informatief. Partner gebruikt daarna Lebensohl: zwak via 2SA, 8-11 pt. direct op 3-niveau. Een bod op 4-niveau kan een sterke 5-5 tonen.",
+  "uitleg": "Na een zwakke 2♦, 2♥ of 2♠ is doublet informatief. Met een goede 6-kaart ♥ of ♠ en 12-15 pt. volg je met een sprong. Partner gebruikt na een doublet Lebensohl: zwak via 2SA, 8-11 pt. direct op 3-niveau. Een bod op 4-niveau kan een sterke 5-5 tonen.",
   "stap": [
    {
     "na": "(2♥)"
@@ -1519,6 +1530,17 @@
     ],
     "bod": "dbl",
     "waarom": "Kort in ♥, steun voor de rest."
+   },
+   {
+    "na": "(2♦ zwak)",
+    "h": [
+     "84",
+     "AHB972",
+     "A5",
+     "T63"
+    ],
+    "bod": "3♥",
+    "waarom": "Goede 6 krt. ♥ en 12-15 pt.: een sprong. 2♥ is hooguit 11 pt. met een 6 krt."
    },
    {
     "na": "(2♥) > dbl",
@@ -1664,7 +1686,7 @@
   "groep": "Slem en uitkomen",
   "naam": "Azen vragen bij SA",
   "kort": "4SA zonder troefkleur.",
-  "uitleg": "Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.\n\nUitzondering: direct na onze 1SA vraagt 4SA geen azen. Dan nodigt het met 16-17 pt. uit voor 6SA. Met 15 pt. bied je 3SA, met 18 pt. of meer direct 6SA.",
+  "uitleg": "Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.\n\nUitzondering: direct na onze 1SA vraagt 4SA geen azen. Dan nodigt het met 16-17 pt. uit voor 6SA. Met 15 pt. bied je 3SA, met 18 pt. of meer direct 6SA.\n\nNa onze 2SA is het andersom: 4SA vraagt azen en 5SA nodigt met 10-11 pt. uit voor 6SA.",
   "stap": [
    {
     "na": "4SA (in SA)"

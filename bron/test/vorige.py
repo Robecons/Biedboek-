@@ -5,6 +5,7 @@ NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedbo
 U='http://localhost:8163/'
 srv=subprocess.Popen(['python3','-m','http.server','8163','-d','..'],stdout=-3,stderr=-3);time.sleep(1)
 STAP='[data-a=stap]'
+EERSTE='main .rij[data-a=ga]:not(:has-text("pas"))'   # het eerste echte bod: bij pas hoort geen uitleg
 # app.js staat tussen accolades; zonder die twee kan de test bij hier, br en sessie
 A=open('../app.js').read().strip();i=A.index('{');assert A[-1]=='}' and not A[:i].strip();OPEN=A[:i]+A[i+1:-1]
 try:
@@ -19,7 +20,7 @@ try:
     else: g.evaluate('history.back()')
     rust(g)
   # Doorlopen: elk scherm onthouden, en dan stap voor stap terug op dezelfde plek
-  WEG=['#tab2','[data-a=od][data-k="1"]','.zelfin [data-a=vb]','[data-a=keus]','[data-a=volg]','[data-a=keus]','main [data-a=conv]:visible','[data-a=cd][data-k="1"]','#tab1','main [data-a=ga]','main .rij[data-a=ga]','[data-a=uitleg]','#tab5','#meer','#tab3','#meer','#tab4']
+  WEG=['#tab2','[data-a=od][data-k="1"]','.zelfin [data-a=vb]','[data-a=keus]','[data-a=volg]','[data-a=keus]','main [data-a=conv]:visible','[data-a=cd][data-k="1"]','#tab1','main [data-a=ga]',EERSTE,'[data-a=uitleg]','#tab5','#meer','#tab3','#meer','#tab4']
   for hoe in('app','browser'):
    for w in(360,1200):
     g=speler(w=w);L=[];assert not g.locator(STAP).count(),'niets om naar terug te gaan'
@@ -44,7 +45,7 @@ try:
     while g.locator('[data-a=keus]').count(): K(g,'[data-a=keus]');g.click('[data-a=volg]')
   ronde(g);n=g.evaluate('hier');g.click('[data-a=weer]');rust(g);assert g.evaluate('hier')<n;terug(g,'browser');assert g.locator('.bdl').count()
   # Ronde vanuit een bod: Stoppen brengt je naar dat bod
-  g.click('#tab1');K(g,'main [data-a=ga]');K(g,'main .rij[data-a=ga]');k=g.evaluate('kies');K(g,'[data-a=oefsit]');K(g,'[data-a=keus]');g.click('[data-a=volg]');assert 'Stoppen en terug' in M(g);g.click('[data-a=klaar]');rust(g);assert g.evaluate('kies')==k and g.locator('.strook').count()
+  g.click('#tab1');K(g,'main [data-a=ga]');K(g,EERSTE);k=g.evaluate('kies');K(g,'[data-a=oefsit]');K(g,'[data-a=keus]');g.click('[data-a=volg]');assert 'Stoppen en terug' in M(g);g.click('[data-a=klaar]');rust(g);assert g.evaluate('kies')==k and g.locator('.strook').count()
   # Zoeken: terug naar de zoekresultaten
   g.click('#tab0');g.fill('#zoek','1SA 2K');t=M(g);K(g,'main .rij[data-a=ga]');terug(g,'browser');assert g.input_value('#zoek')=='1SA 2K' and M(g)==t
   # Naam wijzigen en bewaren is geen stap; annuleren met de terugknop kan ook

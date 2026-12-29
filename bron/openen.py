@@ -1,6 +1,7 @@
 # Oefenvragen (lijst _open in vragen.json) over openen en passen: het dagelijkse werk dat in de andere lijsten bijna ontbrak.
 # Gevraagd door de gebruiker op 28 december 2026. Een eigen bestand met een eigen startgetal: zo blijven alle andere vragen en hun sleutels gelijk.
 # kan() geeft elke opening die volgens de afspraken past. Alleen handen waarbij er precies één overblijft worden een vraag. Weggelaten, omdat er geen duidelijke afspraak is:
+# sinds de tweede ronde van 28 december 2026 (bank.RONDE2) is er wel een antwoord op 5-5 in ♣/♦, kwetsbaar op 3-niveau, 2SA met 5 krt. hoog of 6 krt. laag en 14-17 pt. met 6-3-2-2. kan() volgt die besluiten pas als dat aan staat; de vragen hieronder zijn van daarvoor.
 # 5-5 in ♣/♦ (4-4 in ♣/♦ ontbreekt ook: dat is sinds 28 december 2026 altijd 1♦, maar deze vragen zijn van vlak daarvoor), een lage kleur die langer is dan een vijfkaart hoog, een zwakke 6-kaart ♣/♦, kwetsbaar op 3-niveau, 2SA met 5 krt. hoog of 6 krt. laag, 14-17 pt. met 6-3-2-2 en een 6 krt. laag (1SA mag, 1♣/1♦ past ook) en alles wat sterk 2♣ of 2♦ kan zijn.
 import json,random
 import bank
@@ -11,10 +12,16 @@ HON=lambda h,s:sum(k in h.k(s) for k in 'AHV')
 def kan(h,kw):
   """Alle openingen die passen; None als de afspraken geen duidelijk antwoord geven."""
   p,S,H,D,C=h.p,h.S,h.H,h.D,h.C;M=max(S,H);m=max(D,C);lang=[s for s in KL if h.n(s)==h.q[0]]
+  if bank.RONDE2:   # de besluiten van de tweede ronde
+    if bank.sa1(h): return {'1SA'}
+    if bank.sa2(h) or p==19 and bank.zes(h) and C==6: return {'2SA'}
+    if D==C==5 and (p>=12 or r20(h)>=20) and p<18: return {'1♦'}
+    if D==C==4 and p<18 and M<5 and (p>=12 or r20(h)>=20): return {'1♦'}
   if h.q[0]>7 or p>22 or h.q[1]>=5 and (h.q[0]==5 or m>=6 and M>=5): return None      # 5-5, en een lage kleur langer dan een vijfkaart hoog
   if h.q[1]>=5 and p<12 and not(M<4): return None
   if h.q[0]==7:   # alleen overduidelijke preventieve handen, niet kwetsbaar
     s=lang[0]
+    if kw and bank.RONDE2 and s in '♥♠' and 5<=p<=8 and min(S,H)<4 and m<5: return {b} if (b:=bank.drie(h,1)) else None
     if kw or not 5<=p<=8 or HON(h,s)!=2 or h.q[1]>3 or sum(HP.get(k,0) for x in SU if x!=s for k in h.k(x))>2: return None
     return {'3'+s}
   vlak=min(h.l)>=2 and h.q[2]>=3 and h.q[0]<=5   # 4-3-3-3, 4-4-3-2 en 5-3-3-2

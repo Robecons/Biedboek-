@@ -20,19 +20,24 @@ def ander(q):   # de hand waar "Had je ..." over gaat
     m=re.match(r'Had je één (.) meer en één (.) minder',t);a,b=SU.index(m[1]),SU.index(m[2]);k=[x for x in g[b] if x not in HP][-1]
     g[b].remove(k);g[a].append([x for x in '98765432' if x not in g[a]][-1])
   return Hd([''.join(sorted(x,key=RK.index)) for x in g])
-if __name__=='__main__':
+def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False):
+  """verbetert de vragen die na aan() niet meer kloppen. klopt(na,h): kan deze hand nog zo ver zijn gekomen? uitleg: ook de uitleg vernieuwen als alleen die is veranderd"""
   from besloten import derde
   import tussen,antw   # vullen de regels in bank.P aan
   from keuzes import stelsel
-  bank.NAKIJK=True;derde();S=stelsel();U=json.load(open('vragen.json'));random.seed(20270115)
+  bank.NAKIJK=True;derde();S=stelsel();U=json.load(open('vragen.json'));random.seed(zaad)
   A=[(k,q) for k,l in U.items() for q in l if 'h' in q and not q.get('kop') and q['na'] and P.get(q['na'])]
   # besloten.py en tussen.py vullen regels aan bij biedverlopen die bank.py al kende; daarom eerst kijken wat er vóór deze ronde uitkwam
-  oud={id(q):bank.een(q['na'],Hd(q['h'])) for _,q in A};toepassen()
-  zien={};n=[0,0,0]
+  oud={id(q):bank.een(q['na'],Hd(q['h'])) for _,q in A}
+  def want(q): h=Hd(q['h']);w=next((r[2] for r in P[q['na']][1] if r[0]==q['bod'] and r[1](h)),'');return w(h) if callable(w) else w
+  oudw={id(q):want(q) for _,q in A} if uitleg else {}
+  al={id(q) for _,q in A if uitleg and q.get('anders') and bank.een(q['na'],ander(q))!=q['anders']['bod']}   # de vergelijking komt uit eigen regels, zoals in zijop.py
+  aan()
+  zien={};n=[0,0,0,0]
   for _,q in A: zien.setdefault(q['na'],set()).add(tuple(q['h']))
   for k,q in A:
     na=q['na'];h=Hd(q['h']);b=bank.een(na,h);fout=oud[id(q)]==q['bod']!=b
-    if na.startswith('1♣') and aanzet(na)%2==0: fout=fout or not open1k(h)
+    if aanzet(na)%2==0: fout=fout or not klopt(na,h)
     if (na,q['bod']) in bank.LATER:
       m=re.match(r'(\d+)-(\d+)$',(S.get(f'{na} > {q["bod"]}') or S[f'{na.replace(" > (dbl)","")} > {q["bod"]}'])['pt']);fout=fout or not int(m[1])<=h.p<=int(m[2])
     if fout:
@@ -49,13 +54,15 @@ if __name__=='__main__':
         z=bank.maak(na,q['bod'],zien[na]);assert z,('geen hand',na,q['bod']);print('andere hand:',k,na,q['h'],q['bod'],'wordt',z['h'])
         if 'pas-pas' in na: z.pop('bij',None)
         q.pop('anders',None);q.update(z);n[1]+=1
-    elif q.get('anders') and bank.een(na,h)==q['bod'] and bank.een(na,ander(q))!=q['anders']['bod']:   # de vergelijkingshand klopt niet meer
+    elif id(q) not in al and q.get('anders') and bank.een(na,h)==q['bod'] and bank.een(na,ander(q))!=q['anders']['bod']:   # de vergelijkingshand klopt niet meer
       q.pop('anders');z=bank.anders(na,h,q['bod']);n[2]+=1
       if z:
         q['anders']=z
         if z['bod'] not in q['o']: q['o']=sorted({z['bod'],*q['o']},key=BOD)
+    if not fout and oudw.get(id(q)) and oudw[id(q)] in q['waarom'] and (w:=want(q)) and w!=oudw[id(q)]: q['waarom']=q['waarom'].replace(oudw[id(q)],w);n[3]+=1
     assert q['bod'] in q['o'] and len(set(q['o']))==len(q['o'])<=7,q
     r=S.get(f'{na} > {q["bod"]}');h=Hd(q['h']);m=r and (na,q['bod']) in bank.LATER and re.match(r'(\d+)-(\d+)$',r['pt'])
     assert not m or int(m[1])<=h.p<=int(m[2]),('buiten',q)
   sl=[q['na']+q.get('tekst','')+q['bod']+'.'.join(q.get('h') or []) for _,q in A];assert len(sl)==len(set(sl)),'dubbele vraag'
-  json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'));print(f'ronde van 28 december: {n[0]} verbeterd, {n[1]} andere hand, {n[2]} andere vergelijking')
+  json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'));print(f'{titel}: {n[0]} verbeterd, {n[1]} andere hand, {n[2]} andere vergelijking'+(f', {n[3]} andere uitleg' if uitleg else ''))
+if __name__=='__main__': herstel(20270115,'ronde van 28 december',toepassen,lambda na,h:not na.startswith('1♣') or open1k(h))
