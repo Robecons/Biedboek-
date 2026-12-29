@@ -31,7 +31,7 @@ for M in '♥♠':
   p('open3','niet','','pas',4,lambda h,M=M:h.n(M)==7 and h.p>=6,1,lambda h,M=M:f'{slag(h)}, maar je bent kwetsbaar. Je hebt dan zelf 7 slagen nodig (regel van 2), en die haal je niet: passen.')
 # antwoorden op 1 in een kleur: 44
 for m in '♣♦':
-  for a,b in((6,7),(8,9),(10,11),(12,15)): p('walsh2' if m=='♣' else 'antwpas','vier','1'+m,'1♥',1,lambda h,a=a,b=b:a<=h.p<=b and h.S==h.H==4,None,lambda h:f'4-4 in ♥ en ♠ met {h.p} pt.: je biedt altijd eerst 1♥.')
+  for a,b in((6,7),(8,9),(10,11),(12,15)): p('antwpas','vier','1'+m,'1♥',1,lambda h,a=a,b=b:a<=h.p<=b and h.S==h.H==4,None,lambda h:f'4-4 in ♥ en ♠ met {h.p} pt.: je biedt altijd eerst 1♥.')
 p('antwpas','pas','1♣','pas',4,lambda h:h.p>=3 and no4(h))
 for q in(6,7,9,10): p('antwpas','licht','1♣','1♦',1,lambda h,q=q:h.p==q and no4(h),None,lambda h:f'{h.p} pt. en geen 4 krt. hoog: 1♦. Dat kan vanaf 6 pt.')
 p('antwpas','sa','1♣','2SA',6,None,None,lambda h:f'Evenwichtig met {h.p} pt. en geen 4 krt. hoog: 2SA. Dat gaat voor 1♦.')

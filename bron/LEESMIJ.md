@@ -20,6 +20,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `zijop.py`: op dezelfde manier oefenvragen over bieden na hun opening of volgbod (lijst `_zop`). Past er geen enkel vastgelegd bod, dan is het antwoord pas
 - `ronde1.py`: zet de besluiten van 28 december 2026 aan (`toepassen()`, ook voor `partij.py`) en vervangt of verbetert de vragen die daardoor niet meer klopten
 - `ronde2.py`: hetzelfde voor de tweede ronde van 28 december 2026
+- `basis4.py`: oefenvragen over de besluiten van 28 december 2026 (lijst `_bs4`), bij de onderwerpen van `openen.py`, `antw.py` en `zijop.py`. Draait na `ronde2.py`; `mag()` in `zijop.py` volgt die besluiten als `bank.RONDE2` aan staat
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
