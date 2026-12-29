@@ -1343,7 +1343,7 @@
   "groep": "Zij openen en wij volgen",
   "naam": "Informatiedoublet",
   "kort": "Steun voor alle andere kleuren.",
-  "uitleg": "Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door: vanaf 16 pt. met een eigen 5-kaart, of met een evenwichtige hand. Met die evenwichtige hand bied je daarna SA, want direct 1SA is Raptor. Verhoogt de tegenpartij, dan is doublet van partner \"teruggekaatst\": kies jij maar een kleur.",
+  "uitleg": "Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door: vanaf 16 pt. met een eigen 5-kaart, of met een evenwichtige hand. Met die evenwichtige hand bied je daarna SA, want direct 1SA is Raptor. Verhoogt de tegenpartij, dan is doublet van partner \"teruggekaatst\": kies jij maar een kleur. Dat is 8-11 pt. Na 1♣ en 1♦ belooft het 4 krt. ♥ en 4 krt. ♠; met maar één van die twee biedt partner die kleur. Na 1♥ en 1♠ belooft het 4 krt. ♣ en 4 krt. ♦; met 4 krt. in de andere hoge kleur biedt partner die.",
   "stap": [
    {
     "na": "(1♥)",
@@ -1390,7 +1390,7 @@
      "AT95"
     ],
     "bod": "dbl",
-    "waarom": "8+ pt. zonder duidelijke kleur: partner mag kiezen."
+    "waarom": "8-11 pt. met 4 krt. ♣ en 4 krt. ♦, zonder 4 krt. ♠: partner mag kiezen."
    }
   ]
  },

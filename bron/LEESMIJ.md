@@ -27,6 +27,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `basis7.py`: oefenvragen met punten net op de rand van afspraken die vaststaan (lijst `_bs7`), het laatste deel van Basis. Draait na `basis6.py`. Bovenin staat wat toen is weggelaten omdat er nog een voorstel openlag
 - `ronde4.py`: de vierde ronde, van 29 december 2026: de lijst met 26 voorstellen. `toepassen()` zet ook alle eerdere rondes aan; gebruik die voor nieuwe vragen. De eerste stap verbetert de vragen, de tweede (`codes`) vernieuwt de codes van de afspraken bij de vragen uit `zij.py`
 - `basis8.py`: oefenvragen over die 26 afspraken (lijst `_bs8`). Draait na `ronde4.py`
+- `ronde5.py`: de vijfde ronde, van 29 december 2026: partner na hun verhoging, (1x) - dbl - (2x). Draait na `basis9.py` en maakt ook acht nieuwe vragen (lijst `_rd5`). `toepassen()` zet ook alle eerdere rondes aan; gebruik die voor nieuwe vragen
 - `basis9.py`: oefenvragen over een slechte 6 krt. ♥/♠ na partners 1♣/1♦, kwetsbaar (lijst `_bs9`). Draait na `basis8.py`. Alleen duidelijke gevallen: zonder aas, heer of vrouw in de kleur
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
@@ -124,6 +125,10 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
 - Besloten op 29 december 2026, vierde ronde: 26 voorstellen, in één keer goedgekeurd. Aan met `ronde4.toepassen()`. De lijst staat in `BESLUITEN` in `besluit.py`, de tekst in `ronde4()` en `af4()`. De openingen staan achter `RONDE4` in `bank.py` en `openen.py`; `zij.py` trekt zijn handen nog met de derde ronde, zodat die vragen gelijk blijven.
   - Herwaarderen geldt nu bij elke fit, ook bij ♣/♦, na Stayman, na een transfer met een 6 krt., na een tussenbod en bij steun voor een volgbod. Niet na een zwakke opening.
   - Nog niet besloten: steun in ♣/♦ met 6-10 of 13+ getelde punten als geen ander bod past; ROPI met 2 keycards; 5-5 in ♠ en ♦ na 1♣; wanneer je zelf 4SA biedt en wat een goede tweede controle is; troefvrouw vragen met drie heren; openaars herbieding na de relay en na sprongen; openen met een 5 krt. hoog en een langere ♣/♦.
+- Besloten op 29 december 2026, vijfde ronde: partner na (1x) - dbl - (2x) met 8-11 pt. Aan met `ronde5.toepassen()`. Het open punt `cterug` is daarmee vervallen.
+  - Na 1♣ en 1♦: doublet met 4 krt. ♥ en 4 krt. ♠, met maar één van die twee 2♥ of 2♠.
+  - Na 1♥ en 1♠: met 4 krt. in de andere hoge kleur 2♠ of 3♥, zonder die kleur doublet met 4 krt. ♣ en 4 krt. ♦.
+  - Vanaf 12 pt. blijft het hun kleur bieden, zonder extra afspraken. Niet besloten: handen met 8-11 pt. die hier niet bij passen.
 - Vul niets stilzwijgend aan. Wat niet in het Word-biedboek staat en niet is besloten, krijgt "(aangevuld)" of wordt een open punt met een voorstel.
 - Een keuze in de database gaat voor op de basistekst. Verander de `id` van een open punt daarom niet.
 - Zet geen persoonsnamen in de bestanden: de repository en de app zijn openbaar.

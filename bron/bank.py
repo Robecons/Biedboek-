@@ -20,6 +20,7 @@ LATER={*[(f'1{m}{x}','2'+M) for m in '♣♦' for x in('',' > (dbl)') for M in '
 RONDE2=False   # de tweede ronde van 28 december 2026, zie ronde2.py
 RONDE3=False   # de besluiten van 29 december 2026, zie ronde3.py
 RONDE4=False   # de vierde ronde van 29 december 2026, zie ronde4.py
+RONDE5=False   # partner na (1x) - dbl - (2x), zie ronde5.py
 zes=lambda h:h.q==[6,3,2,2] and max(h.S,h.H)<=3   # 6-3-2-2 met een 6 krt. ♣/♦ is sinds ronde 2 een SA-verdeling
 def deal():
   c=random.sample(DECK,13);h=[[],[],[],[]]

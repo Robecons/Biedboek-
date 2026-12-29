@@ -78,7 +78,8 @@
   {
    "groep": "Zij openen",
    "punten": [
-    "(1♥) - doublet - (2♥) - doublet: 8+ pt., partner kiest een kleur.",
+    "Partner na (1♣/♦) - doublet - (2♣/♦) met 8-11 pt.: doublet met 4 krt. ♥ en 4 krt. ♠, met maar één van die twee die kleur.",
+    "Partner na (1♥/♠) - doublet - (2♥/♠) met 8-11 pt.: de andere hoge kleur met 4 krt., en zonder die kleur doublet met 4 krt. ♣ en 4 krt. ♦.",
     "Informatiedoublet is 11-15 pt. met steun voor elke andere kleur.",
     "(1♥) - 2♥ blijft 6-10 pt. en (1♠) - 2♠ blijft 8-11 pt.",
     "Muiderberg: precies 5 krt. hoog en minstens 4 krt. laag.",
@@ -1188,7 +1189,7 @@
   {
    "k": "Doublet > teruggekaatst",
    "was": "Staat in het biedboek zonder uitleg.",
-   "nu": "8+ pt. (1♥) - doublet - (2♥) - doublet: de tegenpartij verhoogt na het doublet van partner. Jij hebt genoeg om te bieden en laat partner de kleur kiezen."
+   "nu": "8-11 pt. (1♥) - doublet - (2♥) - doublet: de tegenpartij verhoogt na het doublet van partner. Na 1♣ en 1♦ belooft het 4 krt. ♥ en 4 krt. ♠, na 1♥ en 1♠ 4 krt. ♣ en 4 krt. ♦. Partner kiest de kleur. Met maar één 4 krt. hoog bied je die kleur."
   },
   {
    "k": "1♣ > pas",
@@ -1983,7 +1984,7 @@
   {
    "k": "(1♣) > dbl > (2♣) > dbl",
    "was": "",
-   "nu": "8+ pt. Teruggekaatst doublet: laat partner de kleur kiezen."
+   "nu": "8-11 pt. Teruggekaatst doublet: 4 krt. ♥ en 4 krt. ♠. Partner kiest de kleur."
   },
   {
    "k": "(1♦) > dbl > (2♦)",
@@ -1993,7 +1994,7 @@
   {
    "k": "(1♦) > dbl > (2♦) > dbl",
    "was": "",
-   "nu": "8+ pt. Teruggekaatst doublet: laat partner de kleur kiezen."
+   "nu": "8-11 pt. Teruggekaatst doublet: 4 krt. ♥ en 4 krt. ♠. Partner kiest de kleur."
   },
   {
    "k": "(1♥) > dbl > (2♥)",
@@ -2003,7 +2004,7 @@
   {
    "k": "(1♥) > dbl > (2♥) > dbl",
    "was": "",
-   "nu": "8+ pt. Teruggekaatst doublet: laat partner de kleur kiezen."
+   "nu": "8-11 pt. Teruggekaatst doublet: 4 krt. ♣ en 4 krt. ♦, zonder 4 krt. ♠. Partner kiest de kleur."
   },
   {
    "k": "(1♠) > dbl > (2♠)",
@@ -2013,7 +2014,7 @@
   {
    "k": "(1♠) > dbl > (2♠) > dbl",
    "was": "",
-   "nu": "8+ pt. Teruggekaatst doublet: laat partner de kleur kiezen."
+   "nu": "8-11 pt. Teruggekaatst doublet: 4 krt. ♣ en 4 krt. ♦, zonder 4 krt. ♥. Partner kiest de kleur."
   },
   {
    "k": "1♥ > 1SA > 2♣ > pas",
@@ -2764,6 +2765,36 @@
    "k": "(1♠) > 1SA > 2SA > 3SA",
    "was": "",
    "nu": "11-15 pt. Neemt de uitnodiging aan."
+  },
+  {
+   "k": "(1♣) > dbl > (2♣) > 2♥",
+   "was": "",
+   "nu": "8-11 pt. 4 krt. ♥, geen 4 krt. ♠."
+  },
+  {
+   "k": "(1♣) > dbl > (2♣) > 2♠",
+   "was": "",
+   "nu": "8-11 pt. 4 krt. ♠, geen 4 krt. ♥."
+  },
+  {
+   "k": "(1♦) > dbl > (2♦) > 2♥",
+   "was": "",
+   "nu": "8-11 pt. 4 krt. ♥, geen 4 krt. ♠."
+  },
+  {
+   "k": "(1♦) > dbl > (2♦) > 2♠",
+   "was": "",
+   "nu": "8-11 pt. 4 krt. ♠, geen 4 krt. ♥."
+  },
+  {
+   "k": "(1♥) > dbl > (2♥) > 2♠",
+   "was": "",
+   "nu": "8-11 pt. 4 krt. ♠."
+  },
+  {
+   "k": "(1♠) > dbl > (2♠) > 3♥",
+   "was": "",
+   "nu": "8-11 pt. 4 krt. ♥."
   }
  ]
 }

@@ -138,11 +138,11 @@ c('raptor',G,'Raptor','1SA-volgbod: vierkaart hoog met langere lage kleur.','Dir
  ['(1♥) :: 1SA','(1♥) > 1SA'],[
  ('(1♥)','HB74 95 AV963 H8','1SA',13,'4252','4 krt. ♠ en 5 krt. ♦.'),
  ('(1♣)','85 AV74 HB963 H4','1SA',13,'2452','4 krt. ♥ en 5 krt. ♦.')])
-c('infodbl',G,'Informatiedoublet','Steun voor alle andere kleuren.','Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door: vanaf 16 pt. met een eigen 5-kaart, of met een evenwichtige hand. Met die evenwichtige hand bied je daarna SA, want direct 1SA is Raptor. Verhoogt de tegenpartij, dan is doublet van partner "teruggekaatst": kies jij maar een kleur.',
+c('infodbl',G,'Informatiedoublet','Steun voor alle andere kleuren.','Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door: vanaf 16 pt. met een eigen 5-kaart, of met een evenwichtige hand. Met die evenwichtige hand bied je daarna SA, want direct 1SA is Raptor. Verhoogt de tegenpartij, dan is doublet van partner "teruggekaatst": kies jij maar een kleur. Dat is 8-11 pt. Na 1♣ en 1♦ belooft het 4 krt. ♥ en 4 krt. ♠; met maar één van die twee biedt partner die kleur. Na 1♥ en 1♠ belooft het 4 krt. ♣ en 4 krt. ♦; met 4 krt. in de andere hoge kleur biedt partner die.',
  ['(1♥) :: dbl','(1♥) > dbl','(1♥) > dbl > (2♥)'],[
  ('(1♣)','AV74 HVB5 H963 4','dbl',15,'4441','Kort in ♣, steun voor alle andere kleuren en 11-15 pt.'),
  ('(1♥)','A73 HB4 AV82 H95','dbl',17,'3343','Evenwichtig met 16+ pt.: eerst doublet, daarna SA.'),
- ('(1♥) > dbl > (2♥)','B8 742 HB63 AT95','dbl',9,'2344','8+ pt. zonder duidelijke kleur: partner mag kiezen.')])
+ ('(1♥) > dbl > (2♥)','B8 742 HB63 AT95','dbl',9,'2344','8-11 pt. met 4 krt. ♣ en 4 krt. ♦, zonder 4 krt. ♠: partner mag kiezen.')])
 c('tweekleuren',G,'Tweekleuren-volgbod','Twee lange kleuren in één bod.','Hun kleur bieden op 2-niveau of 2SA springen toont twee kleuren. Welke dat zijn, hangt af van hun opening.',
  ['(1♣) :: 2♣ 2SA','(1♦) :: 2♦ 2SA','(1♥) :: 2♥ 2SA','(1♠) :: 2♠ 2SA'],[
  ('(1♣)','HB74 V9853 B6 82','2♣',7,'4522','Beide hoge kleuren en 6-10 pt.'),
@@ -180,7 +180,7 @@ print(len(C),'conventies',sum(len(x['vb']) for x in C),'handen')
 
 # elk voorbeeld moet volgens de rekenregels precies het genoemde bod opleveren
 import bank,besloten   # besloten.py vult de regels aan met de keuzes van 26 december 2026
-besloten.derde();bank.NAKIJK=True;from ronde4 import toepassen;toepassen()   # voorbeelden volgen de huidige regels
+besloten.derde();bank.NAKIJK=True;from ronde5 import toepassen;toepassen()   # voorbeelden volgen de huidige regels
 for x in C:
   for v in x['vb']:
     if v['na'] in bank.P and bank.P[v['na']] and 'open' not in v and x['id']!='major':

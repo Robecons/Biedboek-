@@ -196,7 +196,7 @@
   "Doublet > negatief": " | Tot en met 2♠. | ",
   "Doublet > support": " | 1x - pas - 1♥/♠ - tussenbod van 1♠ of 2♣/♦/♥: doublet van openaar toont 3 krt. steun. | ",
   "Doublet > support-rdbl": " | 1x - pas - 1♥/♠ - doublet: redoublet toont 3 krt. steun. | ",
-  "Doublet > teruggekaatst": "8+ | (1♥) - doublet - (2♥) - doublet: de tegenpartij verhoogt na het doublet van partner. Jij hebt genoeg om te bieden en laat partner de kleur kiezen. | ",
+  "Doublet > teruggekaatst": "8-11 | (1♥) - doublet - (2♥) - doublet: de tegenpartij verhoogt na het doublet van partner. Na 1♣ en 1♦ belooft het 4 krt. ♥ en 4 krt. ♠, na 1♥ en 1♠ 4 krt. ♣ en 4 krt. ♦. Partner kiest de kleur. Met maar één 4 krt. hoog bied je die kleur. | ",
   "1♥ > (2♣) > dbl": "6+ | 4+ krt. ♠. Of 12+ pt. met een eigen 5 krt. en geen fit: daarna bied je die kleur, en partner mag dan niet passen. | ",
   "1♠ > (2♥) > dbl": "6+ | 4 krt. ♣ en 4 krt. ♦. Of 12+ pt. met een eigen 5 krt. en geen fit: daarna bied je die kleur, en partner mag dan niet passen. | ",
   "1♦ > (2♣) > dbl": "6+ | 4 krt. ♥ en/of ♠. Of 12+ pt. met een eigen 5 krt. en geen fit: daarna bied je die kleur, en partner mag dan niet passen. | ",
