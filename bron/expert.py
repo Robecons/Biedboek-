@@ -5,9 +5,9 @@
 # mb, mv en m zijn codes van de tekst van een afspraak (merk() in partij.py): verandert die, dan laat de app de vraag weg tot er opnieuw is gebouwd en nagekeken.
 # Een reden is tekst van ons, geen berekening. Verandert een afspraak, lees dan de tekst hieronder na: LETOP onderaan stopt het bouwen als de afspraak niet meer die van NAGEKEKEN is.
 import json,random,sys,re
-import bank,besloten,ronde3
+import bank,besloten,ronde3,ronde4
 from bank import Hd,los,hwd
-ronde3.toepassen()
+ronde4.toepassen()
 import partij,keuzes
 SYS=keuzes.stelsel()
 R=random.Random(20270201)
@@ -23,7 +23,7 @@ O={'♥':'♠','♠':'♥'}
 # ---- openen
 for M in '♥♠':
   k('multi'+M,'','2♦','1'+M,['1'+M,'2♦','2'+M,'3'+M],lambda h,M=M:h.n(M)==6 and 10<=h.p<=11 and r20(h)>=20 and h.q[1]==4 and h.n(O[M])<4,
-    f'6-kaart {M} met 9-11 pt.: 2♦ Multi.','Met een 6-kaart hoog en 9-11 pt. gaat 2♦ voor, ook als de regel van 20 klopt.',['De regel van 20 klopt niet met deze hand.',f'1{M} mag je alleen openen vanaf 12 pt.'],2,0)
+    f'6-kaart {M} met 9-11 pt.: 2♦ Multi.',f'Met een 6-kaart {M} en 9-11 pt. gaat 2♦ voor, ook als de regel van 20 klopt. Alleen met een 4-kaart {O[M]} ernaast is het anders.',['De regel van 20 klopt niet met deze hand.',f'1{M} mag je alleen openen vanaf 12 pt.'],2,0)
   k('zwak'+M,'','2'+M,'2♦',['pas','2♦','2'+M,'3'+M],lambda h,M=M:h.n(M)==6 and 6<=h.p<=8 and h.q[1]<4,
     f'Niet kwetsbaar met een 6-kaart {M} en 6-8 pt.: een zwakke 2{M}.','2♦ is met een 6-kaart hoog 9-11 pt. Daar kom je niet aan.',['2♦ belooft een 4-kaart in ♥ én in ♠.','2♦ is altijd een sterke hand.'],2,0)
   k('r20'+M,'','1'+M,'2'+M,['pas','1'+M,'2♦','2'+M],lambda h,M=M:h.n(M)==5 and 10<=h.p<=11 and r20(h)>=20 and h.n(O[M])<4,

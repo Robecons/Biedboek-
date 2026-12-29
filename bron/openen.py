@@ -17,6 +17,7 @@ def kan(h,kw):
     if bank.sa2(h) or p==19 and bank.zes(h) and C==6: return {'2SA'}
     if D==C==5 and (p>=12 or r20(h)>=20) and p<18: return {'1♦'}
     if D==C==4 and p<18 and M<5 and (p>=12 or r20(h)>=20): return {'1♦'}
+  if bank.RONDE4 and M==6 and min(S,H)==4 and 9<=p<18: return {'2♦'} if p==9 else {'1♠' if S>H else '1♥'}
   if bank.RONDE3:   # de besluiten van de derde ronde
     if S==H==5 and (p>=12 or r20(h)>=20) and p<18: return {'1♠'}
     if M==6 and m==5 and 9<=p<18: return {'1♠' if S>H else '1♥'}

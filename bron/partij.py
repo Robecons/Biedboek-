@@ -4,7 +4,7 @@ import json,random,re,sys
 import bank
 from besloten import openen as openen_,vlak12,derde   # vult de regels in bank.py aan met wat later is besloten
 from keuzes import stelsel
-from ronde3 import toepassen
+from ronde4 import toepassen
 from zij import ZQ,ALIAS,OPENT,zstil,SUL
 from bank import P,REC,ANY,O,SU,RK,DECK,Hd,openhand,opening,owhy,no4,z2
 assert bank.NAKIJK is False;bank.NAKIJK=True   # openen met een 7 krt. en herwaarderen na 2♦ - 2♠ zoals besloten

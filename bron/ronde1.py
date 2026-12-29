@@ -11,7 +11,7 @@ def toepassen():
   bank.DEC28=True
   for na,e in list(P.items()):
     if e and na.startswith('1♣') and aanzet(na)%2==0: P[na]=(lambda h,f=e[0]:open1k(h) and f(h),)+tuple(e[1:])
-BOD=lambda x:-1 if x=='pas' else 0 if 'dbl' in x else int(x[0])*5+'♣♦♥♠S'.index(x[1])
+BOD=lambda x:-1 if x=='pas' else 0 if 'dbl' in x else int(x[0])*5+'♣♦♥♠S'.index(x[1]) if x[0].isdigit() else 50   # 50: steun, nieuwe kleur, cuebid
 def ander(q):   # de hand waar "Had je ..." over gaat
   t=q['anders']['t'];g=[list(x) for x in q['h']]
   if m:=re.match(r'Had je (.)(10|.) in plaats van (.)(10|.),',t):
@@ -20,8 +20,8 @@ def ander(q):   # de hand waar "Had je ..." over gaat
     m=re.match(r'Had je één (.) meer en één (.) minder',t);a,b=SU.index(m[1]),SU.index(m[2]);k=[x for x in g[b] if x not in HP][-1]
     g[b].remove(k);g[a].append([x for x in '98765432' if x not in g[a]][-1])
   return Hd([''.join(sorted(x,key=RK.index)) for x in g])
-def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False,basis=None):
-  """verbetert de vragen die na aan() niet meer kloppen. klopt(na,h): kan deze hand nog zo ver zijn gekomen? basis: de besluiten die al in de vragen zitten. uitleg: ook de uitleg vernieuwen als alleen die is veranderd"""
+def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False,basis=None,streng=lambda na:False):
+  """verbetert de vragen die na aan() niet meer kloppen. klopt(na,h): kan deze hand nog zo ver zijn gekomen? basis: de besluiten die al in de vragen zitten. streng(na): hier geldt alleen wat de nieuwe regels zeggen, ook als de oude regels de vraag niet kenden. uitleg: ook de uitleg vernieuwen als alleen die is veranderd"""
   from besloten import derde
   import tussen,antw   # vullen de regels in bank.P aan
   from keuzes import stelsel
@@ -36,7 +36,7 @@ def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False,basis=None):
   zien={};n=[0,0,0,0]
   for _,q in A: zien.setdefault(q['na'],set()).add(tuple(q['h']))
   for k,q in A:
-    na=q['na'];h=Hd(q['h']);b=bank.een(na,h);fout=oud[id(q)]==q['bod']!=b
+    na=q['na'];h=Hd(q['h']);b=bank.een(na,h);fout=oud[id(q)]==q['bod']!=b or streng(na) and q['bod']!=b
     if aanzet(na)%2==0: fout=fout or not klopt(na,h)
     if (na,q['bod']) in bank.LATER:
       m=re.match(r'(\d+)-(\d+)$',(S.get(f'{na} > {q["bod"]}') or S[f'{na.replace(" > (dbl)","")} > {q["bod"]}'])['pt']);fout=fout or not int(m[1])<=h.p<=int(m[2])
@@ -47,7 +47,7 @@ def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False,basis=None):
         q['o']=sorted({b,*([z['bod']] if z else []),*q['o']},key=BOD)
         while len(q['o'])>6: q['o'].remove(next(x for x in q['o'][::-1] if x not in(b,q['bod'],z and z['bod'])))
         q.update(bod=b,waarom=w(h) if callable(w) else w,**({'anders':z} if z else {}))
-        if q.get('cv'): q['cv']=tussen.CV[na].get(b) or q.pop('cv')
+        if q.get('cv'): q['cv']=tussen.CV.get(na,{}).get(b) or q.pop('cv')
         if q.get('cv') is None: q.pop('cv',None)
         n[0]+=1
       else:
