@@ -105,7 +105,7 @@ def maaklijst():
       hoger=lambda s:next(c for c in(BOD[k] for k in range(laag+1,len(BOD))) if c.endswith(s) and c[1:]==s)
       ja=[r['bod'] for r in bank.REC.values() if r['na']==na and r['bod'] in BOD]
       o=list(dict.fromkeys([b]+([z['bod']] if z else [])+['pas','dbl']+[c for c in(hoger(s) for s in lang[:2]) if c in ja or not ja]+[hoger('SA')]+sorted(ja,key=BOD.index)+[hoger(s) for s in lang]))[:6]
-      uit.append({'na':na,'h':h.h,'bod':b,'waarom':waarom(na,b,h),'bij':'Jij bent de openaar.' if '> ' in na else 'Zij openen een zwakke 1SA. Jij bent aan de beurt.' if na=='(1SA zwak)' else 'Jij komt na hun opening aan bod.',**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':vl,'so':so})
+      uit.append({'na':na,'h':h.h,'bod':b,'waarom':waarom(na,b,h),'bij':'Jij bent de openaar.' if '> ' in na else 'Zij openen een zwakke 1SA. Jij bent aan de beurt.' if na=='(1SA zwak)' else 'Jij komt na hun opening aan bod.',**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':vl,'so':so,**({'afs':'Doublet > support'} if (vl,b)==('navolg2','dbl') else {})})   # afs: deze afspraak staat in het biedboek bij 'Doublet'
       assert b in o and len(o)>=5 and tuple(h.h) not in seen;seen.add(tuple(h.h))
   for vl,(t,n) in OW.items(): assert sum(q['vl']==vl for q in uit)==n,(vl,sum(q['vl']==vl for q in uit))
   return uit
