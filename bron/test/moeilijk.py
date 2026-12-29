@@ -3,7 +3,7 @@ import subprocess,time
 from playwright.sync_api import sync_playwright as P
 U='http://localhost:8156/';srv=subprocess.Popen(['python3','-m','http.server','8156','-d','..'],stdout=-3,stderr=-3);time.sleep(1);fout=[]
 NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"
-src=open('../app.js').read().rstrip();assert src.endswith('}');src=src[:-1]+';window.T={start:startvb,S:()=>sessie,key:vkey,niv:vinkniveau,spel:nivspel,past:spelpast,al:()=>C.flatMap(c=>poel(c.id))}}'
+src=open('../app.js').read().rstrip();assert src.endswith('}');src=src[:-1]+';window.T={start:startvb,S:()=>sessie,key:vkey,niv:vinkniveau,spel:nivspel,past:spelpast,sit:situatievragen,poel,al:()=>C.flatMap(c=>poel(c.id))}}'
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
 # Het niveau telt op het moment van kiezen
@@ -52,6 +52,19 @@ try:
   kies('3');r,_,_=g.evaluate(RONDE,['',10]);eis(k in{y[0] for y in r},'fout terug')
   for w in('1','2','3','23'):
     kies(w);n,ms=g.evaluate("()=>{let n=0;const al=[],t=performance.now();for(let i=0;i<20;i++){const d=T.spel('',al);al.push(d.l);n+=T.past(d)}return[n,(performance.now()-t)/20]}");print('spellen',w,n,'van 20,',round(ms),'ms per spel');eis(n>=12 or w=='3',('spellen',w,n))
+  # vanuit Afspraken en Biedverloop: alle niveaus door elkaar, ongeacht de vinkjes, ook in een volgende ronde
+  RH="""(sel)=>{const m=document.querySelector('main').innerText;document.querySelector(sel).click();const f=()=>{const S=T.S(),v=S.l.map(T.niv),k=document.querySelector('main').innerText;while(document.querySelector('[data-a=keus]')){document.querySelector('[data-a=keus]').click();document.querySelector('[data-a=volg]').click()}return[v,k,!!S.heel]},a=f();document.querySelector('[data-a=weer]').click();const b=f();document.querySelector('[data-a=klaar]').click();return[a,b,m]}"""
+  for w in('3','23','123'):
+    for id in('stayman','jacoby','rkc'):
+      g.evaluate(WIS);kies(w);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(150);g.click('#tab0');t=g.locator(f'[data-a=conv][data-k="{id}"]').first;t.click();g.click('[data-a=cd][data-k="2"]')
+      wil=g.evaluate("id=>[...new Set(T.poel(id).map(T.niv))].sort()",id);n=g.evaluate("id=>T.poel(id).length",id);eis(f'Alle {n}' in g.inner_text('main'),('alle geteld',w,id,n))
+      a,b_,m=g.evaluate(RH,'[data-a=vb][data-h]');eis('Alle niveaus door elkaar' in m and('ook wat je bij Oefenen niet' in m)==(w!='123'),('tekst afspraak',w,id))
+      eis(sorted(set(a[0]))==wil,('onderdeel alle niveaus',w,id,a[0],wil))
+      # fouten uit de eerste ronde schuiven soorten omhoog, dus de tweede ronde kan anders verdeeld zijn
+      for x,kop,heel in(a,b_): eis(len(x)==10 and heel,('volle ronde',w,id,len(x),heel));eis('op niveau' not in kop,('kop',w,id))
+    g.click('#tab1');g.evaluate("()=>{const e=document.createElement('button');e.dataset.a='ga';e.dataset.k='1SA';document.querySelector('main').append(e);e.click()}");wil=g.evaluate("[...new Set(T.sit('1SA').map(T.niv))].sort()")
+    a,b_,_=g.evaluate(RH,'[data-a=oefsit][data-h][data-k="1SA"]')
+    eis(sorted(set(a[0]))==wil and len(a[0])==len(b_[0])==10 and b_[2],('biedverloop alle niveaus',w,a,b_[2],wil))
   kies('3');g.click('[data-a=od][data-k="4"]');eis('bijna geen hele spellen' in g.inner_text('main'),'melding hele spellen')
 finally: srv.kill()
 print('fout:',len(fout));raise SystemExit(bool(fout))
