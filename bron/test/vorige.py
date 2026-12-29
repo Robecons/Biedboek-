@@ -16,12 +16,12 @@ try:
   M=lambda g:g.locator('main').inner_text();Y=lambda g:g.evaluate('scrollY');K=lambda g,s:g.locator(s).first.click()
   def rust(g): g.wait_for_timeout(60);assert g.evaluate('hier===br&&!bezig&&history.state.n===hier'),'browser en app lopen gelijk';assert g.evaluate('document.documentElement.scrollWidth<=innerWidth'),'te breed'
   def terug(g,hoe):
-    if hoe=='app': g.locator(STAP if g.locator(STAP).count() else '[data-a=terugoef]').click()   # rechtstreeks uit een vraag is er alleen de knop naar die vraag
+    if hoe=='app': g.locator(STAP).click()
     else: g.evaluate('history.back()')
     rust(g)
   # Doorlopen: elk scherm onthouden, en dan stap voor stap terug op dezelfde plek
   WEG=['#tab2','[data-a=od][data-k="1"]','.zelfin [data-a=vb]','[data-a=keus]','[data-a=volg]','[data-a=keus]','main [data-a=conv]:visible','[data-a=cd][data-k="1"]','#tab1','main [data-a=ga]',EERSTE,'[data-a=uitleg]','#tab5','#meer','#tab3','#meer','#tab4']
-  for hoe in('app','browser'):
+  for hoe in('browser',):
    for w in(360,1200):
     g=speler(w=w);L=[];assert not g.locator(STAP).count(),'niets om naar terug te gaan'
     for s in WEG:
@@ -32,6 +32,21 @@ try:
       terug(g,hoe);assert M(g)==t,('ander scherm',hoe,s,M(g)[:200],t[:200]);assert abs(Y(g)-y)<3,('plek',hoe,s,Y(g),y)
     assert not g.locator(STAP).count()
     g.evaluate('history.forward()');rust(g);assert g.locator('.zelf').count(),'vooruit'
+  # De knop in de app blijft binnen het onderdeel, en ontbreekt op elk beginscherm
+  g=speler();T=lambda:g.evaluate('tab');knop=lambda:g.locator(STAP).inner_text() if g.locator(STAP).count() else ''
+  for t in('#tab0','#tab1','#tab2','#tab5','#tab0','#tab2'): g.click(t);assert not knop(),t
+  for t in('#tab3','#tab4'): g.click('#meer');g.click(t);assert not knop(),t
+  g.click('#tab0');K(g,'.tegel');g.click('[data-a=cd][data-k="1"]');assert knop()=='‹ Terug naar Afspraken';terug(g,'app');assert not knop() and g.locator('.tegel').count()   # tabbladen van een onderwerp zijn geen niveau
+  g.click('#tab1');K(g,'main [data-a=ga]');K(g,EERSTE);k1=g.evaluate("kies.split(' > ')[0]");assert k1 in knop();n=g.evaluate('kies')
+  K(g,'[data-a=uitleg]');assert T()=='Afspraken' and knop()=='‹ Terug naar Afspraken';g.click('#tab1');assert g.evaluate('kies')==n and k1 in knop()   # even weg geweest: dezelfde weg terug
+  terug(g,'app');assert g.evaluate('kies')==k1 and knop()=='‹ Terug naar Biedverloop';terug(g,'app');assert T()=='Biedverloop' and not knop()
+  # uit een vraag naar een afspraak: de knop naar de vraag blijft, en Terug gaat naar het beginscherm van dit onderdeel
+  g.click('#tab2');K(g,'[data-a=vb][data-k=""]');assert knop()=='‹ Terug naar Oefenen';v=M(g)
+  g.evaluate("ga('1SA')");g.click('#tab2') if T()=='Oefenen' else None
+  assert knop()=='‹ Terug naar Biedverloop';terug(g,'app');assert T()=='Biedverloop' and not knop();g.click('#tab2');assert M(g)==v and knop()=='‹ Terug naar Oefenen'
+  terug(g,'app');assert g.locator('.zelf').count() and not knop()
+  # een ronde vanuit een bod: Terug gaat naar Oefenen, Stoppen naar het bod
+  g.evaluate("ga('1SA')");K(g,'[data-a=oefsit]');assert knop()=='‹ Terug naar Oefenen' and 'Stoppen en terug' in M(g);terug(g,'app');assert g.locator('.zelf').count() and not knop()
   # Vraag: vorige vraag toont het gegeven antwoord en telt niet dubbel
   g=speler();g.click('#tab2');K(g,'[data-a=od][data-k="0"]');l=g.locator('.bdl [data-a=vb]').nth(4);l.scroll_into_view_if_needed();y=Y(g);l.click()
   for _ in range(3): K(g,'[data-a=keus]');g.click('[data-a=volg]')
@@ -53,11 +68,11 @@ try:
   for knop in('[data-a=naamstop]','#naamf .vol',None):
     g.click('#gebruiker button');g.click(knop) if knop else terug(g,'browser');rust(g);assert g.evaluate('hier')==n and M(g)==t
   # Snel achter elkaar terug en weer verder: browser en app blijven gelijk
-  g.evaluate("()=>{const k=s=>document.querySelector(s).click();k('#tab1');k('#tab5');k('#tab2');k('[data-a=stap]');k('[data-a=stap]');k('#tab5');k('[data-a=stap]');k('#tab2')}");g.wait_for_timeout(300);rust(g);terug(g,'browser');assert g.evaluate('tab')=='Biedverloop'
+  g.evaluate("()=>{const k=s=>document.querySelector(s).click();k('#tab1');k('#tab5');k('#tab2');naar(hier-1);naar(hier-1);k('#tab5');naar(hier-1);k('#tab2')}");g.wait_for_timeout(300);rust(g);terug(g,'browser');assert g.evaluate('tab')=='Biedverloop'
   # Van Beheersing naar de plek bij Oefenen, en terug naar dezelfde plek in het overzicht
   g=speler();g.click('#tab5');g.locator('details.weinig').evaluate('d=>d.open=true');l=g.locator('[data-a=waar]').nth(12);l.scroll_into_view_if_needed();y=Y(g);t=M(g);l.click();g.wait_for_timeout(500);rust(g);assert g.locator('.zelf').count();terug(g,'browser');assert M(g)==t and abs(Y(g)-y)<3,('overzicht',Y(g),y)
   # Niveaus van de trainer
-  g.click('#tab2');n=g.evaluate('hier');g.select_option('#kiesniv','2');g.click('[data-a=trainer]');rust(g);assert g.evaluate('hier')==n+1;g.click('[data-a=tkies]');rust(g);terug(g,'app');assert 'Jouw niveau per onderwerp' in M(g);g.click('[data-a=klaar]');rust(g);assert g.locator('.zelf').count() and g.evaluate('hier')==n
+  g.click('#tab2');n=g.evaluate('hier');g.select_option('#kiesniv','2');g.click('[data-a=trainer]');rust(g);assert g.evaluate('hier')==n+1;g.click('[data-a=tkies]');rust(g);assert not g.locator(STAP).count();terug(g,'browser');assert 'Jouw niveau per onderwerp' in M(g);g.click('[data-a=klaar]');rust(g);assert g.locator('.zelf').count() and g.evaluate('hier')==n
   # Hele bieding: terug naar een vorig spel, en weer verder waar je was
   g.evaluate("()=>{if(od!==4){od=4;teken()}}");g.fill('#spelaantal','3');g.click('#spelform button')
   def spel(g):
@@ -73,6 +88,6 @@ try:
   # Een link met een hekje in een open app
   g.click('#tab5');g.evaluate("location.hash='#kaart'");g.wait_for_timeout(200);assert g.locator('.tegel').count();rust(g);terug(g,'browser');assert g.evaluate('tab')=='Beheersing'
   # Zonder toegang tot de browsergeschiedenis werkt de knop in de app gewoon door
-  h=b.new_context(service_workers='block').new_page();h.add_init_script(NAAM+";history.pushState=history.replaceState=()=>{throw 1}");h.on('pageerror',lambda e:E.append(str(e)));h.goto(U);h.wait_for_selector('.tegel');h.click('#tab2');h.click('#tab5');h.click(STAP);h.click(STAP);assert h.locator('.tegel').count()
+  h=b.new_context(service_workers='block').new_page();h.add_init_script(NAAM+";history.pushState=history.replaceState=()=>{throw 1}");h.on('pageerror',lambda e:E.append(str(e)));h.goto(U);h.wait_for_selector('.tegel');h.click('#tab2');h.click('#tab0');h.locator('.tegel').first.click();h.click(STAP);assert h.locator('.tegel').count()
   assert not E,E;print('goed')
 finally: srv.kill()

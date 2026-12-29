@@ -65,7 +65,7 @@ try:
     with g.expect_download() as x: g.click('[data-a=indpdf]')
     x.value.save_as('/tmp/ind.pdf');P_=PdfReader('/tmp/ind.pdf');t='\n'.join(y.extract_text() for y in P_.pages);eis(x.value.suggested_filename.endswith('.pdf') and t.count('Goed:')==n,('pdf',wie,t.count('Goed:')));eis('aangepast, was Basis' in t and ('(beheers je)' in t)==(wie==1) and 'Ruit' not in t and 'Klaver' not in t,('inhoud pdf',wie))
   # terugknop, thema en smal scherm
-  d.click('#tab0');open_(d);d.select_option('#indthema','slem');eis(all(x.startswith('s-') for x in d.eval_on_selector_all('.soort','l=>l.map(x=>x.id)')) and d.locator('main h3').count()==1,'thema');d.click('[data-a=stap]');eis(not d.locator('#indkop').count(),'terug')
+  d.click('#tab0');open_(d);d.select_option('#indthema','slem');eis(all(x.startswith('s-') for x in d.eval_on_selector_all('.soort','l=>l.map(x=>x.id)')) and d.locator('main h3').count()==1,'thema');eis(not d.locator('[data-a=stap]').count(),'beginscherm van een onderdeel');d.go_back();d.wait_for_timeout(100);eis(not d.locator('#indkop').count(),'terug')
   for w in(320,1100):
     g=toestel(b,1,w);open_(g);g.click('[data-a=indtab][data-k="0"]');eis(g.locator('.soort').count()==len(AL),'alles');maat(g,w)
   g.emulate_media(color_scheme='dark');g.set_viewport_size({'width':360,'height':780});g.screenshot(path='/tmp/ind3.png')

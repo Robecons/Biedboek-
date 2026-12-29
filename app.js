@@ -109,7 +109,13 @@ function naar(n){const p=PAD[n];bewaar();hier=n;
  if(tab===T[5])TG?.ververs();
  teken();herstel(p);schuif()}
 const herstel=p=>{const d=app.querySelectorAll('details');if(d.length===p.open.length)d.forEach((x,i)=>x.open=!!p.open[i]);scrollTo(0,p.y)};
-const stap=()=>{if(form||vf)meld('Sla eerst je wijziging op of annuleer.');else if(hier)naar(hier-1)};
+// De knop "Terug naar" blijft binnen het onderdeel waar je bent, en ontbreekt op het beginscherm daarvan. Kwam je hier vanuit een ander onderdeel, dan gaat hij naar dat beginscherm (-1).
+// Liep je tussendoor even naar een ander onderdeel en kwam je op hetzelfde scherm terug, dan telt het bezoek ervoor gewoon mee.
+const beginscherm=()=>tab===T[0]?!conv:tab===T[1]?!(kies&&op.has(kies))&&[G[0],TB,G[1]].includes(groep):tab===T[2]?!sessie:true;
+const zelfdeniveau=(a,b)=>gelijk(a,b)||a.tab===T[0]&&b.tab===T[0]&&a.conv===b.conv;
+const terugplek=()=>{let a=hier;for(let n=hier-1;n>=0;n--){if(PAD[n].tab!==tab)continue;if(n<a-1&&!zelfdeniveau(PAD[n],PAD[a]))break;if(!zelfdeniveau(PAD[n],PAD[hier]))return n;a=n}return -1};
+const stap=()=>{if(form||vf)return meld('Sla eerst je wijziging op of annuleer.');if(beginscherm())return;const n=terugplek();if(n>=0)return naar(n);
+ if(tab===T[0]){conv='';cd=0;q=''}else if(tab===T[1]){kies='';groep=[G[0],TB,G[1]].includes(groep)?groep:G[0]}else sessie=null;teken();scrollTo(0,0)};
 addEventListener('popstate',e=>{const n=e.state?.biedboek===loop?e.state.n:null;
  if(bezig){clearTimeout(bezig);bezig=0;if(n!==null)br=n;return schuif()}
  if(n===null){if(e.state?.biedboek)history.back();else{br=hier+1;try{history.replaceState(merk(br),'')}catch{}}return}   // een stap van vóór het herladen, of een link met een hekje
@@ -123,7 +129,7 @@ const opnieuw=(S,f)=>{const n=oorsprong(S);f();if(sessie===S||n<0)return;PAD[n+1
 const naamvan=p=>p.tab===T[0]?p.conv?kl(C.find(c=>c.id===p.conv)?.naam||T[0]):p.q.trim()?'de zoekresultaten':T[0]:p.tab===T[1]?p.kies?kl(toon(p.kies)):T[1]:p.tab===T[5]?'je overzicht':p.tab!==T[2]||!p.sessie?p.tab
  :(S=>S.soort==='verg'?'de vergelijking':S.soort==='uitn'?'de uitnodiging':S.soort==='trainer'?'je niveaus':p.eind||S.soort==='vb'&&p.i>=(S.k==='t:'?S.n:S.l.length)?'de uitslag':S.soort==='partij'?'spel '+p.nr:'vraag '+(p.i+1))(p.sessie);
 const klaarnaam=S=>{const n=oorsprong(S);return n<0?T[2]:naamvan(PAD[n])},stopnaam=S=>{const n=oorsprong(S);return n<0||PAD[n].tab===T[2]?'Stoppen':'Stoppen en terug'};
-const terugbalk=()=>{const p=hier&&PAD[hier-1];return oefbalk()+(!p||kanterug()&&p.tab===T[2]&&p.sessie===sessie?'':`<div class="terugbalk"><button class="knop terug" data-a="stap" data-k="">‹ Terug naar ${naamvan(p)}</button></div>`)};
+const terugbalk=()=>{if(beginscherm())return oefbalk();const n=terugplek();return oefbalk()+`<div class="terugbalk"><button class="knop terug" data-a="stap" data-k="">‹ Terug naar ${n<0?tab:naamvan(PAD[n])}</button></div>`};
 function begin0(){const l=(kind.get('')||[]).filter(r=>r.groep===groep),n=l.filter(r=>!r.bod),b=l.filter(r=>r.bod);
  const blok=(t,f)=>{const x=b.filter(f);return x.length?`<h3>${t}</h3>`+x.map(bodrij).join(''):''};
  const tb=()=>{const m=new Map();R.forEach(r=>{if(r.bod&&(zij(r.bod)||r.bod.startsWith('pas-pas'))&&r.na&&gr(r.na)===G[0]){const o=r.na.split(' > ')[0];(m.get(o)||m.set(o,[]).get(o)).push(r)}});return[...m].map(([o,x])=>`<h3>Na onze opening ${kl(o)}</h3><div class="act" style="padding-top:0">${x.map(r=>`<button class="knop" data-a="ga" data-k="${esc(sl(r))}">${kl(toon(sl(r)).replace('pas-pas-(dbl)','pas – pas – (dbl)'))}</button>`).join('')}</div>`).join('')};
