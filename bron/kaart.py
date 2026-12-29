@@ -86,7 +86,7 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 '1r-an':('''1♥/1♠ = 6+, met 4-4 eerst 1♥; 2♣ = 10+, 5+ krt., met 4 krt. ♥/♠ pas vanaf 12
 **IM:** 2♦ = 11-12, 3♦ = 0-5
 1SA = 6-10; 2SA = 11-12; 3SA = 13-15; sprong = zwak, 6 krt. (2♥/2♠ 6-10, 3♣ 6-9)''',['1♦ > *'],[]),
-'1l-ve':('''**Steun ♥/♠:** 12-14 (4 krt., of 3 krt. met kortheid), met sprong 15-17
+'1l-ve':('''**Steun ♥/♠:** 12-14 (4 krt., of 3 krt. met kortheid), met sprong 15-17, manche 18+
 **Vlak:** 1SA = 12-13, 2SA = 18-19
 **6 krt. ♣/♦:** 11-14, met sprong 15-17, 3SA = 18-19
 **Reverse:** 16-19
@@ -104,7 +104,7 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 2♥ = 10+, 5+ krt.; 2♣/2♦ = relay, 10+
 **Geen fit:** 1SA = 6-10; 2SA = 11-12; 3SA = 13-15; 3♣/3♦/3♥ = zwak, 6 krt. (3♥ 6-9)''',['1♠ > *'],[]),
 '1m-ve':('''**Na 1SA:** pas = 12-13 vlak, 2SA = 18-19; verder als hieronder
-**Na 1♥ - 1♠:** 2♠ = 12-14, 3+ krt. ♠; 3♠ = 15-17 en 4♠ = 18-19 met 4 krt.
+**Na 1♥ - 1♠:** 2♠ = 12-14, 3+ krt. ♠; 3♠ = 15-17 en 4♠ = 18+ met 4 krt.
 1SA = 12-13 vlak; 2♣/2♦ = 12-17, 5-4, NF; 3♣/3♦ = 18-19, MF
 2♥ = 11-14, 3♥ = 15-17 met 6 krt. ♥
 **Na 2♥/2♠**, na herwaardering: pas = 13, 3♥/3♠ = 14, trial bid = 15-17; manche = 18+''',['1♥ > 1♠ > *','1♥ > 1SA > *','1♠ > 1SA > *','1♥ > 2♥ > *','1♠ > 2♠ > *'],[]),

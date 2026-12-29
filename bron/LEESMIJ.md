@@ -104,7 +104,7 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
   - Direct na onze 2SA vraagt 4SA azen en is 5SA (10-11 pt.) de uitnodiging voor 6SA.
 - Besloten op 29 december 2026, derde ronde. Aan met `ronde3.toepassen()`, dat ook de eerdere rondes aanzet; gebruik die voor nieuwe vragen. De tekst staat in `ronde3()` en `steun3()` in `besluit.py`.
   - De eerste steun na 1♥/1♠, na herwaardering: 6-10 is 2♥/2♠, 11-12 is 2♣/2♦ en daarna 3♥/3♠, 13-15 is 4♥/4♠, 16-19 is 2♣/2♦ en daarna 4♥/4♠. 3♥/3♠ is 0-5 gewone punten met 4+ krt. Komt zo'n hand na herwaardering op 6 of meer, dan is niet gezegd of het 2 of 3 wordt: daarover zijn geen vragen.
-  - Openaar die 1♥/1♠ van partner steunt, telt nog gewone punten: 12-14, 15-17, 18-19. Of hij ook meteen herwaardeert, is op 29 december 2026 gevraagd. Zo ja: zet `OPENAAR` in `besluit.py` aan, en pas de regel in `BESLUITEN`, `TYPISCH` in `soorten.py`, de vakken '1l-ve' en '1m-ve' in `kaart.py` en deze regel aan.
+  - Openaar die 1♥/1♠ van partner met 4 krt. steunt, telt ook meteen: 12-14, 15-17, vanaf 18 (`openaar()` in `ronde3.py`, als tweede stap in `maak.sh`). Met 3 krt. en een korte kleur blijft het 12-14 gewone punten.
   - 1♥/1♠ - 1SA - 2 in een lagere kleur: 6-8 pt. past met 4 krt. mee en gaat met 2 krt. in de openingskleur terug naar 2♥/2♠; 9-10 is 2SA. Met 9-10 pt. en 4 krt. mee is niets afgesproken.
   - 1 in een kleur - 1SA - 2SA (18-19) is niet forcing: pas met 6 pt., 3SA vanaf 7. 1♣/1♦ - 2SA: 3SA vanaf 13 pt.
   - 1♣/1♦ - 1SA: 6 krt. is 2♣/2♦ met 11-14 en 3♣/3♦ met 15-17 pt.; een hogere tweede kleur is een reverse, 16-19 pt.

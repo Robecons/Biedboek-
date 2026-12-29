@@ -17,7 +17,7 @@
    "punten": [
     "Kwetsbaar 2♥/2♠: 5 krt. en 10-11 pt. Een zwakke 6 krt. past.",
     "Sterk met ♣/♦: 8 slagen opent 2♣, 9 slagen opent 2♦.",
-    "Steun in partners hoge kleur: 12-14, 15-17 en 18-19 pt.",
+    "Steun met 4 krt. in partners hoge kleur: 12-14, 15-17 en vanaf 18 pt., na herwaardering.",
     "1♣ - 1♦ - 1SA en 1♦ - 2♣ - 2SA zijn 12-13 pt., evenwichtig. Partner mag passen.",
     "1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.",
     "1♦ - 2♣ - 2♠ mag ook met een sterke 3 krt. ♠ en 6 krt. ♦, vanaf 15 pt.",
@@ -942,12 +942,12 @@
   {
    "k": "1♣ > 1♥ > 2♥",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♥."
+   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♥."
+   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 1♠ > 1SA",
@@ -957,22 +957,22 @@
   {
    "k": "1♣ > 1♠ > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♠."
+   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2♥",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♥."
+   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♥."
+   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 1♠ > 1SA",
@@ -982,12 +982,12 @@
   {
    "k": "1♦ > 1♠ > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♠."
+   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 1♠ > 1SA",
@@ -1002,7 +1002,7 @@
   {
    "k": "1♥ > 1♠ > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 3 of 4 krt. ♠, ook met een tweede kleur. Niet forcing."
+   "nu": "12-14 pt. Steun: 3 of 4 krt. ♠, ook met een tweede kleur. Niet forcing. Met 4 krt. ♠ tel je punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > pas",
@@ -1257,12 +1257,12 @@
   {
    "k": "1♥ > 1♠ > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 1♠ > 4♠",
    "was": "",
-   "nu": "18-19 pt. Steun: 4 krt. ♠."
+   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 1SA > pas",
@@ -1377,7 +1377,7 @@
   {
    "k": "1♣ > 1♥ > 4♥",
    "was": "",
-   "nu": "18-19 pt. Steun: 4 krt. ♥."
+   "nu": "18+ pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 2♥ > pas",
@@ -1417,7 +1417,7 @@
   {
    "k": "1♣ > 1♠ > 4♠",
    "was": "",
-   "nu": "18-19 pt. Steun: 4 krt. ♠."
+   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 2♠ > pas",
@@ -1462,7 +1462,7 @@
   {
    "k": "1♦ > 1♥ > 4♥",
    "was": "",
-   "nu": "18-19 pt. Steun: 4 krt. ♥."
+   "nu": "18+ pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2♥ > pas",
@@ -1502,7 +1502,7 @@
   {
    "k": "1♦ > 1♠ > 4♠",
    "was": "",
-   "nu": "18-19 pt. Steun: 4 krt. ♠."
+   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 2♠ > pas",
@@ -1592,42 +1592,42 @@
   {
    "k": "1♣ > 1♥ > (dbl) > 2♥",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♥."
+   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > (dbl) > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♥."
+   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > (dbl) > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♠."
+   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > (dbl) > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > (dbl) > 2♥",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♥."
+   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > (dbl) > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♥."
+   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > (dbl) > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♠."
+   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > (dbl) > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt., een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (1♦) > 1SA",
