@@ -3,12 +3,12 @@ import subprocess,time
 from playwright.sync_api import sync_playwright as P
 U='http://localhost:8156/';srv=subprocess.Popen(['python3','-m','http.server','8156','-d','..'],stdout=-3,stderr=-3);time.sleep(1);fout=[]
 NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"
-src=open('../app.js').read().rstrip();assert src.endswith('}');src=src[:-1]+';window.T={start:startvb,S:()=>sessie,key:vkey,niv:vinkniveau,spel:nivspel,past:spelpast,sit:situatievragen,poel,al:()=>C.flatMap(c=>poel(c.id))}}'
+src=open('../app.js').read().rstrip();assert src.endswith('}');src=src[:-1]+';window.T={start:startvb,S:()=>sessie,key:vkey,niv:vinkniveau,spel:nivspel,past:spelpast,sit:situatievragen,tb:tbsoort,poel,al:()=>C.flatMap(c=>poel(c.id))}}'
 def eis(ok,t):
   if not ok: fout.append(t);print('FOUT',t)
 # Het niveau telt op het moment van kiezen
 RONDE="""([k,n])=>{T.start(k,n);const uit=[],vast=k==='t:'?null:(T.S()?.l||[]).map(T.niv);let kop='';while(document.querySelector('[data-a=keus]')){const S=T.S(),v=S.l[S.i],b=[...document.querySelectorAll('[data-a=keus]')];if(!S.i)kop=document.querySelector('main').innerText;uit.push([T.key(v),vast?vast[S.i]:T.niv(v)]);(b.find(e=>[].concat(v.bod).includes(e.dataset.k)&&Math.random()<.8)||b[0]).click();document.querySelector('[data-a=volg]').click()}document.querySelector('[data-a=klaar]')?.click();return[uit,kop,document.querySelector('#meld').textContent]}"""
-WIS="['biedboek-vragen','biedboek-gemengd','biedboek-fout'].forEach(k=>localStorage.removeItem(k))"
+WIS="['biedboek-vragen','biedboek-gemengd','biedboek-fout','biedboek-wacht'].forEach(k=>localStorage.removeItem(k))"
 aan=lambda g:''.join(str(n) for n in(1,2,3) if g.is_checked('#nivv%d'%n))
 try:
  with P() as p:
@@ -57,14 +57,26 @@ try:
   for w in('3','23','123'):
     for id in('stayman','jacoby','rkc'):
       g.evaluate(WIS);kies(w);g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(150);g.click('#tab0');t=g.locator(f'[data-a=conv][data-k="{id}"]').first;t.click();g.click('[data-a=cd][data-k="2"]')
-      wil=g.evaluate("id=>[...new Set(T.poel(id).map(T.niv))].sort()",id);n=g.evaluate("id=>T.poel(id).length",id);eis(f'Alle {n}' in g.inner_text('main'),('alle geteld',w,id,n))
-      a,b_,m=g.evaluate(RH,'[data-a=vb][data-h]');eis('Alle niveaus door elkaar' in m and('ook wat je bij Oefenen niet' in m)==(w!='123'),('tekst afspraak',w,id))
+      wil=g.evaluate("id=>[...new Set(T.poel(id,true).map(T.niv))].sort()",id);n=g.evaluate("id=>T.poel(id,true).length",id);eis(f'Alle {n}' in g.inner_text('main'),('alle geteld',w,id,n))
+      a,b_,m=g.evaluate(RH,'[data-a=vb][data-h]');eis('telt hier niet mee' in m,('tekst afspraak',w,id))
       eis(sorted(set(a[0]))==wil,('onderdeel alle niveaus',w,id,a[0],wil))
       # fouten uit de eerste ronde schuiven soorten omhoog, dus de tweede ronde kan anders verdeeld zijn
       for x,kop,heel in(a,b_): eis(len(x)==10 and heel,('volle ronde',w,id,len(x),heel));eis('op niveau' not in kop,('kop',w,id))
     g.click('#tab1');g.evaluate("()=>{const e=document.createElement('button');e.dataset.a='ga';e.dataset.k='1SA';document.querySelector('main').append(e);e.click()}");wil=g.evaluate("[...new Set(T.sit('1SA').map(T.niv))].sort()")
     a,b_,_=g.evaluate(RH,'[data-a=oefsit][data-h][data-k="1SA"]')
     eis(sorted(set(a[0]))==wil and len(a[0])==len(b_[0])==10 and b_[2],('biedverloop alle niveaus',w,a,b_[2],wil))
+  # geen enkele instelling van Oefenen telt mee: niet wie opent, niet het tussenbod, niet het aantal
+  kies('3')
+  for tb in('zonder','met','zij'):
+    for id in('major','negatief','landy','stayman'):
+      g.evaluate(WIS);g.click('#tab2');g.select_option('#kiestb',tb);g.select_option('#kiesn','20');g.reload();g.wait_for_selector('.tegel');g.wait_for_timeout(150);g.click('#tab0');g.locator(f'[data-a=conv][data-k="{id}"]').first.click();g.click('[data-a=cd][data-k="2"]')
+      n=g.evaluate("id=>T.poel(id,true).length",id);wil=g.evaluate("id=>[...new Set(T.poel(id,true).map(T.tb))].sort()",id);t=g.inner_text('main');eis(f'Alle {n}' in t and '10 vragen' in t and 'tussenbod van de tegenpartij' not in t.split('Oefenvragen met uitleg')[1],('los van instelling',tb,id,n))
+      g.click('[data-a=vb][data-h]:not([data-n])');l=g.evaluate("T.S().l.map(T.tb)");eis(len(l)==10 and sorted(set(l))==wil,('alle varianten',tb,id,l,wil));g.click('[data-a=klaar]')
+      g.click('[data-a=vb][data-n="99"]');eis(g.evaluate("T.S().l.length")==n,('alle',id));g.click('[data-a=klaar]')
+    g.click('#tab1');g.evaluate("()=>{const e=document.createElement('button');e.dataset.a='ga';e.dataset.k='1SA';document.querySelector('main').append(e);e.click()}");g.click('[data-a=oefsit][data-n="99"][data-k="1SA"]');eis(g.evaluate("T.S().l.length===T.sit('1SA').length"),'heel biedverloop');g.click('[data-a=klaar]');g.click('[data-a=oefsit][data-k="1SA"]:not([data-n])');eis(g.evaluate("T.S().l.length")==10,'tien na biedverloop');g.click('[data-a=klaar]')
+    # andersom gelden de instellingen op Oefenen daar gewoon
+    g.evaluate("T.start('major')");eis(g.evaluate("!T.S()||T.S().l.every(v=>T.tb(v)==='%s'&&T.niv(v)===3)"%tb),('Oefenen volgt',tb));g.click('#tab2') if not g.locator('[data-a=klaar]').count() else g.click('[data-a=klaar]')
+  g.click('#tab2');g.select_option('#kiestb','');g.select_option('#kiesn','10')
   kies('3');g.click('[data-a=od][data-k="4"]');eis('bijna geen hele spellen' in g.inner_text('main'),'melding hele spellen')
 finally: srv.kill()
 print('fout:',len(fout));raise SystemExit(bool(fout))

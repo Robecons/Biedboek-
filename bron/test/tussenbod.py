@@ -46,7 +46,7 @@ try:
   # elke nieuwe vraag: afspraak en uitleg kloppen op het scherm, en oefenen kan vanuit het biedverloop
   G=lambda k:g.evaluate("k=>{const x=document.createElement('button');x.dataset.a='ga';x.dataset.k=k;document.body.append(x);x.click();x.remove()}",k)
   for na in[n for i,n in enumerate(sorted({v['na'] for v in V['_tb'] if v['na']})) if f'situatie{i%2}' in deel]:
-    G(na);l=g.locator(f'[data-a=oefsit][data-k="{na}"]');eis(l.count()==1,('geen oefenknop',na))
+    G(na);l=g.locator(f'[data-a=oefsit][data-k="{na}"]:not([data-n])');eis(l.count()==1,('geen oefenknop',na))
     if l.count():
       l.click()
       while g.locator('[data-a=keus]').count():
@@ -54,7 +54,7 @@ try:
       g.click('[data-a=klaar]')
   # elke situatie waarin zij openen: afspraak en goede antwoord staan op het scherm
   for na in dict.fromkeys(v['na'] for v in V['_zij']) if 'zijsit' in deel else ():
-    G(na);l=g.locator(f'[data-a=oefsit][data-k="{na}"]');eis(l.count()==1,('geen oefenknop',na))
+    G(na);l=g.locator(f'[data-a=oefsit][data-k="{na}"]:not([data-n])');eis(l.count()==1,('geen oefenknop',na))
     if l.count():
       l.click()
       while g.locator('[data-a=keus]').count():
