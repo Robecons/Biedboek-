@@ -76,8 +76,8 @@ def antwoord(na,h,b,kw,vl):   # het enige juiste bod, of None
     if b[0]!='#': return next(iter(m)) if len(m:=zijop.mag(na,h) or())==1 else None
     return b if zijop.mag(na,h)=={b[1:]} else None   # niet kwetsbaar zou je volgen, kwetsbaar pas je
   return bank.een(na,h)
-def maaklijst(had=()):
-  random.seed(20270104);uit=[];klaar=[[] for _ in PLAN];over=list(range(len(PLAN)));t=0;seen=set(had)
+def maaklijst(had=(),PLAN=PLAN,zaad=20270104):   # ook voor basis5.py
+  random.seed(zaad);uit=[];klaar=[[] for _ in PLAN];over=list(range(len(PLAN)));t=0;seen=set(had)
   while over:   # elke gedeelde hand langs alle rijen die nog niet vol zijn
     h=bank.deal();t+=1;assert t<GRENS,[(PLAN[i][:4],len(klaar[i])) for i in over]
     if tuple(h.h) in seen: continue
@@ -98,7 +98,7 @@ def maaklijst(had=()):
       hoger=[next(c for c in BOD[max(laag,1)+1:] if c[1:]==s) for s in lang[:2]+['SA']]
       buur=['pas','1'+lang[0],'1SA']+(['2SA'] if h.p>=17 else [])+(['2'+lang[0],'3'+lang[0]] if h.q[0]>=6 else ['1'+lang[1],'2SA','2♣'])+['1♣','1♦','1♥'] if na=='' else ['pas']+hoger[:1]+sorted(set(ja),key=lambda x:(abs(BOD.index(x)-i),BOD.index(x)))+hoger[1:]+[BOD[k] for k in range(max(laag,1)+1,len(BOD))]
       o=list(dict.fromkeys([b]+([z['bod']] if z else [])+buur))[:6]
-      bij=KWT(k) if na=='' else ('Jij komt na hun opening aan bod.'+(' '+KWT(k) if kw is not None else '')) if na[0]=='(' else BIJ[na.count('>')+1]
+      bij=KWT(k) if na=='' else ('Jij komt na hun opening aan bod.'+(' '+KWT(k) if kw is not None else '')) if na[0]=='(' else BIJ[1 if(wij:=sum(b[0]!='(' for b in na.split(' > ')))==1 else 3 if wij%2 else 2]
       uit.append({'na':na,'h':h.h,'bod':b,'waarom':w_,'bij':bij,**({'anders':z} if z else {}),'o':sorted(o,key=BOD.index),'vl':vl,'so':so});assert b in o and len(o)>=5,(na,o)
   return uit
 if __name__=='__main__':
