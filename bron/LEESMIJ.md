@@ -27,6 +27,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `basis7.py`: oefenvragen met punten net op de rand van afspraken die vaststaan (lijst `_bs7`), het laatste deel van Basis. Draait na `basis6.py`. Bovenin staat wat is weggelaten omdat er nog een voorstel openligt
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
+- `expert.py`: maakt `expert.json` met de twee Expert-vormen, zie "Expert: Kies en verklaar en Mag je passen?". Stopt als een afspraak achter een vraag is veranderd: lees die vragen dan na en bevestig met `python3 expert.py -ok`
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
 - `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
 - `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. `pdf.js` verdeelt de tekst daarbij over de bladzijden. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie verwijst naar de web-app, dus daar hoeft geen bestand bij
@@ -256,6 +257,15 @@ Wens van de gebruiker (28 december 2026): persoon 1 geeft zelf aan wat Basis, Ge
 Wens van de gebruiker (28 december 2026): drie vinkjes bij Oefenen, Basis, Gevorderd en Expert, in elke combinatie. Ze gelden voor de trainer en voor zelf oefenen, en je krijgt alleen vragen van de aangevinkte niveaus. Er blijft altijd minstens één vinkje aan. Bewaard onder `biedboek-moeilijk` als cijfers (`23`), per persoon en per toestel; `alles` en `hoog` van de oudere keuzelijst blijven gelden. Zonder keuze staan ze alle drie aan, behalve voor persoon 1 van de persoonlijke links: Gevorderd en Expert.
 
 `opniv(lijst)` is de enige plek die filtert, op `vinkniveau(v)`: het niveau per soort vraag van wie oefent (zie hieronder). Beheerst heeft geen vinkje: zo'n vraag houdt het niveau van zijn soort. Ook een eerdere fout komt alleen terug als zijn niveau aan staat. Zijn er te weinig vragen, dan is de ronde korter en staat dat erbij; de app vult nooit stil aan. Bij hele biedingen telt de moeilijkste afspraak in het spel; is zo'n spel na een paar keer delen niet te vinden, dan komt er een ander. Met alleen Expert is dat bijna altijd zo; dat staat erbij. Test: `test/moeilijk.py`.
+
+## Expert: Kies en verklaar en Mag je passen?
+Gekozen door de gebruiker op 29 december 2026, na een proefserie. Beide vormen staan bij Oefenen, Zelf oefenen, Expert, en alleen als Expert is aangevinkt.
+- Kies en verklaar: eerst het bod, dan de vraag waarom het verleidelijke andere bod niet klopt, met drie redenen. Bod en reden tellen apart; helemaal goed is alleen allebei goed. De hand volgt uit de regels van `bank.py`, de redenen zijn tekst in `expert.py`.
+- Mag je passen?: vier biedverlopen die op elkaar lijken, per verloop ja of nee. Partner deed het laatste bod en jij hebt een minimum. Het antwoord is het veld `pas` van de afspraak. Een reeks van vier telt als één vraag; het gekozen aantal wordt gedeeld door vier.
+- 1♣/1♦ - 1♥ - 1♠ doet niet mee: het veld zegt dat je mag passen, de tekst erna van niet.
+- `expert-nagekeken.json` bevat de afspraken zoals ze luidden toen de redenen zijn nagelezen. In de app valt een vraag vanzelf weg als de afspraak anders is (`eklopt`).
+- De antwoorden staan in `biedboek-expert`, alleen op het toestel. Ze tellen niet mee voor de trainer en Beheersing. De keuze bij "Welke biedingen?" geldt wel.
+- Test: `test/expert.py`; met een map erachter maakt die ook schermafbeeldingen.
 
 ## Fouten komen in een volgende ronde terug
 
