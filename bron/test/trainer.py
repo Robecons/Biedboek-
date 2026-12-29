@@ -102,7 +102,7 @@ try:
   g.click('#tab0');g.click('[data-a=conv][data-k=uitkomst]');eis(g.locator('.deel [data-a=cd]').count()==2  and g.locator('main .rij').count()>3,'uitleg blijft')
   # indeling van Oefenen: trainer met uitklapbare keuzes eerst, dan zelf oefenen, met door elkaar vooraan en alles ingeklapt
   begin();k=g.locator('main h2').all_inner_texts();eis([x[:12] for x in k]==[x[:12] for x in('Wat ga je oefenen?','Trainen op jouw niveau','Zelf oefenen')],('volgorde',k))
-  eis(g.locator('.zelf>button b').all_inner_texts()==['Door elkaar','Per thema','Per conventie','Per biedverloop','Hele bieding met partner'] and not g.locator('.zelfin,details[open]').count() and g.locator('[data-a=vb][data-k=""]').count()==1,'door elkaar vooraan')
+  eis(g.locator('.zelf>button b').all_inner_texts()==['Door elkaar','Per thema','Per conventie','Per biedverloop','Hele bieding met partner','Expert'] and not g.locator('.zelfin,details[open]').count() and g.locator('[data-a=vb][data-k=""]').count()==1,'door elkaar vooraan')
   rij_(g,2);g.click('main [data-a=tab][data-k="1"]');eis(g.locator('#tab1[aria-pressed=true]').count()==1,'naar biedverloop')
   # aantal vragen: geldt overal, blijft bewaard, en ook met weinig onderwerpen niet twee keer achter elkaar hetzelfde
   begin()
