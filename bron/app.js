@@ -759,7 +759,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]')
  else if(a==='weer')opnieuw(S,()=>startvb(S.k,S.tegen||S.k==='t:'||S.n<0&&!S.l.some(v=>vlees()[vkey(v)]===0)?undefined:S.n,S.heel));
  else if(a==='wie'){wie=k;teken()}
  else if(a==='indpdf')indpdf();
- else if(a==='indtab'){if('*+'.includes(indthema))indthema='';indtab=+k;indvast=null;indheel='';teken();const y=$('indkop').offsetTop;if(scrollY>y)scrollTo(0,y)}
+ else if(a==='indtab'){if('*+'.includes(indthema))indthema='';indtab=+k;indvast=null;indheel='';teken();const b=$('indkop');b.style.position='static';const y=b.offsetTop-parseFloat(getComputedStyle(b).top);b.style.position='';if(scrollY>y)scrollTo(0,y)}
  else if(a==='indheel'){indheel=indheel===k?'':k;app.querySelectorAll('[data-a=indheel]').forEach(x=>x.setAttribute('aria-expanded',x.dataset.k===indheel));indbij()}
  else if(a==='beh')behzet(k);
  else if(a==='ind')indzet([[k,+b.dataset.n]]);
@@ -826,5 +826,7 @@ const begin=async d=>{try{const r=await fetch('biedsysteem.json');if(!r.ok)throw
  try{const x=await window.claude?.use?.('db');if(!x)return linkopen();
   x.collection('voorbeelden').onSnapshot(s=>{eigen=s.docs.map(v=>({id:v.id,...v.data(),eigen:true})).filter(v=>Array.isArray(v.h)&&v.h.length===4&&v.h.every(s=>typeof s==='string')&&typeof v.na==='string'&&typeof v.bod==='string');if(!vf&&!form)teken()},()=>{});
   x.collection('bids').onSnapshot(s=>{db=x;wijz={};BSL=[];s.docs.forEach(v=>{const r=v.data();if(typeof r?.k==='string'&&r.k.startsWith('besluit:')){if(Array.isArray(r.sets))BSL.push({...r,id:v.id,titel:r.titel||'',op:+r.op||0})}else if(r&&typeof r.k==='string'&&typeof r.na==='string'&&typeof r.bod==='string')wijz[r.k]={...r,pt:r.pt||'',tekst:r.tekst||'',hfst:r.hfst||''}});if(form||vf){wacht=true;bouw();return}bouw();teken();linkopen()},()=>meld('De gedeelde wijzigingen konden niet laden.'))}catch{}};
+// De blauwe balk blijft bovenaan staan; index.html heeft daarvoor de hoogte nodig, en het deel boven de knoppen
+{const b=document.querySelector('header'),z=(n,v)=>document.documentElement.style.setProperty(n,v+'px'),m=()=>{z('--kh',b.offsetHeight);z('--kt',Math.max(0,$('tabs').offsetTop-6))};m();new ResizeObserver(m).observe(b)}
 window.claude?.hot?.ready?window.claude.hot.ready(begin):begin(window.claude?.hot?.data);
 }
