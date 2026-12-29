@@ -39,7 +39,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
 - `icoon.py`: tekent de iconen
-- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `niveau.py` controleert het algemene niveau, `bewaard.py` of een update alles laat staan, `indeling.py` het niveau per soort vraag en wie dat scherm ziet, `fouten.py` of fouten pas in een volgende ronde terugkomen, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `vorige.py` controleert de terugknop naar het vorige scherm, ook die van de browser, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
+- `test/`: tests in een browser (Playwright); `situatie.py` controleert of oefenen na een biedverloop afwisselt, `bundel.py` controleert de oefenbundels, `deellink.py` controleert het vergelijken via een link, `tussenbod.py` controleert de instelling met of zonder tussenbiedingen, `partij.py` speelt series spellen met partner, `regels.py` vergelijkt `regels.js` hand voor hand met de Python-regels (zonder browser), `melden.py` controleert de meldingen in beide versies, `naam.py` controleert het vragen van de naam, `verversen.py` controleert of de web-app nieuwe versies ophaalt, `rechten.py` controleert wie de bewerkknoppen ziet, `niveau.py` controleert het algemene niveau, `balk.py` of de blauwe balk blijft staan, `bewaard.py` of een update alles laat staan, `indeling.py` het niveau per soort vraag en wie dat scherm ziet, `fouten.py` of fouten pas in een volgende ronde terugkomen, `terug.py` controleert de weg van de uitleg terug naar de oefenvraag, `vorige.py` controleert de terugknop naar het vorige scherm, ook die van de browser, `word.py` controleert of het Word-bestand alles uit de pdf bevat (zonder browser)
 
 ## Twee versies
 
@@ -202,6 +202,10 @@ Vaste eis van de gebruiker (28 december 2026): na een update van de app staan al
 - Verander geen opslagsleutels (`biedboek-...`), vraagsleutels, onderwerp-id's in `bundels.json` of de betekenis van bestaande velden. Moet het toch, zet de oude gegevens dan eerst om, zonder iets weg te gooien.
 - Een nieuw veld mag ontbreken: de app moet met een oude stand gewoon verder kunnen, en die ook goed tonen.
 - `test/bewaard.py` opent de app met een vastgelegde stand van eind december 2026 en controleert dat alles blijft staan. Pas die stand niet aan om de test te laten slagen; voeg bij een nieuwe vorm een stand toe.
+
+## Blauwe balk blijft staan
+
+Wens van de gebruiker (29 december 2026): de blauwe balk blijft bovenaan staan bij het scrollen. `app.js` meet de hoogte (`--kh`, `--kt`), de rest staat bij `header` in `index.html`. Op een laag scherm (telefoon op zijn kant), en op een telefoon als er nog een vaste balk onder staat (Biedverloop, Indeling per niveau), blijft alleen de rij met knoppen staan. Een nieuwe vaste balk krijgt `top:var(--vast)`, geen `top:0`. Test: `test/balk.py`.
 
 ## Terug naar het vorige scherm
 
