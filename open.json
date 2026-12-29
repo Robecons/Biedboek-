@@ -3413,7 +3413,8 @@
    "1♣ > 1♥ > 2♥",
    "1♣ > 1♠ > 2♠",
    "1♦ > 1♥ > 2♥",
-   "1♦ > 1♠ > 2♠"
+   "1♦ > 1♠ > 2♠",
+   "1♦ > 2♣ > 3♣"
   ],
   "vast": "Steun is 12-14, 15-17 of 18-19 pt., afhankelijk van de hoogte.",
   "onduidelijk": "Belooft 2♥ of 2♠ altijd een 4 krt.? Dat staat niet in het Word-biedboek.",
@@ -3448,6 +3449,13 @@
        "tekst": "Steun: 4 krt. ♠, of 3 krt. met een singleton of renonce.",
        "blijf": true
       }
+     },
+     {
+      "k": "1♦ > 2♣ > 3♣",
+      "set": {
+       "tekst": "Steun: 4 krt. ♣, of 3 krt. met een singleton of renonce.",
+       "blijf": true
+      }
      }
     ]
    },
@@ -3474,6 +3482,12 @@
      },
      {
       "k": "1♦ > 1♠ > 2♠",
+      "set": {
+       "bev4": true
+      }
+     },
+     {
+      "k": "1♦ > 2♣ > 3♣",
       "set": {
        "bev4": true
       }

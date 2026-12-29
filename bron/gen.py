@@ -172,7 +172,7 @@ pas | 11-12 | Punten na herwaardering. In competitie: partner past met 6-8 pt. e
   for m in '♣♦':
     six='\\n• 6 krt. ♠, 12+ pt.: later 2♠' if M=='♥' else ''
     D(f'''@1{M} > 2{m}
-= Mogelijke handen van partner:\\n• 4 krt. {m} en 4 krt. {o}, 10+ pt.\\n• 3+ krt. {M}, 11-12 pt. na herwaardering: later 3{M}{six}\\n• 3+ krt. {M}, 16-19 pt. na herwaardering: later 4{M}\\n• hooguit 2 krt. {M}, 16-19 pt.: later 3SA\\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\\n• 6+ krt. {m}, 12+ pt.: later kleurherhaling\\nDe ontbrekende kleur bieden is hier al vierde kleur. | De herbiedingen van openaar staan als "common sense". Willen jullie die vastleggen?''')
+= Mogelijke handen van partner:\\n• 4 krt. {m} en 4 krt. {o}, 10+ pt.\\n• 3+ krt. {M}, 11-12 pt. na herwaardering: later 3{M}{six}\\n• 3+ krt. {M}, 16-19 pt. na herwaardering: later 4{M}\\n• 3+ krt. {M}, 20+ pt. na herwaardering: later 4SA (azen)\\n• hooguit 2 krt. {M}, 16-19 pt.: later 3SA\\n• 5/5 ♣/♦, 10+ pt.: eerst 2♦, later ♣\\n• 6+ krt. {m}, 12+ pt.: later kleurherhaling\\nDe ontbrekende kleur bieden is hier al vierde kleur. | De herbiedingen van openaar staan als "common sense". Willen jullie die vastleggen?''')
 D('''
 # Verder bieden na een opening van een in een kleur
 @1♥ > 1♠
@@ -741,7 +741,7 @@ print(len(d),'biedingen gewijzigd')
 velden(rows)
 import besluit as besluit_
 from voorstel import voorstellen,punten,bundel,merk,punten2
-besluit_.af3(rows);voorstellen(rows);punten(OPEN);bundel(rows,OPEN);punten2(rows,OPEN);merk(rows)
+besluit_.af3(rows);voorstellen(rows);punten(OPEN);bundel(rows,OPEN);punten2(rows,OPEN);besluit_.af4(rows);merk(rows)
 json.dump(OPEN,open('open.json','w'),ensure_ascii=False,indent=1)
 _K={(r['na']+' > ' if r['na'] else '')+r['bod'] for r in rows if r['bod']}
 for o in OPEN:

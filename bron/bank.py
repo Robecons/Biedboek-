@@ -19,6 +19,7 @@ DEC28=False
 LATER={*[(f'1{m}{x}','2'+M) for m in '♣♦' for x in('',' > (dbl)') for M in '♥♠'],('1♥ > (2♦)','2♠'),('1♥ > (2♦)','3♣'),('2SA > 3♠ > 4♣','pas')}
 RONDE2=False   # de tweede ronde van 28 december 2026, zie ronde2.py
 RONDE3=False   # de besluiten van 29 december 2026, zie ronde3.py
+RONDE4=False   # de vierde ronde van 29 december 2026, zie ronde4.py
 zes=lambda h:h.q==[6,3,2,2] and max(h.S,h.H)<=3   # 6-3-2-2 met een 6 krt. ♣/♦ is sinds ronde 2 een SA-verdeling
 def deal():
   c=random.sample(DECK,13);h=[[],[],[],[]]
@@ -240,6 +241,7 @@ def drie(h,kw):   # 7 krt. ♥/♠ met 5-9 pt.: kwetsbaar zelf 7 slagen nodig, n
 def opening(h,kw):
   p,S,H,D,C=h.p,h.S,h.H,h.D,h.C
   if RONDE3 and max(S,H)==7 and h.q==[7,2,2,2] and p==10: return drie(h,kw)
+  if RONDE4 and max(S,H)==6 and min(S,H)==4 and p==9: return '2♦'   # 6-4 hoog: met 10-11 pt. open je de 6 krt.
   if RONDE3 and max(S,H)==6 and max(D,C)==5 and p==9: return '1♠' if S>H else '1♥'
   if RONDE2 and max(S,H)==7 and min(S,H)<4 and max(D,C)<5 and 5<=p<=9 and not h.r20: return drie(h,kw)
   if NAKIJK and max(S,H)>=7:   # Multi is een 6 krt.; 3♥/3♠ is zwak met 7+ krt.

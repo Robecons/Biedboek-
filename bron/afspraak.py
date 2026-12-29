@@ -1,5 +1,6 @@
 # Centrale vastlegging. Uitgewerkt voor de 1SA-route; voor de rest wordt alleen afgeleid wat letterlijk of uit het vastgelegde vervolg blijkt.
 import re
+from besluit import hw3
 NF,R1,MF='Niet forcing','Eén ronde forcing','Mancheforcing'
 JA,NEE='Ja','Nee'
 def velden(rows):
@@ -22,9 +23,9 @@ def velden(rows):
     S(f'1SA > {t} > 3{M}',f'Neemt de transfer aan met een sprong: precies 4 krt. {M} en 17 pt.',N,None,None,'17',f'4 krt. {M}.')
     S(f'1SA > {t} > {x} > pas','Zwak: om te spelen.',N,NF,JA,'0-7',f'5 krt. {M}.','Eindbod')
     S(f'1SA > {t} > {x} > 2SA',f'8-9 pt. met precies 5 krt. {M}.',N,None,None,'8-9',f'Precies 5 krt. {M}.')
-    S(f'1SA > {t} > {x} > 3{M}',f'8-9 pt. met 6 krt. {M}: openaar kiest pas, 3SA of 4{M}.',N,NF,JA,'8-9',f'6 krt. {M}.','Inviterend')
-    S(f'1SA > {t} > {x} > 3SA',f'Manchekracht met precies 5 krt. {M}.',N,None,None,'10-14',f'Precies 5 krt. {M}.')
-    S(f'1SA > {t} > {x} > 4{M}',f'Manchekracht met 6 krt. {M}.',N,None,None,'10+',f'6 krt. {M}.')
+    S(f'1SA > {t} > {x} > 3{M}',f'8-9 pt. met 6 krt. {M}: openaar kiest pas, 3SA of 4{M}. Punten {hw3}',N,NF,JA,'8-9',f'6 krt. {M}.','Inviterend')
+    S(f'1SA > {t} > {x} > 3SA',f'Manchekracht met precies 5 krt. {M}.',N,None,None,'10-15',f'Precies 5 krt. {M}.')
+    S(f'1SA > {t} > {x} > 4{M}',f'Manchekracht met 6 krt. {M}. Punten {hw3}',N,None,None,'10+',f'6 krt. {M}.')
   for t,m,j,n in(('2♠','♣','2SA','3♣'),('2SA','♦','3♣','3♦')):
     S(f'1SA > {t}',f'Transfer: zwakke hand met 6 krt. {m}.',K,R1,NEE,'0-7',f'6 krt. {m}.',basis=af)
     S(f'1SA > {t} > {j}',f'Toont goede steun: minstens 3 krt. {m} met minimaal {m}V.',K,None,None,'',f'3+ krt. {m} met aas, heer of vrouw.')
@@ -49,15 +50,15 @@ def velden(rows):
   S(p+' > 2♥ > 2SA','Inviterend zonder fit in ♥ en zonder 4 krt. ♠.',N,NF,JA,'8-9','♥ en ♠ allebei hooguit 3 krt.','Inviterend',vw='8 goede of 9 pt.')
   S(p+' > 2♠ > 2SA','Inviterend zonder fit in ♠.',N,NF,JA,'8-9','Hooguit 3 krt. ♠; kan 4 krt. ♥ hebben.','Inviterend')
   for M in '♥♠':
-    S(p+f' > 2{M} > pas',f'Zwakke hand: speelt 2{M}.',N,NF,JA,'< 8',doel='Eindbod')
-    S(p+f' > 2{M} > 3{M}',f'Inviterend met steun in {M}.',N,NF,JA,'8-9',f'4 krt. {M}.','Inviterend',basis=af)
+    S(p+f' > 2{M} > pas',f'Zwakke hand: speelt 2{M}. Heb je steun, dan tel je punten na herwaardering.',N,NF,JA,'< 8',doel='Eindbod')
+    S(p+f' > 2{M} > 3{M}',f'Inviterend met steun in {M}. Punten {hw3}',N,NF,JA,'8-9',f'4 krt. {M}.','Inviterend',basis=af)
   S(p+' > 2♥ > 2♠','Inviterend met 4 krt. ♠ en geen fit in ♥. Openaar kiest ♠ of SA.',N,NF,JA,'8-9','Precies 4 krt. ♠; ♥ hooguit 3 krt.','Inviterend')
   for x in '♦♥♠':
     S(p+f' > 2{x} > 2SA > pas','Minimum: neemt de uitnodiging niet aan.',N,NF,JA,'14-16',doel='Eindbod',vw='Met 16 pt. telt of het "16 goede" zijn.')
     S(p+f' > 2{x} > 2SA > 3SA','Maximum: neemt de uitnodiging aan.',N,NF,JA,'16-17',doel='Eindbod',vw='16 goede of 17 pt.')
   q=p+' > 2♥ > 2♠'
-  S(q+' > pas','Minimum met 4 krt. ♠: speelt 2♠.',N,NF,JA,'14-16','4 krt. ♠.','Eindbod'); S(q+' > 2SA','Minimum zonder 4 krt. ♠.',N,NF,JA,'14-16','Hooguit 3 krt. ♠.')
-  S(q+' > 3SA','Maximum zonder 4 krt. ♠.',N,NF,JA,'16-17','Hooguit 3 krt. ♠.','Eindbod',vw='16 goede of 17 pt.'); S(q+' > 4♠','Maximum met 4 krt. ♠.',N,NF,JA,'16-17','4 krt. ♠.','Eindbod',vw='16 goede of 17 pt.')
+  S(q+' > pas',f'Minimum met 4 krt. ♠: speelt 2♠. Punten {hw3}',N,NF,JA,'14-16','4 krt. ♠.','Eindbod'); S(q+' > 2SA','Minimum zonder 4 krt. ♠.',N,NF,JA,'14-16','Hooguit 3 krt. ♠.')
+  S(q+' > 3SA','Maximum zonder 4 krt. ♠.',N,NF,JA,'16-17','Hooguit 3 krt. ♠.','Eindbod',vw='16 goede of 17 pt.'); S(q+' > 4♠',f'Maximum met 4 krt. ♠. Punten {hw3}',N,NF,JA,'16+','4 krt. ♠.','Eindbod',vw='16 goede of 17 pt.')
   n='1SA > 3♣'
   S(n+' > 3♦','Geen 5 krt. hoog, wel minstens één 4 krt. hoog.',K,MF,NEE,'14-17','4 krt. ♥ en/of 4 krt. ♠.',basis=af)
   for M in '♥♠': S(n+' > 3'+M,f'Precies 5 krt. {M}.',N,MF,NEE,'14-17',f'Precies 5 krt. {M}.',basis=af)
@@ -82,12 +83,12 @@ def velden(rows):
       if b[0]=='2' and b!='2SA': S(c+b,f'Zwak met minstens 5 krt. {y}: concurreren.',N,None,None,'0-7',f'5+ krt. {y}.')
       elif b=='3'+X: S(c+b,'Hun kleur bieden: Stayman met manchekracht.',K,MF,NEE,'10+')
       elif b[0]=='3' and b!='3SA': S(c+b,f'Eigen kleur {y} met manchekracht.',N,MF,NEE,'10+')
-    S(c+'2SA','Lebensohl: openaar moet 3♣ bieden. Daarna vertel je wat je hebt.',K,R1,NEE,'0-7 of 10-14','Zwak met een lange kleur, of manchekracht zonder stop in hun kleur.',basis=af)
-    S(c+'3SA',f'Om te spelen, mét {X}-stop.',N,NF,JA,'10-14',f'{X}-stop.','Eindbod')
+    S(c+'2SA','Lebensohl: openaar moet 3♣ bieden. Daarna vertel je wat je hebt.',K,R1,NEE,'0-7 of 10-15','Zwak met een lange kleur, of manchekracht zonder stop in hun kleur.',basis=af)
+    S(c+'3SA',f'Om te spelen, mét {X}-stop.',N,NF,JA,'10-15',f'{X}-stop.','Eindbod')
     S(c+'2SA > 3♣','Verplicht antwoord. Zegt niets over ♣.',K,NF,JA,'',basis=af)
     for r in kind[c+'2SA > 3♣']:
       b=r['bod'];y='♣' if b=='pas' else b[1:]
-      if b=='3SA': S(c+'2SA > 3♣ > 3SA',f'Manchekracht zónder {X}-stop. Openaar past alleen met een stop.' if False else f'Manchekracht zónder {X}-stop.',N,None,None,'10-14',f'Geen {X}-stop.')
+      if b=='3SA': S(c+'2SA > 3♣ > 3SA',f'Manchekracht zónder {X}-stop. Openaar past alleen met een stop.' if False else f'Manchekracht zónder {X}-stop.',N,None,None,'10-15',f'Geen {X}-stop.')
       else: S(c+'2SA > 3♣ > '+b,f'Zwak met {y}.',N,NF if b=='pas' else None,JA if b=='pas' else None,'0-7',f'{"6+" if y in "♣♦" else "5+"} krt. {y}.')
   # overige delen: alleen wat blijkt
   for k,r in V.items():
@@ -114,7 +115,7 @@ def velden(rows):
   V['1♠']['tekst']='Minstens 5 krt. ♠. Openen met elke 12-punter, of lichter als de regel van 20 klopt.'
   V['1♣']['tekst']='Minstens 2 krt. ♣. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 of 5-5 in ♣ en ♦ open je altijd 1♦.'
   V['1♦']['tekst']='Minstens 4 krt. ♦. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 of 5-5 in ♣ en ♦ open je altijd 1♦.'
-  for M in '♥♠': V['1'+M]['uitz']=f'Met 6 krt. {M} en 9-11 pt. gaat 2♦ Multi voor, behalve met een 5 krt. ♣/♦ ernaast. Met 10 pt. open je alleen als de regel van 20 klopt. Met een 7 krt. {M} en 9-11 pt. gaat 1{M} voor 3{M} als de regel van 20 klopt. Met 5-5 in ♥ en ♠ open je 1♠ en bied je daarna ♥.'
+  for M in '♥♠': V['1'+M]['uitz']=f'Met 6 krt. {M} en 9-11 pt. gaat 2♦ Multi voor, behalve met een 5 krt. ♣/♦ ernaast, of met 10-11 pt. en 4 krt. in de andere hoge kleur. Met 10 pt. open je alleen als de regel van 20 klopt. Met een 7 krt. {M} en 9-11 pt. gaat 1{M} voor 3{M} als de regel van 20 klopt. Met 5-5 in ♥ en ♠ open je 1♠ en bied je daarna ♥.'
   for x in '♣♦♥♠': V['1'+x]['vw']='Regel van 20: punten plus de lengte van je twee langste kleuren is minstens 20.'
   for r in rows:  # oude losse vragen gaan naar het register
     r.pop('vraag',None)

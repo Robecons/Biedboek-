@@ -20,7 +20,8 @@ from word import el,Maker
 UIT='../systeemkaart';PRIVE='/mnt/project-files/';STAND='kaart.json'
 BLAUW,ORANJE,GRIJS,INKT,LICHT='00508F','C96A00','50607A','13233D','E4ECF5'
 
-# --- de inhoud. (tekst, bij, eigen): `eigen` noemt punten die alleen op de oude systeemkaart staan en niet in het biedboek
+# --- de inhoud. (tekst, bij, eigen): `eigen` noemt punten die alleen op de oude systeemkaart staan en niet in het biedboek,
+# of die in het biedboek alleen in de toelichting staan (6-4, 8-10 en 11+)
 ZWAK2=('(2♦ zwak)','(2♥)','(2♠)');EEN=('(1♣)','(1♦)','(1♥)','(1♠)')
 def met(l,*b): return [f'{k} > {x}' for k in l for x in b]
 VAK={
@@ -95,11 +96,11 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 '1l-tb':('''**Na dbl:** system on
 **Na volgbod op 1-niveau:** steun = 6-10, met sprong 11-12; 1SA = 6-10
 **Na zwakke sprong naar 2-niveau:** Lebensohl, Fast Shows Stop''',[f'1{a} > {b} > *' for a,l in(('♣',('(1♦)','(1♥)','(1♠)','(2♥)')),('♦',('(1♥)','(1♠)','(2♠)'))) for b in l]+['1♣ > (dbl) > #'],[]),
-'1h-om':('Regel van 20 en elke 12-punter; 4e hand regel van 15\n6 krt. ♥, 9-11 → 2♦; 6-5: 1♥\n7 krt. en regel van 20: 1♥',['1♥','#','2♦','3♥'],['6-5']),
+'1h-om':('Regel van 20 en elke 12-punter; 4e hand regel van 15\n6 krt. ♥, 9-11 → 2♦; 6-4: 10+ → 1♥; 6-5: 1♥\n7 krt. en regel van 20: 1♥',['1♥','#','2♦','3♥'],['6-4','10+','6-5']),
 '1h-an':('''**Fit:** 2♥ = 6-10, 3+ krt.; 3♥ = 0-5, 4+ krt.; 4♥ = 13-15; 11-12 via 2♣/2♦
 1♠ = 6-9, forcing; 2♠ = 10+, 5+ krt.; 2♣/2♦ = relay, 10+
 **Geen fit:** 1SA = 6-10; 2SA = 11-12; 3SA = 13-15; 3♣/3♦ = zwak, 6 krt.''',['1♥ > *'],[]),
-'1s-om':('Regel van 20 en elke 12-punter; 4e hand regel van 15\n6 krt. ♠, 9-11 → 2♦; 6-5, 5-5: 1♠\n7 krt. en regel van 20: 1♠',['1♠','#','2♦','3♠'],['6-5']),
+'1s-om':('Regel van 20 en elke 12-punter; 4e hand regel van 15\n6 krt. ♠, 9-11 → 2♦; 6-4: 10+ → 1♠; 6-5, 5-5: 1♠\n7 krt. en regel van 20: 1♠',['1♠','#','2♦','3♠'],['6-4','10+','6-5']),
 '1s-an':('''**Fit:** 2♠ = 6-10, 3+ krt.; 3♠ = 0-5, 4+ krt.; 4♠ = 13-15; 11-12 via 2♣/2♦
 2♥ = 10+, 5+ krt.; 2♣/2♦ = relay, 10+
 **Geen fit:** 1SA = 6-10; 2SA = 11-12; 3SA = 13-15; 3♣/3♦/3♥ = zwak, 6 krt. (3♥ 6-9)''',['1♠ > *'],[]),
@@ -143,7 +144,7 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 '2sa-an':('''3♣ = Niemeijer, MF; 3♦/3♥ = Jacoby; 3♠ = 0-4 met 6 krt. ♣/♦, óf slem in ♣ (8+); 3SA = 5 krt. ♠ en 4 krt. ♥, 5-9
 4♣ → ♦, 4♦ → ♥, 4♥ → ♠: 6 krt., 8+, sleminteresse; 4SA = azen; 5SA = uitnodiging, 10-11''',['2SA > *'],[]),
 '2sa-ve':('''**Na 3♣:** 3♦ = 4 krt. ♥/♠; 3♥/3♠ = 5 krt.; 3SA = geen van beide
-**Na 3♠:** 4♣ verplicht; dan pas/4♦ = zwak, 4♥ = slem in ♣ (8+), 4SA = RKC ♣''',['2SA > 3♣ > *','2SA > 3♠ > *','2SA > 3♠ > 4♣ > *'],[]),
+**Na 3♠:** 4♣ verplicht; dan pas/4♦ = zwak, 4♥ = slem in ♣ (8-10), 4SA = RKC ♣ (11+)''',['2SA > 3♣ > *','2SA > 3♠ > *','2SA > 3♠ > 4♣ > *'],['8-10','11+']),
 '3l':('Preëmptief, 5-9, 7 krt. (of heel goede 6 krt.). KW 7 slagen, NKW 6',['3♣','3♦'],[]),
 '3m':('Preëmptief, 5-9, 7 krt. KW 7 slagen, NKW 6',['3♥','3♠'],[]),
 '3sa':('Gambling: dichte 7 krt. ♣/♦, geen A/H ernaast. Antwoord 4♣ = pas of 4♦',['3SA','3SA > *'],[]),
@@ -153,8 +154,8 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 'slem':('''**Troef:** controles vanaf 3♠; 1e altijd, goede 2e ook
 **RKC 0314:** 5♣ = 0/3; 5♦ = 1/4; 5♥ = 2 zonder TV; 5♠ = 2 met TV. Na 5♣/5♦ vraagt de volgende kleur naar TV
 **TV-antwoord:** 1e stap = geen TV; 2e = TV zonder H; hogere kleur = TV en H in die kleur óf 2 andere H
-**Na tussenbod:** DOPI/ROPI
-**SA:** 4SA = azen 0314 (direct na 1SA: uitnodiging); 5SA = kwantitatief''',['Controles > #','Controles > *','4SA (troef) > *','4SA (troef) > 5♣ > *','4SA (in SA) > #','4SA (in SA) > *','5SA','1SA > 4SA'],[]),
+**Na tussenbod:** DOPI/ROPI (2 keycards: 1e kleur = zonder TV, 2e = met)
+**SA:** 4SA = azen 0314 (direct na 1SA: uitnodiging); 5SA = uitnodiging, na 2SA''',['Controles > #','Controles > *','4SA (troef) > *','4SA (troef) > 5♣ > *','4SA (in SA) > #','4SA (in SA) > *','5SA','1SA > 4SA'],[]),
 }
 AFK='KW = kwetsbaar, NKW = niet kwetsbaar\nMF = mancheforcing, NF = niet forcing\nTV = troefvrouw, 2x = 2 in een kleur'
 
