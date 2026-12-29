@@ -19,6 +19,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `antw.py`: op dezelfde manier oefenvragen over het vervolg op onze opening (lijst `_antw`): passen of antwoorden, en de grenzen van openaars tweede bod
 - `zijop.py`: op dezelfde manier oefenvragen over bieden na hun opening of volgbod (lijst `_zop`). Past er geen enkel vastgelegd bod, dan is het antwoord pas
 - `ronde1.py`: zet de besluiten van 28 december 2026 aan (`toepassen()`, ook voor `partij.py`) en vervangt of verbetert de vragen die daardoor niet meer klopten
+- `ronde2.py`: hetzelfde voor de tweede ronde van 28 december 2026
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
 - `partij.py`: regels voor "Hele bieding met partner". Gebruikt de regels uit `bank.py` en vult alleen vervolgen aan die uit het biedboek volgen
@@ -90,6 +91,16 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
   - 1♥ - (2♦) - 2♠/3♣ is 8-11 pt. met 5 krt., niet forcing (was 10+). Wat je met 12+ pt. en een eigen 5 krt. biedt, is nog niet afgesproken.
   - 2SA - 3♠ zwak is 0-4 pt. met 6 krt. ♣/♦. Met 0-4 pt. en maar een 5 krt. pas je op 2SA, met 5-7 pt. ga je via 3♣ naar 3SA, met ♣ en 8+ pt. blijft 3♠ de weg naar slem.
   - 1SA - pas is 0-7 pt. of een matige 8, zonder 5 krt. hoog. Wat matig is, bepaalt de speler zelf; daarom zijn er geen vragen met 8 pt.
+- Besloten op 28 december 2026, tweede ronde. De openingen staan achter `RONDE2` in `bank.py` (ook in `besloten.py`, `tussen.py` en `openen.py`), de andere regels in `toepassen()` van `ronde2.py`. Dat zet ook de eerste ronde aan; gebruik voor nieuwe vragen dus `ronde2.toepassen()`. De tekst staat in `besluit.py`.
+  - Openen: 6-3-2-2 met een 6 krt. ♣/♦ en 14-17 pt. is altijd 1SA; 2SA mag met dezelfde verdelingen als 1SA; 5-5 in ♣ en ♦ is 1♦; met 5 krt. hoog en 10-11 pt. gaat de regel van 20 voor de zwakke 2♥/2♠.
+  - 3 in een kleur is 5-9 pt. Kwetsbaar zelf 7 slagen, niet kwetsbaar 6, anders passen. `drie()` in `bank.py` telt alleen zekere slagen; is een heer of vrouw ernaast misschien een slag, dan is er geen antwoord. Over 7-2-2-2 met 10 pt. is niets afgesproken.
+  - 1♣/1♦ met 4-4 in ♥ en ♠: altijd 1♥. Na 1♣: pas is 0-5, 1♦ vanaf 6 pt., evenwichtig met 11-12 pt. is 2SA.
+  - 1♦ - 2♣ en 1♠ - 2♥ vanaf 10 pt., ook met een 6 krt.; 1♦ - 3♣ en 1♠ - 3♥ zijn 6-9 pt. (was 6-11).
+  - 1♣/1♦ - 1♥ - 1♠ - 1SA is 6-10 pt. met 4 krt. ♥ en zonder 4 krt. ♠. Met 4 krt. ♠ en het vervolg na 1SA zijn nog niet afgesproken.
+  - Openaar na 1♥/1♠ - 1SA: dezelfde punten als na 1♥ - 1♠; evenwichtig met 12-13 pt. past hij, met 18-19 pt. is het 2SA. Of 2SA forcing is en wat partner daarna doet, is nog niet afgesproken.
+  - Volgen op 1 in een kleur: met een 5 krt. op 1-niveau, springen met een 6 krt. Doublet met een evenwichtige hand vanaf 16 pt., daarna SA.
+  - Hun zwakke 2♦/2♥: met een goede 6 krt. ♥/♠ en 12-15 pt. een sprong naar 3♥/3♠.
+  - Direct na onze 2SA vraagt 4SA azen en is 5SA (10-11 pt.) de uitnodiging voor 6SA. Wat precies een maximum is, en wat je met 12+ pt. biedt, is niet afgesproken.
 - Vul niets stilzwijgend aan. Wat niet in het Word-biedboek staat en niet is besloten, krijgt "(aangevuld)" of wordt een open punt met een voorstel.
 - Een keuze in de database gaat voor op de basistekst. Verander de `id` van een open punt daarom niet.
 - Zet geen persoonsnamen in de bestanden: de repository en de app zijn openbaar.

@@ -13,7 +13,7 @@ def velden(rows):
     for a,b in(('verd',verd),('doel',doel),('vw',vw),('uitz',uitz)):
       if b: r[a]=b
   N,K='Natuurlijk','Kunstmatig'; af='afgeleid'
-  S('1SA','Evenwichtige hand met 14-17 punten.',N,NF,JA,verd='Mag: een 5 of 6 krt. ♣/♦, of precies 5 krt. ♥/♠ zonder 4 krt. in de andere hoge kleur.\nMag niet: 6 krt. ♥/♠, 5-5 in de hoge kleuren, singleton of renonce.',basis=af)
+  S('1SA','Evenwichtige hand met 14-17 punten.',N,NF,JA,verd='Mag: een 5 of 6 krt. ♣/♦, of precies 5 krt. ♥/♠ zonder 4 krt. in de andere hoge kleur.\nMag niet: 6 krt. ♥/♠, 5-5 in de hoge kleuren, singleton of renonce.\nMet 6-3-2-2 en een 6 krt. ♣/♦ open je altijd 1SA, niet 1♣ of 1♦.',basis=af)
   S('1SA > 2♣','Stayman: vraagt openaar naar een 4 of 5 krt. hoog. Belooft zelf niet altijd een 4 krt. hoog.',K,R1,NEE,'0-9','Eén van deze handen:\n• precies 4 krt. ♥ en/of ♠, met 8-9 pt.\n• geen 4 krt. ♥/♠, met 8 goede of 9 pt. (daarna 2SA)\n• 4-4-4-1 met minder dan 8 pt. (Garbage Stayman: vluchten uit 1SA)\n• 5-4 in ♥ en ♠',uitz='Vanaf 10 pt. met een 4 krt. ♥/♠ bied je 3♣.',basis=af)
   for t,M,o in(('2♦','♥','♠'),('2♥','♠','♥')):
     S(f'1SA > {t}',f'Transfer (Jacoby): toont minstens 5 krt. {M} en vraagt openaar {M} te bieden.',K,R1,NEE,'0+',f'Minstens 5 krt. {M}.',vw='Met elke kracht. Je volgende bod vertelt hoe sterk je bent.',basis=af)
@@ -112,8 +112,8 @@ def velden(rows):
     if not r['na'] and r['bod'] in('1♣','1♦','1♥','1♠'): r['pt']='12+, of lichter (regel van 20)'
   V['1♥']['tekst']='Minstens 5 krt. ♥. Openen met elke 12-punter, of lichter als de regel van 20 klopt.'
   V['1♠']['tekst']='Minstens 5 krt. ♠. Openen met elke 12-punter, of lichter als de regel van 20 klopt.'
-  V['1♣']['tekst']='Minstens 2 krt. ♣. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 in ♣ en ♦ open je altijd 1♦.'
-  V['1♦']['tekst']='Minstens 4 krt. ♦. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 in ♣ en ♦ open je altijd 1♦.'
+  V['1♣']['tekst']='Minstens 2 krt. ♣. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 of 5-5 in ♣ en ♦ open je altijd 1♦.'
+  V['1♦']['tekst']='Minstens 4 krt. ♦. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 of 5-5 in ♣ en ♦ open je altijd 1♦.'
   for M in '♥♠': V['1'+M]['uitz']=f'Met 6 krt. {M} en 9-11 pt. gaat 2♦ Multi voor. Met 10 pt. open je alleen als de regel van 20 klopt. Met een 7 krt. {M} en 9-11 pt. gaat 1{M} voor 3{M} als de regel van 20 klopt.'
   for x in '♣♦♥♠': V['1'+x]['vw']='Regel van 20: punten plus de lengte van je twee langste kleuren is minstens 20.'
   for r in rows:  # oude losse vragen gaan naar het register

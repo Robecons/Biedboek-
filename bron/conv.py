@@ -59,10 +59,10 @@ c('inverted',G,'Inverted minors','Steun in ♣ of ♦: laag is sterk, hoog is zw
  ('1♣','85 A73 H6 HB9842','2♣',11,'2326','11 pt., 6 krt. ♣ en geen vierkaart hoog.'),
  ('1♦','94 863 HT8652 97','3♦',3,'2362','Zwak met lange steun: maak het de tegenpartij lastig.'),
  ('1♣ > 2♣','AB42 HT3 V85 H96','2SA',13,'4333','Jij bent openaar: gebalanceerd minimum met beide hoge kleuren gedekt.')])
-c('walsh',G,'Walsh','Na 1♣ gaat een vierkaart hoog voor ruiten.','Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.\n\nNa 1♦ heeft partner dus meestal geen vierkaart hoog. Daarom toont openaar met 1♥ of 1♠ een sterke hand: 16-19 pt. met minstens een 5-kaart ♣. Met 12-13 pt. en een vlakke hand biedt hij 1SA, ook met een vierkaart hoog.',
+c('walsh',G,'Walsh','Na 1♣ gaat een vierkaart hoog voor ruiten.','Met minder dan manchekracht sla je ♦ over en bied je meteen je vierkaart hoog. Met 4-4 in ♥ en ♠ is dat altijd 1♥. 1♦ is daardoor óf een zwakkere hand zonder hoge kleur, óf een mancheforcing hand.\n\nNa 1♦ heeft partner dus meestal geen vierkaart hoog. Daarom toont openaar met 1♥ of 1♠ een sterke hand: 16-19 pt. met minstens een 5-kaart ♣. Met 12-13 pt. en een vlakke hand biedt hij 1SA, ook met een vierkaart hoog.',
  ['1♣ :: 1♦ 1♥ 1♠','1♣ > 1♦'],[
  ('1♣','AB74 85 HV963 72','1♠',10,'4252','Je ruiten zijn langer, maar onder 12 pt. gaat de hoge kleur voor.'),
- ('1♣','B52 84 HV863 T72','1♦',6,'3253','Geen vierkaart hoog en minder dan 12 pt.'),
+ ('1♣','B52 84 HV863 T72','1♦',6,'3253','Geen vierkaart hoog en 6-11 pt.'),
  ('1♣','AB74 8 AHV63 T72','1♦',14,'4153','Mancheforcing met 5 krt. ♦ en 4 krt. ♠: eerst 1♦, later ♠.'),
  ('1♣ > 1♦','AH74 8 V53 HT962','2♣',12,'4135','Jij bent openaar: 5 krt. ♣ met een singleton en 11-15 pt. 1♠ zou 16-19 pt. zijn.')])
 c('major',G,'Major-verhogingen en trial bids','Steun in ♥ of ♠ en onderzoek naar de manche.','De enkele verhoging is 6-10 pt. Daarna staat de fit vast en telt iedereen opnieuw: een doubleton 1 pt., een singleton 2 pt. en een renonce 3 pt. Een extra troef telt niet.\n\nOpenaar past met 13 pt. en biedt 3♥ met 14 pt. Met 15-17 pt. vraagt hij met een trial bid of partner aan de goede kant zit. Heeft hij in meer kleuren hulp nodig, dan biedt hij de langste, en bij gelijke lengte het laagste bod. Vanaf 18 pt. biedt hij meteen 4♥. Na 2SA biedt partner 3♥ met 6-8 pt. en 4♥ vanaf 9 pt. Biedt hij een kleur, dan vraagt hij om hulp in die kleur. Voorbeeld in ♥; in ♠ werkt het hetzelfde.\n\nPartner kijkt dan naar zijn verliezers in die kleur. Met hooguit één verliezer biedt hij de manche. Met twee verliezers tellen zijn punten: vanaf 9 pt. biedt hij de manche, met 6-8 pt. niet.\n\nZo tel je verliezers in een kleur:\n• Drie kaarten of meer: kijk naar de hoogste drie. Elke aas, heer of vrouw die je mist, is een verliezer. HB2 heeft er twee, HV2 een.\n• Twee kaarten: alleen aas en heer tellen. H2 heeft een verliezer, 72 twee.\n• Singleton: een verliezer, behalve een kale aas.\n• Renonce: geen verliezer.\n\nNa een gewoon volgbod gelden dezelfde verhogingen. Met 11-12 pt. en precies 3 krt. steun bied je dan de kleur van de tegenstander, bijvoorbeeld 1♥ - (1♠) - 2♠.',
@@ -136,9 +136,10 @@ c('raptor',G,'Raptor','1SA-volgbod: vierkaart hoog met langere lage kleur.','Dir
  ['(1♥) :: 1SA','(1♥) > 1SA'],[
  ('(1♥)','HB74 95 AV963 H8','1SA',13,'4252','4 krt. ♠ en 5 krt. ♦.'),
  ('(1♣)','85 AV74 HB963 H4','1SA',13,'2452','4 krt. ♥ en 5 krt. ♦.')])
-c('infodbl',G,'Informatiedoublet','Steun voor alle andere kleuren.','Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door. Verhoogt de tegenpartij, dan is doublet van partner "teruggekaatst": kies jij maar een kleur.',
+c('infodbl',G,'Informatiedoublet','Steun voor alle andere kleuren.','Met 11-15 pt. en minstens drie kaarten in elke ongeboden kleur doubleer je. Sterkere handen beginnen ook met doublet en bieden daarna door: vanaf 16 pt. met een eigen 5-kaart, of met een evenwichtige hand. Met die evenwichtige hand bied je daarna SA, want direct 1SA is Raptor. Verhoogt de tegenpartij, dan is doublet van partner "teruggekaatst": kies jij maar een kleur.',
  ['(1♥) :: dbl','(1♥) > dbl','(1♥) > dbl > (2♥)'],[
  ('(1♣)','AV74 HVB5 H963 4','dbl',15,'4441','Kort in ♣, steun voor alle andere kleuren en 11-15 pt.'),
+ ('(1♥)','A73 HB4 AV82 H95','dbl',17,'3343','Evenwichtig met 16+ pt.: eerst doublet, daarna SA.'),
  ('(1♥) > dbl > (2♥)','B8 742 HB63 AT95','dbl',9,'2344','8+ pt. zonder duidelijke kleur: partner mag kiezen.')])
 c('tweekleuren',G,'Tweekleuren-volgbod','Twee lange kleuren in één bod.','Hun kleur bieden op 2-niveau of 2SA springen toont twee kleuren. Welke dat zijn, hangt af van hun opening.',
  ['(1♣) :: 2♣ 2SA','(1♦) :: 2♦ 2SA','(1♥) :: 2♥ 2SA','(1♠) :: 2♠ 2SA'],[
@@ -151,9 +152,10 @@ c('landy',G,'Multi Landy','Tussenbieden na een sterke 1SA.','Tegen een 1SA van 1
  ('(1SA sterk)','HVT74 AB63 85 92','2♣',10,'5422','Beide hoge kleuren.'),
  ('(1SA sterk)','AVB963 5 H82 T74','2♦',10,'6133','6 krt. in één hoge kleur.'),
  ('(1SA sterk)','5 84 AVB73 HT962','2SA',10,'1255','5/5 in ♣ en ♦.')])
-c('zwak2',G,'Tegen een zwakke 2','Doublet, volgbod of wereldconventie.','Na een zwakke 2♦, 2♥ of 2♠ is doublet informatief. Partner gebruikt daarna Lebensohl: zwak via 2SA, 8-11 pt. direct op 3-niveau. Een bod op 4-niveau kan een sterke 5-5 tonen.',
+c('zwak2',G,'Tegen een zwakke 2','Doublet, volgbod of wereldconventie.','Na een zwakke 2♦, 2♥ of 2♠ is doublet informatief. Met een goede 6-kaart ♥ of ♠ en 12-15 pt. volg je met een sprong. Partner gebruikt na een doublet Lebensohl: zwak via 2SA, 8-11 pt. direct op 3-niveau. Een bod op 4-niveau kan een sterke 5-5 tonen.',
  ['(2♥)','(2♥) > dbl','(2♥) > dbl > 2SA > 3♣'],[
  ('(2♥)','HB74 5 AV83 HT62','dbl',13,'4144','Kort in ♥, steun voor de rest.'),
+ ('(2♦ zwak)','84 AHB972 A5 T63','3♥',12,'2623','Goede 6 krt. ♥ en 12-15 pt.: een sprong. 2♥ is hooguit 11 pt. met een 6 krt.'),
  ('(2♥) > dbl','V853 974 B62 T84','2♠',3,'4333','Zwak, en ♠ kan nog op 2-niveau.'),
  ('(2♠) > dbl','974 T853 V62 T84','2SA',2,'3433','Zwak: via 2SA en daarna 3♥.'),
  ('(2♥)','AHB74 5 AHV63 82','4♦',17,'5152','Wereldconventie: sterke 5-5 in ♦ en ♠.')])
@@ -168,7 +170,7 @@ c('rkc',G,'RKC Blackwood 0314','Azen en troefheer tellen.','Bij een vaste troef 
  ('4SA (troef)','AH974 V5 A83 762','5♣',13,'5233','Twee azen en de troefheer: 3 keycards.','Troef is ♠'),
  ('4SA (troef)','AV974 A5 B83 H62','5♠',14,'5233','Twee azen en de troefvrouw.','Troef is ♠')])
 c('controles',G,'Controlebiedingen','Laten zien waar je geen slagen verliest.','Is de troef bekend en is er sleminteresse, dan bied je vanaf 3♠ je controles van laag naar hoog. Een kleur overslaan zegt dus ook iets.',['Controles','Slemzone'])
-c('azen',G,'Azen vragen bij SA','4SA zonder troefkleur.','Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.\n\nUitzondering: direct na onze 1SA vraagt 4SA geen azen. Dan nodigt het met 16-17 pt. uit voor 6SA. Met 15 pt. bied je 3SA, met 18 pt. of meer direct 6SA.',['4SA (in SA)'],[
+c('azen',G,'Azen vragen bij SA','4SA zonder troefkleur.','Bij een SA-contract gebruik je geen controlebiedingen. 4SA vraagt azen, het volgende bod vraagt heren.\n\nUitzondering: direct na onze 1SA vraagt 4SA geen azen. Dan nodigt het met 16-17 pt. uit voor 6SA. Met 15 pt. bied je 3SA, met 18 pt. of meer direct 6SA.\n\nNa onze 2SA is het andersom: 4SA vraagt azen en 5SA nodigt met 10-11 pt. uit voor 6SA.',['4SA (in SA)'],[
  ('4SA (in SA)','A74 HV5 A83 HB62','5♥',17,'3334','Twee azen.')])
 c('uitkomst',G,'Uitkomen en signaleren','Welke kaart speel je voor?','Tegen SA wil je slagen ontwikkelen, tegen een troefcontract vooral niets weggeven.',['Uitkomst SA','Uitkomst troef','Signaleren'])
 json.dump(C,open('conventies.json','w'),ensure_ascii=False,indent=1)
@@ -176,7 +178,7 @@ print(len(C),'conventies',sum(len(x['vb']) for x in C),'handen')
 
 # elk voorbeeld moet volgens de rekenregels precies het genoemde bod opleveren
 import bank,besloten   # besloten.py vult de regels aan met de keuzes van 26 december 2026
-besloten.derde();bank.NAKIJK=True   # voorbeelden volgen de huidige regels
+besloten.derde();bank.NAKIJK=True;from ronde2 import toepassen;toepassen()   # voorbeelden volgen de huidige regels
 for x in C:
   for v in x['vb']:
     if v['na'] in bank.P and bank.P[v['na']] and 'open' not in v and x['id']!='major':

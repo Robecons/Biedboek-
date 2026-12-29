@@ -2,6 +2,7 @@
 # Gevraagd door de gebruiker op 28 december 2026, het derde deel van Basis. Eigen bestand en eigen startgetal, net als openen.py en antw.py.
 # mag() geeft per biedverloop elk bod dat volgens de tekst van de afspraken past. Alleen handen met precies één passend bod worden een vraag; past er geen bod, dan is het antwoord pas.
 # Weggelaten, omdat er geen duidelijke afspraak is: na hun 1 in een kleur 16-17 pt. evenwichtig, en 6-10 pt. met een 5 krt. (gewoon volgen of springen);
+# (over die twee is daarna in de tweede ronde van 28 december 2026 besloten, zie ronde2.py; mag() volgt die besluiten nog niet)
 # na hun zwakke 1SA 6-7 pt. met een 5 krt.; na hun zwakke 2 een eigen 5 krt. met minder dan 16 pt.; 5-5 met 8+ pt.; en 3SA van openaar na hun volgbod.
 import json,random
 import bank

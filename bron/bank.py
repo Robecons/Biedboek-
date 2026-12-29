@@ -17,6 +17,8 @@ class Hd:
 DEC28=False
 # biedingen waarvan de oude handen nog volgens de vorige afspraak zijn getrokken: ronde1.py verbetert en controleert die
 LATER={*[(f'1{m}{x}','2'+M) for m in '♣♦' for x in('',' > (dbl)') for M in '♥♠'],('1♥ > (2♦)','2♠'),('1♥ > (2♦)','3♣'),('2SA > 3♠ > 4♣','pas')}
+RONDE2=False   # de tweede ronde van 28 december 2026, zie ronde2.py
+zes=lambda h:h.q==[6,3,2,2] and max(h.S,h.H)<=3   # 6-3-2-2 met een 6 krt. ♣/♦ is sinds ronde 2 een SA-verdeling
 def deal():
   c=random.sample(DECK,13);h=[[],[],[],[]]
   for s,k in c:h[s].append(k)
@@ -26,8 +28,8 @@ def pos(na,pre,*rs): P[na]=(pre or(lambda h:True),rs)
 O={'♥':'♠','♠':'♥'}
 ANY=lambda h:True
 # ---------- openaarshanden
-def sa1(h): return 14<=h.p<=17 and h.bal and not(max(h.S,h.H)>=5 and min(h.S,h.H)>=4)
-sa2=lambda h:20<=h.p<=22 and h.bal and not(max(h.S,h.H)>=5 and min(h.S,h.H)>=4)
+def sa1(h): return 14<=h.p<=17 and (h.bal and not(max(h.S,h.H)>=5 and min(h.S,h.H)>=4) or RONDE2 and zes(h))
+sa2=lambda h:20<=h.p<=22 and (h.bal and not(max(h.S,h.H)>=5 and min(h.S,h.H)>=4) or RONDE2 and zes(h))
 # ---------- na 1SA
 R1=lambda h:h.p<=14 and sum(x>=5 for x in h.l)<=1 and max(h.l)<=7
 M4=lambda h:max(h.S,h.H)==4
@@ -226,12 +228,17 @@ for m in '♣♦':
     else: pos(c,q,('3♠',lambda h:h.S==3,'3 krt. ♠: die toon je altijd eerst, ook met 4 krt. ♥ erbij.'),('3♥',lambda h:h.S<3 and h.H==4,'Geen 3 krt. ♠, wel 4 krt. ♥.'),('3♦',lambda h:h.S<3 and h.H<4,'Geen 3 krt. ♠ en geen 4 krt. ♥: 3♦.'))
 # ---------- openen
 NAKIJK=False   # wordt aan gezet na het trekken van de handen, zie nakijken()
+def drie(h,kw):   # 7 krt. ♥/♠ met 5-9 pt.: kwetsbaar zelf 7 slagen nodig, niet kwetsbaar 6. Is niet zeker of een heer of vrouw ernaast een slag is, dan geen antwoord
+  M='♠' if h.S>h.H else '♥';nodig=7 if kw else 6;zij=[h.k(s) for s in SU if s!=M]
+  zeker=7-los(h.k(M))+sum((2 if 'H' in k else 1) if 'A' in k else 0 for k in zij);kans=sum(len(k)>1 and('H' in k or 'V' in k) for k in zij)
+  return '3'+M if zeker>=nodig else 'pas' if zeker+kans<nodig else None
 def opening(h,kw):
   p,S,H,D,C=h.p,h.S,h.H,h.D,h.C
+  if RONDE2 and max(S,H)==7 and min(S,H)<4 and max(D,C)<5 and 5<=p<=9 and not h.r20: return drie(h,kw)
   if NAKIJK and max(S,H)>=7:   # Multi is een 6 krt.; 3♥/3♠ is zwak met 7+ krt.
     if max(S,H)==7 and min(S,H)<4 and max(D,C)<5 and 9<=p<=11:
       if h.r20: return '1♠' if S>H else '1♥'
-      if not kw: return '3♠' if S>H else '3♥'
+      if not kw and not RONDE2: return '3♠' if S>H else '3♥'
     return None   # kwetsbaar geldt voor 3♥/3♠ de 2-regel: niet als oefenvraag
   if 6<=p<=10 and S>=4 and H>=4 and S+H<=9: return '2♣'
   if max(S,H)>=6 and min(S,H)<4 and 9<=p<=11 and max(D,C)<5: return '2♦'
@@ -256,8 +263,10 @@ def owhy(b,kw):
   def w(h):
     if b in OW: return OW[b]
     if b=='pas':
+      if max(h.S,h.H)==7: return f'7 krt., maar te weinig slagen: voor 3♥ of 3♠ heb je er {"kwetsbaar 7" if kw else "niet kwetsbaar 6"} nodig. Je past.'
       if kw and max(h.S,h.H)>=5 and h.p>=6: return 'Kwetsbaar moet een 2♥/2♠-opening 10-11 pt. met een 5 krt. zijn. Hier pas je dus.'
       return 'Geen openingskracht en geen hand voor een zwakke opening: passen.'
+    if b[0]=='3': return f'7 krt. {b[1]} en {h.p} pt.: preventief {b}. Je hebt zelf {"7 slagen, en die heb je kwetsbaar ook nodig" if kw else "minstens 6 slagen, genoeg als je niet kwetsbaar bent"}.'
     n=max(h.S,h.H);return f'{n} krt. {b[1]} en {h.p} pt.: Zwakke 2♥/2♠.'+(' Kwetsbaar is dat 10-11 pt. met precies een 5 krt.' if kw else ' Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt.')
   return w
 for kw in(0,1):
