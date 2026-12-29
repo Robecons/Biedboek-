@@ -134,7 +134,7 @@ def buiten(v):
   if v.get('kop')=='Welk bod is hier de vierde kleur?': return 'De vraag noemt zelf de conventie'
   if v.get('kop'): return
   a=REC.get((plek(v),v['bod']))
-  if not a and v['bod']!='pas' and v.get('vl')!='navolg2':   # het supportdoublet na hun 2♣, 2♦ of 2♥ staat bij 'Doublet'
+  if not a and v['bod']!='pas' and 'afs' not in v:   # afs: de afspraak staat ergens anders, zoals het supportdoublet na hun 2♣, 2♦ of 2♥ bij 'Doublet'
     return 'Dit bod staat niet als afspraak in het biedboek'
   if a and re.search('Let op kwetsbaarheid|Kwetsbaarheid en speelsterkte',a['tekst']) and pt(v)<8: return KW
 if __name__=='__main__':
@@ -145,6 +145,9 @@ if __name__=='__main__':
     w=buiten(v)
     if w: weg.setdefault(w,[]).append(v)
   af={vid(v) for l in weg.values() for v in l}
+  # vaststaand() in app.js laat een vraag alleen zien als elk bod in het verloop een afspraak is; met afs staat de afspraak ergens anders
+  heel=lambda v:all((' > '.join(d[:i]),x) in REC for d in [v['na'].split(' > ')[:-1 if 'afs' in v else None]] for i,x in enumerate(d))
+  onz=[(v['na'],v['bod']) for _,v in alle if not v.get('kop') and v['na'] and vid(v) not in af and not heel(v)];assert not onz,('nooit te zien in de app',onz[:9])
   for b,titel,kort,ows in BUNDELS:
     print(titel);o=[]
     for i,naam,conv,f in ows:

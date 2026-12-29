@@ -147,7 +147,8 @@ const G3=G[3],stapr=s=>(kind.get(s.na)||[]).filter(r=>r.bod&&(s.bod?s.bod.includ
 const vbs=c=>[...c.vb.map(v=>({...v,c:c.id})),...eigen.filter(v=>v.c===c.id)].filter(v=>op.has((v.na?v.na+' > ':'')+v.bod));
 const vast=l=>l.filter(v=>{if(v.open)return false;const h=hoort(v);return h&&!h.vs?.pt&&!h.vraag&&!h.voorstel});
 // Waar de afspraak bij een vraag staat. Na een tussenbod kan dat het biedverloop zonder tussenbod zijn (v.als): system on, of steun met fit.
-const vplek=(v,b=v.bod)=>{const k=(v.na?v.na+' > ':'')+b;return v.als&&!op.has(k)&&!bm.has(k)?v.als+' > '+b:k};
+// v.afs: de afspraak staat bij een algemene regel, zoals het supportdoublet, en niet bij dit biedverloop zelf.
+const vplek=(v,b=v.bod)=>{if(v.afs&&b===v.bod)return v.afs;const k=(v.na?v.na+' > ':'')+b;return v.als&&!op.has(k)&&!bm.has(k)?v.als+' > '+b:k};
 const hoort=v=>op.get(vplek(v));
 // Wie opent en wie biedt tussen: geldt voor alle oefenvragen, bewaard op dit toestel
 const TK=[['','Alles'],['zonder','Wij openen, zonder tussenbod'],['met','Wij openen, zij bieden tussen'],['zij',ZT]],watvragen=()=>[tkeus&&TN[tkeus],opniveau()].filter(Boolean).join(', '),TN={zonder:'zonder tussenbod',met:'met een tussenbod van de tegenpartij',zij:'waarbij zij openen'};let tkeus='';try{tkeus=localStorage.getItem('biedboek-tussenbod')||''}catch{}if(!TK.some(x=>x[0]===tkeus))tkeus='';
@@ -268,7 +269,7 @@ function metkeus(v){if(v.o)return v;const g=(kind.get(v.na)||[]).filter(r=>r.bod
 let VI=null;const vindex=()=>VI||=new Map(Object.entries(VR||{}).flatMap(([c,l])=>l.map(v=>[vkey(v),v])));
 const isopen=r=>!!(r.vs?.pt||r.vraag||r.voorstel);
 // Alleen vaste afspraken: niet gewijzigd, niet open. Een pas zonder eigen regel telt als de andere biedingen vaststaan.
-const vaststaand=v=>{if(v.kop)return true;const h=hoort(v),p=v.na?v.na.split(' > '):[];
+const vaststaand=v=>{if(v.kop)return true;const h=hoort(v),p=v.na?v.na.split(' > '):[];if(v.afs)p.pop();
  if(vfout(v)||!p.every((_,i)=>op.has(p.slice(0,i+1).join(' > '))))return false;
  return h?!isopen(h)&&h.groep!==G3:v.bod==='pas'&&!(kind.get(v.als||v.na)||[]).some(isopen)};
 // 'sa' is het hele thema, 'sa/stayman' alleen dat onderwerp eruit (vanuit het overzicht; volgt de instelling voor tussenbiedingen niet)
