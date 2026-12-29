@@ -14,10 +14,10 @@ with P() as p:
       g.locator('[data-a=keus]').first.click();r.append(g.locator('.keus .goed').inner_text().replace('\n',''));assert 'undefined' not in g.inner_text('main');g.click('[data-a=volg]')
     g.locator('[data-a=klaar]').click();return r
   for k in('1♥','1♥ > 2♣','1SA','(1♥)','1♥ > 2♥ > 2SA'):
-    G(k);B=g.locator('[data-a=oefsit]');print(k,'|',B.all_inner_texts());g.locator('.act:has([data-a=oefsit])').scroll_into_view_if_needed()
+    G(k);B=g.locator('[data-a=oefsit]:not([data-n])');print(k,'|',B.all_inner_texts());g.locator('.act:has([data-a=oefsit])').scroll_into_view_if_needed()
     if k=='1♥ > 2♣': g.screenshot(path='/tmp/sit.png')
     for i in range(B.count()):
-      d=B.nth(i).get_attribute('data-k');r=ronde(f'[data-a=oefsit][data-k="{d}"]');print('   ',d or 'openen',r);assert len(set(r))>1;assert g.locator('.strook').count()==1
+      d=B.nth(i).get_attribute('data-k');r=ronde(f'[data-a=oefsit][data-k="{d}"]:not([data-n])');print('   ',d or 'openen',r);assert len(set(r))>1;assert g.locator('.strook').count()==1
   for k in K:
     G(k);n+=1;met+=g.locator('[data-a=oefsit]').count()>0
     if g.evaluate('document.documentElement.scrollWidth')>390: print('BREED',k)
