@@ -83,10 +83,12 @@ try:
   eis('sa/stayman' in st()['o'],'andere oefening telt mee')
   # beheerst na vijf keer goed op het hoogste niveau; onderwerp met één fout komt eerst terug
   begin({'biedboek-trainer':{'s':1,'o':{'slem/azen':{'n':1,'r':4},'slem/rkc':{'n':1,'r':-1}}},'biedboek-fout':[OW['slem/rkc']['v'][0],OW['slem/azen']['v'][0]]});g.click('[data-a=vb][data-k="t:"]');r=ronde(lambda i:True);eis(st()['o']['slem/azen'].get('b')==1,('beheerst',st()));eis('dit beheers je nu' in g.inner_text('main'),'melding beheerst');eis(sum('slem/rkc' in x[0] for x in r)>=1,'eerdere fout komt aan bod')
-  # wat fout ging, komt niet in dezelfde ronde terug, ook niet als andere hand met dezelfde afspraak, maar wel in de volgende
+  # wat fout ging, komt niet in dezelfde ronde terug, ook niet als andere hand met dezelfde afspraak, en pas na twintig andere vragen
   begin();start(2);r=ronde(lambda i:i not in(0,3));mis=[r[i][2] for i in(0,3) if r[i][0]];af=lambda x:Q[x].get('na') and (Q[x]['na'],Q[x]['bod'])
   eis(len({x[2] for x in r})==10 and not any(af(x[2]) in[af(m) for m in mis if af(m)] for x in r if x[0] and x[2] not in mis),('zelfde ronde',mis));eis(set(mis)<=set(ls('biedboek-fout')),('lijst',mis,ls('biedboek-fout')))
-  g.click('[data-a=weer]');r2=ronde(lambda i:True);eis(set(mis)<={x[2] for x in r2},('volgende ronde',mis));eis(not set(mis)&set(ls('biedboek-fout')),('lijst leeg',ls('biedboek-fout')))
+  for i in range(4):
+    g.click('[data-a=weer]');r2={x[2] for x in ronde(lambda i:True)};eis(i or not set(mis)&r2,('volgende ronde',mis))
+  eis(not set(mis)&set(ls('biedboek-fout')),('lijst leeg',ls('biedboek-fout')))
   # afwisseling: zonder fouten elk onderwerp en elk soort biedverloop één keer, en niets uit de vorige ronde
   vouw=lambda t:re.sub('[♥♠]','M',re.sub('[♣♦]','L',t));vl=lambda x:vouw(Q[x[2]]['na'] or Q[x[2]].get('vl') or Q[x[2]].get('kop') or 'open')  # zoals verloop() in app.js
   begin();start(2);vorig=set();dub=0;goedv=set()
