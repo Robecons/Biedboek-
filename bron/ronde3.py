@@ -2,7 +2,7 @@
 # toepassen() zet de nieuwe regels aan en alleen vragen die niet meer kloppen worden verbeterd. Alle andere vragen houden hun sleutel.
 # Herwaarderen: staat de troefkleur vast, dan telt een doubleton 1, een singleton 2, een renonce 3 en elke troef boven de acht samen 1 pt.
 # Dat geldt meteen bij de eerste steun. xt(h,M,n) telt de extra troeven als partner er n heeft beloofd.
-import json,re
+import json,re,sys
 import bank,besloten,ronde1,ronde2
 from bank import P,Hd,O,pos,hwd,hwdt,xt,no4,los
 from ronde2 import nieuw
@@ -68,9 +68,16 @@ def steunop(m,M):
       f=lambda h,M=M,a=a,c=c:h.n(M)==4 and a<=hwd(h)<=c;t=f'Met 4 krt. {M} en '+(f'{a}-{c} pt.' if c<30 else 'vanaf 18 pt.')+f' steun je met {b}{M}.'
       P[n]=(e[0],tuple((x,(lambda h,g=g,M=M:h.n(M)!=4 and g(h)) if x==b+M else g,u) for x,g,u in e[1])+((b+M,f,lambda h,t=t:hwdt(h,t)),))+tuple(e[2:])
     bank.HERW[n]=lambda h,M=M:hwd(h) if h.n(M)==4 else h.p
-from besluit import OPENAAR   # telt openaar meteen als hij steunt?
-def toepassen():
-  """zet alle besluiten aan, ook voor partij.py; na derde() uit besloten.py"""
+def openaar():
+  """openaar telt ook meteen als hij partners 1♥/1♠ met 4 krt. steunt"""
+  for M in '♥♠':
+    for m in '♣♦': steunop(m,M);n=f'1{m} > 1{M} > 2{M} > 3{M}';e=P[n];P[n]=(lambda h,f=e[0]:f(h) and hwd(h)<=14,)+tuple(e[1:])
+  for b,a,c in(('2♠',12,14),('3♠',15,17),('4♠',18,30)):
+    e=P['1♥ > 1♠'];t=f'Met 4 krt. ♠ en '+(f'{a}-{c} pt.' if c<30 else 'vanaf 18 pt.')+f' steun je met {b}.'
+    P['1♥ > 1♠']=(e[0],tuple((x,(lambda h,g=g:h.S!=4 and g(h)) if x==b else g,u) for x,g,u in e[1])+((b,lambda h,a=a,c=c:h.S==4 and a<=hwd(h)<=c,lambda h,t=t:hwdt(h,t)),))
+  bank.HERW['1♥ > 1♠']=lambda h:hwd(h) if h.S==4 else h.p
+def toepassen(mee=True):
+  """zet alle besluiten aan, ook voor partij.py; na derde() uit besloten.py. mee=False: zonder openaar()"""
   if not bank.RONDE2: basis()
   bank.RONDE3=True
   for M in '♥♠': steun1(M);trials(M)
@@ -79,13 +86,6 @@ def toepassen():
       s=f'1{m} > 1{M} > 2{M}';e=P[s]   # met een 5 krt. is de fit 5-3 of 5-4: telt de extra troef? Alleen handen waarbij dat niets uitmaakt
       vak=lambda t:0 if t<=10 else 1 if t<=12 else 2
       P[s]=(lambda h,f=e[0],M=M,vak=vak:f(h) and vak(hwd(h))==vak(hwd(h)+h.n(M)-4),)+tuple(e[1:])
-      if OPENAAR:
-        steunop(m,M);e=P[s+' > 3'+M];P[s+' > 3'+M]=(lambda h,f=e[0]:f(h) and hwd(h)<=14,)+tuple(e[1:])
-  if OPENAAR:
-    for b,a,c in(('2♠',12,14),('3♠',15,17),('4♠',18,30)):
-      e=P['1♥ > 1♠'];t=f'Met 4 krt. ♠ en '+(f'{a}-{c} pt.' if c<30 else 'vanaf 18 pt.')+f' steun je met {b}.'
-      P['1♥ > 1♠']=(e[0],tuple((x,(lambda h,g=g:h.S!=4 and g(h)) if x==b else g,u) for x,g,u in e[1])+((b,lambda h,a=a,c=c:h.S==4 and a<=hwd(h)<=c,lambda h,t=t:hwdt(h,t)),))
-    bank.HERW['1♥ > 1♠']=lambda h:hwd(h) if h.S==4 else h.p
   # 2♦ - 2♠ met ♥: door de zesde kaart is het altijd 12+ pt., dus altijd 4♥
   e=P['2♦ > 2♠'];P['2♦ > 2♠']=(e[0],(('pas',lambda h:h.S==6,'♠ is je kleur: passen.'),('4♥',lambda h:h.H==6,lambda h:'♥ is je kleur. '+hwdt(h,'Vanaf 12 pt. bied je 4♥, en dat heb je hier altijd.',1))));bank.HERW['2♦ > 2♠']=lambda h:tel(h,'♥',3) if h.H==6 else h.p
   # 1♣/1♦: ook met een 6 krt. ♥/♠ pas je met 0-5 pt.
@@ -135,10 +135,13 @@ def toepassen():
     na=f'1{m} > 2{m}';T=lambda h,m=m,n=n:tel(h,m,n);e=P[na];rest=[s for s in '♦♥♠' if s!=m]
     P[na]=(lambda h,f=e[0],m=m:f(h) or 10<=h.p<=11 and min(h.l)<=1 and besloten.openen(h,0)=='1'+m,tuple(r for r in e[1] if r[0][0]!='3')+tuple(('3'+s,lambda h,s=s,T=T,m=m:h.n(s)<=1 and 14<=T(h)<=15 and max(h.S,h.H)<=4 and(m=='♣' or h.C<4),lambda h,s=s,m=m,n=n:hwdt(h,f'Met 14-15 pt. en een singleton of renonce {s} is het 3{s}: splinter.',xt(h,m,n))) for s in rest))+tuple(e[2:])
     bank.HERW[na]=lambda h,T=T:T(h) if min(h.l)<=1 else h.p
+  if mee: openaar()
 def klopt(na,h):   # kan openaar deze hand nog hebben?
   return True
 if __name__=='__main__':
-  ronde1.herstel(20270117,'derde ronde',toepassen,klopt,True,basis)
+  # in twee stappen, want de eerste stond al online en basis5.py bouwt daarop voort: zo blijven die vragen gelijk
+  if 'openaar' in sys.argv: ronde1.herstel(20270118,'openaars steun',openaar,klopt,True,lambda:toepassen(False))
+  else: ronde1.herstel(20270117,'derde ronde',lambda:toepassen(False),klopt,True,basis)
   U=json.load(open('vragen.json'));n=0   # de openingen zelf
   for k,l in U.items():
     for q in l:

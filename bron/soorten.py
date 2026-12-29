@@ -159,7 +159,7 @@ WAT={
 'heren':'Jullie spelen SA. Na het antwoord op 4SA vraag je hoeveel heren partner heeft.',
 }
 # Bij deze soorten is het eerste voorbeeld op het scherm een vraag met deze uitleg, omdat de eerste vraag een uitzondering is
-TYPISCH={'stayman-vraag':'Een vierkaart hoog en 8-9','naopen-steun':'4 krt. steun','strict-open':'5 krt','na1sa-dbl':'11-12 pt.','support-kleur':'Precies 3 krt','invertedna-openaar':'Wel een'}
+TYPISCH={'stayman-vraag':'Een vierkaart hoog en 8-9','naopen-steun':'Je telt','strict-open':'5 krt','na1sa-dbl':'11-12 pt.','support-kleur':'Precies 3 krt','invertedna-openaar':'Wel een'}
 # Het niveau per soort, goedgekeurd door de gebruiker op 28 december 2026: 1 Basis, 2 Gevorderd, 3 Expert. Een vervolgbod of een doublet van hen maakt een soort niet vanzelf moeilijker.
 # Pas dit alleen aan als de gebruiker dat vraagt. Een nieuwe soort moet hier ook staan, anders stopt bundel.py.
 NIVEAU={i.split(':')[0]+'-'+k:n for n,t in {

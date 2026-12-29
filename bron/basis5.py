@@ -1,6 +1,6 @@
 # Oefenvragen (lijst _bs5 in vragen.json) over de besluiten van 29 december 2026: het vijfde deel van Basis.
 # Eigen startgetal; het delen en de afleiders komen uit basis4.py. Draait na ronde3.py, en zet zelf alle besluiten aan. De regels staan in ronde3.py.
-# Weggelaten, omdat er geen duidelijke afspraak is: openaar die partners 1♥/1♠ steunt (telt hij meteen opnieuw?), 9-10 pt. met 4 krt. mee in openaars tweede kleur,
+# Weggelaten, omdat er geen duidelijke afspraak is: openaar die partners 1♥/1♠ steunt (was toen nog niet besloten), 9-10 pt. met 4 krt. mee in openaars tweede kleur,
 # en 0-5 pt. met 4 krt. steun die na herwaardering 6 of meer is. 2SA - 4SA en 2SA - 5SA zijn geen Basis en staan hier ook niet.
 import json
 import bank,besloten
@@ -8,7 +8,7 @@ besloten.derde()   # eerst de regels uit besloten.py, dan pas de besluiten van 2
 import basis4,ronde3
 from bank import P,O,hwd
 from ronde3 import tel
-ronde3.toepassen();bank.NAKIJK=True   # een 7 krt. is geen Multi
+ronde3.toepassen(False);bank.NAKIJK=True   # een 7 krt. is geen Multi
 for kw in(0,1): P[f'#{kw}']=(lambda h:True,tuple((b,lambda h,b=b,kw=kw:besloten.openen(h,kw)==b,None) for b in basis4.BOD[:20] if b!='dbl'))
 PLAN=[]
 def p(vl,so,na,b,n,f=None,kw=None,w=None): PLAN.append((vl,so,na,b,n,f or(lambda h:True),kw,w))
