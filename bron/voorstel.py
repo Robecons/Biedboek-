@@ -389,7 +389,3 @@ def punten2(rows,OPEN):
   st=[k for k,r in V.items() if r['tekst'].startswith('Steun: 4 krt.') and r['pt']=='12-14' and not k.startswith('1♥') and '(' not in k]
   OPEN.append(dict(id='c4steun',soort='Onduidelijk',titel='Hoeveel steun voor partners hoge kleur?',na='1♣ > 1♥',raakt=st,vast='Steun is 12-14, 15-17 of 18-19 pt., afhankelijk van de hoogte.',onduidelijk='Belooft 2♥ of 2♠ altijd een 4 krt.? Dat staat niet in het Word-biedboek.',
     keuzes=[{'t':'Meestal 4 krt., maar 2♥ of 2♠ mag met 3 krt. en een singleton of renonce. 3 en 4 in de kleur beloven altijd 4 krt.','sets':[S(k,tekst=f'Steun: 4 krt. {k[-1]}, of 3 krt. met een singleton of renonce.',blijf=True) for k in st]},{'t':'Ja, altijd 4 krt.','sets':[S(k,bev4=True) for k in st]}],advies=0,reden='Met 5-4-3-1 is er anders geen passend bod.'))
-  t=[k for k in V if re.match(r'\(1[♣♦♠]\) > dbl > \(2.\) > dbl$',k)];assert len(t)==3
-  for k in t: V[k]['voorstel']=True
-  OPEN.append(dict(id='cterug',soort='Nog bevestigen',groep=True,titel='Teruggekaatst doublet na andere openingen',na='(1♠) > dbl > (2♠)',raakt=t,toonbod=True,vast='Jullie hebben afgesproken: na (1♥) – dbl – (2♥) is doublet 8+ pt. en laat je partner kiezen.',onduidelijk='Geldt dat ook als zij 1♣, 1♦ of 1♠ openen? Dat is er zonder jullie bevestiging bij gezet.',
-    keuzes=[{'t':'Ja, na elke opening hetzelfde.','sets':[S(k,voorstel=False) for k in t]},{'t':'Nee, alleen na 1♥.','sets':[weg(x) for k in t for x in(k,k.rsplit(' > ',1)[0])]}],advies=0,reden='Eén regel voor alle openingen is het makkelijkst.'))

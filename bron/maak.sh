@@ -25,6 +25,7 @@ python3 ronde4.py   # hetzelfde voor de vierde ronde, van 29 december 2026: de l
 python3 ronde4.py codes   # tweede stap: de codes van de afspraken bij de vragen uit zij.py
 python3 basis8.py   # oefenvragen over die 26 afspraken
 python3 basis9.py   # oefenvragen over een slechte 6 krt. ♥/♠, kwetsbaar
+python3 ronde5.py   # hetzelfde voor de vijfde ronde, van 29 december 2026: partner na hun verhoging, (1x) - dbl - (2x)
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 expert.py   # Expert: Kies en verklaar, en Mag je passen?; stopt als een afspraak erachter is veranderd
 python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te bieden

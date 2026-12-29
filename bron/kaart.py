@@ -75,9 +75,9 @@ Na zwak sprongvolgbod en na 1SA - (2x): Lebensohl, Fast Shows Stop
 Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) > #','1♦ > (dbl) > #','1♣ > (1♦) > #','1♣ > (1♥) > #','1♣ > (1♠) > #','1♦ > (1♥) > #','1♦ > (1♠) > #','1♦ > (2♣) > #','1♣ > (2♥)','1♥ > (2♠)','1SA > (2♥)','1SA > (2♥) > #','1♣ > 1♥ > 1SA > #','1♣ > 2♠'],[]),
 'dbls':('''**Negatief dbl:** t/m 2♠; na 2-volgbod ook 12+ met eigen 5 krt., geen fit
 **Support dbl/rdbl:** precies 3 krt. steun voor partners ♥/♠
-**Teruggekaatst dbl:** take-out, 8+ pt.
+**Teruggekaatst dbl:** 8-11; na 1♣/1♦ 4-4 in ♥/♠, na 1♥/1♠ 4-4 in ♣/♦
 **1SA - (dbl) - rdbl:** 8-9 pt., straf
-**Overig rdbl:** SOS, of 10+ pt. zonder 5 krt. ♥/♠''',['Doublet > *','1♥ > (2♣) > dbl','1♠ > (2♥) > dbl','1♦ > (2♣) > dbl','1♣ > 1♥ > (dbl) > rdbl','1SA > (dbl)','1SA > (dbl) > rdbl'],['10+ pt.']),
+**Overig rdbl:** SOS, of 10+ pt. zonder 5 krt. ♥/♠''',['Doublet > *','1♥ > (2♣) > dbl','1♠ > (2♥) > dbl','1♦ > (2♣) > dbl','1♣ > 1♥ > (dbl) > rdbl','1SA > (dbl)','1SA > (dbl) > rdbl'],['10+ pt.','4-4']),
 # binnenkant
 '1k-om':('Regel van 20 en elke 12-punter\n4e hand: regel van 15\n4-4 of 5-5 in ♣ en ♦: 1♦',['1♣','#'],[]),
 '1k-an':('''**Walsh:** 1♦ = 6-11 zonder 4 krt. ♥/♠, óf sterk; 1♥/1♠ = 6+, met 4-4 eerst 1♥
