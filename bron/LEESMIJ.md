@@ -285,9 +285,9 @@ Gekozen door de gebruiker op 29 december 2026, na een proefserie. Beide vormen s
 - De antwoorden staan in `biedboek-expert`, alleen op het toestel. Ze tellen niet mee voor de trainer en Beheersing. De keuze bij "Welke biedingen?" geldt wel.
 - Test: `test/expert.py`; met een map erachter maakt die ook schermafbeeldingen.
 
-## Fouten komen in een volgende ronde terug
+## Fouten komen terug na twintig andere vragen
 
-Wens van de gebruiker (28 december 2026), voor alle manieren van oefenen. `biedboek-fout` onthoudt tot 60 fout beantwoorde vragen; goed beantwoord gaat een vraag eraf. Een ronde neemt er hooguit vier op de tien uit (`foutmax`), de nieuwste eerst. Bij hele biedingen bewaart `biedboek-foutspel` tot tien spellen die niet volgens het biedboek gingen; die komen met dezelfde handen terug in een volgende serie van dezelfde soort. Deze lijsten blijven per toestel. Test: `test/fouten.py`.
+Wens van de gebruiker (28 en 29 december 2026), voor alle manieren van oefenen. `biedboek-fout` onthoudt tot 60 fout beantwoorde vragen; goed beantwoord gaat een vraag eraf. Een fout komt pas terug na minstens 20 andere vragen (`WACHT`), ook over rondes heen; `biedboek-wacht` telt dat. Een ronde neemt er daarna hooguit vier op de tien uit (`foutmax`), de nieuwste eerst; per conventie geldt dat maximum niet. Heeft een kleine keuze te weinig andere vragen (`spaar`), dan vult aan wat het langst wacht, achter in de ronde (`achteraan`). "Alleen mijn fouten" wacht niet. Bij hele biedingen bewaart `biedboek-foutspel` tot twintig spellen die niet volgens het biedboek gingen; die komen na hetzelfde wachten met dezelfde handen terug in een volgende serie van dezelfde soort. Elk eigen bod telt daar als een vraag. Deze lijsten blijven per toestel. Test: `test/fouten.py`.
 
 ## Slemvragen
 
