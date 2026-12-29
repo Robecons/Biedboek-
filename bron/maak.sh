@@ -20,6 +20,7 @@ python3 ronde3.py   # hetzelfde voor de derde ronde, van 29 december 2026
 python3 basis5.py   # oefenvragen over de besluiten van 29 december 2026: steun, na 1SA, na de sprong en na hun volgbod
 python3 ronde3.py openaar   # tweede stap: openaar telt bij steun ook meteen
 python3 basis6.py   # oefenvragen over openaar die partners 1♥/1♠ steunt en meteen opnieuw telt
+python3 basis7.py   # oefenvragen op de grens van afspraken die vaststaan
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 expert.py   # Expert: Kies en verklaar, en Mag je passen?; stopt als een afspraak erachter is veranderd
 python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te bieden
