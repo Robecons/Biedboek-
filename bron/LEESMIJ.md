@@ -204,8 +204,10 @@ Vaste eis van de gebruiker (28 december 2026): na een update van de app staan al
 
 ## Terug naar het vorige scherm
 
-Sinds 28 december 2026, op verzoek van de gebruiker. Bovenaan elk scherm staat "‹ Terug naar …"; de terugknop van browser en telefoon doet hetzelfde.
+Sinds 28 december 2026, op verzoek van de gebruiker. Sinds 29 december 2026 blijft de knop "‹ Terug naar …" binnen het onderdeel waar je bent.
 
+- De knop gaat een niveau terug binnen het onderdeel (`terugplek`). Op het beginscherm van een onderdeel staat hij niet (`beginscherm`). Kwam je uit een ander onderdeel, dan gaat hij naar het beginscherm van het onderdeel waar je nu bent. Naar een ander onderdeel ga je met het menu.
+- De terugknop van browser en telefoon gaat wel altijd naar het vorige scherm, ook in een ander onderdeel. Anders sluit de telefoon de app.
 - `teken()` roept `onthoud()` aan. Is het scherm veranderd (`gelijk`), dan komt het vorige in `PAD`, met scrollplek, zoektekst, open rijtje en open uitklapvakken. Een nieuw scherm hoeft niets te doen als het met de bestaande variabelen werkt en eerst `teken()` aanroept en dan pas scrolt. Heeft het een eigen variabele, zet die dan in `plaats`, `gelijk` en `naar`.
 - Elk scherm is ook een stap in de browser. `schuif()` houdt app en browser gelijk.
 - Bij oefenen is elke vraag en elk spel een stap. Een beantwoorde vraag toont het gegeven antwoord en telt niet opnieuw.
