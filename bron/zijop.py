@@ -2,7 +2,7 @@
 # Gevraagd door de gebruiker op 28 december 2026, het derde deel van Basis. Eigen bestand en eigen startgetal, net als openen.py en antw.py.
 # mag() geeft per biedverloop elk bod dat volgens de tekst van de afspraken past. Alleen handen met precies één passend bod worden een vraag; past er geen bod, dan is het antwoord pas.
 # Weggelaten, omdat er geen duidelijke afspraak is: na hun 1 in een kleur 16-17 pt. evenwichtig, en 6-10 pt. met een 5 krt. (gewoon volgen of springen);
-# (over die twee is daarna in de tweede ronde van 28 december 2026 besloten, zie ronde2.py; mag() volgt die besluiten nog niet)
+# (over die twee is daarna in de tweede ronde van 28 december 2026 besloten, zie ronde2.py; mag() volgt die besluiten als bank.RONDE2 aan staat, dus pas voor vragen uit basis4.py)
 # na hun zwakke 1SA 6-7 pt. met een 5 krt.; na hun zwakke 2 een eigen 5 krt. met minder dan 16 pt.; 5-5 met 8+ pt.; en 3SA van openaar na hun volgbod.
 import json,random
 import bank
@@ -16,10 +16,15 @@ def mag(na,h):
   if h.q[0]>7 or len(lang)>1: return None
   if na in('(1♣)','(1♦)','(1♥)','(1♠)'):
     x=na[2];ei=[s for s in lang if s!=x];un=[M for M in '♥♠' if M!=x]
-    if 16<=p<=17 and not ei or p>20: return None
-    if 11<=p<=15 and all(h.n(s)>=3 for s in SU if s!=x) or p>=16 and ei or p>=18 and vlak(h): ok.add('dbl')
-    if p>=18 and not ok: return None
-    if 6<=p<=10 and ei: return None
+    t=16 if bank.RONDE2 else 18
+    if 16<=p<t and not ei or p>20: return None
+    if 11<=p<=15 and all(h.n(s)>=3 for s in SU if s!=x) or p>=16 and ei or p>=t and vlak(h): ok.add('dbl')
+    if p>=t and not ok: return None
+    if ei and bank.RONDE2 and 6<=p<=11:   # niet kwetsbaar: een 5 krt. op 1-niveau, springen met een 6 krt.
+      s=ei[0];n=h.n(s);hoger=VOLG.index(s)>VOLG.index(x)
+      if n>6 or not hoger and p<8 or n==6 and hoger and x=='♥' and p in(6,7,11): return None
+      if p<=10: ok.add(('1' if hoger and n==5 else '2')+s)
+    elif 6<=p<=10 and ei: return None
     for s in ei:
       if 11<=p<=15: ok.add(('1' if VOLG.index(s)>VOLG.index(x) else '2')+s)
       if 8<=p<=15 and s in '♣♦' and any(h.n(M)==4 for M in un): ok.add('1SA')
@@ -31,7 +36,11 @@ def mag(na,h):
     if lang and 8<=p<=15: ok.add('2'+lang[0])
   elif na in('(2♦ zwak)','(2♥)','(2♠)'):
     x=na[2];ei=[s for s in lang if s!=x]
-    if p>21 or ei and p<16: return None
+    if p>21: return None
+    if ei and p<16:
+      s=ei[0];n=h.n(s)
+      if not bank.RONDE2 or p<10 or n>6 or s in '♣♦' or VOLG.index(s)<VOLG.index(x) or not bank.gd(h,s): return None
+      ok.add(('3' if n==6 and p>=12 else '2')+s)
     if 13<=p<=15 and all(h.n(s)>=3 for s in SU if s!=x) or p>=16 and ei or p>=19: ok.add('dbl')
     if 16<=p<=18 and vlak(h): ok.add('2SA')
     if 16<=p<=18 and h.n(x)<=2 and not ei: ok.add('3'+x)
