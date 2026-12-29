@@ -1,5 +1,5 @@
 # Draai vanuit de map bron, na maak.sh: terug naar het vorige scherm, met de knop in de app en met die van de browser of telefoon
-import subprocess,time
+import re,subprocess,time
 from playwright.sync_api import sync_playwright as P
 NAAM="try{localStorage.getItem('biedboek-bijnaam')||localStorage.setItem('biedboek-bijnaam','Test')}catch{}"   # anders vraagt de app eerst de naam
 U='http://localhost:8163/'
@@ -13,13 +13,13 @@ try:
   b=p.chromium.launch();E=[]
   def speler(u=U,w=360):
     g=b.new_context(viewport={'width':w,'height':700},service_workers='block').new_page();g.add_init_script(NAAM);g.route('**/app.js',lambda r:r.fulfill(body=OPEN,content_type='text/javascript'));g.on('pageerror',lambda e:E.append(str(e)));g.goto(u);g.wait_for_selector('.tegel, main h2');g.wait_for_timeout(400);return g
-  M=lambda g:g.locator('main').inner_text();Y=lambda g:g.evaluate('scrollY');K=lambda g,s:g.locator(s).first.click()
+  M=lambda g:re.sub(r'\d+(?=/\d)','n',g.locator('main').inner_text());Y=lambda g:g.evaluate('scrollY');K=lambda g,s:g.locator(s).first.click()
   def rust(g): g.wait_for_timeout(60);assert g.evaluate('hier===br&&!bezig&&history.state.n===hier'),'browser en app lopen gelijk';assert g.evaluate('document.documentElement.scrollWidth<=innerWidth'),'te breed'
   def terug(g,hoe):
     if hoe=='app': g.locator(STAP).click()
     else: g.evaluate('history.back()')
     rust(g)
-  # Doorlopen: elk scherm onthouden, en dan stap voor stap terug op dezelfde plek
+  # Doorlopen: elk scherm onthouden, en dan stap voor stap terug op dezelfde plek. M laat de telling per conventie weg: die gaat omhoog als het antwoord onderweg toevallig goed is
   WEG=['#tab2','[data-a=od][data-k="1"]','.zelfin [data-a=vb]','[data-a=keus]','[data-a=volg]','[data-a=keus]','main [data-a=conv]:visible','[data-a=cd][data-k="1"]','#tab1','main [data-a=ga]',EERSTE,'[data-a=uitleg]','#tab5','#meer','#tab3','#meer','#tab4']
   for hoe in('browser',):
    for w in(360,1200):
