@@ -139,7 +139,7 @@ def toepassen(mee=True):
 def klopt(na,h):   # kan openaar deze hand nog hebben?
   return True
 if __name__=='__main__':
-  # in twee stappen, want de eerste stond al online: zo blijven die vragen gelijk
+  # in twee stappen, want de eerste stond al online en basis5.py bouwt daarop voort: zo blijven die vragen gelijk
   if 'openaar' in sys.argv: ronde1.herstel(20270118,'openaars steun',openaar,klopt,True,lambda:toepassen(False))
   else: ronde1.herstel(20270117,'derde ronde',lambda:toepassen(False),klopt,True,basis)
   U=json.load(open('vragen.json'));n=0   # de openingen zelf

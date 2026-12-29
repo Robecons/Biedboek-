@@ -17,6 +17,7 @@ python3 zijop.py    # extra oefenvragen over bieden na hun opening of volgbod: v
 python3 ronde2.py   # hetzelfde voor de tweede ronde van 28 december 2026
 python3 basis4.py   # oefenvragen over de besluiten van 28 december 2026: openen, antwoorden, openaar na 1SA en volgen
 python3 ronde3.py   # hetzelfde voor de derde ronde, van 29 december 2026
+python3 basis5.py   # oefenvragen over de besluiten van 29 december 2026: steun, na 1SA, na de sprong en na hun volgbod
 python3 ronde3.py openaar   # tweede stap: openaar telt bij steun ook meteen
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te bieden
