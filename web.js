@@ -5,7 +5,7 @@ const nee=async()=>{throw new Error('Alleen lezen')};
 const db={doc:()=>({set:nee,delete:nee}),collection:c=>({onSnapshot:f=>klaar.then(a=>f({docs:Object.entries(a).filter(([k,d])=>d&&k.startsWith(c+'/')).map(([k,d])=>({id:k.slice(c.length+1),data:()=>d}))}))})};
 window.BIEDWEB=true;
 // Verversen: is er bij het openen of terugkomen een nieuwe versie of melding, dan laadt de app opnieuw op dezelfde plek.
-const VERSIE='7860df626e',PL='biedboek-staat',KLAAR='biedboek-ververst';let staat=null,plek,gemeld=null;
+const VERSIE='54a6fb42ff',PL='biedboek-staat',KLAAR='biedboek-ververst';let staat=null,plek,gemeld=null;
 try{plek=JSON.parse(sessionStorage.getItem(PL))||undefined;sessionStorage.removeItem(PL)}catch{}
 window.claude={use:async n=>{await klaar;return n==='db'?db:null},hot:{snapshot:f=>{staat=f},data:plek}};
 const haal=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()});

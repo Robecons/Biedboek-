@@ -44,7 +44,7 @@ def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False,basis=None,streng
       if b:   # zelfde hand, ander bod
         print('verbeterd:',k,na,q['h'],q['bod'],'wordt',b)
         w=next(r[2] for r in P[na][1] if r[0]==b and r[1](h));q.pop('anders',None);z=bank.anders(na,h,b)
-        q['o']=sorted({b,*([z['bod']] if z else []),*q['o']},key=BOD)
+        q['o']=sorted(dict.fromkeys([*q['o'],b,*([z['bod']] if z else [])]),key=BOD)
         while len(q['o'])>6: q['o'].remove(next(x for x in q['o'][::-1] if x not in(b,q['bod'],z and z['bod'])))
         q.update(bod=b,waarom=w(h) if callable(w) else w,**({'anders':z} if z else {}))
         if q.get('cv'): q['cv']=tussen.CV.get(na,{}).get(b) or q.pop('cv')
@@ -58,7 +58,7 @@ def herstel(zaad,titel,aan,klopt=lambda na,h:True,uitleg=False,basis=None,streng
       q.pop('anders');z=bank.anders(na,h,q['bod']);n[2]+=1
       if z:
         q['anders']=z
-        if z['bod'] not in q['o']: q['o']=sorted({z['bod'],*q['o']},key=BOD)
+        if z['bod'] not in q['o']: q['o']=sorted([*q['o'],z['bod']],key=BOD)
     if not fout and oudw.get(id(q)) and oudw[id(q)] in q['waarom'] and (w:=want(q)) and w!=oudw[id(q)]: q['waarom']=q['waarom'].replace(oudw[id(q)],w);n[3]+=1
     assert q['bod'] in q['o'] and len(set(q['o']))==len(q['o'])<=7,q
     r=S.get(f'{na} > {q["bod"]}');h=Hd(q['h']);m=r and (na,q['bod']) in bank.LATER and re.match(r'(\d+)-(\d+)$',r['pt'])

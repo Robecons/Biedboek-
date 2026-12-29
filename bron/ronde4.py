@@ -188,5 +188,5 @@ if __name__=='__main__':
       h=Hd(q['h']);kw=int(q['bij'].startswith('Je bent kwetsbaar'));b=besloten.openen(h,kw)
       if b and b!=q['bod']:
         print('opening verbeterd:',k,q['h'],q['bod'],'wordt',b);n+=1;q.pop('anders',None);q.update(bod=b,waarom=bank.owhy(b,kw)(h))
-        if b not in q['o']: q['o']=sorted({b,*q['o']},key=ronde1.BOD)
+        if b not in q['o']: q['o']=sorted([*q['o'],b],key=ronde1.BOD)   # geen verzameling: dan wisselt de volgorde per keer
   json.dump(U,open('vragen.json','w'),ensure_ascii=False,separators=(',',':'));print(n,'openingen verbeterd')

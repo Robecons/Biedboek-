@@ -27,7 +27,7 @@ S={
 'tel4':[('laag','Partners 1♣ of 1♦ verhogen, met korte kleuren erbij geteld','laag',A),('sa','Na Stayman of een transfer: passen, uitnodigen of de manche','sa',A),('sprong','Openaar springt naar 3♥ of 3♠: passen of de manche','sprong',A),('hun','Openaar nadat partner hun kleur biedt als uitnodiging','hun',A)],
 'na1sa4':[('kleur','Je bood 1SA en openaar biedt een tweede kleur','kleur',A),('sa','Je bood 1SA en openaar biedt 2SA','sa',A),('mee','Je hebt een vierkaart mee in openaars tweede kleur: uitnodigen','mee',A)],
 'na1lsa':[('een','Na 1♣ of 1♦ - 1SA: passen of 2SA','een',A),('zes','Na 1♣ of 1♦ - 1SA: je zeskaart herhalen, naar 2 of 3','zes',A),('rev','Na 1♣ of 1♦ - 1SA: een hogere tweede kleur met 16-19 punten','rev',A),('twee','Na 1♣ of 1♦ - 2SA: passen of 3SA','twee',A),('na1s','Je bood 1♠ en partner biedt 1SA: passen of uitnodigen','na1s',A),('lang','Je bood 1♠ en partner biedt 1SA: je zeskaart ♣ of ♦ herhalen','lang',A)],
-'na2laag':[('pas','Openaar herhaalt 2♣ of 2♦: passen','pas',A),('sa','Openaar herhaalt 2♣ of 2♦: 2SA of 3SA','sa',A),('openaar','Je herhaalde 2♣ of 2♦ en partner nodigt uit met 2SA','openaar',A)],
+'na2laag':[('zes','Openaar herhaalt 2♣ of 2♦: je slechte zeskaart ♥ of ♠ herhalen','zes',A),('pas','Openaar herhaalt 2♣ of 2♦: passen','pas',A),('sa','Openaar herhaalt 2♣ of 2♦: 2SA of 3SA','sa',A),('openaar','Je herhaalde 2♣ of 2♦ en partner nodigt uit met 2SA','openaar',A)],
 'na2hoog':[('openaar','Partner sprong naar 2♥ of 2♠: passen, uitnodigen of de manche','openaar',A),('partner','Je sprong naar 2♥ of 2♠ en openaar nodigt uit','partner',A)],
 'na1hsa':[('pas','Openaar past met 12-13 punten','pas',A),('kleur','Openaar herhaalt zijn zeskaart: naar 2 of 3','kleur',A),('sa','Openaar biedt 2SA met 18-19 punten','sa',A),('tweede','Openaar biedt na 1SA een tweede kleur, met of zonder sprong','tweede',A)],
 'tr2sa':[('aan','Na 2SA - 3♥: gewoon 3♠ bieden','aan',A),('spr','Na 2SA - 3♥: springen naar 4♠','spr',A)],
@@ -107,7 +107,7 @@ WAT={
 'tel4':'Er is een fit gevonden. Korte kleuren en extra troeven tellen meteen mee, ook in ♣ en ♦, na 1SA en als zij tussenbieden.',
 'na1sa4':'Partner opende, jij bood 1SA en openaar biedt nog een keer. Pas je of ga je door?',
 'na1lsa':'Je opende 1♣ of 1♦ en partner biedt SA. Je punten en je verdeling bepalen je volgende bod.',
-'na2laag':'Openaar herhaalt zijn ♣ of ♦. Wat doe je met je punten, en wat doet openaar na 2SA?',
+'na2laag':'Openaar herhaalt zijn ♣ of ♦. Wat doe je met je punten of je zeskaart, en wat doet openaar na 2SA?',
 'na2hoog':'Na 1♣ of 1♦ springt partner naar 2♥ of 2♠ met een zeskaart en 6-10 punten. Ga je naar de manche?',
 'na1hsa':'Je opende 1♥ of 1♠ en partner bood 1SA. Met je tweede bod vertel je hoe sterk je bent.',
 'tr2sa':'Partner biedt 3♥ na jouw 2SA en heeft dus minstens vijf ♠.',
@@ -175,7 +175,7 @@ NIVEAU={i.split(':')[0]+'-'+k:n for n,t in {
  strict:open,antwoord gewoonopen:pas negatief:dbl,kleur sa1volg:sa steunlaag:steun support:kleur,dbl na1hoog:steun,dbl,sa,pas,kleur na1sa:dbl,kleur
  openaar:pas,kleur heropen:kleur infodbl:dbl,antwoord raptor:bied tweekleuren:cue,sa gewoonvolg:laag,hoog landy:bied,na2sa zwak2:dbl,kleur
  rkc:antwoord azen:antwoord open1:laag,hoog,zesvier regel20:open,niet open1sa:sa,net open2sa:sa,net open3:open,niet passen:pas,kwets
- antwpas:pas,net,spr,vier,licht,sa,zes walsh2:hoog,ruiten her2:steun,eigen,sa,tweede,tel,drie,later na1sa2:pas,kleur,eensa,steun,uitn steunhw:twee,vier,drie tel4:sprong grens:sa,twee,ruit,kwets na1sa4:kleur,sa,mee na1lsa:een,zes,rev,twee,na1s,lang na2laag:pas,sa,openaar na2hoog:openaar,partner na1hsa:pas,kleur,sa,tweede tr2sa:aan,spr zwakpas:klaver,hoog
+ antwpas:pas,net,spr,vier,licht,sa,zes walsh2:hoog,ruiten her2:steun,eigen,sa,tweede,tel,drie,later na1sa2:pas,kleur,eensa,steun,uitn steunhw:twee,vier,drie tel4:sprong grens:sa,twee,ruit,kwets na1sa4:kleur,sa,mee na1lsa:een,zes,rev,twee,na1s,lang na2laag:pas,sa,openaar,zes na2hoog:openaar,partner na1hsa:pas,kleur,sa,tweede tr2sa:aan,spr zwakpas:klaver,hoog
  naop:pas,dbl,volg,licht,spring,kwets,sadbl nazwak1:pas,dbl,volg nazwak2:pas,dbl,volg navolg2:sa,dbl navolg3:dbl,kleur grens2:volg''',
 2:'''stayman:verder,slot jacoby:verder minor:openaar niemeijer:verder sa2:laagrkc,niemeijerna,laagvraagslem tweehoog:vraag,verder kwant:vraag,openaar
  inverted:antwoord,dbl invertedna:openaar nasteun:antwoorder,openaar naopen:na1ruit trial:openaar,na2sa,nakleur relay:antwoord,dbl

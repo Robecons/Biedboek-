@@ -27,6 +27,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `basis7.py`: oefenvragen met punten net op de rand van afspraken die vaststaan (lijst `_bs7`), het laatste deel van Basis. Draait na `basis6.py`. Bovenin staat wat toen is weggelaten omdat er nog een voorstel openlag
 - `ronde4.py`: de vierde ronde, van 29 december 2026: de lijst met 26 voorstellen. `toepassen()` zet ook alle eerdere rondes aan; gebruik die voor nieuwe vragen. De eerste stap verbetert de vragen, de tweede (`codes`) vernieuwt de codes van de afspraken bij de vragen uit `zij.py`
 - `basis8.py`: oefenvragen over die 26 afspraken (lijst `_bs8`). Draait na `ronde4.py`
+- `basis9.py`: oefenvragen over een slechte 6 krt. ♥/♠ na partners 1♣/1♦, kwetsbaar (lijst `_bs9`). Draait na `basis8.py`. Alleen duidelijke gevallen: zonder aas, heer of vrouw in de kleur
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
 - `expert.py`: maakt `expert.json` met de twee Expert-vormen, zie "Expert: Kies en verklaar en Mag je passen?". Stopt als een afspraak achter een vraag is veranderd: lees die vragen dan na en bevestig met `python3 expert.py -ok`
