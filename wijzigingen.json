@@ -1,13 +1,39 @@
 {
  "dagen": [
   {
+   "d": "2026-12-31",
+   "l": [
+    {
+     "s": "wij",
+     "t": "Regel van 20 met een kale H, V of B",
+     "was": "De kale honneur telde gewoon mee.",
+     "nu": "Een kale H, V of B telt één punt minder. Elke hand met 12 pt. open je nog steeds.",
+     "k": "1♥"
+    },
+    {
+     "s": "wij",
+     "t": "Punten tellen na een fit met een kale H, V of B",
+     "was": "De honneur telde mee en de singleton ook nog voor 2.",
+     "nu": "Alleen de hoogste van de twee telt. Een kale H of V krijgt er niets bij, een kale B 1 pt. Dit geldt ook als zij tussenbieden of openen."
+    },
+    {
+     "s": "wij",
+     "t": "1♥/1♠ - 2♥/2♠, openaar past",
+     "was": "Met 13 pt. na herwaardering.",
+     "nu": "Met 12-13 pt. na herwaardering. Minder dan 13 heb je alleen met een kale H of V.",
+     "k": "1♥ > 2♥ > pas"
+    }
+   ]
+  },
+  {
    "d": "2026-12-29",
    "l": [
     {
      "s": "wij",
      "t": "Punten tellen na een fit",
      "was": "Doubleton 1, singleton 2, renonce 3. Een extra troef telde niet, en het gold alleen in ♥ en ♠.",
-     "nu": "Doubleton 1, singleton 2, renonce 3 en elke troef boven de acht samen 1. Dit geldt bij elke fit, ook in ♣ en ♦, na Stayman en na een transfer met een 6 krt. Ook de eerste steun telt meteen zo. Niet na een zwakke opening."
+     "nu": "Doubleton 1, singleton 2, renonce 3 en elke troef boven de acht samen 1. Dit geldt bij elke fit, ook in ♣ en ♦, na Stayman en na een transfer met een 6 krt. Ook de eerste steun telt meteen zo. Niet na een zwakke opening.",
+     "later": "2026-12-31"
     },
     {
      "s": "wij",
@@ -55,7 +81,7 @@
      "s": "wij",
      "t": "2♦ - 2♠ met ♥",
      "was": "3♥ met 11 pt., 4♥ vanaf 12 pt.",
-     "nu": "Altijd 4♥. Ook de zesde kaart telt 1 pt., dus je hebt altijd minstens 12 pt.",
+     "nu": "Altijd 4♥.",
      "k": "2♦ > 2♠ > 4♥"
     },
     {
@@ -479,7 +505,8 @@
      "t": "1♥/1♠ - 2♥/2♠, openaar",
      "was": "Pas met 11-12 pt., 3♥/3♠ met 13-14 pt.",
      "nu": "Pas met 13 pt., 3♥/3♠ met 14 pt., hulp vragen in een kleur (trial bid) met 15-17 pt., 4♥/4♠ vanaf 18 pt., na herwaardering.",
-     "k": "1♥ > 2♥ > 3♥"
+     "k": "1♥ > 2♥ > 3♥",
+     "later": "2026-12-31"
     },
     {
      "s": "wij",

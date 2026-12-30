@@ -116,7 +116,7 @@ def velden(rows):
   V['1♣']['tekst']='Minstens 2 krt. ♣. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 of 5-5 in ♣ en ♦ open je altijd 1♦.'
   V['1♦']['tekst']='Minstens 4 krt. ♦. Openen met elke 12-punter, of lichter als de regel van 20 klopt. Met 4-4 of 5-5 in ♣ en ♦ open je altijd 1♦.'
   for M in '♥♠': V['1'+M]['uitz']=f'Met 6 krt. {M} en 9-11 pt. gaat 2♦ Multi voor, behalve met een 5 krt. ♣/♦ ernaast, of met 10-11 pt. en 4 krt. in de andere hoge kleur. Met 10 pt. open je alleen als de regel van 20 klopt. Met een 7 krt. {M} en 9-11 pt. gaat 1{M} voor 3{M} als de regel van 20 klopt. Met 5-5 in ♥ en ♠ open je 1♠ en bied je daarna ♥.'
-  for x in '♣♦♥♠': V['1'+x]['vw']='Regel van 20: punten plus de lengte van je twee langste kleuren is minstens 20.'
+  for x in '♣♦♥♠': V['1'+x]['vw']='Regel van 20: punten plus de lengte van je twee langste kleuren is minstens 20. Een kale H, V of B telt daarbij één punt minder.'
   for r in rows:  # oude losse vragen gaan naar het register
     r.pop('vraag',None)
 # ---------------- register van open punten

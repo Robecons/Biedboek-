@@ -6,7 +6,9 @@ DECK=[(s,k) for s in range(4) for k in RK]
 class Hd:
   def __init__(s,h):
     s.h=h;s.l=[len(x) for x in h];s.S,s.H,s.D,s.C=s.l;s.p=sum(HP.get(k,0) for x in h for k in x)
-    q=sorted(s.l,reverse=True);s.q=q;s.bal=q[3]>=2 and q[2]>=3 and q[0]<=5;s.r20=s.p+q[0]+q[1]>=20
+    q=sorted(s.l,reverse=True);s.q=q;s.bal=q[3]>=2 and q[2]>=3 and q[0]<=5
+  @property
+  def r20(s): return r20n(s)>=20
   def n(s,x): return s.l[SU.index(x)]
   def k(s,x): return s.h[SU.index(x)]
   def st(s,x):
@@ -21,6 +23,9 @@ RONDE2=False   # de tweede ronde van 28 december 2026, zie ronde2.py
 RONDE3=False   # de besluiten van 29 december 2026, zie ronde3.py
 RONDE4=False   # de vierde ronde van 29 december 2026, zie ronde4.py
 RONDE5=False   # partner na (1x) - dbl - (2x), zie ronde5.py
+RONDE6=False   # een kale H, V of B telt één punt minder bij de regel van 20, zie ronde6.py
+kaal=lambda h:sum(k in('H','V','B') for k in h.h)
+r20n=lambda h:h.p+h.q[0]+h.q[1]-(kaal(h) if RONDE6 else 0)   # de telling voor de regel van 20
 zes=lambda h:h.q==[6,3,2,2] and max(h.S,h.H)<=3   # 6-3-2-2 met een 6 krt. ♣/♦ is sinds ronde 2 een SA-verdeling
 def deal():
   c=random.sample(DECK,13);h=[[],[],[],[]]
@@ -177,15 +182,19 @@ def los(k):
   return 0 if k in('','A') else 1
 verlies=lambda h:sum(los(k) for k in h.h)   # verliezers in de hele hand; de Wereldconventie vraagt er hoogstens 5
 # herwaarderen met steun: doubleton 1, singleton 2, renonce 3
-hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)
+# sinds ronde 6 telt bij een kale H, V of B de kaart of de singleton, de hoogste van de twee: een kale H of V krijgt er niets bij, een kale B 1
+kaal2=lambda h:sum({'H':2,'V':2,'B':1}.get(k,0) for k in h.h) if RONDE6 else 0
+hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)-kaal2(h)
 xt=lambda h,M,n:max(0,h.n(M)+n-8)   # troeven boven de acht; partner heeft er n beloofd. Telt sinds ronde 3 mee
 def hwdt(h,w,x=0):   # x: extra troeven
-  n=[(sum(x==k for x in h.l),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
+  k2=sum(k in('H','V') for k in h.h) if RONDE6 else 0   # singletons die niet meetellen
+  n=[(sum(x==k for x in h.l)-(k2 if k==1 else 0),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
   t=' en '.join({1:a,2:a.replace('een ','twee ')+'s',3:a.replace('een ','drie ')+'s'}[c] for c,a in n if c)
+  if kaal2(h): w=' '.join([f'Je kale {a} telt al {b} pt., dus de singleton telt {c}.' for k,a,b,c in(('H','heer',3,'niet extra'),('V','vrouw',2,'niet extra'),('B','boer',1,'maar 1 pt. extra')) if k in h.h])+' '+w
   if x:
     u=f'{x} voor '+('je extra troef' if x==1 else 'je extra troeven')
     return f'Je telt {h.p} pt. plus '+(f'{hwd(h)-h.p} voor {t} en ' if t else '')+u+f', dus {hwd(h)+x} pt. '+w
-  return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
+  return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je telt {h.p} pt. ' if kaal2(h) else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
 # na 1♥/1♠ - 2♥/2♠ telt bij elke volgende keuze iedereen zo, openaar en partner (besloten op 27 december 2026); de handen zijn nog met de oude telling getrokken
 hwp=lambda h:hwd(h) if NAKIJK else h.p
 TRIAL=[]
@@ -241,6 +250,7 @@ def drie(h,kw):   # 7 krt. ♥/♠ met 5-9 pt.: kwetsbaar zelf 7 slagen nodig, n
   return '3'+M if zeker>=nodig else 'pas' if zeker+kans<nodig else None
 def opening(h,kw):
   p,S,H,D,C=h.p,h.S,h.H,h.D,h.C
+  if RONDE6 and max(S,H)==6 and (min(S,H)>=4 or max(D,C)==5) and p<=11 and p+h.q[0]+h.q[1]>=20 and not h.r20: return None   # 6-4 hoog of 6-5 met een kale honneur: niets afgesproken
   if RONDE3 and max(S,H)==7 and h.q==[7,2,2,2] and p==10: return drie(h,kw)
   if RONDE4 and max(S,H)==6 and min(S,H)==4 and p==9: return '2♦'   # 6-4 hoog: met 10-11 pt. open je de 6 krt.
   if RONDE3 and max(S,H)==6 and max(D,C)==5 and p==9: return '1♠' if S>H else '1♥'
@@ -277,7 +287,7 @@ def owhy(b,kw):
       if kw and max(h.S,h.H)>=5 and h.p>=6: return 'Kwetsbaar moet een 2♥/2♠-opening 10-11 pt. met een 5 krt. zijn. Hier pas je dus.'
       return 'Geen openingskracht en geen hand voor een zwakke opening: passen.'
     if b[0]=='3': return f'7 krt. {b[1]} en {h.p} pt.: preventief {b}. Je hebt zelf {"7 slagen, en die heb je kwetsbaar ook nodig" if kw else "minstens 6 slagen, genoeg als je niet kwetsbaar bent"}.'
-    n=max(h.S,h.H);return f'{n} krt. {b[1]} en {h.p} pt.: Zwakke 2♥/2♠.'+(' Kwetsbaar is dat 10-11 pt. met precies een 5 krt.' if kw else ' Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt.')
+    n=max(h.S,h.H);return f'{n} krt. {b[1]} en {h.p} pt.: Zwakke 2♥/2♠.'+(' Kwetsbaar is dat 10-11 pt. met precies een 5 krt.' if kw else ' Niet kwetsbaar mag dat met 6-11 pt. en een 5 krt., of 6-8 pt. en een 6 krt.')+(' De regel van 20 klopt niet, want een kale heer, vrouw of boer telt daarbij één punt minder.' if RONDE6 and n==5 and h.p>=10 and h.p+h.q[0]+h.q[1]>=20 else '')
   return w
 for kw in(0,1):
   pos(f'#{kw}',None,*[(b,lambda h,b=b,kw=kw:opening(h,kw)==b,owhy(b,kw)) for b in('2♣','2♦','1SA','2SA','1♠','1♥','1♦','1♣','2♥','2♠','pas')])

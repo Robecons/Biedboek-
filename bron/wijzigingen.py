@@ -11,15 +11,20 @@ import json
 from keuzes import stelsel
 WIJ,TUSSEN,ZIJ='wij','tussen','zij'
 LIJST=[
+('2026-12-31',[
+ (WIJ,'Regel van 20 met een kale H, V of B','De kale honneur telde gewoon mee.','Een kale H, V of B telt één punt minder. Elke hand met 12 pt. open je nog steeds.','1♥'),
+ (WIJ,'Punten tellen na een fit met een kale H, V of B','De honneur telde mee en de singleton ook nog voor 2.','Alleen de hoogste van de twee telt. Een kale H of V krijgt er niets bij, een kale B 1 pt. Dit geldt ook als zij tussenbieden of openen.',''),
+ (WIJ,'1♥/1♠ - 2♥/2♠, openaar past','Met 13 pt. na herwaardering.','Met 12-13 pt. na herwaardering. Minder dan 13 heb je alleen met een kale H of V.','1♥ > 2♥ > pas'),
+]),
 ('2026-12-29',[
- (WIJ,'Punten tellen na een fit','Doubleton 1, singleton 2, renonce 3. Een extra troef telde niet, en het gold alleen in ♥ en ♠.','Doubleton 1, singleton 2, renonce 3 en elke troef boven de acht samen 1. Dit geldt bij elke fit, ook in ♣ en ♦, na Stayman en na een transfer met een 6 krt. Ook de eerste steun telt meteen zo. Niet na een zwakke opening.',''),
+ (WIJ,'Punten tellen na een fit','Doubleton 1, singleton 2, renonce 3. Een extra troef telde niet, en het gold alleen in ♥ en ♠.','Doubleton 1, singleton 2, renonce 3 en elke troef boven de acht samen 1. Dit geldt bij elke fit, ook in ♣ en ♦, na Stayman en na een transfer met een 6 krt. Ook de eerste steun telt meteen zo. Niet na een zwakke opening.','','2026-12-31'),
  (WIJ,'1♥/1♠ - 2♥/2♠','6-10 gewone punten.','6-10 pt. na herwaardering.','1♥ > 2♥'),
  (WIJ,'1♥/1♠ - 3♥/3♠','0-5 gewone punten met 4+ krt. steun.','0-5 pt. na herwaardering met 4+ krt. steun.','1♥ > 3♥'),
  (WIJ,'1♥/1♠ - 4♥/4♠','13-15 pt., of 11-12 pt. met 4+ krt. steun.','13-15 pt. na herwaardering. Met 11-12 pt. bied je eerst 2♣/2♦ en daarna 3♥/3♠.','1♥ > 4♥'),
  (WIJ,'1♥/1♠ met steun en 20+ pt.','','Eerst 2♣/2♦, daarna 4SA om azen te vragen. Punten na herwaardering.','1♥ > 2♣'),
  (WIJ,'Openaar steunt 1♥/1♠ van partner met 4 krt.','12-14, 15-17 of 18-19 gewone punten.','12-14, 15-17 of 18+ pt., meteen na herwaardering.','1♣ > 1♥ > 3♥'),
  (WIJ,'1♣/1♦/1♥ - 1♥/1♠ - 3 in partners kleur','','Partner past met 6-8 pt. en biedt de manche vanaf 9 pt., na herwaardering.','1♣ > 1♥ > 3♥ > 4♥'),
- (WIJ,'2♦ - 2♠ met ♥','3♥ met 11 pt., 4♥ vanaf 12 pt.','Altijd 4♥. Ook de zesde kaart telt 1 pt., dus je hebt altijd minstens 12 pt.','2♦ > 2♠ > 4♥'),
+ (WIJ,'2♦ - 2♠ met ♥','3♥ met 11 pt., 4♥ vanaf 12 pt.','Altijd 4♥.','2♦ > 2♠ > 4♥'),
  (WIJ,'1♣ - 2♣ en 1♦ - 2♦','11-12 gewone punten.','11-12 pt. na herwaardering.','1♣ > 2♣'),
  (WIJ,'1♣ - 3♣ en 1♦ - 3♦','0-5 gewone punten.','0-5 pt. na herwaardering.','1♣ > 3♣'),
  (WIJ,'1♣/1♦ met 0-5 pt. en een 6 krt. ♥/♠','','Passen.','1♣ > pas'),
@@ -82,7 +87,7 @@ LIJST=[
  (ZIJ,'(Zwakke 2♦/2♥) en zelf 2♥/2♠ of 3♥/3♠ bieden','Allebei met een goede 5+ krt.','Op 2-niveau een 5 krt., of een 6 krt. met 10-11 pt. De sprong naar 3♥/3♠ is een goede 6 krt. met 12-15 pt.','(2♥) > 3♠'),
 ]),
 ('2026-12-27',[
- (WIJ,'1♥/1♠ - 2♥/2♠, openaar','Pas met 11-12 pt., 3♥/3♠ met 13-14 pt.','Pas met 13 pt., 3♥/3♠ met 14 pt., hulp vragen in een kleur (trial bid) met 15-17 pt., 4♥/4♠ vanaf 18 pt., na herwaardering.','1♥ > 2♥ > 3♥'),
+ (WIJ,'1♥/1♠ - 2♥/2♠, openaar','Pas met 11-12 pt., 3♥/3♠ met 13-14 pt.','Pas met 13 pt., 3♥/3♠ met 14 pt., hulp vragen in een kleur (trial bid) met 15-17 pt., 4♥/4♠ vanaf 18 pt., na herwaardering.','1♥ > 2♥ > 3♥','2026-12-31'),
  (WIJ,'1♥/1♠ - 2♥/2♠ met hulp nodig in meer kleuren','','Vraag hulp in je langste kleur. Zijn ze even lang, dan neem je het laagste bod.','1♥ > 2♥ > 3♣'),
  (WIJ,'1♥/1♠ - 2♥/2♠ - 2SA of een trial bid, partner','Een minimum is 6-8 pt., een maximum 9-10 gewone punten.','Dezelfde grens, maar na herwaardering: vanaf 9 pt. is het een maximum.','1♥ > 2♥ > 2SA > 4♥'),
  (WIJ,'1♦ - 2♣ - 2♠','Alleen met 4 krt. ♠ en 16-19 pt.','Ook vanaf 15 pt. met 6 krt. ♦ en een sterke 3 krt. ♠, zoals HBx.','1♦ > 2♣ > 2♠'),

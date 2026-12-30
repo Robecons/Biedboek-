@@ -29,6 +29,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `ronde4.py`: de vierde ronde, van 29 december 2026: de lijst met 26 voorstellen. `toepassen()` zet ook alle eerdere rondes aan; gebruik die voor nieuwe vragen. De eerste stap verbetert de vragen, de tweede (`codes`) vernieuwt de codes van de afspraken bij de vragen uit `zij.py`
 - `basis8.py`: oefenvragen over die 26 afspraken (lijst `_bs8`). Draait na `ronde4.py`
 - `ronde5.py`: de vijfde ronde, van 29 december 2026: partner na hun verhoging, (1x) - dbl - (2x). Draait na `basis9.py` en maakt ook acht nieuwe vragen (lijst `_rd5`). `toepassen()` zet ook alle eerdere rondes aan; gebruik die voor nieuwe vragen
+- `ronde6.py`: de zesde ronde, van 31 december 2026: een kale H, V of B bij de regel van 20. Draait na `ronde5.py` en maakt ook acht nieuwe vragen (lijst `_rd6`). `toepassen()` zet ook alle eerdere rondes aan; gebruik die voor nieuwe vragen
 - `basis9.py`: oefenvragen over een slechte 6 krt. ♥/♠ na partners 1♣/1♦, kwetsbaar (lijst `_bs9`). Draait na `basis8.py`. Alleen duidelijke gevallen: zonder aas, heer of vrouw in de kleur
 - `bundel.py`: verdeelt de bestaande oefenvragen over thema's (oefenbundels). Een bundel verwijst alleen naar vragen; nieuwe vragen horen in `bank.py`. Past een vraag nergens, dan stopt het bouwen
 - `soorten.py`: verdeelt de vragen van elk onderwerp in soorten, met een omschrijving. `bundel.py` zet ze in `bundels.json` (`s`, en `sv` per vraag). Past een nieuwe vraag nergens, dan stopt het bouwen: voeg dan een regel toe. Verander de id's niet, daar hangen keuzes en standen aan
@@ -149,6 +150,9 @@ Twee kanten A4 liggend, in drieën te vouwen, met de indeling van de systeemkaar
   - Na 1♣ en 1♦: doublet met 4 krt. ♥ en 4 krt. ♠, met maar één van die twee 2♥ of 2♠.
   - Na 1♥ en 1♠: met 4 krt. in de andere hoge kleur 2♠ of 3♥, zonder die kleur doublet met 4 krt. ♣ en 4 krt. ♦.
   - Vanaf 12 pt. blijft het hun kleur bieden, zonder extra afspraken. Niet besloten: handen met 8-11 pt. die hier niet bij passen.
+- Besloten op 31 december 2026, zesde ronde (na meldingen): een kale H, V of B telt één punt minder bij de regel van 20. Aan met `ronde6.toepassen()`; de telling is `r20n` in `bank.py`. Elke 12-punter open je nog steeds, en voor andere afspraken tellen de punten gewoon.
+  - Bij herwaarderen telt van een kale H, V of B en de singleton alleen de hoogste: een kale H of V krijgt er niets bij, een kale B 1 (`hwd` en `hwdt` in `bank.py`).
+  - Niet besloten: wat je opent als de regel van 20 hierdoor niet meer klopt en 2♥/2♠ ook niet past: 5-5 in ♥ en ♠ met 10 pt., 5-4 met 11 pt., 6-4 met 10 pt. en 6-5 met 9 pt.
 - Vul niets stilzwijgend aan. Wat niet in het Word-biedboek staat en niet is besloten, krijgt "(aangevuld)" of wordt een open punt met een voorstel.
 - Een keuze in de database gaat voor op de basistekst. Verander de `id` van een open punt daarom niet.
 - Zet geen persoonsnamen in de bestanden: de repository en de app zijn openbaar.
