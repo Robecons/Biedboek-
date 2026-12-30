@@ -46,7 +46,7 @@ def trials(M):
   def ts(h,alle=alle):
     l=alle(h);m=max([h.n(s) for s in l]+[0]);return [s for s in l if h.n(s)==m][:1]
   w=lambda t,M=M:(lambda h:hwdt(h,t,xt(h,M,3)))
-  pos(na,e[0],('pas',lambda h,T=T:T(h)<=13,w('Met 13 pt. is er geen manche in zicht: passen.')),('3'+M,lambda h,T=T:T(h)==14,w(f'Met 14 pt. bied je 3{M}.')),
+  pos(na,e[0],('pas',lambda h,T=T:T(h)<=13,w('T/m 13 pt. is er geen manche in zicht: passen.')),('3'+M,lambda h,T=T:T(h)==14,w(f'Met 14 pt. bied je 3{M}.')),
    ('2SA',lambda h,T=T,ts=ts:15<=T(h)<=17 and not ts(h),w('Met 15-17 pt. en geen kleur waarin je hulp nodig hebt is het 2SA: de generieke trial.')),
    *[(lab(s),lambda h,T=T,ts=ts,s=s:15<=T(h)<=17 and ts(h)==[s],lambda h,s=s,alle=alle,M=M:hwdt(h,f'Met 15-17 pt. en 2 of 3 verliezers in {s} vraag je daar om hulp.' if len(alle(h))==1 else 'Met 15-17 pt. vraag je om hulp. Dat kan in meer kleuren: neem je langste'+(f', dus {s}.' if len([x for x in alle(h) if h.n(x)==h.n(s)])==1 else f', en bij gelijke lengte het laagste bod, dus {s}.'),xt(h,M,3))) for s in oth],
    ('4'+M,lambda h,T=T:T(h)>=18,w(f'Vanaf 18 pt. bied je meteen 4{M}.')))

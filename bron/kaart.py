@@ -60,11 +60,11 @@ Eigen kleur op 4-niveau = 16+, goede 6+ krt.''',['(3 in een kleur) > *'],[]),
 'uitkomst':('Hoogste van een (gebroken) serie vanaf 10 en hoger',['Uitkomst SA > *','Uitkomst troef > *'],[]),
 'signaal':('Hoog-laag = even aantal',['Signaleren > voorspelen'],[]),
 'bekennen':('Romeins en honneur is aan',['Signaleren > niet bekennen'],[]),
-'stijl':('''Vijfkaart hoog; regel van 20 en elke 12-punter; 4e hand regel van 15
+'stijl':('''Vijfkaart hoog; regel van 20 (kale H/V/B: -1) en elke 12-punter; 4e hand regel van 15
 1SA-opening: 14-17 pt., evenwichtig, hooguit 5 krt. hoog
 **2♣:** zwak met beide hoge kleuren óf sterk; **2♦:** Multi
 **2♥/2♠:** zwak met 5 krt.; **2SA:** 20-22 pt.; **3SA:** Gambling
-**Fit gevonden:** tel erbij doubleton 1, singleton 2, renonce 3 en elke troef boven de 8: 1''',['#','1SA','2♣','2♦','2♥','2♠','2SA','3SA'],[]),
+**Fit gevonden:** tel erbij doubleton 1, singleton 2 (kale H/V: 0, kale B: 1), renonce 3, elke troef boven de 8: 1''',['#','1SA','2♣','2♦','2♥','2♠','2SA','3SA'],[]),
 'let2k':('Zwak ♥ én ♠ (4-4 of 5-4), 6-10 óf sterk',['2♣'],[]),
 'let2r':('Multi: 6 krt. ♥/♠, 9-11 óf sterk',['2♦'],[]),
 'let2h':('5 krt. óf zwakke 6 krt.; geen andere 4+ krt. hoog',['2♥','2♠'],[]),
@@ -108,7 +108,7 @@ Nieuwe kleur met sprong: zwak, 6 krt.; kwetsbaarheid meewegen''',['1♣ > (dbl) 
 **Na 1♥ - 1♠:** 2♠ = 12-14, 3+ krt. ♠; 3♠ = 15-17 en 4♠ = 18+ met 4 krt.
 1SA = 12-13 vlak; 2♣/2♦ = 12-17, 5-4, NF; 3♣/3♦ = 18-19, MF
 2♥ = 11-14, 3♥ = 15-17 met 6 krt. ♥
-**Na 2♥/2♠**, na herwaardering: pas = 13, 3♥/3♠ = 14, trial bid = 15-17; manche = 18+''',['1♥ > 1♠ > *','1♥ > 1SA > *','1♠ > 1SA > *','1♥ > 2♥ > *','1♠ > 2♠ > *'],[]),
+**Na 2♥/2♠**, na herwaardering: pas = 12-13, 3♥/3♠ = 14, trial bid = 15-17; manche = 18+''',['1♥ > 1♠ > *','1♥ > 1SA > *','1♠ > 1SA > *','1♥ > 2♥ > *','1♠ > 2♠ > *'],[]),
 '1m-tb':('''**Na dbl:** system on
 **Na volgbod, met fit:** 2♥/2♠ = 6-10; 3♥/3♠ = 0-5; hun kleur = 11-12; 4♥/4♠ = 13-15
 **1♥ - (2♠) zwak:** Lebensohl, Fast Shows Stop; 3♥ = 12+, MF''',['1♥ > (dbl) > #','1♠ > (dbl) > #']+[f'{a} > *' for a in('1♥ > (1♠)','1♥ > (2♣)','1♥ > (2♦)','1♥ > (2♠)','1♠ > (2♣)','1♠ > (2♦)','1♠ > (2♥)')],[]),

@@ -9,7 +9,7 @@ def aanvul(rows,D):
       r={'na':na,'bod':'','pt':'','tekst':t,'hfst':h or next(x['hfst'] for x in rows if x['na']==na)}
       if groep: r['groep']=groep
       rows.append(r); V[(na,'')]=r
-  intro('','Basis: vijfkaart hoog. Je opent volgens de regel van 20 (punten plus de lengte van je twee langste kleuren is minstens 20) en met elke 12-punter.\nVierde hand in de uitpas: regel van 15 (punten plus aantal schoppen is minstens 15).','Basissysteem in een overzicht','Wij openen')
+  intro('','Basis: vijfkaart hoog. Je opent volgens de regel van 20 (punten plus de lengte van je twee langste kleuren is minstens 20; een kale H, V of B telt daarbij één punt minder) en met elke 12-punter.\nVierde hand in de uitpas: regel van 15 (punten plus aantal schoppen is minstens 15).','Basissysteem in een overzicht','Wij openen')
   plus('','2♥','Met 6 krt. ♥ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.')
   plus('','2♠','Met 6 krt. ♠ en 9-11 pt. open je 2♦, met een andere 4+ krt. hoog ernaast 2♣.')
   for M in '♥♠':

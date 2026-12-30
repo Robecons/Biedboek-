@@ -5,14 +5,14 @@
 # mb, mv en m zijn codes van de tekst van een afspraak (merk() in partij.py): verandert die, dan laat de app de vraag weg tot er opnieuw is gebouwd en nagekeken.
 # Een reden is tekst van ons, geen berekening. Verandert een afspraak, lees dan de tekst hieronder na: LETOP onderaan stopt het bouwen als de afspraak niet meer die van NAGEKEKEN is.
 import json,random,sys,re
-import bank,besloten,ronde3,ronde4
+import bank,besloten,ronde3,ronde6
 from bank import Hd,los,hwd
-ronde4.toepassen()
+ronde6.toepassen()
 import partij,keuzes
 SYS=keuzes.stelsel()
 R=random.Random(20270201)
 no4=lambda h:max(h.S,h.H)<4
-r20=lambda h:h.p+h.q[0]+h.q[1]
+r20=bank.r20n
 def deal():
   c=R.sample(range(52),13);return Hd([''.join('AHVBT98765432'[x%13] for x in sorted(c) if x//13==s) for s in range(4)])
 KIES=[]
@@ -60,7 +60,7 @@ k('reversez','1♦ > 1♠','2♥','2♣',['2♣','2♦','2♥','2SA'],lambda h:h
 for M in '♥♠':
   U=lambda h,M=M:ronde3.tel(h,M,3)
   for m in '♣♦':
-    k(f'trialp{M}{m}',f'1{M} > 2{M}','3'+m,'pas',['pas','3'+m,'3'+M,'4'+M],lambda h,U=U,M=M:12<=h.p<=13 and 15<=U(h)<=17,lambda h,U=U,m=m:f'Na herwaardering heb je {U(h)} pt.: een trial bid in ♣ of ♦ waar je hulp nodig hebt, dus 3{m}.'.replace(' in ♣ of ♦ waar je hulp nodig hebt',f' in {m}, waar je hulp nodig hebt'),lambda h,U=U:f'Na herwaardering heb je {U(h)} pt. Passen doe je met 13.',[f'2{M} is forcing, dus passen mag hier nooit.',f'Passen mag alleen met een 6-kaart {M}.'],1,None,None,f'1{M} > 2{M} > pas')
+    k(f'trialp{M}{m}',f'1{M} > 2{M}','3'+m,'pas',['pas','3'+m,'3'+M,'4'+M],lambda h,U=U,M=M:12<=h.p<=13 and 15<=U(h)<=17,lambda h,U=U,m=m:f'Na herwaardering heb je {U(h)} pt.: een trial bid in ♣ of ♦ waar je hulp nodig hebt, dus 3{m}.'.replace(' in ♣ of ♦ waar je hulp nodig hebt',f' in {m}, waar je hulp nodig hebt'),lambda h,U=U:f'Na herwaardering heb je {U(h)} pt. Passen doe je t/m 13 pt.',[f'2{M} is forcing, dus passen mag hier nooit.',f'Passen mag alleen met een 6-kaart {M}.'],1,None,None,f'1{M} > 2{M} > pas')
     k(f'trialm{M}{m}',f'1{M} > 2{M}','3'+m,'4'+M,['pas','3'+m,'3'+M,'4'+M],lambda h,U=U:h.p>=14 and 16<=U(h)<=17,lambda h,U=U,m=m:f'Na herwaardering heb je {U(h)} pt.: een trial bid in {m}, waar je hulp nodig hebt.',f'4{M} bied je meteen vanaf 18 pt. na herwaardering.',[f'4{M} belooft een 6-kaart {M}.',f'Openaar mag hier nog niet herwaarderen.'],1)
 # ---- zij bieden tussen
 k('leb♥','1♥ > (2♠)','2SA','3♥',['pas','dbl','2SA','3♥'],lambda h:h.H==3 and h.S<4 and 7<=h.p and hwd(h)<=11,'Steun met 6-11 pt.: via 2SA (Lebensohl) en daarna 3♥.','3♥ meteen is 12+ pt. en mancheforcing.',['3♥ meteen is zwak, 0-5 pt.','3♥ meteen belooft een 5-kaart ♥.'])
