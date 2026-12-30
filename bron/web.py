@@ -2,8 +2,8 @@ import json,re,shutil,hashlib,os,glob
 W='../'  # de app staat in de hoofdmap
 src=open('app.js').read()
 src=src.replace('Opslaan is niet gelukt. Alleen wie dit biedboek mag bewerken, kan voorstellen overnemen.','Opslaan is niet gelukt. Misschien blokkeert je browser de opslag, bijvoorbeeld in een privévenster.').replace('Opslaan is niet gelukt. Controleer of je bewerkrechten en verbinding hebt.','Opslaan is niet gelukt. Misschien blokkeert je browser de opslag, bijvoorbeeld in een privévenster.').replace('De gedeelde wijzigingen konden niet laden.','De keuzes konden niet laden.')
-for x in(",PDF=WEBAPP+'#boek=pdf'","WORD=WEBAPP+'#boek=word'","KAARTPDF=WEBAPP+'#kaart=pdf'","KAARTWORD=WEBAPP+'#kaart=word'"):
-  assert src.count(x)==1;src=src.replace(x,x.replace('WEBAPP+','').replace('#boek=pdf','biedsysteem.pdf').replace('#boek=word','biedsysteem.docx').replace('#kaart=pdf','systeemkaart.pdf').replace('#kaart=word','systeemkaart.docx'))
+for x in(",PDF=WEBAPP+'#boek=pdf'","WORD=WEBAPP+'#boek=word'","ORIGINEEL=WEBAPP+'#origineel=word'","KAARTPDF=WEBAPP+'#kaart=pdf'","KAARTWORD=WEBAPP+'#kaart=word'"):
+  assert src.count(x)==1;src=src.replace(x,x.replace('WEBAPP+','').replace('#boek=pdf','biedsysteem.pdf').replace('#boek=word','biedsysteem.docx').replace('#origineel=word','biedsysteem-origineel.docx').replace('#kaart=pdf','systeemkaart.pdf').replace('#kaart=word','systeemkaart.docx'))
 open(W+'app.js','w').write(src)
 h=open('index.html').read()
 h=re.sub(r'<meta name="claude:search".*?>\n','<meta name="description" content="Onze Bridgetrainer. Ons biedsysteem: vijfkaart hoog met Multi. Bridge-biedsysteem met uitleg, voorbeelden en oefenvragen."><meta name="robots" content="noindex">\n<meta name="theme-color" content="#123f7a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bridgetrainer">\n<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n',h,flags=re.S)
@@ -35,10 +35,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // Pdf en Word: de app haalt altijd zelf het nieuwste bestand op en geeft het als download, met datum en tijd in de naam. Niet via het adres: dan opent de telefoon het, soms een oude versie.
 // De systeemkaart met namen geeft toegang.js.
 let halen=false;
-document.addEventListener('click',async e=>{const l=e.target.closest?.('a[href]'),m=l?.getAttribute('href').match(/^(biedsysteem|systeemkaart)\\.(pdf|docx)$/);if(!m||m[1]==='systeemkaart'&&window.TOEGANG?.ik)return;
+document.addEventListener('click',async e=>{const l=e.target.closest?.('a[href]'),m=l?.getAttribute('href').match(/^(biedsysteem|biedsysteem-origineel|systeemkaart)\\.(pdf|docx)$/);if(!m||m[1]==='systeemkaart'&&window.TOEGANG?.ik)return;
  e.preventDefault();if(halen)return;halen=true;const t=l.textContent;l.textContent='Bezig met ophalen';
  try{const[r,w]=await Promise.all([fetch(`${m[0]}?v=${Date.now()}`,{cache:'no-store'}),haal('sw.js').catch(()=>'')]);if(!r.ok)throw 0;
-  const u=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=u;a.download=(m[1]==='systeemkaart'?'Systeemkaart':w.match(/NAAM='([^']+)'/)?.[1]||'Ons Biedboek')+'.'+m[2];document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);l.textContent=t}
+  const u=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=u;a.download=(m[1]==='systeemkaart'?'Systeemkaart':m[1]==='biedsysteem-origineel'?'Biedsysteem originele indeling':w.match(/NAAM='([^']+)'/)?.[1]||'Ons Biedboek')+'.'+m[2];document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);l.textContent=t}
  catch{l.textContent='Ophalen lukt niet, probeer opnieuw';setTimeout(()=>{l.textContent=t},4000)}
  halen=false});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

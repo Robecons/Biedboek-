@@ -32,4 +32,5 @@ python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te
 python3 pdf.py      # biedsysteem.pdf met alle afspraken; alleen opnieuw als de inhoud is veranderd
 python3 word.py     # biedsysteem.docx, dezelfde inhoud als de pdf maar te bewerken in Word
 python3 kaart.py    # systeemkaart.docx en systeemkaart.pdf; stopt als een afspraak op de kaart is veranderd
+python3 origineel.py  # controleert of biedsysteem-origineel.docx nog bij de afspraken past; stopt als er een is veranderd
 python3 web.py      # zet alles in de hoofdmap en vernieuwt sw.js

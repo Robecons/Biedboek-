@@ -36,6 +36,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `regels.py`: zet die regels om naar JavaScript (`regels.js`), zodat de app zelf nieuwe spellen deelt en uitbiedt. Wijzig regels alleen in Python, nooit in `regels.js`
 - `pdf.py`: maakt `biedsysteem.pdf` in de hoofdmap uit de afspraken en `conventies.json`. `pdf.js` verdeelt de tekst daarbij over de bladzijden. Heeft `pypdf` en Chromium of Chrome nodig (pad eventueel in `CHROME`). De pdf blijft staan als de inhoud gelijk is. De Claude-versie verwijst naar de web-app, dus daar hoeft geen bestand bij
 - `word.py`: maakt `biedsysteem.docx` in de hoofdmap. Leest de opmaak die `pdf.py` maakt, dus inhoud en indeling zijn vanzelf gelijk aan de pdf. Heeft `python-docx`, `pypdf` en LibreOffice nodig (pad eventueel in `SOFFICE`); LibreOffice telt de bladzijden voor de inhoudsopgave. Ook dit bestand blijft staan als er niets is veranderd
+- `origineel.py` en `wordbewerk.py`: bewaken en bijwerken van `biedsysteem-origineel.docx`, zie Originele indeling
 - `kaart.py`: maakt `systeemkaart.docx` en `systeemkaart.pdf` in de hoofdmap, zie Systeemkaart. Heeft hetzelfde nodig als `word.py`
 - `app.js` en `index.html`: de schermen, gelijk aan de Claude-versie
 - `web.py`: maakt van de Claude-versie de losse web-app, met voortgang op het toestel, vanzelf verversen en offline gebruik
@@ -58,10 +59,18 @@ Bij elke wijziging in de afspraken gaan de pdf en het Word-bestand mee: `sh maak
 - Een onderdeel dat nieuw is in de opmaak van `pdf.py`, moet `word.py` ook kennen. `test/word.py` controleert of alle tekst uit de pdf in het Word-bestand staat.
 - Navigeren in de pdf: de balk boven elke bladzijde, de inhoud, "blz. N" achter een bod en de regel "Zij bieden tussen" onder een hoofdstuktitel zijn links. In Word staat onder elk blok een regel terug naar het hoofdstuk en de inhoud.
 - `tikbaar()` in `pdf.py` laat elke link rechtstreeks naar een bladzijde wijzen (niet elke lezer op een telefoon volgt een benoemde bestemming) en maakt de tikvlakken groter dan de tekst.
-- De knoppen geven een download, geen geopend bestand. `web.js` haalt het nieuwste bestand zelf op en geeft het de naam "Ons Biedboek" met datum en tijd, dezelfde als onderaan elke bladzijde. Zo toont een telefoon geen oude versie. De knoppen in de Claude-versie openen de web-app met `#boek=pdf`, `#boek=word`, `#kaart=pdf` of `#kaart=word`; die downloadt dan meteen. `test/downloaden.py` controleert dit.
+- De knoppen geven een download, geen geopend bestand. `web.js` haalt het nieuwste bestand zelf op en geeft het de naam "Ons Biedboek" met datum en tijd, dezelfde als onderaan elke bladzijde. Zo toont een telefoon geen oude versie. De knoppen in de Claude-versie openen de web-app met `#boek=pdf`, `#boek=word`, `#origineel=word`, `#kaart=pdf` of `#kaart=word`; die downloadt dan meteen. `test/downloaden.py` controleert dit.
 - Bladzijden: een blok blijft heel als dat past. Een lang blok gaat verder met "vervolg" (pdf) of een herhaalde kopregel (Word). In Word begint elk hoofdstuk op een nieuwe bladzijde.
 - `test/word.py` controleert ook of alle links in beide bestanden ergens uitkomen.
-- Het oude, met de hand gemaakte Word-biedboek wordt niet meer bijgewerkt. Daar staan namen in; zet het dus nooit in deze map.
+
+### Originele indeling
+
+`biedsysteem-origineel.docx` in de hoofdmap is het met de hand gemaakte biedsysteem, in de oorspronkelijke indeling (sinds 30 december 2026 onder Meer als "Biedsysteem, originele indeling (Word)"). Dit is het uitgangspunt: het vervangt het document van 1 september 2026.
+
+- Het wordt niet gebouwd maar bijgewerkt. Verwerk elke nieuwe of gewijzigde afspraak hier ook in, met een regel voorin (datum en wat er veranderde). Wat nog open is, staat daar ook; vul het niet zelf in.
+- `origineel.py` loopt mee in `maak.sh` en stopt als er sinds de laatste keer afspraken zijn veranderd. Werk het document bij en bevestig met `python3 origineel.py -ok`. Bevestig nooit zonder te kijken.
+- `wordbewerk.py` helpt bij het bijwerken: de opmaak blijft, nieuwe tekst wordt geel en ouder geel verdwijnt. Kijk daarna naar de bladzijden (LibreOffice, `--convert-to pdf`) en naar de paginanummers in de inhoudsopgave.
+- Er staan geen namen in, ook niet in de eigenschappen. De versie van iemand zelf, met namen, hoort nooit in deze map.
 
 ## Systeemkaart
 
