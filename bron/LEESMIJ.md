@@ -7,6 +7,7 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 - `gen.py`: alle biedingen, overgenomen uit het Word-biedboek
 - `aanvul.py`: aanvullingen na controle met het Word-biedboek
 - `besluit.py`: genomen besluiten
+- `wijzigingen.py`: alle gewijzigde afspraken per dag, voor het scherm Wijzigingen, zie Wijzigingen
 - `afspraak.py`: de uitgewerkte 1SA-route en de eerste open punten
 - `voorstel.py`: ingevulde voorstellen, de overige open punten en het merkteken "(aangevuld)"
 - `conv.py`: uitleg en voorbeeldhanden per conventie
@@ -45,11 +46,21 @@ De app in de hoofdmap wordt hieruit gemaakt. Pas dus deze bestanden aan en niet 
 
 ## Twee versies
 
-De app heet in beide versies "Onze Bridgetrainer", met als ondertitel "Ons biedsysteem: vijfkaart hoog met Multi" (sinds 28 december 2026). Onder het icoon op een telefoon staat "Bridgetrainer", omdat de hele naam daar niet past. De pdf en het Word-bestand heten "Ons Biedboek". Wie een persoonlijke link heeft geopend, ziet onder de ondertitel ook de twee namen uit die link (`#paar`); zet die namen nooit in de bestanden. Het onderdeel met de conventies en de zoekbalk heet "Afspraken". De Claude-versie gebruikt `index.html`, `app.js` en de zeven JSON-bestanden uit deze map. Keuzes staan daar in de database, in de collectie `bids`. Zet ze over met een export (een JSON-object per regel):
+De app heet in beide versies "Onze Bridgetrainer", met als ondertitel "Ons biedsysteem: vijfkaart hoog met Multi" (sinds 28 december 2026). Onder het icoon op een telefoon staat "Bridgetrainer", omdat de hele naam daar niet past. De pdf en het Word-bestand heten "Ons Biedboek". Wie een persoonlijke link heeft geopend, ziet onder de ondertitel ook de twee namen uit die link (`#paar`); zet die namen nooit in de bestanden. Het onderdeel met de conventies en de zoekbalk heet "Afspraken". De Claude-versie gebruikt `index.html`, `app.js` en de JSON-bestanden uit deze map (ook `wijzigingen.json`). Keuzes staan daar in de database, in de collectie `bids`. Zet ze over met een export (een JSON-object per regel):
 
     KEUZES=export.txt sh maak.sh
 
 Zonder `KEUZES` blijft `keuzes.json` in de hoofdmap zoals het is.
+
+## Wijzigingen
+
+Wens van de gebruiker (31 december 2026): alle gewijzigde afspraken in één overzicht in de app. Het staat onder Meer, Wijzigingen: per dag, de nieuwste bovenaan, met wat het was en wat het nu is.
+
+- Verandert een afspraak, zet dan bovenaan `LIJST` in `wijzigingen.py` een regel bij, onder de dag waarop het is besloten. Een regel gaat over één afspraak, niet over elk bod apart. Vervangt hij een oudere regel, zet dan bij die oudere de datum als `later`.
+- Alleen afspraken: geen nieuwe schermen, oefenvragen of verbeterde tekst. "Was" is wat er echt in het biedboek stond; stond er niets, laat het dan leeg.
+- `python3 origineel.py -ok` weigert als er afspraken zijn veranderd en de lijst niet. Verandert er niets aan het bieden: `-ok -tekst`.
+- Een keuze die in de Claude-versie is gemaakt en nog niet is verwerkt, staat daar vanzelf bovenaan. Bij "werk de app bij" komt hij ook in `LIJST`.
+- `test/wijzigingen.py` controleert dit in beide versies.
 
 ## Pdf en Word
 

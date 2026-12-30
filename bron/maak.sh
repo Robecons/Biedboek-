@@ -4,6 +4,7 @@ set -e
 cd "$(dirname "$0")"
 python3 keuzes.py   # met KEUZES=export.txt: ververst eerst keuzes.json
 python3 gen.py      # biedafspraken, open punten en besluiten
+python3 wijzigingen.py   # alle gewijzigde afspraken per dag, voor het scherm Wijzigingen
 python3 conv.py     # uitleg en voorbeeldhanden, getoetst aan de regels in bank.py
 python3 bank.py     # oefenvragen
 python3 tussen.py   # extra oefenvragen met een tussenbod van de tegenpartij
