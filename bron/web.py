@@ -13,7 +13,7 @@ h=h.replace('<style>\n','<style>\n'+ff,1).replace('<script src="app.js"></script
 assert 'googleapis' not in h and 'claude' not in h.lower()
 open(W+'index.html','w').write(h)
 shutil.copy('toegang.js',W);shutil.copy('indeling.js',W)
-for f in 'biedsysteem conventies besluiten open vragen bundels expert'.split(): shutil.copy(f+'.json',W)
+for f in 'biedsysteem conventies besluiten wijzigingen open vragen bundels expert'.split(): shutil.copy(f+'.json',W)
 shutil.copy('regels.js',W)
 shutil.copy(W+'meldingen.json','.')  # staat in de hoofdmap, net als keuzes.json; de kopie is voor de Claude-versie
 json.dump({'name':'Onze Bridgetrainer','short_name':'Bridgetrainer','description':'Ons biedsysteem: vijfkaart hoog met Multi','lang':'nl','start_url':'./','scope':'./','display':'standalone','background_color':'#ffffff','theme_color':'#123f7a','icons':[{'src':'icons/icon-192.png','sizes':'192x192','type':'image/png'},{'src':'icons/icon-512.png','sizes':'512x512','type':'image/png'},{'src':'icons/icon-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]},open(W+'manifest.webmanifest','w'),ensure_ascii=False,indent=1)
