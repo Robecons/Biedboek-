@@ -7,7 +7,7 @@ import json,random
 import bank
 from bank import P,Hd,HP,SU
 KL='♣♦♥♠'
-r20=lambda h:h.p+h.q[0]+h.q[1]
+r20=bank.r20n   # sinds ronde 6 telt een kale H, V of B één punt minder
 HON=lambda h,s:sum(k in h.k(s) for k in 'AHV')
 def kan(h,kw):
   """Alle openingen die passen; None als de afspraken geen duidelijk antwoord geven."""
@@ -17,6 +17,7 @@ def kan(h,kw):
     if bank.sa2(h) or p==19 and bank.zes(h) and C==6: return {'2SA'}
     if D==C==5 and (p>=12 or r20(h)>=20) and p<18: return {'1♦'}
     if D==C==4 and p<18 and M<5 and (p>=12 or r20(h)>=20): return {'1♦'}
+  if bank.RONDE6 and M==6 and (min(S,H)>=4 or m==5) and p<=11 and p+h.q[0]+h.q[1]>=20 and r20(h)<20: return None   # niets afgesproken
   if bank.RONDE4 and M==6 and min(S,H)==4 and 9<=p<18: return {'2♦'} if p==9 else {'1♠' if S>H else '1♥'}
   if bank.RONDE3:   # de besluiten van de derde ronde
     if S==H==5 and (p>=12 or r20(h)>=20) and p<18: return {'1♠'}
@@ -59,7 +60,10 @@ def kan(h,kw):
     return {'pas'}
   if m>=6: return None      # misschien 3♣ of 3♦
   return {'pas'}
-def tel(h): return f'{h.p} pt. plus {h.q[0]} en {h.q[1]} kaarten is {r20(h)}'
+KL1={'H':'heer','V':'vrouw','B':'boer'}
+def tel(h):
+  k=[KL1[x] for x in h.h if x in KL1] if bank.RONDE6 else []
+  return f'{h.p} pt.'+(f' min {len(k)} voor je kale {" en ".join(k)}' if k else '')+f' plus {h.q[0]} en {h.q[1]} kaarten is {r20(h)}'
 def waarom(b,kw,h):
   M=max(h.S,h.H);k=b[1:];e=min(h.l)<=1
   if b=='pas':
