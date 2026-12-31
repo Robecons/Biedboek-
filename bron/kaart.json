@@ -78,10 +78,10 @@
   "(1SA zwak) > #": "Geen Multi Landy.",
   "(1SA zwak) > pas": "0-13 | Geen geschikte 5+ krt. | ",
   "(1SA zwak) > dbl": "14+ | Mogelijkheden:\n• 14-17 pt. zonder eigen 5+ krt.\n• 16+ pt. met een eigen 5+ krt.\n• 18+ pt. met een SA-verdeling | ",
-  "(1SA zwak) > 2♣": "8-15 | 5+ krt. ♣. | ",
-  "(1SA zwak) > 2♦": "8-15 | 5+ krt. ♦. | ",
-  "(1SA zwak) > 2♥": "8-15 | 5+ krt. ♥. | ",
-  "(1SA zwak) > 2♠": "8-15 | 5+ krt. ♠. | "
+  "(1SA zwak) > 2♣": "8-15 | 5+ krt. ♣. Kwetsbaar 10-15 pt. | ",
+  "(1SA zwak) > 2♦": "8-15 | 5+ krt. ♦. Kwetsbaar 10-15 pt. | ",
+  "(1SA zwak) > 2♥": "8-15 | 5+ krt. ♥. Kwetsbaar 10-15 pt. | ",
+  "(1SA zwak) > 2♠": "8-15 | 5+ krt. ♠. Kwetsbaar 10-15 pt. | "
  },
  "zwak2": {
   "(2♦ zwak) > dbl": "13-15, 16+ of 19+ | Drie mogelijkheden:\n• 13-15 pt. met minimaal 3 krt. in elke niet-geboden kleur\n• 16+ pt. met een eigen 5+ krt.\n• 19+ pt. met elke hand \nMet een 5-5 vanaf 14 pt. bied je geen doublet, maar de Wereldconventie. | ",

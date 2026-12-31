@@ -22,6 +22,13 @@
      "was": "Met 13 pt. na herwaardering.",
      "nu": "Met 12-13 pt. na herwaardering. Minder dan 13 heb je alleen met een kale H of V.",
      "k": "1♥ > 2♥ > pas"
+    },
+    {
+     "s": "zij",
+     "t": "(Zwakke 1SA) - 2♣/2♦/2♥/2♠",
+     "was": "8-15 pt. met een 5+ krt., kwetsbaar of niet.",
+     "nu": "8-15 pt. met een 5+ krt., kwetsbaar 10-15 pt.",
+     "k": "(1SA zwak) > 2♥"
     }
    ]
   },
