@@ -64,7 +64,7 @@ Eigen kleur op 4-niveau = 16+, goede 6+ krt.''',['(3 in een kleur) > *'],[]),
 1SA-opening: 14-17 pt., evenwichtig, hooguit 5 krt. hoog
 **2♣:** zwak met beide hoge kleuren óf sterk; **2♦:** Multi
 **2♥/2♠:** zwak met 5 krt.; **2SA:** 20-22 pt.; **3SA:** Gambling
-**Fit gevonden:** tel erbij doubleton 1, singleton 2 (kale H/V: 0, kale B: 1), renonce 3, elke troef boven de 8: 1''',['#','1SA','2♣','2♦','2♥','2♠','2SA','3SA'],[]),
+**Fit gevonden:** tel erbij doubleton 1 (HV/HB/VB: 0), singleton 2 (kale H/V: 0, kale B: 1), renonce 3, elke troef boven de 8: 1''',['#','1SA','2♣','2♦','2♥','2♠','2SA','3SA'],[]),
 'let2k':('Zwak ♥ én ♠ (4-4 of 5-4), 6-10 óf sterk',['2♣'],[]),
 'let2r':('Multi: 6 krt. ♥/♠, 9-11 óf sterk',['2♦'],[]),
 'let2h':('5 krt. óf zwakke 6 krt.; geen andere 4+ krt. hoog',['2♥','2♠'],[]),

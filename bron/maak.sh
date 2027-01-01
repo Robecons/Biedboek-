@@ -29,6 +29,7 @@ python3 basis9.py   # oefenvragen over een slechte 6 krt. ♥/♠, kwetsbaar
 python3 ronde5.py   # hetzelfde voor de vijfde ronde, van 29 december 2026: partner na hun verhoging, (1x) - dbl - (2x)
 python3 ronde6.py   # hetzelfde voor de zesde ronde, van 31 december 2026: een kale honneur bij de regel van 20
 python3 ronde7.py   # de zevende ronde, van 31 december 2026: kwetsbaar volgen na hun zwakke 1SA
+python3 ronde8.py   # de achtste ronde, van 1 januari 2027: een doubleton met twee plaatjes krijgt geen extra punt
 python3 bundel.py   # oefenbundels per thema, verwijzen naar de oefenvragen
 python3 expert.py   # Expert: Kies en verklaar, en Mag je passen?; stopt als een afspraak erachter is veranderd
 python3 regels.py   # biedregels voor de app, om zelf spellen te delen en uit te bieden

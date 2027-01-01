@@ -123,7 +123,7 @@ zstil=lambda h,z:h.p<=8 and max(h.l)<=5 and ('SA' in z or h.n(z[2])<=2)
 # ---------- oefenvragen
 if __name__=='__main__':
   from keuzes import stelsel
-  import ronde3,ronde4;ronde4.toepassen=ronde3.toepassen   # de handen zijn getrokken vóór de vierde ronde; ronde4.py verbetert daarna wat niet meer klopt
+  import ronde3,ronde4,ronde6,ronde8;ronde4.toepassen=ronde3.toepassen;ronde8.toepassen=ronde6.toepassen   # de handen zijn getrokken vóór de vierde ronde; ronde4.py en ronde8.py verbeteren daarna wat niet meer klopt
   from partij import merk
   REC={(r["na"],r["bod"]):r for r in stelsel().values()}   # met de genomen keuzes, zoals de antwoorden op Landy
   import zij;zij.MUID=3   # partij.py haalt de regels als module op, en die staan dan in P

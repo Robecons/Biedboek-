@@ -21,7 +21,7 @@
     "1♣ - 1♦ - 1SA en 1♦ - 2♣ - 2SA zijn 12-13 pt., evenwichtig. Partner mag passen.",
     "1♣/♦ - 1♥/♠ - 1SA is 12-13 pt.",
     "1♦ - 2♣ - 2♠ mag ook met een sterke 3 krt. ♠ en 6 krt. ♦, vanaf 15 pt.",
-    "1♣/♦ - 1♥/♠ - 2♥/♠: antwoorder herwaardeert. Een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. T/m 10 pt. pas, 11-12 pt. 3♥/♠, vanaf 13 pt. 4♥/♠. Na 3♥/♠ telt openaar net zo: met 12 pt. past hij, vanaf 13 pt. biedt hij de manche.",
+    "1♣/♦ - 1♥/♠ - 2♥/♠: antwoorder herwaardeert. Een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. T/m 10 pt. pas, 11-12 pt. 3♥/♠, vanaf 13 pt. 4♥/♠. Na 3♥/♠ telt openaar net zo: met 12 pt. past hij, vanaf 13 pt. biedt hij de manche.",
     "Antwoorden op Checkback na 2SA vastgelegd.",
     "1♦ - 3♦ belooft 4+ krt. ♦.",
     "1♠ na 1♥ is 6-9 pt. en 2♠ is 10+ pt.",
@@ -32,7 +32,7 @@
     "1♥ - 1♠, herbieding met een minimum: 2♠ is 12-14 pt. met 3 of 4 krt. ♠, ook met een tweede kleur. 1SA is 12-13 pt., evenwichtig, met hooguit 2 krt. ♠ en zonder tweede kleur. Partner mag op beide passen.",
     "1♥ - 1♠, met 6 krt. ♥ en zonder steun in ♠: 2♥ is 11-14 pt. en 3♥ is 15-17 pt. Partner mag passen.",
     "1♥ - 1♠, met 4 krt. ♠: 3♠ is 15-17 pt. en 4♠ is 18-19 pt.",
-    "1♥/♠ - 2♥/♠: daarna telt iedereen opnieuw. Een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1) en een renonce 3 pt.; een extra troef telt niet. De steun zelf geef je nog op gewone punten.",
+    "1♥/♠ - 2♥/♠: daarna telt iedereen opnieuw. Een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1) en een renonce 3 pt.; een extra troef telt niet. De steun zelf geef je nog op gewone punten.",
     "1♥/♠ - 2♥/♠, openaar na herwaardering: pas met 13 pt., 3♥/♠ met 14 pt., een trial bid met 15-17 pt. en 4♥/♠ vanaf 18 pt.",
     "1♥/♠ - 2♥/♠ en hulp nodig in meer kleuren: vraag het in je langste. Zijn ze even lang, dan neem je het laagste bod.",
     "1♥/♠ - 2♥/♠ en 2SA: partner biedt 3♥/♠ met 6-8 pt. en 4♥/♠ vanaf 9 pt., na herwaardering. Na een trial bid in een kleur geldt dat met twee verliezers in die kleur.",
@@ -92,7 +92,7 @@
   {
    "groep": "Besluiten van 29 december 2026",
    "punten": [
-    "Staat de troefkleur vast, dan tel je punten bij: doubleton 1, singleton 2 (met een kale H of V 0, met een kale B 1), renonce 3 en elke troef boven de acht samen 1. Ook bij een fit in ♣/♦. Na 2♥/2♠ - 2SA staat de troefkleur nog niet vast.",
+    "Staat de troefkleur vast, dan tel je punten bij: doubleton 1 (HV, HB of VB 0), singleton 2 (met een kale H of V 0, met een kale B 1), renonce 3 en elke troef boven de acht samen 1. Ook bij een fit in ♣/♦. Na 2♥/2♠ - 2SA staat de troefkleur nog niet vast.",
     "De eerste steun na 1♥/1♠ telt meteen zo: 6-10 is 2♥/2♠, 11-12 is 2♣/2♦ en daarna 3♥/3♠, 13-15 is 4♥/4♠.",
     "1♥/1♠ - 1SA - 2 in een lagere kleur: pas met 4 krt. mee, terug naar 2♥/2♠ met 2 krt. in de openingskleur en 6-8 pt., 2SA met 9-10 pt.",
     "1 in een kleur - 1SA - 2SA is 18-19 pt.: pas met 6 pt., 3SA vanaf 7 pt.",
@@ -106,6 +106,12 @@
     "Na 1♦/♥/♠ en een volgbod op 2-niveau: met 12+ pt. en een eigen 5 krt. zonder fit eerst doublet, daarna je kleur. Partner mag dan niet passen.",
     "Met 5-5 in ♥ en ♠ open je 1♠. Met een 6 krt. ♥/♠ en een 5 krt. ♣/♦ en 9-11 pt. open je 1♥/1♠, geen 2♦.",
     "7-2-2-2 met een 7 krt. ♥/♠ en 10 pt.: 3♥/3♠, als je genoeg slagen hebt."
+   ]
+  },
+  {
+   "groep": "Besluiten van 1 januari 2027",
+   "punten": [
+    "Staat de troefkleur vast, dan krijgt een doubleton heer-vrouw, heer-boer of vrouw-boer geen extra punt: samen 5, 4 of 3 pt. Een doubleton met een aas of een kleine kaart, zoals AH, H4 of V4, houdt het extra punt. Met ♠ 1095 ♥ H84 ♦ VB ♣ A7632 heb je na 1♥ 10 pt. en bied je 2♥."
    ]
   },
   {
@@ -217,7 +223,7 @@
   {
    "k": "1♣ > 2♣",
    "was": "11-12 pt. Inverted minor: 5/6+ krt. ♣. Ontkent 4 krt. ♦/♥/♠.",
-   "nu": "11-12 pt. Inverted minor: 5/6+ krt. ♣. Ontkent 4 krt. ♦/♥/♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Inverted minor: 5/6+ krt. ♣. Ontkent 4 krt. ♦/♥/♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 2♥",
@@ -237,7 +243,7 @@
   {
    "k": "1♣ > 3♣",
    "was": "0-5 pt. Inverted minor, zwak: 5/6+ krt. ♣. Ontkent 4 krt. ♥/♠.",
-   "nu": "0-5 pt. Inverted minor, zwak: 5/6+ krt. ♣. Ontkent 4 krt. ♥/♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. Inverted minor, zwak: 5/6+ krt. ♣. Ontkent 4 krt. ♥/♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥",
@@ -252,7 +258,7 @@
   {
    "k": "1♦ > 2♦",
    "was": "11-12 pt. Inverted minor: 4+ krt. ♦. Ontkent 4 krt. ♥/♠.",
-   "nu": "11-12 pt. Inverted minor: 4+ krt. ♦. Ontkent 4 krt. ♥/♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Inverted minor: 4+ krt. ♦. Ontkent 4 krt. ♥/♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 2♥",
@@ -272,32 +278,32 @@
   {
    "k": "1♦ > 3♦",
    "was": "0-5 pt. Inverted minor, zwak: 4+ krt. ♦. Ontkent 4 krt. ♥/♠.",
-   "nu": "0-5 pt. Inverted minor, zwak: 4+ krt. ♦. Ontkent 4 krt. ♥/♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. Inverted minor, zwak: 4+ krt. ♦. Ontkent 4 krt. ♥/♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 2♣ > 3♦",
    "was": "14-15 pt. Splinter ♦.",
-   "nu": "14-15 pt. Splinter ♦. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14-15 pt. Splinter ♦. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 2♣ > 3♥",
    "was": "14-15 pt. Splinter ♥.",
-   "nu": "14-15 pt. Splinter ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14-15 pt. Splinter ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 2♣ > 3♠",
    "was": "14-15 pt. Splinter ♠.",
-   "nu": "14-15 pt. Splinter ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14-15 pt. Splinter ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 2♦ > 3♥",
    "was": "14-15 pt. Splinter ♥.",
-   "nu": "14-15 pt. Splinter ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14-15 pt. Splinter ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 2♦ > 3♠",
    "was": "14-15 pt. Splinter ♠.",
-   "nu": "14-15 pt. Splinter ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14-15 pt. Splinter ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > #",
@@ -412,87 +418,87 @@
   {
    "k": "1♥ > 2♥",
    "was": "6-10 pt. 3+ krt. ♥.",
-   "nu": "6-10 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 3♥",
    "was": "0-5 pt. 4+ krt. ♥.",
-   "nu": "0-5 pt. 4+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. 4+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 4♥",
    "was": "13-15 pt. 3+ krt. ♥; of 11-12 pt. met 4+ krt. ♥.",
-   "nu": "13-15 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. ga je via 2♣ of 2♦ en bied je daarna 3♥."
+   "nu": "13-15 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. ga je via 2♣ of 2♦ en bied je daarna 3♥."
   },
   {
    "k": "1♥ > 2♥ > pas",
    "was": "11-12 pt. Punten na herwaardering. In competitie: partner past met 6-8 pt. en biedt 3♥ met 9-10 pt.",
-   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Minder dan 13 pt. heb je alleen met een kale H of V. In competitie telt partner net zo: hij past met 6-8 pt. en biedt 3♥ vanaf 9 pt."
+   "nu": "11-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Minder dan 13 pt. heb je alleen met een kale H of V, of met HV, HB of VB als doubleton. In competitie telt partner net zo: hij past met 6-8 pt. en biedt 3♥ vanaf 9 pt."
   },
   {
    "k": "1♥ > 2♥ > 2♠",
    "was": "15-17 pt. Long suit trial in ♠: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♠: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Long suit trial in ♠: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 2SA",
    "was": "15-17 pt. Generieke trial zonder duidelijke trialkleur. Scheve hand, vaak met singleton of renonce; geen 1SA-hand.",
-   "nu": "15-17 pt. Generieke trial zonder duidelijke trialkleur, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Scheve hand, vaak met singleton of renonce; geen 1SA-hand."
+   "nu": "15-17 pt. Generieke trial zonder duidelijke trialkleur, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Scheve hand, vaak met singleton of renonce; geen 1SA-hand."
   },
   {
    "k": "1♥ > 2♥ > 3♣",
    "was": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 3♦",
    "was": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 3♥",
    "was": "13-14 pt. Na herwaardering. Partner past.",
-   "nu": "14 pt. Net iets meer, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner past."
+   "nu": "14 pt. Net iets meer, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner past."
   },
   {
    "k": "1♥ > 2♥ > 2SA > 3♥",
    "was": "6-8 pt. Minimum.",
-   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 2SA > 4♥",
    "was": "9-10 pt. Maximum.",
-   "nu": "6-10 pt. Maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 2♠ > 3♥",
    "was": "6-8 pt. Twee verliezers in ♠ en minimum.",
-   "nu": "6-8 pt. Twee verliezers in ♠ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Twee verliezers in ♠ en een minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 2♠ > 4♥",
    "was": "6-10 pt. Geen of één verliezer in ♠; of twee verliezers en 9-10 pt.",
-   "nu": "6-10 pt. Geen of één verliezer in ♠. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Geen of één verliezer in ♠. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 3♣ > 3♥",
    "was": "6-8 pt. Twee verliezers in ♣ en minimum.",
-   "nu": "6-8 pt. Twee verliezers in ♣ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Twee verliezers in ♣ en een minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 3♣ > 4♥",
    "was": "6-10 pt. Geen of één verliezer in ♣; of twee verliezers en 9-10 pt.",
-   "nu": "6-10 pt. Geen of één verliezer in ♣. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Geen of één verliezer in ♣. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 3♦ > 3♥",
    "was": "6-8 pt. Twee verliezers in ♦ en minimum.",
-   "nu": "6-8 pt. Twee verliezers in ♦ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Twee verliezers in ♦ en een minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♥ > 3♦ > 4♥",
    "was": "6-10 pt. Geen of één verliezer in ♦; of twee verliezers en 9-10 pt.",
-   "nu": "6-10 pt. Geen of één verliezer in ♦. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Geen of één verliezer in ♦. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 2♣ > #",
@@ -507,7 +513,7 @@
   {
    "k": "1♠ > 2♠",
    "was": "6-10 pt. 3+ krt. ♠.",
-   "nu": "6-10 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♥",
@@ -522,82 +528,82 @@
   {
    "k": "1♠ > 3♠",
    "was": "0-5 pt. 4+ krt. ♠.",
-   "nu": "0-5 pt. 4+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. 4+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 4♠",
    "was": "13-15 pt. 3+ krt. ♠; of 11-12 pt. met 4+ krt. ♠.",
-   "nu": "13-15 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. ga je via 2♣ of 2♦ en bied je daarna 3♠."
+   "nu": "13-15 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. ga je via 2♣ of 2♦ en bied je daarna 3♠."
   },
   {
    "k": "1♠ > 2♠ > pas",
    "was": "11-12 pt. Punten na herwaardering. In competitie: partner past met 6-8 pt. en biedt 3♠ met 9-10 pt.",
-   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Minder dan 13 pt. heb je alleen met een kale H of V. In competitie telt partner net zo: hij past met 6-8 pt. en biedt 3♠ vanaf 9 pt."
+   "nu": "11-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Minder dan 13 pt. heb je alleen met een kale H of V, of met HV, HB of VB als doubleton. In competitie telt partner net zo: hij past met 6-8 pt. en biedt 3♠ vanaf 9 pt."
   },
   {
    "k": "1♠ > 2♠ > 2SA",
    "was": "15-17 pt. Generieke trial zonder duidelijke trialkleur. Scheve hand, vaak met singleton of renonce; geen 1SA-hand.",
-   "nu": "15-17 pt. Generieke trial zonder duidelijke trialkleur, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Scheve hand, vaak met singleton of renonce; geen 1SA-hand."
+   "nu": "15-17 pt. Generieke trial zonder duidelijke trialkleur, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Scheve hand, vaak met singleton of renonce; geen 1SA-hand."
   },
   {
    "k": "1♠ > 2♠ > 3♣",
    "was": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Long suit trial in ♣: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♦",
    "was": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Long suit trial in ♦: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♥",
    "was": "15-17 pt. Long suit trial in ♥: 2 of 3 verliezers in die kleur.",
-   "nu": "15-17 pt. Long suit trial in ♥: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Long suit trial in ♥: 2 of 3 verliezers in die kleur. Heb je in meer kleuren hulp nodig, dan bied je de langste, en bij gelijke lengte het laagste bod. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♠",
    "was": "13-14 pt. Na herwaardering. Partner past.",
-   "nu": "14 pt. Net iets meer, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner past."
+   "nu": "14 pt. Net iets meer, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner past."
   },
   {
    "k": "1♠ > 2♠ > 2SA > 3♠",
    "was": "6-8 pt. Minimum.",
-   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 2SA > 4♠",
    "was": "9-10 pt. Maximum.",
-   "nu": "6-10 pt. Maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♣ > 3♠",
    "was": "6-8 pt. Twee verliezers in ♣ en minimum.",
-   "nu": "6-8 pt. Twee verliezers in ♣ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Twee verliezers in ♣ en een minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♣ > 4♠",
    "was": "6-10 pt. Geen of één verliezer in ♣; of twee verliezers en 9-10 pt.",
-   "nu": "6-10 pt. Geen of één verliezer in ♣. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Geen of één verliezer in ♣. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♦ > 3♠",
    "was": "6-8 pt. Twee verliezers in ♦ en minimum.",
-   "nu": "6-8 pt. Twee verliezers in ♦ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Twee verliezers in ♦ en een minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♦ > 4♠",
    "was": "6-10 pt. Geen of één verliezer in ♦; of twee verliezers en 9-10 pt.",
-   "nu": "6-10 pt. Geen of één verliezer in ♦. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Geen of één verliezer in ♦. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♥ > 3♠",
    "was": "6-8 pt. Twee verliezers in ♥ en minimum.",
-   "nu": "6-8 pt. Twee verliezers in ♥ en een minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Twee verliezers in ♥ en een minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♠ > 3♥ > 4♠",
    "was": "6-10 pt. Geen of één verliezer in ♥; of twee verliezers en 9-10 pt.",
-   "nu": "6-10 pt. Geen of één verliezer in ♥. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Geen of één verliezer in ♥. Of twee verliezers en een maximum, vanaf 9 pt. na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > 2♣ > #",
@@ -667,7 +673,7 @@
   {
    "k": "1SA > 2♣ > 2♥ > 3♥",
    "was": "8-9 pt. Troefsteun.",
-   "nu": "8-9 pt. Troefsteun. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-9 pt. Troefsteun. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 2♣ > 2♥ > 3SA",
@@ -677,7 +683,7 @@
   {
    "k": "1SA > 2♣ > 2♥ > 4♥",
    "was": "10-14 pt. Troefsteun.",
-   "nu": "10+ pt. Steun in ♥: de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "10+ pt. Steun in ♥: de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 2♣ > 2♠ > 2SA",
@@ -687,7 +693,7 @@
   {
    "k": "1SA > 2♣ > 2♠ > 3♠",
    "was": "8-9 pt. Troefsteun.",
-   "nu": "8-9 pt. Troefsteun. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-9 pt. Troefsteun. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 2♣ > 2♠ > 3SA",
@@ -697,7 +703,7 @@
   {
    "k": "1SA > 2♣ > 2♠ > 4♠",
    "was": "10-14 pt. Troefsteun.",
-   "nu": "10+ pt. Steun in ♠: de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "10+ pt. Steun in ♠: de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 2SA > #",
@@ -707,22 +713,22 @@
   {
    "k": "1SA > 2♦ > 2♥ > 3♥",
    "was": "8-9 pt. 6 krt. ♥. Openaar kiest pas, 3SA of 4♥.",
-   "nu": "8-9 pt. 6 krt. ♥. Openaar kiest pas, 3SA of 4♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-9 pt. 6 krt. ♥. Openaar kiest pas, 3SA of 4♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 2♦ > 2♥ > 4♥",
    "was": "10+ pt. 6 krt. ♥.",
-   "nu": "10+ pt. 6 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "10+ pt. 6 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 2♥ > 2♠ > 3♠",
    "was": "8-9 pt. 6 krt. ♠. Openaar kiest pas, 3SA of 4♠.",
-   "nu": "8-9 pt. 6 krt. ♠. Openaar kiest pas, 3SA of 4♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-9 pt. 6 krt. ♠. Openaar kiest pas, 3SA of 4♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 2♥ > 2♠ > 4♠",
    "was": "10+ pt. 6 krt. ♠.",
-   "nu": "10+ pt. 6 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "10+ pt. 6 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "2SA > pas",
@@ -897,52 +903,52 @@
   {
    "k": "1♠ > (2♥) > 3♠",
    "was": "8-11 pt. Fit in ♠.",
-   "nu": "0-5 pt. 4+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. 4+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (2♦) > 3♣",
    "was": "12+ pt. Fit, mancheforcing.",
-   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (2♥) > 3♣",
    "was": "12+ pt. Fit, mancheforcing.",
-   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (2♠) > 3♣",
    "was": "12+ pt. Fit, mancheforcing.",
-   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > (2♥) > 3♦",
    "was": "12+ pt. Fit, mancheforcing.",
-   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > (2♥) > 2SA > 3♣ > 3♦",
    "was": "6-11 pt. Constructieve steun.",
-   "nu": "6-11 pt. Constructieve steun. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-11 pt. Constructieve steun. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > (2♠) > 3♦",
    "was": "12+ pt. Fit, mancheforcing.",
-   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > (2♠) > 2SA > 3♣ > 3♦",
    "was": "6-11 pt. Constructieve steun.",
-   "nu": "6-11 pt. Constructieve steun. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-11 pt. Constructieve steun. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♠) > 3♥",
    "was": "12+ pt. Fit, mancheforcing.",
-   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12+ pt. Fit, mancheforcing. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♠) > 2SA > 3♣ > 3♥",
    "was": "6-11 pt. Constructieve steun.",
-   "nu": "6-11 pt. Constructieve steun. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-11 pt. Constructieve steun. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > (1♠) > dbl",
@@ -952,22 +958,22 @@
   {
    "k": "1♣ > 1♥ > (1♠) > 2♥",
    "was": "12-14 pt. Fit in ♥.",
-   "nu": "12-14 pt. Fit in ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Fit in ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > (1♠) > 3♥",
    "was": "15-17 pt. Fit in ♥.",
-   "nu": "15-17 pt. Fit in ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Fit in ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > (1♠) > 2♥",
    "was": "12-14 pt. Fit in ♥.",
-   "nu": "12-14 pt. Fit in ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Fit in ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > (1♠) > 3♥",
    "was": "15-17 pt. Fit in ♥.",
-   "nu": "15-17 pt. Fit in ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Fit in ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♦ > (1♥) > dbl",
@@ -997,17 +1003,17 @@
   {
    "k": "(1♣) > 1♦ > steun",
    "was": "8-11 pt. Verhoging van partners kleur.",
-   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(1♣) > 1♥ > steun",
    "was": "8-11 pt. Verhoging van partners kleur.",
-   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(1♣) > 1♠ > steun",
    "was": "8-11 pt. Verhoging van partners kleur.",
-   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(1♣) > 1SA > 2SA",
@@ -1032,12 +1038,12 @@
   {
    "k": "(1♦) > 1♥ > steun",
    "was": "8-11 pt. Verhoging van partners kleur.",
-   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(1♦) > 1♠ > steun",
    "was": "8-11 pt. Verhoging van partners kleur.",
-   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(1♦) > 1SA > 2SA",
@@ -1057,7 +1063,7 @@
   {
    "k": "(1♥) > 1♠ > steun",
    "was": "8-11 pt. Verhoging van partners kleur.",
-   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. Verhoging van partners kleur. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(1♥) > 1SA > 2SA",
@@ -1132,12 +1138,12 @@
   {
    "k": "(2♦ zwak) > 2♥ > steun",
    "was": "8-11 pt. 3+ krt. ♥.",
-   "nu": "8-11 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(2♦ zwak) > 2♠ > steun",
    "was": "8-11 pt. 3+ krt. ♠.",
-   "nu": "8-11 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(2♥) > dbl",
@@ -1157,7 +1163,7 @@
   {
    "k": "(2♥) > 2♠ > steun",
    "was": "8-11 pt. 3+ krt. ♠.",
-   "nu": "8-11 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(2♠) > dbl",
@@ -1212,7 +1218,7 @@
   {
    "k": "1♠ > (3♣) > 3♠",
    "was": "8-11 pt. Fit in ♠. Bij een fit op 3-niveau geldt 8-11 pt.",
-   "nu": "8-11 pt. Fit in ♠. Bij een fit op 3-niveau geldt 8-11 pt. Na 1♠ - (2♣), (2♦) en (2♥) is 3♠ juist zwak (0-5 pt.). Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "8-11 pt. Fit in ♠. Bij een fit op 3-niveau geldt 8-11 pt. Na 1♠ - (2♣), (2♦) en (2♥) is 3♠ juist zwak (0-5 pt.). Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "Doublet > teruggekaatst",
@@ -1232,12 +1238,12 @@
   {
    "k": "1♣ > 1♥ > 2♥",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 1♠ > 1SA",
@@ -1247,22 +1253,22 @@
   {
    "k": "1♣ > 1♠ > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2♥",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 1♠ > 1SA",
@@ -1272,12 +1278,12 @@
   {
    "k": "1♦ > 1♠ > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 1♠ > 1SA",
@@ -1292,7 +1298,7 @@
   {
    "k": "1♥ > 1♠ > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 3 of 4 krt. ♠, ook met een tweede kleur. Niet forcing. Met 4 krt. ♠ tel je punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 3 of 4 krt. ♠, ook met een tweede kleur. Niet forcing. Met 4 krt. ♠ tel je punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > pas",
@@ -1332,7 +1338,7 @@
   {
    "k": "1♣ > (1♠) > 2♣",
    "was": "",
-   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > (1♠) > 1SA",
@@ -1342,92 +1348,92 @@
   {
    "k": "1♦ > (1♠) > 2♦",
    "was": "",
-   "nu": "6-10 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (1♠) > 2♥",
    "was": "",
-   "nu": "6-10 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (1♠) > 2♠",
    "was": "",
-   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
+   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
   },
   {
    "k": "1♥ > (1♠) > 3♥",
    "was": "",
-   "nu": "0-5 pt. 4+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. 4+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♣) > 2♥",
    "was": "",
-   "nu": "6-10 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♣) > 3♣",
    "was": "",
-   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
+   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
   },
   {
    "k": "1♥ > (2♣) > 3♥",
    "was": "",
-   "nu": "0-5 pt. 4+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. 4+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♦) > 2♥",
    "was": "",
-   "nu": "6-10 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♦) > 3♦",
    "was": "",
-   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
+   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
   },
   {
    "k": "1♥ > (2♦) > 3♥",
    "was": "",
-   "nu": "0-5 pt. 4+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. 4+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♣) > 2♠",
    "was": "",
-   "nu": "6-10 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♣) > 3♣",
    "was": "",
-   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
+   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
   },
   {
    "k": "1♠ > (2♣) > 3♠",
    "was": "",
-   "nu": "0-5 pt. 4+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. 4+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♦) > 2♠",
    "was": "",
-   "nu": "6-10 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♦) > 3♦",
    "was": "",
-   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
+   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
   },
   {
    "k": "1♠ > (2♦) > 3♠",
    "was": "",
-   "nu": "0-5 pt. 4+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "0-5 pt. 4+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♥) > 2♠",
    "was": "",
-   "nu": "6-10 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♥) > 3♥",
    "was": "",
-   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
+   "nu": "11-12 pt. Hun kleur: uitnodiging voor de manche met 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Zonder volgbod ging deze hand via 2♣ of 2♦."
   },
   {
    "k": "(1♣) > 1SA > 3SA",
@@ -1502,7 +1508,7 @@
   {
    "k": "1SA > 2♣ > 2♥ > 2♠ > pas",
    "was": "",
-   "nu": "14-16 pt. Minimum met 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14-16 pt. Minimum met 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 2♣ > 2♥ > 2♠ > 2SA",
@@ -1517,7 +1523,7 @@
   {
    "k": "1SA > 2♣ > 2♥ > 2♠ > 4♠",
    "was": "",
-   "nu": "16+ pt. 16 goede of 17 pt., met 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "16+ pt. 16 goede of 17 pt., met 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1SA > 4SA",
@@ -1577,12 +1583,12 @@
   {
    "k": "1♥ > 1♠ > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 1♠ > 4♠",
    "was": "",
-   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 1SA > pas",
@@ -1697,32 +1703,32 @@
   {
    "k": "1♣ > 1♥ > 4♥",
    "was": "",
-   "nu": "18+ pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 2♥ > pas",
    "was": "",
-   "nu": "6-10 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 2♥ > 3♥",
    "was": "",
-   "nu": "11-12 pt. Uitnodiging, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Uitnodiging, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 2♥ > 4♥",
    "was": "",
-   "nu": "13+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 2♥ > 3♥ > pas",
    "was": "",
-   "nu": "12 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 2♥ > 3♥ > 4♥",
    "was": "",
-   "nu": "13+ pt. Neemt de uitnodiging aan, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. Neemt de uitnodiging aan, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 2SA > 3♣ > 3♦",
@@ -1737,32 +1743,32 @@
   {
    "k": "1♣ > 1♠ > 4♠",
    "was": "",
-   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 2♠ > pas",
    "was": "",
-   "nu": "6-10 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 2♠ > 3♠",
    "was": "",
-   "nu": "11-12 pt. Uitnodiging, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Uitnodiging, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 2♠ > 4♠",
    "was": "",
-   "nu": "13+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 2♠ > 3♠ > pas",
    "was": "",
-   "nu": "12 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 2♠ > 3♠ > 4♠",
    "was": "",
-   "nu": "13+ pt. Neemt de uitnodiging aan, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. Neemt de uitnodiging aan, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 2SA > 3♣ > 3♦",
@@ -1782,32 +1788,32 @@
   {
    "k": "1♦ > 1♥ > 4♥",
    "was": "",
-   "nu": "18+ pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2♥ > pas",
    "was": "",
-   "nu": "6-10 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2♥ > 3♥",
    "was": "",
-   "nu": "11-12 pt. Uitnodiging, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Uitnodiging, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2♥ > 4♥",
    "was": "",
-   "nu": "13+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2♥ > 3♥ > pas",
    "was": "",
-   "nu": "12 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2♥ > 3♥ > 4♥",
    "was": "",
-   "nu": "13+ pt. Neemt de uitnodiging aan, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. Neemt de uitnodiging aan, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2SA > 3♣ > 3♦",
@@ -1822,32 +1828,32 @@
   {
    "k": "1♦ > 1♠ > 4♠",
    "was": "",
-   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 2♠ > pas",
    "was": "",
-   "nu": "6-10 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 2♠ > 3♠",
    "was": "",
-   "nu": "11-12 pt. Uitnodiging, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Uitnodiging, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 2♠ > 4♠",
    "was": "",
-   "nu": "13+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 2♠ > 3♠ > pas",
    "was": "",
-   "nu": "12 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 2♠ > 3♠ > 4♠",
    "was": "",
-   "nu": "13+ pt. Neemt de uitnodiging aan, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. Neemt de uitnodiging aan, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 2SA > 3♣ > 3♦",
@@ -1867,87 +1873,87 @@
   {
    "k": "1♥ > 2♥ > 4♥",
    "was": "",
-   "nu": "18+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner past."
+   "nu": "18+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner past."
   },
   {
    "k": "1♠ > 2♠ > 4♠",
    "was": "",
-   "nu": "18+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner past."
+   "nu": "18+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner past."
   },
   {
    "k": "2♦ > 2♠ > 4♥",
    "was": "",
-   "nu": "12+ pt. De manche met 6 krt. ♥. Daar is elke Multi-opening met ♥ goed genoeg voor."
+   "nu": "9-11 pt. De manche met 6 krt. ♥. Daar is elke Multi-opening met ♥ goed genoeg voor."
   },
   {
    "k": "1♥ > (1♠) > 4♥",
    "was": "",
-   "nu": "13-15 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
+   "nu": "13-15 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
   },
   {
    "k": "1♥ > (2♣) > 4♥",
    "was": "",
-   "nu": "13-15 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
+   "nu": "13-15 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
   },
   {
    "k": "1♥ > (2♦) > 4♥",
    "was": "",
-   "nu": "13-15 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
+   "nu": "13-15 pt. 3+ krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
   },
   {
    "k": "1♠ > (2♣) > 4♠",
    "was": "",
-   "nu": "13-15 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
+   "nu": "13-15 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
   },
   {
    "k": "1♠ > (2♦) > 4♠",
    "was": "",
-   "nu": "13-15 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
+   "nu": "13-15 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
   },
   {
    "k": "1♠ > (2♥) > 4♠",
    "was": "",
-   "nu": "13-15 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
+   "nu": "13-15 pt. 3+ krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Met 11-12 pt. bied je hun kleur."
   },
   {
    "k": "1♣ > 1♥ > (dbl) > 2♥",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > (dbl) > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > (dbl) > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > (dbl) > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > (dbl) > 2♥",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > (dbl) > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♥. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > (dbl) > 2♠",
    "was": "",
-   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-14 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > (dbl) > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "15-17 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (1♦) > 1SA",
@@ -1957,12 +1963,12 @@
   {
    "k": "1♣ > (1♦) > 2♣",
    "was": "",
-   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (1♦) > 3♣",
    "was": "",
-   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (1♥) > 1SA",
@@ -1972,17 +1978,17 @@
   {
    "k": "1♣ > (1♥) > 2♣",
    "was": "",
-   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (1♥) > 3♣",
    "was": "",
-   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > (1♠) > 3♣",
    "was": "",
-   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Steun: 5+ krt. ♣. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > (1♥) > 1SA",
@@ -1992,17 +1998,17 @@
   {
    "k": "1♦ > (1♥) > 2♦",
    "was": "",
-   "nu": "6-10 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > (1♥) > 3♦",
    "was": "",
-   "nu": "11-12 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > (1♠) > 3♦",
    "was": "",
-   "nu": "11-12 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Steun: 4+ krt. ♦. Inverted minors gelden hier niet. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "(1♣) > dbl > (2♣)",
@@ -2277,17 +2283,17 @@
   {
    "k": "1♣ > 2♥ > pas",
    "was": "",
-   "nu": "t/m 14 pt. Met 3+ krt. ♥ mee. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "t/m 14 pt. Met 3+ krt. ♥ mee. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 2♥ > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: uitnodiging voor de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner gaat door met 9-10 pt."
+   "nu": "15-17 pt. Steun: uitnodiging voor de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner gaat door met 9-10 pt."
   },
   {
    "k": "1♣ > 2♥ > 4♥",
    "was": "",
-   "nu": "18+ pt. Steun: de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 2♥ > 3♥ > pas",
@@ -2332,17 +2338,17 @@
   {
    "k": "1♣ > 2♠ > pas",
    "was": "",
-   "nu": "t/m 14 pt. Met 3+ krt. ♠ mee. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "t/m 14 pt. Met 3+ krt. ♠ mee. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 2♠ > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: uitnodiging voor de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner gaat door met 9-10 pt."
+   "nu": "15-17 pt. Steun: uitnodiging voor de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner gaat door met 9-10 pt."
   },
   {
    "k": "1♣ > 2♠ > 4♠",
    "was": "",
-   "nu": "18+ pt. Steun: de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 2♠ > 3♠ > pas",
@@ -2357,17 +2363,17 @@
   {
    "k": "1♣ > 1♥ > 1♠ > 2♠",
    "was": "",
-   "nu": "6-10 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 1♠ > 3♠",
    "was": "",
-   "nu": "11-12 pt. Steun: 4 krt. ♠. Nodigt uit voor de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Steun: 4 krt. ♠. Nodigt uit voor de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 1♠ > 4♠",
    "was": "",
-   "nu": "13+ pt. Steun: 4 krt. ♠. De manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. Steun: 4 krt. ♠. De manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 1♠ > 1SA > pas",
@@ -2427,17 +2433,17 @@
   {
    "k": "1♦ > 2♥ > pas",
    "was": "",
-   "nu": "t/m 14 pt. Met 3+ krt. ♥ mee. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "t/m 14 pt. Met 3+ krt. ♥ mee. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 2♥ > 3♥",
    "was": "",
-   "nu": "15-17 pt. Steun: uitnodiging voor de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner gaat door met 9-10 pt."
+   "nu": "15-17 pt. Steun: uitnodiging voor de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner gaat door met 9-10 pt."
   },
   {
    "k": "1♦ > 2♥ > 4♥",
    "was": "",
-   "nu": "18+ pt. Steun: de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 2♥ > 3♥ > pas",
@@ -2482,17 +2488,17 @@
   {
    "k": "1♦ > 2♠ > pas",
    "was": "",
-   "nu": "t/m 14 pt. Met 3+ krt. ♠ mee. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "t/m 14 pt. Met 3+ krt. ♠ mee. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 2♠ > 3♠",
    "was": "",
-   "nu": "15-17 pt. Steun: uitnodiging voor de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner gaat door met 9-10 pt."
+   "nu": "15-17 pt. Steun: uitnodiging voor de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt. Partner gaat door met 9-10 pt."
   },
   {
    "k": "1♦ > 2♠ > 4♠",
    "was": "",
-   "nu": "18+ pt. Steun: de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "18+ pt. Steun: de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 2♠ > 3♠ > pas",
@@ -2507,17 +2513,17 @@
   {
    "k": "1♦ > 1♥ > 1♠ > 2♠",
    "was": "",
-   "nu": "6-10 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-10 pt. Steun: 4 krt. ♠. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 1♠ > 3♠",
    "was": "",
-   "nu": "11-12 pt. Steun: 4 krt. ♠. Nodigt uit voor de manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "11-12 pt. Steun: 4 krt. ♠. Nodigt uit voor de manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 1♠ > 4♠",
    "was": "",
-   "nu": "13+ pt. Steun: 4 krt. ♠. De manche. Punten na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "13+ pt. Steun: 4 krt. ♠. De manche. Punten na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 1♠ > 1SA > pas",
@@ -2547,12 +2553,12 @@
   {
    "k": "1♣ > 1♥ > 3♥ > pas",
    "was": "",
-   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 3♥ > 4♥",
    "was": "",
-   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♥ > 2SA > 5SA",
@@ -2572,12 +2578,12 @@
   {
    "k": "1♣ > 1♠ > 3♠ > pas",
    "was": "",
-   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 3♠ > 4♠",
    "was": "",
-   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♣ > 1♠ > 2SA > 5SA",
@@ -2602,12 +2608,12 @@
   {
    "k": "1♦ > 1♥ > 3♥ > pas",
    "was": "",
-   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 3♥ > 4♥",
    "was": "",
-   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♥ > 2SA > 5SA",
@@ -2627,12 +2633,12 @@
   {
    "k": "1♦ > 1♠ > 3♠ > pas",
    "was": "",
-   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 3♠ > 4♠",
    "was": "",
-   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♦ > 1♠ > 2SA > 5SA",
@@ -2657,12 +2663,12 @@
   {
    "k": "1♥ > 1♠ > 3♠ > pas",
    "was": "",
-   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "6-8 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 1♠ > 3♠ > 4♠",
    "was": "",
-   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "9+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > 1SA > 2♣ > 3♣",
@@ -2692,62 +2698,62 @@
   {
    "k": "1♥ > (1♠) > 2♠ > 3♥",
    "was": "",
-   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (1♠) > 2♠ > 4♥",
    "was": "",
-   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♣) > 3♣ > 3♥",
    "was": "",
-   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♣) > 3♣ > 4♥",
    "was": "",
-   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♦) > 3♦ > 3♥",
    "was": "",
-   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♥ > (2♦) > 3♦ > 4♥",
    "was": "",
-   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♣) > 3♣ > 3♠",
    "was": "",
-   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♣) > 3♣ > 4♠",
    "was": "",
-   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♦) > 3♦ > 3♠",
    "was": "",
-   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♦) > 3♦ > 4♠",
    "was": "",
-   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♥) > 3♥ > 3♠",
    "was": "",
-   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "12-13 pt. Minimum, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "1♠ > (2♥) > 3♥ > 4♠",
    "was": "",
-   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt., een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
+   "nu": "14+ pt. De manche, na herwaardering: een doubleton telt 1 pt. (HV, HB of VB 0), een singleton 2 pt. (met een kale H of V 0, met een kale B 1), een renonce 3 pt. en elke troef boven de acht samen 1 pt."
   },
   {
    "k": "2SA > 3♠ > 4♣ > 4♥ > 4SA",
