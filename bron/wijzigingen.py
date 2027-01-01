@@ -15,6 +15,7 @@ LIJST=[
  (WIJ,'Regel van 20 met een kale H, V of B','De kale honneur telde gewoon mee.','Een kale H, V of B telt één punt minder. Elke hand met 12 pt. open je nog steeds.','1♥'),
  (WIJ,'Punten tellen na een fit met een kale H, V of B','De honneur telde mee en de singleton ook nog voor 2.','Alleen de hoogste van de twee telt. Een kale H of V krijgt er niets bij, een kale B 1 pt. Dit geldt ook als zij tussenbieden of openen.',''),
  (WIJ,'1♥/1♠ - 2♥/2♠, openaar past','Met 13 pt. na herwaardering.','Met 12-13 pt. na herwaardering. Minder dan 13 heb je alleen met een kale H of V.','1♥ > 2♥ > pas'),
+ (ZIJ,'(Zwakke 1SA) - 2♣/2♦/2♥/2♠','8-15 pt. met een 5+ krt., kwetsbaar of niet.','8-15 pt. met een 5+ krt., kwetsbaar 10-15 pt.','(1SA zwak) > 2♥'),
 ]),
 ('2026-12-29',[
  (WIJ,'Punten tellen na een fit','Doubleton 1, singleton 2, renonce 3. Een extra troef telde niet, en het gold alleen in ♥ en ♠.','Doubleton 1, singleton 2, renonce 3 en elke troef boven de acht samen 1. Dit geldt bij elke fit, ook in ♣ en ♦, na Stayman en na een transfer met een 6 krt. Ook de eerste steun telt meteen zo. Niet na een zwakke opening.','','2026-12-31'),

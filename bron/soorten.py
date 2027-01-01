@@ -13,7 +13,7 @@ S={
 'open3':[('open','Openen met 3♣, 3♦, 3♥ of 3♠','open',A),('niet','Een zevenkaart ♥ of ♠, maar kwetsbaar te weinig slagen: passen','niet',A)],
 'passen':[('pas','Te weinig punten om te openen','pas',A),('kwets','Zwakke hand met ♥ of ♠, maar kwetsbaar','kwets',A)],
 'naop':[('pas','Zij openen 1 in een kleur en je past','pas',A),('dbl','Zij openen 1 in een kleur en je doubleert','dbl',A),('volg','Zij openen 1 in een kleur en je volgt','volg',A),('licht','Volgen met een vijfkaart en 6-10 punten','licht',A),('spring','Springen met een zeskaart en een zwakke hand','spring',A),('kwets','Een vijfkaart, maar kwetsbaar te zwak om te volgen','kwets',A),('sadbl','Doubleren met 16-17 punten en een evenwichtige hand','sadbl',A),('raptor','Partner volgt met 1SA (Raptor) en je hebt 13 of meer punten','raptor',A)],
-'nazwak1':[('pas','Passen op hun zwakke 1SA','pas',A),('dbl','Hun zwakke 1SA doubleren','dbl',A),('volg','Volgen op hun zwakke 1SA met een vijfkaart','volg',A)],
+'nazwak1':[('pas','Passen op hun zwakke 1SA','pas',A),('dbl','Hun zwakke 1SA doubleren','dbl',A),('volg','Volgen op hun zwakke 1SA met een vijfkaart','volg',A),('kwets','Een vijfkaart na hun zwakke 1SA, maar kwetsbaar te weinig punten: passen','kwets',A)],
 'nazwak2':[('pas','Passen op hun zwakke 2♦, 2♥ of 2♠','pas',A),('dbl','Hun zwakke 2♦, 2♥ of 2♠ doubleren met een sterke hand','dbl',A),('volg','Na hun zwakke 2♦ of 2♥: ♥ of ♠ volgen, of springen','volg',A)],
 'navolg2':[('sa','Openaar biedt 1SA na hun 1♠','sa',A),('dbl','Supportdoublet na hun 2♣, 2♦ of 2♥','dbl',A),('zes','Supportdoublet met ook een zeskaart ♣','zes',A)],
 'grens2':[('volg','Wij openen, zij volgen: net genoeg punten voor je bod','volg',A),('sa','Zij volgen op onze 1SA: 15 punten is de manche','sa',A)],
@@ -93,7 +93,7 @@ WAT={
 'open3':'Met een lange kleur en een zwakke hand maak je het de tegenpartij lastig.',
 'passen':'Niet elke hand is een opening. Wanneer pas je als eerste?',
 'naop':'Zij openen 1♣, 1♦, 1♥ of 1♠. Volgen doe je met een vijfkaart, doubleren met steun voor alle andere kleuren of met een sterke hand.',
-'nazwak1':'Na een zwakke 1SA van hen doubleer je vanaf 14 punten. Met een vijfkaart en 8-15 pt. volg je.',
+'nazwak1':'Na een zwakke 1SA van hen doubleer je vanaf 14 punten. Met een vijfkaart en 8-15 pt. volg je, kwetsbaar met 10-15 pt.',
 'nazwak2':'Zij openen zwak 2♦, 2♥ of 2♠. Met een goede ♥ of ♠ volg je. Een doublet belooft steun voor de andere kleuren of een sterke hand.',
 'navolg2':'Je opende, partner bood ♥ of ♠ en zij volgen. Met precies drie kaarten steun doubleer je.',
 'grens2':'Partner opende en zij volgen. Je hebt precies genoeg punten voor een bod, of net te weinig.',
@@ -176,7 +176,7 @@ NIVEAU={i.split(':')[0]+'-'+k:n for n,t in {
  openaar:pas,kleur heropen:kleur infodbl:dbl,antwoord raptor:bied tweekleuren:cue,sa gewoonvolg:laag,hoog landy:bied,na2sa zwak2:dbl,kleur
  rkc:antwoord azen:antwoord open1:laag,hoog,zesvier regel20:open,niet open1sa:sa,net open2sa:sa,net open3:open,niet passen:pas,kwets
  antwpas:pas,net,spr,vier,licht,sa,zes walsh2:hoog,ruiten her2:steun,eigen,sa,tweede,tel,drie,later na1sa2:pas,kleur,eensa,steun,uitn steunhw:twee,vier,drie tel4:sprong grens:sa,twee,ruit,kwets na1sa4:kleur,sa,mee na1lsa:een,zes,rev,twee,na1s,lang na2laag:pas,sa,openaar,zes na2hoog:openaar,partner na1hsa:pas,kleur,sa,tweede tr2sa:aan,spr zwakpas:klaver,hoog
- naop:pas,dbl,volg,licht,spring,kwets,sadbl nazwak1:pas,dbl,volg nazwak2:pas,dbl,volg navolg2:sa,dbl navolg3:dbl,kleur grens2:volg''',
+ naop:pas,dbl,volg,licht,spring,kwets,sadbl nazwak1:pas,dbl,volg,kwets nazwak2:pas,dbl,volg navolg2:sa,dbl navolg3:dbl,kleur grens2:volg''',
 2:'''stayman:verder,slot jacoby:verder minor:openaar niemeijer:verder sa2:laagrkc,niemeijerna,laagvraagslem tweehoog:vraag,verder kwant:vraag,openaar
  inverted:antwoord,dbl invertedna:openaar nasteun:antwoorder,openaar naopen:na1ruit trial:openaar,na2sa,nakleur relay:antwoord,dbl
  twoway:vraag,na2klaver,openaar,na2ruit checkback2:openaar vierde:openaar tweeklaver:tussen,na2sa multi:na2s,na2sa strict:na2sa gewoonopen:open

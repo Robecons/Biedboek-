@@ -112,7 +112,8 @@
    "groep": "Besluiten van 31 december 2026",
    "punten": [
     "Regel van 20: een kale H, V of B telt één punt minder. Met ♠ 1074 ♥ VB1074 ♦ H ♣ HV86 kom je op 19 en open je dus 2♥ en geen 1♥. Elke 12-punter open je nog steeds.",
-    "Steun je partner of steunt partner jou, dan telt van een kale H, V of B en de singleton alleen de hoogste. Een kale H of V krijgt er dus niets bij, een kale B 1 pt. Met ♠ B53 ♥ H ♦ HB872 ♣ B1095 heb je na 1♦ 10 pt. en bied je 1SA."
+    "Steun je partner of steunt partner jou, dan telt van een kale H, V of B en de singleton alleen de hoogste. Een kale H of V krijgt er dus niets bij, een kale B 1 pt. Met ♠ B53 ♥ H ♦ HB872 ♣ B1095 heb je na 1♦ 10 pt. en bied je 1SA.",
+    "Na hun zwakke 1SA volg je met een 5+ krt.: niet kwetsbaar met 8-15 pt., kwetsbaar met 10-15 pt. Met ♠ 752 ♥ B8542 ♦ AB7 ♣ H4 bied je dus 2♥ als je niet kwetsbaar bent, en pas je kwetsbaar."
    ]
   },
   {
@@ -1082,6 +1083,26 @@
    "k": "(1SA sterk) > 2♠",
    "was": "8-15 pt. Muiderberg: ♠ met een lage kleur.",
    "nu": "8-15 pt. Muiderberg: precies 5 krt. ♠ en 4+ krt. ♣/♦."
+  },
+  {
+   "k": "(1SA zwak) > 2♣",
+   "was": "8-15 pt. 5+ krt. ♣.",
+   "nu": "8-15 pt. 5+ krt. ♣. Kwetsbaar 10-15 pt."
+  },
+  {
+   "k": "(1SA zwak) > 2♦",
+   "was": "8-15 pt. 5+ krt. ♦.",
+   "nu": "8-15 pt. 5+ krt. ♦. Kwetsbaar 10-15 pt."
+  },
+  {
+   "k": "(1SA zwak) > 2♥",
+   "was": "8-15 pt. 5+ krt. ♥.",
+   "nu": "8-15 pt. 5+ krt. ♥. Kwetsbaar 10-15 pt."
+  },
+  {
+   "k": "(1SA zwak) > 2♠",
+   "was": "8-15 pt. 5+ krt. ♠.",
+   "nu": "8-15 pt. 5+ krt. ♠. Kwetsbaar 10-15 pt."
   },
   {
    "k": "(2♦ zwak) > dbl",

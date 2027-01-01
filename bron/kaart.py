@@ -43,7 +43,7 @@ In uitpas vervallen de tweekleurenvolgbiedingen''',['(1♣) > 2♣','(1♦) > 2�
 'sterk1sa':('''**Sterke 1SA (15-17):** Multi-Landy, 8-15 pt. (KW 10-15)
 Dbl = 16-18; 2♣ = 4+/4+ ♥/♠; 2♦ = 6+ krt. ♥ óf ♠; 2♥/2♠ = Muiderberg (5 krt. en 4+ krt. ♣/♦); 2SA = 5-5 ♣/♦''',['(1SA sterk)','(1SA sterk) > #','(1SA sterk) > *'],[]),
 'zwak1sa':('''**Zwakke 1SA (11-14):** geen Multi-Landy
-Dbl = 14-17 zonder eigen 5+ krt., of 16+ met 5+ krt., of 18+ vlak; 2♣/2♦/2♥/2♠ = 5+ krt., 8-15
+Dbl = 14-17 zonder eigen 5+ krt., of 16+ met 5+ krt., of 18+ vlak; 2♣/2♦/2♥/2♠ = 5+ krt., 8-15 (KW 10-15)
 **In uitpas:** conventies vervallen, alles reëel''',['(1SA zwak)','(1SA zwak) > #','(1SA zwak) > *'],[]),
 'zwak2':('''**Dbl** = 13-15 met min. 3 krt. in de overige kleuren; 16+ met eigen 5+ krt.; 19+ elke hand
 **2-niveau** = goede 5 krt., 10-15, of 6 krt., 10-11; **3-niveau** = goede 5+ krt., liefst 6+, 12-15; met sprong 6 krt.
