@@ -234,6 +234,10 @@ Vaste eis van de gebruiker (28 december 2026): na een update van de app staan al
 - Een nieuw veld mag ontbreken: de app moet met een oude stand gewoon verder kunnen, en die ook goed tonen.
 - `test/bewaard.py` opent de app met een vastgelegde stand van eind december 2026 en controleert dat alles blijft staan. Pas die stand niet aan om de test te laten slagen; voeg bij een nieuwe vorm een stand toe.
 
+## Punten bij elke hand
+
+Wens van de gebruiker (1 januari 2027): onder elke hand staan meteen de punten, ook voordat je antwoordt. Alleen A 4, H 3, V 2 en B 1, zonder herwaardering. `handje()` in `app.js` zet ze er zelf bij; zet ze er dus niet nog eens apart onder. Na een hele bieding staan ze al naast de naam van de speler (`tel=false`). Test: `test/punten.py`.
+
 ## Blauwe balk blijft staan
 
 Wens van de gebruiker (29 december 2026): de blauwe balk blijft bovenaan staan bij het scrollen. `app.js` meet de hoogte (`--kh`, `--kt`), de rest staat bij `header` in `index.html`. Op een laag scherm (telefoon op zijn kant), en op een telefoon als er nog een vaste balk onder staat (Biedverloop, Indeling per niveau), blijft alleen de rij met knoppen staan. Een nieuwe vaste balk krijgt `top:var(--vast)`, geen `top:0`. Test: `test/balk.py`.
