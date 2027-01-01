@@ -5,9 +5,9 @@
 # mb, mv en m zijn codes van de tekst van een afspraak (merk() in partij.py): verandert die, dan laat de app de vraag weg tot er opnieuw is gebouwd en nagekeken.
 # Een reden is tekst van ons, geen berekening. Verandert een afspraak, lees dan de tekst hieronder na: LETOP onderaan stopt het bouwen als de afspraak niet meer die van NAGEKEKEN is.
 import json,random,sys,re
-import bank,besloten,ronde3,ronde6
+import bank,besloten,ronde3,ronde8
 from bank import Hd,los,hwd
-ronde6.toepassen()
+ronde8.toepassen()
 import partij,keuzes
 SYS=keuzes.stelsel()
 R=random.Random(20270201)

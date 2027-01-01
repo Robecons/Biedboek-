@@ -24,6 +24,7 @@ RONDE3=False   # de besluiten van 29 december 2026, zie ronde3.py
 RONDE4=False   # de vierde ronde van 29 december 2026, zie ronde4.py
 RONDE5=False   # partner na (1x) - dbl - (2x), zie ronde5.py
 RONDE6=False   # een kale H, V of B telt één punt minder bij de regel van 20, zie ronde6.py
+RONDE8=False   # een doubleton heer-vrouw, heer-boer of vrouw-boer krijgt bij herwaarderen geen extra punt, zie ronde8.py
 kaal=lambda h:sum(k in('H','V','B') for k in h.h)
 r20n=lambda h:h.p+h.q[0]+h.q[1]-(kaal(h) if RONDE6 else 0)   # de telling voor de regel van 20
 zes=lambda h:h.q==[6,3,2,2] and max(h.S,h.H)<=3   # 6-3-2-2 met een 6 krt. ♣/♦ is sinds ronde 2 een SA-verdeling
@@ -184,17 +185,20 @@ verlies=lambda h:sum(los(k) for k in h.h)   # verliezers in de hele hand; de Wer
 # herwaarderen met steun: doubleton 1, singleton 2, renonce 3
 # sinds ronde 6 telt bij een kale H, V of B de kaart of de singleton, de hoogste van de twee: een kale H of V krijgt er niets bij, een kale B 1
 kaal2=lambda h:sum({'H':2,'V':2,'B':1}.get(k,0) for k in h.h) if RONDE6 else 0
-hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)-kaal2(h)
+# sinds ronde 8 krijgt een doubleton met twee plaatjes zonder aas er ook niets bij: HV is 5, HB 4 en VB 3
+plaat=lambda h:sum(k in('HV','HB','VB') for k in h.h) if RONDE8 else 0
+hwd=lambda h:h.p+sum({2:1,1:2,0:3}.get(x,0) for x in h.l)-kaal2(h)-plaat(h)
 xt=lambda h,M,n:max(0,h.n(M)+n-8)   # troeven boven de acht; partner heeft er n beloofd. Telt sinds ronde 3 mee
 def hwdt(h,w,x=0):   # x: extra troeven
   k2=sum(k in('H','V') for k in h.h) if RONDE6 else 0   # singletons die niet meetellen
-  n=[(sum(x==k for x in h.l)-(k2 if k==1 else 0),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
+  n=[(sum(x==k for x in h.l)-(k2 if k==1 else plaat(h) if k==2 else 0),a) for k,a in((2,'een doubleton'),(1,'een singleton'),(0,'een renonce'))]
   t=' en '.join({1:a,2:a.replace('een ','twee ')+'s',3:a.replace('een ','drie ')+'s'}[c] for c,a in n if c)
+  if plaat(h): w=' '.join([f'Je doubleton {a} telt al {b} pt. en krijgt er niets bij.' for k,a,b in(('HV','heer-vrouw',5),('HB','heer-boer',4),('VB','vrouw-boer',3)) if k in h.h])+' '+w
   if kaal2(h): w=' '.join([f'Je kale {a} telt al {b} pt., dus de singleton telt {c}.' for k,a,b,c in(('H','heer',3,'niet extra'),('V','vrouw',2,'niet extra'),('B','boer',1,'maar 1 pt. extra')) if k in h.h])+' '+w
   if x:
     u=f'{x} voor '+('je extra troef' if x==1 else 'je extra troeven')
     return f'Je telt {h.p} pt. plus '+(f'{hwd(h)-h.p} voor {t} en ' if t else '')+u+f', dus {hwd(h)+x} pt. '+w
-  return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je telt {h.p} pt. ' if kaal2(h) else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
+  return (f'Je telt {h.p} pt. plus {hwd(h)-h.p} voor {t}, dus {hwd(h)} pt. ' if t else f'Je telt {h.p} pt. ' if kaal2(h) or plaat(h) else f'Je hebt geen doubleton, singleton of renonce, dus het blijft {h.p} pt. ')+w
 # na 1♥/1♠ - 2♥/2♠ telt bij elke volgende keuze iedereen zo, openaar en partner (besloten op 27 december 2026); de handen zijn nog met de oude telling getrokken
 hwp=lambda h:hwd(h) if NAKIJK else h.p
 TRIAL=[]
