@@ -36,7 +36,7 @@ def steun1(M):
     nieuw(na,hun,(lambda h,M=M,T=T,X=v[1],an=an:h.n(M)>=3 and 11<=T(h)<=12 and h.n(X)<=4 and all(h.n(s)<(4 if s in '♥♠' else 5) for s in an),w(f'Steun met 11-12 pt.: hun kleur bieden is de uitnodiging. 3{M} zou zwak zijn, 0-5 pt.')))
     if v!='1♠':   # 12+ pt. en een eigen 5 krt.: eerst doublet
       l5=lambda h,an=an:[s for s in an if h.n(s)>=5]
-      voeg(na,('dbl',lambda h,M=M,l5=l5:12<=h.p<=15 and h.n(M)<3 and len(l5(h))==1,lambda h,l5=l5:f'5 krt. {l5(h)[0]} en {h.p} pt.: direct je kleur bieden is 8-11 pt. Je doubleert eerst en biedt daarna {l5(h)[0]}; partner mag dan niet passen.'))
+      voeg(na,('dbl',lambda h,M=M,l5=l5:12<=h.p<=15 and h.n(M)<3 and len(l5(h))==1,lambda h,l5=l5:f'{h.n(l5(h)[0])} krt. {l5(h)[0]} en {h.p} pt.: direct je kleur bieden is 8-11 pt. Je doubleert eerst en biedt daarna {l5(h)[0]}; partner mag dan niet passen.'))
     bank.HERW[na]=lambda h,M=M,T=T:T(h) if h.n(M)>=3 else h.p
   for na in('1'+M,f'1{M} > (dbl)'): bank.HERW[na]=lambda h,M=M,T=T:T(h) if h.n(M)>=3 else h.p
 def trials(M):
