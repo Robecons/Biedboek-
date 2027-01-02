@@ -1,6 +1,25 @@
 {
  "dagen": [
   {
+   "d": "2027-01-02",
+   "l": [
+    {
+     "s": "wij",
+     "t": "1♣/1♦/1♥ - 1♥/1♠ - 2♥/2♠ met 4 krt. steun",
+     "was": "12-14 pt. na herwaardering.",
+     "nu": "11-14 pt. na herwaardering. 11 pt. heb je alleen bij een lichte opening waarvan de korte kleuren weinig extra tellen. Na 3♥/3♠ van partner pas je met 11-12 pt.",
+     "k": "1♣ > 1♥ > 2♥"
+    },
+    {
+     "s": "tussen",
+     "t": "1♥/1♠ - (volgbod) - hun kleur, openaar met een minimum",
+     "was": "3♥/3♠ met 12-13 pt. na herwaardering.",
+     "nu": "3♥/3♠ met 11-13 pt. na herwaardering.",
+     "k": "1♠ > (2♦) > 3♦ > 3♠"
+    }
+   ]
+  },
+  {
    "d": "2027-01-01",
    "l": [
     {
