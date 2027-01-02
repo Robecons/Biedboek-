@@ -11,6 +11,10 @@ import json
 from keuzes import stelsel
 WIJ,TUSSEN,ZIJ='wij','tussen','zij'
 LIJST=[
+('2027-01-02',[
+ (WIJ,'1♣/1♦/1♥ - 1♥/1♠ - 2♥/2♠ met 4 krt. steun','12-14 pt. na herwaardering.','11-14 pt. na herwaardering. 11 pt. heb je alleen bij een lichte opening waarvan de korte kleuren weinig extra tellen. Na 3♥/3♠ van partner pas je met 11-12 pt.','1♣ > 1♥ > 2♥'),
+ (TUSSEN,'1♥/1♠ - (volgbod) - hun kleur, openaar met een minimum','3♥/3♠ met 12-13 pt. na herwaardering.','3♥/3♠ met 11-13 pt. na herwaardering.','1♠ > (2♦) > 3♦ > 3♠'),
+]),
 ('2027-01-01',[
  (WIJ,'Punten tellen na een fit met een doubleton HV, HB of VB','De plaatjes telden mee en de doubleton ook nog voor 1.','Zo\'n doubleton krijgt er niets bij: HV is samen 5, HB 4 en VB 3. Een doubleton met een aas of een kleine kaart, zoals AH, H4 of V4, houdt het extra punt. Dit geldt ook als zij tussenbieden of openen.',''),
  (WIJ,'1♥/1♠ - 2♥/2♠, openaar past','Met 12-13 pt. na herwaardering.','Met 11-13 pt. na herwaardering. Minder dan 13 heb je alleen met een kale H of V, of met HV, HB of VB als doubleton.','1♥ > 2♥ > pas'),
